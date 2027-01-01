@@ -1256,9 +1256,10 @@ button {
 .hint-banner {
   width: min(620px, 100%);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   padding: 13px 18px;
   border-radius: 18px;
   background: #FFF9E6;
@@ -4107,35 +4108,33 @@ const CYR_TO_LAT = {
 };
 
 /**
- * Чист гласовни изговор слова (гласовна метода из буквара):
- * - Самогласници: а, е, и, о, у
- * - Трајни сугласници (с, м, н, л, р, ф, ш, ж, з, в, х...): удвојени/продужени облик
- *   спречава TTS да их чита као „ес“, „ем“, „ен“, „ел“, „ер“, „еф“ — чита чист глас „ссс“, „ммм“!
- * - Праскави сугласници (п, б, т, д, к, г, ћ, ч, ђ, џ, ц): кратак чист глас без „пе“, „бе“, „те“.
+ * Чист, продужен гласовни изговор слова (гласовна метода из буквара):
+ * - Самогласници: продужени (ааа, еее, иии, ооо, ууу) да се лепо и јасно чују
+ * - Трајни сугласници: продужени чисти гласови (сссс, мммм, шшшш...) — никад „ес“, „ем“, „ша“
+ * - Праскави сугласници: чист глас уз успорени темпо и паузу („п...“, „т...“, „к...“) — никад „пе“, „те“, „ка“
  */
 const SERBIAN_PHONEME_CYR = {
-  'А': 'а', 'Б': 'б', 'В': 'вв', 'Г': 'г', 'Д': 'д', 'Ђ': 'ђ',
-  'Е': 'е', 'Ж': 'жж', 'З': 'зз', 'И': 'и', 'Ј': 'ј', 'К': 'к',
-  'Л': 'лл', 'Љ': 'љ', 'М': 'мм', 'Н': 'нн', 'Њ': 'њ', 'О': 'о',
-  'П': 'п', 'Р': 'рр', 'С': 'сс', 'Т': 'т', 'Ћ': 'ћ', 'У': 'у',
-  'Ф': 'фф', 'Х': 'хх', 'Ц': 'ц', 'Ч': 'ч', 'Џ': 'џ', 'Ш': 'шш'
+  'А': 'ааа', 'Б': 'б...', 'В': 'вввв', 'Г': 'г...', 'Д': 'д...', 'Ђ': 'ђ...',
+  'Е': 'еее', 'Ж': 'жжжж', 'З': 'зззз', 'И': 'иии', 'Ј': 'јјј', 'К': 'к...',
+  'Л': 'лллл', 'Љ': 'љљљ', 'М': 'мммм', 'Н': 'нннн', 'Њ': 'њњњ', 'О': 'ооо',
+  'П': 'п...', 'Р': 'рррр', 'С': 'сссс', 'Т': 'т...', 'Ћ': 'ћћћ', 'У': 'ууу',
+  'Ф': 'фффф', 'Х': 'хххх', 'Ц': 'ццц', 'Ч': 'ччч', 'Џ': 'џ...', 'Ш': 'шшшш'
 };
 
 const SERBIAN_PHONEME_LAT = {
-  'А': 'a', 'Б': 'b', 'В': 'vv', 'Г': 'g', 'Д': 'd', 'Ђ': 'đ',
-  'Е': 'e', 'Ж': 'žž', 'З': 'zz', 'И': 'i', 'Ј': 'j', 'К': 'k',
-  'Л': 'll', 'Љ': 'lj', 'М': 'mm', 'Н': 'nn', 'Њ': 'nj', 'О': 'o',
-  'П': 'p', 'Р': 'rr', 'С': 'ss', 'Т': 't', 'Ћ': 'ć', 'У': 'u',
-  'Ф': 'ff', 'Х': 'hh', 'Ц': 'c', 'Ч': 'č', 'Џ': 'dž', 'Ш': 'šš'
+  'А': 'aaa', 'Б': 'b...', 'В': 'vvvv', 'Г': 'g...', 'Д': 'd...', 'Ђ': 'đ...',
+  'Е': 'eee', 'Ж': 'žžžž', 'З': 'zzzz', 'И': 'iii', 'Ј': 'jjj', 'К': 'k...',
+  'Л': 'llll', 'Љ': 'ljlj', 'М': 'mmmm', 'Н': 'nnnn', 'Њ': 'njnj', 'О': 'ooo',
+  'П': 'p...', 'Р': 'rrrr', 'С': 'ssss', 'Т': 't...', 'Ћ': 'ććć', 'У': 'uuu',
+  'Ф': 'ffff', 'Х': 'hhhh', 'Ц': 'ccc', 'Ч': 'ččč', 'Џ': 'dž...', 'Ш': 'šššš'
 };
 
-// За несловенске резервне гласове (када нема српског): чист кратак глас (не „pe“, не „es“)
 const FALLBACK_PHONEME = {
-  'А': 'a', 'Б': 'b', 'В': 'vv', 'Г': 'g', 'Д': 'd', 'Ђ': 'dj',
-  'Е': 'e', 'Ж': 'zh', 'З': 'zz', 'И': 'i', 'Ј': 'y', 'К': 'k',
-  'Л': 'll', 'Љ': 'ly', 'М': 'mm', 'Н': 'nn', 'Њ': 'ny', 'О': 'o',
-  'П': 'p', 'Р': 'rr', 'С': 'ss', 'Т': 't', 'Ћ': 'ch', 'У': 'u',
-  'Ф': 'ff', 'Х': 'hh', 'Ц': 'ts', 'Ч': 'ch', 'Џ': 'dj', 'Ш': 'sh'
+  'А': 'aaa', 'Б': 'b...', 'В': 'vvvv', 'Г': 'g...', 'Д': 'd...', 'Ђ': 'dj...',
+  'Е': 'eee', 'Ж': 'zhhh', 'З': 'zzzz', 'И': 'iii', 'Ј': 'yyy', 'К': 'k...',
+  'Л': 'llll', 'Љ': 'lyy', 'М': 'mmmm', 'Н': 'nnnn', 'Њ': 'nyy', 'О': 'ooo',
+  'П': 'p...', 'Р': 'rrrr', 'С': 'ssss', 'Т': 't...', 'Ћ': 'chhh', 'У': 'uuu',
+  'Ф': 'ffff', 'Х': 'hhhh', 'Ц': 'tsss', 'Ч': 'chhh', 'Џ': 'dj...', 'Ш': 'shhh'
 };
 
 function cyrillicToSerbianLatin(text) {
@@ -4352,9 +4351,9 @@ class SpeechEngine {
   }
 
   /**
-   * Пушта снимљен аудио (data:audio/...) ако је родитељ снимио глас слова.
+   * Пушта аудио (снимак или онлајн TTS) са контролом брзине уз очување природне висине гласа.
    */
-  playAudioUrl(url, sessionId, timeoutMs = 3500) {
+  playAudioUrl(url, sessionId, { timeoutMs = 3500, playbackRate = 1 } = {}) {
     return new Promise((resolve) => {
       if (!this.audioEl || sessionId !== this.activeSessionId) {
         resolve(false);
@@ -4385,6 +4384,8 @@ class SpeechEngine {
 
       try {
         this.audioEl.src = url;
+        this.audioEl.preservesPitch = true;
+        this.audioEl.playbackRate = playbackRate;
         const p = this.audioEl.play();
         if (p && typeof p.catch === 'function') {
           p.catch(() => finish(false));
@@ -4398,7 +4399,7 @@ class SpeechEngine {
   /**
    * Пушта природни српски (или хрватски) онлајн TTS аудио.
    */
-  async playOnlineSerbianTts(textCyr, sessionId) {
+  async playOnlineSerbianTts(textCyr, sessionId, { playbackRate = 1 } = {}) {
     if (!this.audioEl || sessionId !== this.activeSessionId) return false;
     const textLat = cyrillicToSerbianLatin(textCyr);
     const urls = [
@@ -4407,7 +4408,7 @@ class SpeechEngine {
     ];
     for (const url of urls) {
       if (sessionId !== this.activeSessionId) return false;
-      const ok = await this.playAudioUrl(url, sessionId, 3400);
+      const ok = await this.playAudioUrl(url, sessionId, { timeoutMs: 3400, playbackRate });
       if (ok) return true;
     }
     return false;
@@ -4448,15 +4449,12 @@ class SpeechEngine {
         }
       } else {
         if (isCyrillicVoice) {
-          // Српски / руски / македонски / бугарски читају ћирилицу директно
           textToSpeak = normalizeCaseForSpeech(rawText);
         } else if (isSlavicNative) {
-          // Хрватски / босански / sr-Latn читају српску латиницу 100% природно
           textToSpeak = cyrillicToSerbianLatin(textToSpeak);
         } else if (isEnglish) {
           textToSpeak = cyrillicToEnglishPhonetic(textToSpeak);
         } else {
-          // Словеначки, италијански, шпански, чешки, пољски — чисти самогласници на латиници
           textToSpeak = cyrillicToSerbianLatin(textToSpeak);
         }
       }
@@ -4483,7 +4481,7 @@ class SpeechEngine {
       utter.onend = () => done(true);
       utter.onerror = () => done(false);
 
-      const estimatedMs = Math.max(850, Math.min(12000, textToSpeak.length * 115 + 1000));
+      const estimatedMs = Math.max(1000, Math.min(12000, textToSpeak.length * 140 + 1100));
       const safetyTimer = setTimeout(() => done(true), estimatedMs);
 
       try {
@@ -4508,7 +4506,7 @@ class SpeechEngine {
     if (options.isSingleLetter && options.rawLetter) {
       const customClip = appState.data.customLetterAudio?.[options.rawLetter];
       if (customClip) {
-        const ok = await this.playAudioUrl(customClip, sessionId, 4000);
+        const ok = await this.playAudioUrl(customClip, sessionId, { timeoutMs: 4000, playbackRate: 1 });
         if (ok || sessionId !== this.activeSessionId) return ok;
       }
     }
@@ -4524,9 +4522,11 @@ class SpeechEngine {
       return this.speakWithWebSpeech(text, options, sessionId);
     }
 
-    // 2. Онлајн природни српски глас (без енглеског акцента!)
+    // 2. Онлајн природни српски глас (успорен за слова да се свако слово дуго и јасно чује)
     if (pref === 'online' || pref === 'auto') {
-      const ok = await this.playOnlineSerbianTts(preparedSerbian, sessionId);
+      const ok = await this.playOnlineSerbianTts(preparedSerbian, sessionId, {
+        playbackRate: options.audioPlaybackRate || 1
+      });
       if (ok || sessionId !== this.activeSessionId) return ok;
     }
 
@@ -4542,7 +4542,7 @@ class SpeechEngine {
     return this.speakWithWebSpeech(text, options, sessionId);
   }
 
-  async speakText(text, { rate = 0.92, onStateChange = null } = {}) {
+  async speakText(text, { rate = 0.9, onStateChange = null } = {}) {
     if (!this.canSpeak() || !text) return;
     this.stop();
 
@@ -4551,13 +4551,13 @@ class SpeechEngine {
     this.onStateChange = onStateChange;
     if (onStateChange) onStateChange(true, 0);
 
-    await new Promise((r) => setTimeout(r, 55));
+    await new Promise((r) => setTimeout(r, 60));
     if (sessionId !== this.activeSessionId) return;
 
     const chunks = splitIntoChunks(normalizeCaseForSpeech(text), 160);
     for (let i = 0; i < chunks.length; i++) {
       if (sessionId !== this.activeSessionId) return;
-      await this.speakBestSegment(chunks[i], { rate, pitch: 1.04 }, sessionId);
+      await this.speakBestSegment(chunks[i], { rate, pitch: 1.03, audioPlaybackRate: 0.94 }, sessionId);
     }
 
     if (sessionId === this.activeSessionId) {
@@ -4568,7 +4568,7 @@ class SpeechEngine {
   }
 
   /**
-   * Чита реч СЛОВО ПО СЛОВО (чист глас: П, А, С — не Пе, Ес!) без попуњавања слотова.
+   * Чита реч СЛОВО ПО СЛОВО (дуже, успорено и разговетно: П, А, С — не Пе, Ес!) без попуњавања слотова.
    */
   async speakLetterByLetter(word, { onStateChange = null } = {}) {
     const letters = [...String(word || '').trim().toUpperCase()].filter((ch) => ch.trim());
@@ -4579,7 +4579,8 @@ class SpeechEngine {
     this.speaking = true;
     this.onStateChange = onStateChange;
 
-    await new Promise((r) => setTimeout(r, 55));
+    // Кратка пауза након stop() да звучник телефона буде спреман за прво слово
+    await new Promise((r) => setTimeout(r, 90));
     if (sessionId !== this.activeSessionId) return;
 
     for (let i = 0; i < letters.length; i++) {
@@ -4587,7 +4588,11 @@ class SpeechEngine {
       if (onStateChange) onStateChange(true, i);
 
       const ch = letters[i];
-      await this.speakBestSegment(ch, { rate: 0.82, pitch: 1.04, isSingleLetter: true, rawLetter: ch }, sessionId);
+      await this.speakBestSegment(
+        ch,
+        { rate: 0.58, pitch: 1.02, audioPlaybackRate: 0.72, isSingleLetter: true, rawLetter: ch },
+        sessionId
+      );
 
       if (sessionId !== this.activeSessionId) return;
       if (i < letters.length - 1) {
@@ -4595,7 +4600,7 @@ class SpeechEngine {
           this.activeTimer = setTimeout(() => {
             this.activeTimer = null;
             res();
-          }, 420);
+          }, 680);
         });
       }
     }
@@ -4618,14 +4623,18 @@ class SpeechEngine {
     this.speaking = true;
     this.onStateChange = onStateChange;
 
-    await new Promise((r) => setTimeout(r, 55));
+    await new Promise((r) => setTimeout(r, 80));
     if (sessionId !== this.activeSessionId) return;
 
     for (let i = 0; i < cleanWords.length; i++) {
       if (sessionId !== this.activeSessionId) return;
       if (onStateChange) onStateChange(true, i);
 
-      await this.speakBestSegment(normalizeCaseForSpeech(cleanWords[i]), { rate: 0.88, pitch: 1.04 }, sessionId);
+      await this.speakBestSegment(
+        normalizeCaseForSpeech(cleanWords[i]),
+        { rate: 0.8, pitch: 1.03, audioPlaybackRate: 0.86 },
+        sessionId
+      );
 
       if (sessionId !== this.activeSessionId) return;
       if (i < cleanWords.length - 1) {
@@ -4633,7 +4642,7 @@ class SpeechEngine {
           this.activeTimer = setTimeout(() => {
             this.activeTimer = null;
             res();
-          }, 480);
+          }, 580);
         });
       }
     }
