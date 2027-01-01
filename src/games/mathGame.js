@@ -168,7 +168,31 @@ function buildSpokenMathText(q) {
 
 export function mountMathGame(container, { onBackHome } = {}) {
   let currentLevel = Math.min(appState.data.progress.mathUnlockedLevel, 3);
-  let question = generateQuestion(currentLevel);
+  const seenByLevel = { 1: new Set(), 2: new Set(), 3: new Set() };
+  let lastExpression = '';
+
+  function generateUniqueQuestion(lvl) {
+    const seen = seenByLevel[lvl] || (seenByLevel[lvl] = new Set());
+    let candidate = generateQuestion(lvl);
+    for (let attempt = 0; attempt < 90; attempt++) {
+      if (!seen.has(candidate.expression) && candidate.expression !== lastExpression) {
+        break;
+      }
+      candidate = generateQuestion(lvl);
+    }
+    if (seen.has(candidate.expression)) {
+      // Кад су сви могући задаци на нивоу искоришћени, ресетуј скуп али избегни последњи задатак
+      seen.clear();
+      for (let attempt = 0; attempt < 30 && candidate.expression === lastExpression; attempt++) {
+        candidate = generateQuestion(lvl);
+      }
+    }
+    seen.add(candidate.expression);
+    lastExpression = candidate.expression;
+    return candidate;
+  }
+
+  let question = generateUniqueQuestion(currentLevel);
   let streak = 0;
   let answered = false;
   let wrongChoices = new Set();
@@ -185,7 +209,7 @@ export function mountMathGame(container, { onBackHome } = {}) {
 
   function nextQuestion() {
     clearTimer();
-    question = generateQuestion(currentLevel);
+    question = generateUniqueQuestion(currentLevel);
     answered = false;
     wrongChoices = new Set();
     render();

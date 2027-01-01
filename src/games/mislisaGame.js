@@ -10,11 +10,13 @@ import { appState } from '../core/state.js';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';
-import { escapeHtml, showToast, spawnFloatingScore } from '../core/ui.js';
+import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js';
 
 export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
   let activeGrade = 'all';
+  let deck = [];
   let currentIndex = 0;
+  let lastTaskId = null;
   let wrongIndices = new Set();
   let solvedNow = false;
   let showExplanation = false;
@@ -25,19 +27,51 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     return appState.data.mislisa.filter((t) => t.grade === activeGrade);
   }
 
+  function buildShuffledDeck(avoidFirstId = null) {
+    const filtered = getFilteredTasks();
+    const solved = new Set(appState.data.progress.mislisaSolvedIds || []);
+    const unsolved = shuffleArray(filtered.filter((t) => !solved.has(t.id)));
+    const alreadySolved = shuffleArray(filtered.filter((t) => solved.has(t.id)));
+    const nextDeck = [...unsolved, ...alreadySolved];
+
+    if (avoidFirstId && nextDeck.length > 1 && nextDeck[0].id === avoidFirstId) {
+      const swapIdx = nextDeck.findIndex((t, i) => i > 0 && t.id !== avoidFirstId);
+      if (swapIdx > 0) {
+        [nextDeck[0], nextDeck[swapIdx]] = [nextDeck[swapIdx], nextDeck[0]];
+      }
+    }
+    return nextDeck;
+  }
+
   function getGradeLabel(gradeId) {
     return MISLISA_GRADES.find((g) => g.id === gradeId)?.label || 'Такмичење';
   }
 
+  function startGrade(grade) {
+    activeGrade = grade;
+    deck = buildShuffledDeck(lastTaskId);
+    loadTask(0);
+  }
+
   function loadTask(index = 0) {
     speechEngine.stop();
-    const tasks = getFilteredTasks();
-    if (tasks.length === 0) {
+    if (deck.length === 0) {
+      deck = buildShuffledDeck(lastTaskId);
+    }
+    if (deck.length === 0) {
       currentIndex = 0;
       render();
       return;
     }
-    currentIndex = ((index % tasks.length) + tasks.length) % tasks.length;
+    if (index >= deck.length) {
+      deck = buildShuffledDeck(lastTaskId);
+      currentIndex = 0;
+    } else if (index < 0) {
+      currentIndex = deck.length - 1;
+    } else {
+      currentIndex = index;
+    }
+    lastTaskId = deck[currentIndex].id;
     wrongIndices = new Set();
     solvedNow = false;
     showExplanation = false;
@@ -46,8 +80,7 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
 
   function handleOptionClick(optIdx, btnEl) {
     if (solvedNow || destroyed) return;
-    const tasks = getFilteredTasks();
-    const task = tasks[currentIndex];
+    const task = deck[currentIndex];
     if (!task) return;
 
     if (optIdx === Number(task.correctIndex)) {
@@ -144,7 +177,7 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
 
   function render() {
     const tasks = getFilteredTasks();
-    const task = tasks[currentIndex];
+    const task = deck[currentIndex];
     const solvedIds = appState.data.progress.mislisaSolvedIds;
     const solvedInFilter = tasks.filter((t) => solvedIds.includes(t.id)).length;
     const pct = tasks.length ? Math.round((solvedInFilter / tasks.length) * 100) : 0;
@@ -259,8 +292,7 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     container.querySelectorAll('.level-pill[data-grade]').forEach((btn) => {
       btn.addEventListener('click', () => {
         soundEngine.click();
-        activeGrade = btn.dataset.grade;
-        loadTask(0);
+        startGrade(btn.dataset.grade);
       });
     });
 
@@ -316,11 +348,11 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     }
   }
 
-  loadTask(0);
+  startGrade('all');
 
   return {
     refresh() {
-      if (!destroyed) loadTask(currentIndex);
+      if (!destroyed) startGrade(activeGrade);
     },
     destroy() {
       destroyed = true;

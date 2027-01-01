@@ -1,12 +1,12 @@
 /**
- * ЗАБАВА — Први модул: Лавиринти (10 прича за децу од 7–8 година)
- * - Прича изнад лавиринта + гласовно читање приче
- * - Иконица на улазу (која се креће) и иконица на излазу
- * - Ради глатко на телефону (превлачење прстом, додир, 3Д стрелице) и рачунару (миш, стрелице/WASD)
- * - Потпуно без треперења и блинкања
+ * ЗАБАВА — Лавиринти: 4 нивоа × 5 лавирината (укупно 20 прича)
+ * - Ниво 1 (Лако), Ниво 2 (Средње), Ниво 3 (Теже), Ниво 4 (Мајстор)
+ * - Прича изнад табле + иконица на улазу и излазу + гласовно читање приче
+ * - Управљање прстом, мишем, 3Д стрелицама и тастатуром без треперења
  */
 
 import {
+  MAZE_LEVELS,
   MAZE_STORIES,
   WALL_TOP,
   WALL_RIGHT,
@@ -14,19 +14,24 @@ import {
   WALL_LEFT,
   buildMazeGrid,
   findShortestPath
-} from '../data/mazesData.js';
+} from '../data/mazesData.js?v=5';
 import { appState } from '../core/state.js';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';
-import { escapeHtml, showToast, spawnFloatingScore } from '../core/ui.js';
+import { escapeHtml, showToast, showLevelUpOfferModal, spawnFloatingScore } from '../core/ui.js';
 
 export function mountFunMazeGame(container, { onBackHome } = {}) {
   const solvedStart = appState.data.progress.mazeSolvedIds || [];
-  const firstUnsolvedIdx = MAZE_STORIES.findIndex((m) => !solvedStart.includes(m.id));
-  let currentIndex = firstUnsolvedIdx >= 0 ? firstUnsolvedIdx : 0;
+  const firstUnsolved = MAZE_STORIES.find((m) => !solvedStart.includes(m.id)) || MAZE_STORIES[0];
 
-  let maze = MAZE_STORIES[currentIndex];
+  let currentLevel = firstUnsolved.level;
+  let indexInLevel = Math.max(
+    0,
+    MAZE_STORIES.filter((m) => m.level === currentLevel).findIndex((m) => m.id === firstUnsolved.id)
+  );
+
+  let maze = firstUnsolved;
   let walls = [];
   let player = { x: 0, y: 0 };
   let trail = [{ x: 0, y: 0 }];
@@ -35,19 +40,27 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
   let dragging = false;
   let destroyed = false;
   let firstRender = true;
-  let cellSize = 48;
-  let padX = 28;
-  let padY = 20;
+  let offeredLevels = new Set();
+
+  let cellSize = 44;
+  let padX = 24;
+  let padY = 18;
 
   let canvasEl = null;
   let ctx = null;
   let keyHandler = null;
   let resizeHandler = null;
 
-  function loadMaze(index) {
+  function getMazesForLevel(lvl) {
+    return MAZE_STORIES.filter((m) => m.level === lvl);
+  }
+
+  function loadMaze(lvl, idx = 0) {
     speechEngine.stop();
-    currentIndex = ((index % MAZE_STORIES.length) + MAZE_STORIES.length) % MAZE_STORIES.length;
-    maze = MAZE_STORIES[currentIndex];
+    currentLevel = Math.min(4, Math.max(1, lvl));
+    const list = getMazesForLevel(currentLevel);
+    indexInLevel = ((idx % list.length) + list.length) % list.length;
+    maze = list[indexInLevel];
     walls = buildMazeGrid(maze.cols, maze.rows, maze.seed, maze.extraOpenings);
     player = { x: 0, y: 0 };
     trail = [{ x: 0, y: 0 }];
@@ -55,6 +68,29 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
     solvedNow = false;
     dragging = false;
     renderView();
+  }
+
+  function goToNextMaze() {
+    const list = getMazesForLevel(currentLevel);
+    if (indexInLevel + 1 < list.length) {
+      loadMaze(currentLevel, indexInLevel + 1);
+    } else if (currentLevel < 4) {
+      loadMaze(currentLevel + 1, 0);
+    } else {
+      loadMaze(1, 0);
+    }
+  }
+
+  function goToPrevMaze() {
+    const list = getMazesForLevel(currentLevel);
+    if (indexInLevel > 0) {
+      loadMaze(currentLevel, indexInLevel - 1);
+    } else if (currentLevel > 1) {
+      const prevList = getMazesForLevel(currentLevel - 1);
+      loadMaze(currentLevel - 1, prevList.length - 1);
+    } else {
+      loadMaze(currentLevel, list.length - 1);
+    }
   }
 
   function canMoveDir(x, y, dx, dy) {
@@ -78,7 +114,6 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
     player = { x: nx, y: ny };
     hintPath = [];
 
-    // Ако се дете враћа уназад по свом трагу, уредно скрати траг
     const prevIdx = trail.length >= 2 ? trail.length - 2 : -1;
     if (prevIdx >= 0 && trail[prevIdx].x === nx && trail[prevIdx].y === ny) {
       trail.pop();
@@ -107,61 +142,103 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
     solvedNow = true;
     dragging = false;
     const isFirstTime = appState.markMazeSolved(maze.id);
-    const pts = isFirstTime ? 25 : 10;
+    const basePts = 15 + currentLevel * 10; // Ниво 1: +25, Ниво 2: +35, Ниво 3: +45, Ниво 4: +55!
+    const pts = isFirstTime ? basePts : 10;
     appState.addScore(pts);
-    if (isFirstTime) appState.addStars(2);
+    if (isFirstTime) appState.addStars(currentLevel >= 3 ? 3 : 2);
 
     soundEngine.win();
     confetti3d.celebrationRain();
-    spawnFloatingScore(isFirstTime ? '+25 🏆' : '+10 ⭐', canvasEl, isFirstTime ? 'bonus' : 'good');
+    spawnFloatingScore(`+${pts} 🏆`, canvasEl, isFirstTime ? 'bonus' : 'good');
     showToast(`Браво! ${maze.startLabel} је стигао/ла до циља (${maze.endLabel})!`, {
       type: 'success',
       icon: maze.endIcon
     });
 
-    // Ажурирај пилуле, траку напретка и прикажи миран банер завршетка без блинкања целе стране
     updateMazeProgressDom();
+
+    const list = getMazesForLevel(currentLevel);
+    const solvedIds = appState.data.progress.mazeSolvedIds || [];
+    const solvedInLevel = list.filter((m) => solvedIds.includes(m.id)).length;
+    const finishedWholeLevel = currentLevel < 4 && solvedInLevel >= list.length && !offeredLevels.has(currentLevel + 1);
+
     const bannerWrap = container.querySelector('#maze-win-slot');
     if (bannerWrap) {
-      const hasNext = currentIndex < MAZE_STORIES.length - 1;
+      const nextBtnLabel =
+        indexInLevel + 1 < list.length
+          ? 'Следећи лавиринт →'
+          : currentLevel < 4
+            ? `Пређи на Ниво ${currentLevel + 1} →`
+            : 'Поново од Нивоа 1 →';
+
       bannerWrap.innerHTML = `
         <div class="maze-win-banner">
           <span>🎉 <strong>Одлично!</strong> ${escapeHtml(maze.startLabel)} ${maze.startIcon} → ${maze.endIcon} ${escapeHtml(maze.endLabel)}!</span>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn-3d btn-3d-sun" id="btn-maze-replay-win" style="padding:8px 14px;font-size:14px;">↻ Поново</button>
-            ${hasNext
-              ? `<button type="button" class="btn-3d btn-3d-mint" id="btn-maze-next-win" style="padding:8px 16px;font-size:14px;">Следећи лавиринт →</button>`
-              : `<button type="button" class="btn-3d btn-3d-mint" id="btn-maze-next-win" style="padding:8px 16px;font-size:14px;">Од почетка (1) →</button>`
-            }
+            <button type="button" class="btn-3d btn-3d-mint" id="btn-maze-next-win" style="padding:8px 16px;font-size:14px;">${nextBtnLabel}</button>
           </div>
         </div>
       `;
       bannerWrap.querySelector('#btn-maze-replay-win')?.addEventListener('click', () => {
         soundEngine.click();
-        loadMaze(currentIndex);
+        loadMaze(currentLevel, indexInLevel);
       });
       bannerWrap.querySelector('#btn-maze-next-win')?.addEventListener('click', () => {
         soundEngine.click();
-        loadMaze(currentIndex + 1);
+        goToNextMaze();
       });
+    }
+
+    if (finishedWholeLevel) {
+      const nextLvl = currentLevel + 1;
+      offeredLevels.add(nextLvl);
+      setTimeout(async () => {
+        if (destroyed) return;
+        soundEngine.levelUp();
+        const nextMeta = MAZE_LEVELS.find((l) => l.level === nextLvl);
+        const goNext = await showLevelUpOfferModal({
+          title: `Сјајно! Завршен је Ниво ${currentLevel}!`,
+          message: `Решио/ла си свих 5 лавирината на Нивоу ${currentLevel}. Желиш ли да пређеш на тежи Ниво ${nextLvl} (${nextMeta?.desc || ''})?`,
+          nextLabel: `Пређи на Ниво ${nextLvl} →`,
+          stayLabel: `Остани на Нивоу ${currentLevel}`
+        });
+        if (!destroyed && goNext) {
+          loadMaze(nextLvl, 0);
+        }
+      }, 950);
     }
   }
 
   function updateMazeProgressDom() {
     const solvedIds = appState.data.progress.mazeSolvedIds || [];
-    const solvedCount = MAZE_STORIES.filter((m) => solvedIds.includes(m.id)).length;
-    const pct = Math.round((solvedCount / MAZE_STORIES.length) * 100);
+    const list = getMazesForLevel(currentLevel);
+    const solvedInLevel = list.filter((m) => solvedIds.includes(m.id)).length;
+    const totalSolved = MAZE_STORIES.filter((m) => solvedIds.includes(m.id)).length;
+    const pct = Math.round((solvedInLevel / list.length) * 100);
+
     const lbl = container.querySelector('#maze-progress-label');
     const fill = container.querySelector('#maze-progress-fill');
-    if (lbl) lbl.textContent = `Решено лавирината: ${solvedCount} / ${MAZE_STORIES.length}`;
+    const totalChip = container.querySelector('#maze-total-chip');
+    if (lbl) lbl.textContent = `Ниво ${currentLevel}: решено ${solvedInLevel} / ${list.length}`;
     if (fill) fill.style.width = `${pct}%`;
+    if (totalChip) totalChip.textContent = `🧭 Укупно: ${totalSolved} / ${MAZE_STORIES.length}`;
 
     container.querySelectorAll('.maze-num-pill[data-maze-idx]').forEach((pill) => {
       const idx = Number(pill.dataset.mazeIdx);
-      const item = MAZE_STORIES[idx];
+      const item = list[idx];
+      if (!item) return;
       const isSolved = solvedIds.includes(item.id);
       pill.classList.toggle('solved', isSolved);
       pill.innerHTML = `${item.number}${isSolved ? ' ✓' : ''}`;
+    });
+
+    container.querySelectorAll('.level-pill[data-maze-level]').forEach((pill) => {
+      const lvl = Number(pill.dataset.mazeLevel);
+      const lvlItems = getMazesForLevel(lvl);
+      const lvlSolved = lvlItems.filter((m) => solvedIds.includes(m.id)).length;
+      const cntEl = pill.querySelector('.maze-lvl-cnt');
+      if (cntEl) cntEl.textContent = `${lvlSolved}/${lvlItems.length}`;
     });
   }
 
@@ -169,11 +246,11 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
   function layoutCanvas() {
     if (!canvasEl) return;
     const stageWrap = canvasEl.parentElement;
-    const availW = Math.min(540, Math.max(280, (stageWrap?.clientWidth || 420) - 8));
-    padX = Math.max(22, Math.round(availW * 0.065));
-    padY = 18;
+    const availW = Math.min(600, Math.max(280, (stageWrap?.clientWidth || 440) - 8));
+    padX = Math.max(18, Math.round(availW * 0.05));
+    padY = 16;
     const rawCell = Math.floor((availW - padX * 2) / maze.cols);
-    cellSize = Math.max(30, Math.min(54, rawCell));
+    cellSize = Math.max(22, Math.min(52, rawCell));
 
     const cssW = maze.cols * cellSize + padX * 2;
     const cssH = maze.rows * cellSize + padY * 2;
@@ -219,12 +296,10 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
 
     ctx.clearRect(0, 0, cssW, cssH);
 
-    // Позадина табле лавиринта
-    drawRoundedRect(ctx, padX - 6, padY - 6, gridW + 12, gridH + 12, 18);
+    drawRoundedRect(ctx, padX - 5, padY - 5, gridW + 10, gridH + 10, 16);
     ctx.fillStyle = maze.theme.bg;
     ctx.fill();
 
-    // Дискретна мрежа поља ради лакшег праћења оком
     ctx.strokeStyle = 'rgba(36, 48, 74, 0.05)';
     ctx.lineWidth = 1;
     for (let x = 1; x < maze.cols; x++) {
@@ -240,40 +315,37 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
       ctx.stroke();
     }
 
-    // Ознака поља УЛАЗ (0, 0) и ИЗЛАЗ (cols-1, rows-1)
-    drawRoundedRect(ctx, padX + 3, padY + 3, cellSize - 6, cellSize - 6, 10);
-    ctx.fillStyle = 'rgba(36, 196, 142, 0.2)';
+    drawRoundedRect(ctx, padX + 2, padY + 2, cellSize - 4, cellSize - 4, 8);
+    ctx.fillStyle = 'rgba(36, 196, 142, 0.22)';
     ctx.fill();
 
     drawRoundedRect(
       ctx,
-      padX + (maze.cols - 1) * cellSize + 3,
-      padY + (maze.rows - 1) * cellSize + 3,
-      cellSize - 6,
-      cellSize - 6,
-      10
+      padX + (maze.cols - 1) * cellSize + 2,
+      padY + (maze.rows - 1) * cellSize + 2,
+      cellSize - 4,
+      cellSize - 4,
+      8
     );
-    ctx.fillStyle = 'rgba(255, 185, 48, 0.34)';
+    ctx.fillStyle = 'rgba(255, 185, 48, 0.36)';
     ctx.fill();
 
-    // Стрелице улаза и излаза споља
     ctx.fillStyle = '#16A34A';
-    ctx.font = `900 ${Math.max(13, Math.round(cellSize * 0.34))}px Nunito, sans-serif`;
+    ctx.font = `900 ${Math.max(11, Math.round(cellSize * 0.36))}px Nunito, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('➜', padX / 2 - 2, padY + cellSize / 2);
+    ctx.fillText('➜', padX / 2 - 1, padY + cellSize / 2);
 
     ctx.fillStyle = '#D68A00';
-    ctx.fillText('➜', padX + gridW + padX / 2 + 2, padY + (maze.rows - 1) * cellSize + cellSize / 2);
+    ctx.fillText('➜', padX + gridW + padX / 2 + 1, padY + (maze.rows - 1) * cellSize + cellSize / 2);
 
-    // Путоказ (помоћ: наредна 3 корака)
     if (hintPath.length > 1) {
       ctx.save();
       ctx.strokeStyle = '#FFB930';
-      ctx.lineWidth = Math.max(5, cellSize * 0.14);
+      ctx.lineWidth = Math.max(4, cellSize * 0.14);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.setLineDash([7, 7]);
+      ctx.setLineDash([6, 6]);
       ctx.beginPath();
       hintPath.forEach((pt, idx) => {
         const { cx, cy } = cellCenter(pt.x, pt.y);
@@ -284,12 +356,11 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
       ctx.restore();
     }
 
-    // Траг путање којом дете иде
     if (trail.length > 1) {
       ctx.save();
       ctx.strokeStyle = maze.theme.trail;
       ctx.globalAlpha = 0.62;
-      ctx.lineWidth = Math.max(7, cellSize * 0.22);
+      ctx.lineWidth = Math.max(5, cellSize * 0.22);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.beginPath();
@@ -302,8 +373,7 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
       ctx.restore();
     }
 
-    // 3Д зидови лавиринта (прво сенка доле, па главни обојени зид)
-    const wallWidth = Math.max(5, Math.round(cellSize * 0.13));
+    const wallWidth = Math.max(3.5, Math.min(6, Math.round(cellSize * 0.13)));
 
     const drawAllWallSegments = (offsetY, color) => {
       ctx.save();
@@ -324,12 +394,10 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
             ctx.moveTo(x0, y0);
             ctx.lineTo(x1, y0);
           }
-          // Остави отворен улаз са леве стране поља (0,0)
           if ((w & WALL_LEFT) && !(x === 0 && y === 0)) {
             ctx.moveTo(x0, y0);
             ctx.lineTo(x0, y1);
           }
-          // Остави отворен излаз са десне стране последњег поља
           if ((w & WALL_RIGHT) && !(x === maze.cols - 1 && y === maze.rows - 1)) {
             ctx.moveTo(x1, y0);
             ctx.lineTo(x1, y1);
@@ -344,12 +412,11 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
       ctx.restore();
     };
 
-    drawAllWallSegments(3, maze.theme.wallShadow);
+    drawAllWallSegments(2.5, maze.theme.wallShadow);
     drawAllWallSegments(0, maze.theme.wall);
 
-    // Иконица на ИЗЛАЗУ (циљ, нпр. 🧀)
     const goalPos = cellCenter(maze.cols - 1, maze.rows - 1);
-    const iconFont = `${Math.round(cellSize * 0.6)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+    const iconFont = `${Math.max(15, Math.round(cellSize * 0.62))}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
     ctx.font = iconFont;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -357,21 +424,19 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
       ctx.fillText(maze.endIcon, goalPos.cx, goalPos.cy + 1);
     }
 
-    // Иконица играча (са улаза, нпр. 🐭) на тренутној позицији
     const pPos = cellCenter(player.x, player.y);
     ctx.beginPath();
-    ctx.arc(pPos.cx, pPos.cy, cellSize * 0.37, 0, Math.PI * 2);
+    ctx.arc(pPos.cx, pPos.cy, cellSize * 0.39, 0, Math.PI * 2);
     ctx.fillStyle = solvedNow ? '#DFF9EF' : '#FFFFFF';
     ctx.fill();
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 2;
     ctx.strokeStyle = solvedNow ? '#24C48E' : maze.theme.wall;
     ctx.stroke();
 
     ctx.font = iconFont;
-    ctx.fillText(solvedNow ? `${maze.endIcon}` : maze.startIcon, pPos.cx, pPos.cy + 1);
+    ctx.fillText(solvedNow ? maze.endIcon : maze.startIcon, pPos.cx, pPos.cy + 1);
   }
 
-  // === Управљање прстом и мишем директно по лавиринту ===
   function pointerToCell(clientX, clientY) {
     if (!canvasEl) return null;
     const rect = canvasEl.getBoundingClientRect();
@@ -393,7 +458,6 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
       return;
     }
 
-    // Толерантно праћење прста/клика: ако је до 5 отворених корака (или праволинијски ходник), помери глатко!
     const path = findShortestPath(walls, player.x, player.y, target.x, target.y);
     const maxSteps = isDrag ? 4 : 6;
     if (path.length >= 2 && path.length - 1 <= maxSteps) {
@@ -406,8 +470,10 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
 
   function renderView() {
     const solvedIds = appState.data.progress.mazeSolvedIds || [];
-    const solvedCount = MAZE_STORIES.filter((m) => solvedIds.includes(m.id)).length;
-    const pct = Math.round((solvedCount / MAZE_STORIES.length) * 100);
+    const levelList = getMazesForLevel(currentLevel);
+    const solvedInLevel = levelList.filter((m) => solvedIds.includes(m.id)).length;
+    const totalSolved = MAZE_STORIES.filter((m) => solvedIds.includes(m.id)).length;
+    const pct = Math.round((solvedInLevel / levelList.length) * 100);
     const enterCls = firstRender ? 'game-view-enter' : '';
     firstRender = false;
 
@@ -419,31 +485,44 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
             <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">🎮</div>
             <div>
               <h1>Забава — Лавиринти</h1>
-              <p class="game-subtitle">Превлачи прстом, кликћи по путу или користи стрелице да стигнеш до циља!</p>
+              <p class="game-subtitle">4 нивоа по 5 лавирината • Превлачи прстом, кликћи или користи стрелице!</p>
             </div>
           </div>
 
-          <div class="level-pills" role="tablist" aria-label="Игре у Забави">
-            <button type="button" class="level-pill active" aria-selected="true">
-              <span>🧭</span>
-              <span>Лавиринти (${MAZE_STORIES.length})</span>
-            </button>
+          <div class="level-pills" role="tablist" aria-label="Нивои лавирината">
+            ${MAZE_LEVELS.map((m) => {
+              const items = getMazesForLevel(m.level);
+              const done = items.filter((x) => solvedIds.includes(x.id)).length;
+              const isActive = m.level === currentLevel;
+              return `
+                <button
+                  type="button"
+                  class="level-pill ${isActive ? 'active' : ''}"
+                  data-maze-level="${m.level}"
+                  aria-selected="${isActive}"
+                >
+                  <span>${done === items.length ? '🏆' : '🧭'}</span>
+                  <span>${m.title} (${m.desc})</span>
+                  <span class="maze-lvl-cnt" style="opacity:0.85;font-size:12px;">${done}/${items.length}</span>
+                </button>
+              `;
+            }).join('')}
           </div>
         </div>
 
         <div class="progress-strip">
-          <span class="progress-label" id="maze-progress-label">Решено лавирината: ${solvedCount} / ${MAZE_STORIES.length}</span>
+          <span class="progress-label" id="maze-progress-label">Ниво ${currentLevel}: решено ${solvedInLevel} / ${levelList.length}</span>
           <div class="progress-track">
             <div class="progress-fill" id="maze-progress-fill" style="width:${pct}%"></div>
           </div>
-          <span class="streak-badge">🧭 Лавиринт ${maze.number} од ${MAZE_STORIES.length}</span>
+          <span class="streak-badge" id="maze-total-chip">🧭 Укупно: ${totalSolved} / ${MAZE_STORIES.length}</span>
         </div>
 
-        <!-- Избор 1–10 лавирината -->
-        <div class="maze-selector-row" role="tablist" aria-label="Изабери лавиринт">
-          ${MAZE_STORIES.map((m, idx) => {
+        <!-- 5 лавирината у изабраном нивоу -->
+        <div class="maze-selector-row" role="tablist" aria-label="Лавиринти у нивоу">
+          ${levelList.map((m, idx) => {
             const isSolved = solvedIds.includes(m.id);
-            const isActive = idx === currentIndex;
+            const isActive = idx === indexInLevel;
             return `
               <button
                 type="button"
@@ -458,7 +537,6 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
         </div>
 
         <div class="game-stage">
-          <!-- Картица приче изнад лавиринта са иконицама улаза и излаза -->
           <div class="maze-story-card">
             <div class="maze-story-icons" aria-hidden="true">
               <div class="maze-endpoint-badge maze-start-badge">
@@ -480,7 +558,6 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
 
           <div id="maze-win-slot" style="width:100%;display:flex;justify-content:center;"></div>
 
-          <!-- Табла лавиринта + 3Д стрелице за управљање -->
           <div class="maze-play-layout">
             <div class="maze-board-wrap">
               <canvas id="maze-canvas" class="maze-canvas" aria-label="Лавиринт ${escapeHtml(maze.title)}"></canvas>
@@ -514,7 +591,6 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
     canvasEl = container.querySelector('#maze-canvas');
     layoutCanvas();
 
-    // Pointer (додир + миш) превлачење и клик по лавиринту
     canvasEl.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       dragging = true;
@@ -536,7 +612,6 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
     canvasEl.addEventListener('pointerup', stopDrag);
     canvasEl.addEventListener('pointercancel', stopDrag);
 
-    // 3Д стрелице
     container.querySelectorAll('.dpad-btn[data-dir]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const d = btn.dataset.dir;
@@ -549,20 +624,30 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
 
     container.querySelector('#btn-maze-dpad-reset')?.addEventListener('click', () => {
       soundEngine.click();
-      loadMaze(currentIndex);
+      loadMaze(currentLevel, indexInLevel);
     });
 
-    // Избор 1–10
-    container.querySelectorAll('.maze-num-pill[data-maze-idx]').forEach((btn) => {
+    container.querySelectorAll('.level-pill[data-maze-level]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.mazeIdx);
-        if (idx === currentIndex) return;
+        const lvl = Number(btn.dataset.mazeLevel);
+        if (lvl === currentLevel) return;
         soundEngine.click();
-        loadMaze(idx);
+        const sIds = appState.data.progress.mazeSolvedIds || [];
+        const items = getMazesForLevel(lvl);
+        const firstNew = items.findIndex((x) => !sIds.includes(x.id));
+        loadMaze(lvl, firstNew >= 0 ? firstNew : 0);
       });
     });
 
-    // Читање приче
+    container.querySelectorAll('.maze-num-pill[data-maze-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.mazeIdx);
+        if (idx === indexInLevel) return;
+        soundEngine.click();
+        loadMaze(currentLevel, idx);
+      });
+    });
+
     const readStoryBtn = container.querySelector('#btn-maze-read-story');
     if (readStoryBtn) {
       readStoryBtn.addEventListener('click', () => {
@@ -579,7 +664,6 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
       });
     }
 
-    // Путоказ (показује следећа 3 корака од тренутне позиције)
     const hintBtn = container.querySelector('#btn-maze-hint');
     if (hintBtn) {
       hintBtn.addEventListener('click', () => {
@@ -596,15 +680,15 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
 
     container.querySelector('#btn-maze-prev')?.addEventListener('click', () => {
       soundEngine.click();
-      loadMaze(currentIndex - 1);
+      goToPrevMaze();
     });
     container.querySelector('#btn-maze-reset')?.addEventListener('click', () => {
       soundEngine.click();
-      loadMaze(currentIndex);
+      loadMaze(currentLevel, indexInLevel);
     });
     container.querySelector('#btn-maze-next')?.addEventListener('click', () => {
       soundEngine.click();
-      loadMaze(currentIndex + 1);
+      goToNextMaze();
     });
   }
 
@@ -634,11 +718,11 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
   };
   window.addEventListener('resize', resizeHandler);
 
-  loadMaze(currentIndex);
+  loadMaze(currentLevel, indexInLevel);
 
   return {
     refresh() {
-      if (!destroyed) loadMaze(currentIndex);
+      if (!destroyed) loadMaze(currentLevel, indexInLevel);
     },
     destroy() {
       destroyed = true;

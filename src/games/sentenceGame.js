@@ -25,7 +25,9 @@ const SENTENCE_LEVELS = [
 
 export function mountSentenceGame(container, { onBackHome } = {}) {
   let currentLevel = Math.min(appState.data.progress.sentenceUnlockedLevel, 3);
+  let deck = [];
   let currentIndex = 0;
+  let lastSentenceId = null;
   let targetTokens = [];
   let slots = [];
   let reservedSlots = [];
@@ -56,23 +58,49 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
     return str.trim().split(/\s+/).filter(Boolean);
   }
 
-  function pickFirstUnsolved(lvl) {
+  function buildShuffledDeck(lvl, avoidFirstId = null) {
     const items = getItemsForLevel(lvl);
-    const solved = appState.data.progress.sentenceSolvedIds;
-    const idx = items.findIndex((s) => !solved.includes(s.id));
-    return idx >= 0 ? idx : 0;
+    const solved = new Set(appState.data.progress.sentenceSolvedIds || []);
+    const unsolved = shuffleArray(items.filter((s) => !solved.has(s.id)));
+    const alreadySolved = shuffleArray(items.filter((s) => solved.has(s.id)));
+    const nextDeck = [...unsolved, ...alreadySolved];
+
+    if (avoidFirstId && nextDeck.length > 1 && nextDeck[0].id === avoidFirstId) {
+      const swapIdx = nextDeck.findIndex((s, i) => i > 0 && s.id !== avoidFirstId);
+      if (swapIdx > 0) {
+        [nextDeck[0], nextDeck[swapIdx]] = [nextDeck[swapIdx], nextDeck[0]];
+      }
+    }
+    return nextDeck;
+  }
+
+  function startLevel(lvl) {
+    currentLevel = lvl;
+    deck = buildShuffledDeck(lvl, lastSentenceId);
+    startSentence(0);
   }
 
   function startSentence(index = 0) {
     clearTimers();
-    const items = getItemsForLevel(currentLevel);
-    if (items.length === 0) {
+    if (deck.length === 0) {
+      deck = buildShuffledDeck(currentLevel, lastSentenceId);
+    }
+    if (deck.length === 0) {
       renderFull();
       return;
     }
 
-    currentIndex = ((index % items.length) + items.length) % items.length;
-    const item = items[currentIndex];
+    if (index >= deck.length) {
+      deck = buildShuffledDeck(currentLevel, lastSentenceId);
+      currentIndex = 0;
+    } else if (index < 0) {
+      currentIndex = deck.length - 1;
+    } else {
+      currentIndex = index;
+    }
+
+    const item = deck[currentIndex];
+    lastSentenceId = item.id;
     targetTokens = tokenizeSentence(item.sentence);
     slots = new Array(targetTokens.length).fill(null);
     reservedSlots = new Array(targetTokens.length).fill(null);
@@ -218,15 +246,14 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
         if (goBtn) {
           goBtn.addEventListener('click', () => {
             soundEngine.click();
-            currentLevel += 1;
-            startSentence(pickFirstUnsolved(currentLevel));
+            startLevel(currentLevel + 1);
           });
         }
       } else if (currentLevel < 3) {
         const rem = Math.max(0, Math.min(2, items.length) - solvedInLevel);
         rightEl.innerHTML = `<span class="streak-badge">🔓 Још ${rem} за Ниво ${currentLevel + 1}</span>`;
       } else {
-        rightEl.innerHTML = `<span class="streak-badge">📖 Реченица ${items.length ? currentIndex + 1 : 0} од ${items.length}</span>`;
+        rightEl.innerHTML = `<span class="streak-badge">📖 Реченица ${deck.length ? currentIndex + 1 : 0} од ${deck.length}</span>`;
       }
     }
 
@@ -242,8 +269,7 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
 
   function handleTileClick(tileId, btnEl) {
     if (completed || destroyed) return;
-    const items = getItemsForLevel(currentLevel);
-    const item = items[currentIndex];
+    const item = deck[currentIndex];
     if (!item) return;
 
     const tile = tiles.find((t) => t.id === tileId);
@@ -365,8 +391,7 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
         });
         if (destroyed) return;
         if (goHarder) {
-          currentLevel = nextLvl;
-          startSentence(pickFirstUnsolved(nextLvl));
+          startLevel(nextLvl);
         } else {
           startSentence(currentIndex + 1);
         }
@@ -384,7 +409,7 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
     const solvedIds = appState.data.progress.sentenceSolvedIds;
     const solvedInLevel = items.filter((s) => solvedIds.includes(s.id)).length;
     const pct = items.length ? Math.round((solvedInLevel / items.length) * 100) : 0;
-    const item = items[currentIndex];
+    const item = deck[currentIndex];
     const nextEmptyIdx = reservedSlots.findIndex((s) => s === null);
     const enterCls = firstRender ? 'game-view-enter' : '';
     firstRender = false;
@@ -491,8 +516,7 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
         const lvl = Number(btn.dataset.level);
         if (lvl === currentLevel) return;
         soundEngine.click();
-        currentLevel = lvl;
-        startSentence(pickFirstUnsolved(lvl));
+        startLevel(lvl);
       });
     });
 
@@ -551,11 +575,11 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
     if (nextBtn) nextBtn.addEventListener('click', () => { soundEngine.click(); startSentence(currentIndex + 1); });
   }
 
-  startSentence(pickFirstUnsolved(currentLevel));
+  startLevel(currentLevel);
 
   return {
     refresh() {
-      if (!destroyed) startSentence(0);
+      if (!destroyed) startLevel(currentLevel);
     },
     destroy() {
       destroyed = true;

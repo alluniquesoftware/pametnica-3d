@@ -7,12 +7,12 @@ import { soundEngine } from './audio/soundEngine.js';
 import { speechEngine } from './audio/speechEngine.js';
 import { confetti3d } from './effects/confetti3d.js';
 import { attach3DTilt } from './core/ui.js';
-import { mountWordGame } from './games/wordGame.js';
-import { mountSentenceGame } from './games/sentenceGame.js';
-import { mountMathGame } from './games/mathGame.js';
-import { mountMislisaGame } from './games/mislisaGame.js';
-import { mountFunMazeGame } from './games/funMazeGame.js';
-import { MAZE_STORIES } from './data/mazesData.js';
+import { mountWordGame } from './games/wordGame.js?v=5';
+import { mountSentenceGame } from './games/sentenceGame.js?v=5';
+import { mountMathGame } from './games/mathGame.js?v=5';
+import { mountMislisaGame } from './games/mislisaGame.js?v=5';
+import { mountFunMazeGame } from './games/funMazeGame.js?v=5';
+import { MAZE_STORIES } from './data/mazesData.js?v=5';
 import { openAdminFlow, openPinPromptModal } from './admin/adminPanel.js';
 import { showToast } from './core/ui.js';
 
@@ -145,7 +145,7 @@ function renderHome() {
             <span class="menu-badge-pill">🧭 Лавиринти: ${solvedMazes} / ${MAZE_STORIES.length}</span>
           </div>
           <h2 class="menu-card-title">Забава (Лавиринти)</h2>
-          <p class="menu-card-desc">Помози мишу да нађе сир, зеки да дође до шаргарепе и истражи 10 веселих лавирината са причама!</p>
+          <p class="menu-card-desc">Помози мишу да нађе сир, зеки до шаргарепе и освоји 20 лавирината кроз 4 нивоа тежине!</p>
           <span class="menu-card-cta">Крени у авантуру →</span>
         </button>
       </div>

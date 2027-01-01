@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Rubik:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
+/* === styles/main.css === */
 /* =========================================================
    ПАМЕТНИЦА 3Д — Главни стилови и дизајн систем
    Весела, топла 3Д дечја тема за штампану ћирилицу
@@ -981,6 +982,7 @@ button {
 }
 
 
+/* === styles/games.css === */
 /* =========================================================
    ПАМЕТНИЦА 3Д — Стилови за све 4 образовне игре
    ========================================================= */
@@ -2204,6 +2206,7 @@ button {
 }
 
 
+/* === styles/admin.css === */
 /* =========================================================
    ПАМЕТНИЦА 3Д — Модали, ПИН брава и Админ панел
    ========================================================= */
@@ -2940,13 +2943,13 @@ button {
   <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
 
   <script>
-(function(){
+(function() {
+"use strict";
 // === src/data/illustrations.js ===
 /**
  * Библиотека уграђених, потпуно јасних и недвосмислених SVG илустрација
  * за свих 32 речи, 12 сцена реченица и Мислиша такмичарске задатке.
  */
-
 const SVG_ILLUSTRATIONS = {
   // =========================================================
   // НИВО 1 (3 СЛОВА): ПАС, САТ, ЛУК, ОКО, НОС, МЕД, МИШ, ЗЕЦ
@@ -3668,7 +3671,6 @@ const SVG_ILLUSTRATIONS = {
     <text x="180" y="34" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="#24304A">ВАГА ЈЕ У РАВНОТЕЖИ (=)</text>
   </svg>`
 };
-
 const ICON_GALLERY = [
   '🐶', '🐱', '🐰', '🐻', '🦁', '🐘', '🦒', '🐟', '🐦', '🦋', '🐴', '🐭',
   '🍎', '🍐', '🍌', '🍓', '🥕', '🧅', '🍯', '🧀', '🎂', '💧',
@@ -3701,7 +3703,6 @@ function renderMediaHtml(item) {
  * и +50 Мислиша такмичарских задатака (Предшколско, 1–3. разред).
  * Искључиво српска штампана ћирилица.
  */
-
 const EXTRA_WORDS = [
   // === Ниво 1: +13 речи од тачно 3 слова (укупно 21) ===
   { id: 'w1-9', level: 1, word: 'СИР', svgKey: null, icon: '🧀', imageData: null },
@@ -3761,7 +3762,6 @@ const EXTRA_WORDS = [
   { id: 'w4-19', level: 4, word: 'ДЕЛФИН', svgKey: null, icon: '🐬', imageData: null },
   { id: 'w4-20', level: 4, word: 'ШКОЛКА', svgKey: null, icon: '🐚', imageData: null }
 ];
-
 const EXTRA_SENTENCES = [
   // === Ниво 1: +17 реченица од тачно 3 речи (укупно 21) ===
   { id: 's1-5', level: 1, sentence: 'ДЕТЕ ЧИТА КЊИГУ.', distractors: ['ЛОПТА', 'СНЕГ'], svgKey: 'book', icon: '📚', imageData: null },
@@ -3819,7 +3819,6 @@ const EXTRA_SENTENCES = [
   { id: 's3-19', level: 3, sentence: 'ДЕЦА РАДО ЧИТАЈУ ЗАНИМЉИВЕ СЛИКОВНИЦЕ У ШКОЛИ.', distractors: ['СЛОН', 'ЛЕД', 'БОР'], svgKey: 'scene_kids_school', icon: '📚', imageData: null },
   { id: 's3-20', level: 3, sentence: 'ТОПЛО СУНЦЕ БУДИ ШАРЕНО ПРОЛЕЋНО ЦВЕЋЕ.', distractors: ['КАМИОН', 'СИР', 'КИТ'], svgKey: 'sun', icon: '☀️', imageData: null }
 ];
-
 const EXTRA_MISLISA = [
   // =========================================================
   // ПРЕДШКОЛСКО (+13 задатака)
@@ -4194,7 +4193,6 @@ const EXTRA_MISLISA = [
  * Подразумевани подаци апликације (искључиво српска штампана ћирилица)
  * Свака реч има тачно онолико ћириличних слова колико захтева њен ниво.
  */
-
 const SERBIAN_CYRILLIC_ALPHABET = [
   'А', 'Б', 'В', 'Г', 'Д', 'Ђ', 'Е', 'Ж', 'З', 'И',
   'Ј', 'К', 'Л', 'Љ', 'М', 'Н', 'Њ', 'О', 'П', 'Р',
@@ -4210,16 +4208,13 @@ const CYRILLIC_LETTER_HINTS = {
   'С': 'СУНЦЕ', 'Т': 'ТОРТА', 'Ћ': 'ЋУП', 'У': 'УВО', 'Ф': 'ФЛАША',
   'Х': 'ХЛЕБ', 'Ц': 'ЦВЕТ', 'Ч': 'ЧАМАЦ', 'Џ': 'ЏЕМ', 'Ш': 'ШУМА'
 };
-
 const MISLISA_GRADES = [
   { id: 'predskolsko', label: 'Предшколско' },
   { id: 'razred1', label: '1. разред' },
   { id: 'razred2', label: '2. разред' },
   { id: 'razred3', label: '3. разред' }
 ];
-
 const MISLISA_LETTERS = ['А', 'Б', 'В', 'Г', 'Д'];
-
 function createDefaultData() {
   return {
     version: 1,
@@ -4460,18 +4455,23 @@ function createDefaultData() {
 
 // === src/data/mazesData.js ===
 /**
- * 10 прича-лавирината за децу од 7–8 година (српска штампана ћирилица).
- * Сваки лавиринт има:
- * - Причу изнад табле
- * - Иконицу на улазу и иконицу на излазу
- * - Детерминистички генерисану, 100% решиву мрежу пролаза (проверену BFS алгоритмом)
+ * 20 прича-лавирината распоређених у 4 нивоа тежине (по 5 лавирината у сваком нивоу):
+ * - Ниво 1 (Лако): 5 лавирината (6×6 – 7×6)
+ * - Ниво 2 (Средње): 5 лавирината (7×7 – 8×7)
+ * - Ниво 3 (Теже): 5 лавирината (9×8 – 10×9)
+ * - Ниво 4 (Мајстор): 5 лавирината (11×9 – 12×10)
+ * Искључиво српска штампана ћирилица. Сваки лавиринт је 100% решив (проверено BFS-ом).
  */
-
-// Битови зидова за сваку ћелију: 1 = горе, 2 = десно, 4 = доле, 8 = лево
 const WALL_TOP = 1;
 const WALL_RIGHT = 2;
 const WALL_BOTTOM = 4;
 const WALL_LEFT = 8;
+const MAZE_LEVELS = [
+  { level: 1, title: 'Ниво 1', desc: 'Лако' },
+  { level: 2, title: 'Ниво 2', desc: 'Средње' },
+  { level: 3, title: 'Ниво 3', desc: 'Теже' },
+  { level: 4, title: 'Ниво 4', desc: 'Мајстор' }
+];
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -4483,11 +4483,6 @@ function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
-/**
- * Генерише чист, 100% повезан лавиринт (Recursive Backtracker) са фиксним семеном.
- * Улаз је (0, 0), а излаз (cols - 1, rows - 1).
- */
 function buildMazeGrid(cols, rows, seed, extraOpenings = 0) {
   const rand = mulberry32(seed);
   const walls = Array.from({ length: rows }, () =>
@@ -4526,10 +4521,9 @@ function buildMazeGrid(cols, rows, seed, extraOpenings = 0) {
     }
   }
 
-  // За лакше лавиринте можемо отворити 1–2 додатна пролаза да пут буде пријатан за 7–8 год.
   let opened = 0;
   let guard = 0;
-  while (opened < extraOpenings && guard < 100) {
+  while (opened < extraOpenings && guard < 120) {
     guard++;
     const x = Math.floor(rand() * (cols - 1));
     const y = Math.floor(rand() * (rows - 1));
@@ -4543,10 +4537,6 @@ function buildMazeGrid(cols, rows, seed, extraOpenings = 0) {
 
   return walls;
 }
-
-/**
- * Проналази најкраћи пут (BFS) од (sx, sy) до (gx, gy) — користи се за проверу и помоћ (путоказ).
- */
 function findShortestPath(walls, sx, sy, gx, gy) {
   const rows = walls.length;
   const cols = walls[0].length;
@@ -4588,157 +4578,181 @@ function findShortestPath(walls, sx, sy, gx, gy) {
   }
   return [];
 }
-
 const MAZE_STORIES = [
+  // =========================================================
+  // НИВО 1 — ЛАКО (5 лавирината: 6×6 – 7×6)
+  // =========================================================
   {
-    id: 'mz-1',
-    number: 1,
+    id: 'mz-1', level: 1, number: 1,
     title: 'Миш и сир',
     story: 'Мали миш жели да дође до сира јер је веома гладан. Помози му да нађе прави пут!',
-    startIcon: '🐭',
-    endIcon: '🧀',
-    startLabel: 'Миш',
-    endLabel: 'Сир',
-    cols: 6,
-    rows: 6,
-    seed: 101,
-    extraOpenings: 1,
+    startIcon: '🐭', endIcon: '🧀', startLabel: 'Миш', endLabel: 'Сир',
+    cols: 6, rows: 6, seed: 101, extraOpenings: 1,
     theme: { wall: '#D98A32', wallShadow: '#A66118', bg: '#FFFDF5', trail: '#FFB930' }
   },
   {
-    id: 'mz-2',
-    number: 2,
+    id: 'mz-2', level: 1, number: 2,
     title: 'Зека и шаргарепа',
     story: 'Весели зека скакуће по башти и тражи своју хрскаву шаргарепу. Проведи га сигурним путем!',
-    startIcon: '🐰',
-    endIcon: '🥕',
-    startLabel: 'Зека',
-    endLabel: 'Шаргарепа',
-    cols: 6,
-    rows: 6,
-    seed: 207,
-    extraOpenings: 1,
+    startIcon: '🐰', endIcon: '🥕', startLabel: 'Зека', endLabel: 'Шаргарепа',
+    cols: 6, rows: 6, seed: 207, extraOpenings: 1,
     theme: { wall: '#28A979', wallShadow: '#167B55', bg: '#F4FFF9', trail: '#FF8A3D' }
   },
   {
-    id: 'mz-3',
-    number: 3,
+    id: 'mz-3', level: 1, number: 3,
     title: 'Меда и мед',
     story: 'Добри меда је кренуо кроз шуму у потрагу за теглом слатког меда. Помози меди да стигне до ручка!',
-    startIcon: '🐻',
-    endIcon: '🍯',
-    startLabel: 'Меда',
-    endLabel: 'Мед',
-    cols: 7,
-    rows: 6,
-    seed: 314,
-    extraOpenings: 1,
+    startIcon: '🐻', endIcon: '🍯', startLabel: 'Меда', endLabel: 'Мед',
+    cols: 7, rows: 6, seed: 314, extraOpenings: 2,
     theme: { wall: '#8F5B34', wallShadow: '#613A1D', bg: '#FFFBF2', trail: '#F5B400' }
   },
   {
-    id: 'mz-4',
-    number: 4,
+    id: 'mz-4', level: 1, number: 4,
     title: 'Маца и млеко',
     story: 'Разиграна маца се уморила и баш је жедна. Покажи јој најлепши пут до чиније свежег млека!',
-    startIcon: '🐱',
-    endIcon: '🥛',
-    startLabel: 'Маца',
-    endLabel: 'Млеко',
-    cols: 7,
-    rows: 6,
-    seed: 422,
-    extraOpenings: 1,
+    startIcon: '🐱', endIcon: '🥛', startLabel: 'Маца', endLabel: 'Млеко',
+    cols: 7, rows: 6, seed: 422, extraOpenings: 1,
     theme: { wall: '#E56B9A', wallShadow: '#B5416E', bg: '#FFF6FA', trail: '#3B9EFF' }
   },
   {
-    id: 'mz-5',
-    number: 5,
+    id: 'mz-5', level: 1, number: 5,
     title: 'Пчелица и сунцокрет',
     story: 'Вредна пчелица жури да скупи слатки нектар са великог сунцокрета. Помози јој да пролети кроз башту!',
-    startIcon: '🐝',
-    endIcon: '🌻',
-    startLabel: 'Пчелица',
-    endLabel: 'Сунцокрет',
-    cols: 7,
-    rows: 7,
-    seed: 519,
-    extraOpenings: 1,
+    startIcon: '🐝', endIcon: '🌻', startLabel: 'Пчелица', endLabel: 'Сунцокрет',
+    cols: 7, rows: 6, seed: 519, extraOpenings: 1,
     theme: { wall: '#2E9E6E', wallShadow: '#1B734D', bg: '#F7FFF9', trail: '#FFB930' }
   },
+
+  // =========================================================
+  // НИВО 2 — СРЕДЊЕ (5 лавирината: 7×7 – 8×7)
+  // =========================================================
   {
-    id: 'mz-6',
-    number: 6,
+    id: 'mz-6', level: 2, number: 1,
     title: 'Куца и коска',
     story: 'Весели пас је сакрио своју омиљену коску у парку и не може да је нађе. Води га право до коске!',
-    startIcon: '🐶',
-    endIcon: '🦴',
-    startLabel: 'Куца',
-    endLabel: 'Коска',
-    cols: 7,
-    rows: 7,
-    seed: 633,
-    extraOpenings: 1,
+    startIcon: '🐶', endIcon: '🦴', startLabel: 'Куца', endLabel: 'Коска',
+    cols: 7, rows: 7, seed: 633, extraOpenings: 1,
     theme: { wall: '#E86E58', wallShadow: '#BA4530', bg: '#FFF8F6', trail: '#3B9EFF' }
   },
   {
-    id: 'mz-7',
-    number: 7,
+    id: 'mz-7', level: 2, number: 2,
     title: 'Веверица и жир',
     story: 'Мала веверица скупља храну за зиму. Помози јој да кроз шумске стазице стигне до великог жира!',
-    startIcon: '🐿️',
-    endIcon: '🌰',
-    startLabel: 'Веверица',
-    endLabel: 'Жир',
-    cols: 8,
-    rows: 7,
-    seed: 745,
-    extraOpenings: 1,
+    startIcon: '🐿️', endIcon: '🌰', startLabel: 'Веверица', endLabel: 'Жир',
+    cols: 8, rows: 7, seed: 745, extraOpenings: 1,
     theme: { wall: '#A66A38', wallShadow: '#73451E', bg: '#FFFBF4', trail: '#24C48E' }
   },
   {
-    id: 'mz-8',
-    number: 8,
+    id: 'mz-8', level: 2, number: 3,
     title: 'Брод и скривено благо',
-    story: 'Храбри морнар има мапу острва са круном и драгуљима. Проведи брод кроз морски лавиринт до блага!',
-    startIcon: '⛵',
-    endIcon: '💎',
-    startLabel: 'Брод',
-    endLabel: 'Благо',
-    cols: 8,
-    rows: 7,
-    seed: 858,
-    extraOpenings: 1,
+    story: 'Храбри морнар има мапу острва са драгуљима. Проведи брод кроз морски лавиринт до блага!',
+    startIcon: '⛵', endIcon: '💎', startLabel: 'Брод', endLabel: 'Благо',
+    cols: 8, rows: 7, seed: 858, extraOpenings: 1,
     theme: { wall: '#2B83DB', wallShadow: '#185EA8', bg: '#F2F9FF', trail: '#FFB930' }
   },
   {
-    id: 'mz-9',
-    number: 9,
+    id: 'mz-9', level: 2, number: 4,
     title: 'Ракета и планета',
     story: 'Свемирска ракета креће на путовање кроз галаксију. Помози астронауту да стигне до далеке планете!',
-    startIcon: '🚀',
-    endIcon: '🪐',
-    startLabel: 'Ракета',
-    endLabel: 'Планета',
-    cols: 8,
-    rows: 8,
-    seed: 961,
-    extraOpenings: 1,
+    startIcon: '🚀', endIcon: '🪐', startLabel: 'Ракета', endLabel: 'Планета',
+    cols: 8, rows: 8, seed: 961, extraOpenings: 1,
     theme: { wall: '#4B63B8', wallShadow: '#2E418A', bg: '#F5F7FF', trail: '#FF6B57' }
   },
   {
-    id: 'mz-10',
-    number: 10,
+    id: 'mz-10', level: 2, number: 5,
     title: 'Птичица и топла кућица',
     story: 'Уморна птичица се враћа кући пред вече. Покажи јој прави пут кроз крошње дрвећа до њене кућице!',
-    startIcon: '🐦',
-    endIcon: '🏡',
-    startLabel: 'Птичица',
-    endLabel: 'Кућица',
-    cols: 9,
-    rows: 8,
-    seed: 1077,
-    extraOpenings: 2,
+    startIcon: '🐦', endIcon: '🏡', startLabel: 'Птичица', endLabel: 'Кућица',
+    cols: 8, rows: 8, seed: 1077, extraOpenings: 1,
     theme: { wall: '#22A67A', wallShadow: '#137856', bg: '#F2FFF9', trail: '#FF6B57' }
+  },
+
+  // =========================================================
+  // НИВО 3 — ТЕЖЕ (5 нових лавирината: 9×8 – 10×9)
+  // =========================================================
+  {
+    id: 'mz-11', level: 3, number: 1,
+    title: 'Лисица и грожђе',
+    story: 'Лукава лисица је чула да иза винограда расте слатко грожђе. Пронађи прави пут кроз густи лавиринт!',
+    startIcon: '🦊', endIcon: '🍇', startLabel: 'Лисица', endLabel: 'Грожђе',
+    cols: 9, rows: 8, seed: 1123, extraOpenings: 1,
+    theme: { wall: '#D96B27', wallShadow: '#A34812', bg: '#FFF9F2', trail: '#24C48E' }
+  },
+  {
+    id: 'mz-12', level: 3, number: 2,
+    title: 'Делфин и бисерна шкољка',
+    story: 'Весели делфин рони кроз морски гребен у потрази за бисерном шкољком. Води га сигурним пролазима!',
+    startIcon: '🐬', endIcon: '🐚', startLabel: 'Делфин', endLabel: 'Шкољка',
+    cols: 9, rows: 8, seed: 1249, extraOpenings: 0,
+    theme: { wall: '#1F8AC0', wallShadow: '#11608A', bg: '#F0FAFF', trail: '#FF8A3D' }
+  },
+  {
+    id: 'mz-13', level: 3, number: 3,
+    title: 'Лав и златна круна',
+    story: 'Мали лав је изгубио своју златну круну у савани. Помози му да прође све стазе и нађе круну!',
+    startIcon: '🦁', endIcon: '👑', startLabel: 'Лав', endLabel: 'Круна',
+    cols: 10, rows: 8, seed: 1381, extraOpenings: 0,
+    theme: { wall: '#C98A1A', wallShadow: '#915E09', bg: '#FFFDF2', trail: '#FF6B57' }
+  },
+  {
+    id: 'mz-14', level: 3, number: 4,
+    title: 'Панда и бамбус',
+    story: 'Гладна панда лута шумом тражећи свеж зелени бамбус. Покажи јој тачан пут кроз густе гране!',
+    startIcon: '🐼', endIcon: '🎋', startLabel: 'Панда', endLabel: 'Бамбус',
+    cols: 10, rows: 9, seed: 1493, extraOpenings: 0,
+    theme: { wall: '#249464', wallShadow: '#146642', bg: '#F2FFF7', trail: '#3B9EFF' }
+  },
+  {
+    id: 'mz-15', level: 3, number: 5,
+    title: 'Воз и главна станица',
+    story: 'Брзи воз мора на време да стигне на станицу. Проведи га безбедно кроз све пруге и скретнице!',
+    startIcon: '🚂', endIcon: '🚉', startLabel: 'Воз', endLabel: 'Станица',
+    cols: 10, rows: 9, seed: 1579, extraOpenings: 0,
+    theme: { wall: '#5A6D8C', wallShadow: '#384761', bg: '#F5F8FC', trail: '#FF6B57' }
+  },
+
+  // =========================================================
+  // НИВО 4 — МАЈСТОР (5 нових најтежих лавирината: 11×9 – 12×10)
+  // =========================================================
+  {
+    id: 'mz-16', level: 4, number: 1,
+    title: 'Сова и чаробна књига',
+    story: 'Мудра сова тражи чаробну књигу прича скривену дубоко у ноћној шуми. Води је кроз тајне стазе!',
+    startIcon: '🦉', endIcon: '📚', startLabel: 'Сова', endLabel: 'Књига',
+    cols: 11, rows: 9, seed: 1663, extraOpenings: 0,
+    theme: { wall: '#5C54A4', wallShadow: '#3C3578', bg: '#F7F6FF', trail: '#FFB930' }
+  },
+  {
+    id: 'mz-17', level: 4, number: 2,
+    title: 'Диносаурус и гнездо',
+    story: 'Мали диносаурус тражи пут назад до свог гнезда са јајетом. Буди пажљив, пут има много скретања!',
+    startIcon: '🦖', endIcon: '🥚', startLabel: 'Диносаурус', endLabel: 'Јаје',
+    cols: 11, rows: 9, seed: 1789, extraOpenings: 0,
+    theme: { wall: '#32965D', wallShadow: '#1D6B3E', bg: '#F3FFF6', trail: '#FF7A45' }
+  },
+  {
+    id: 'mz-18', level: 4, number: 3,
+    title: 'Ватрогасац у акцији',
+    story: 'Ватрогасно возило жури кроз градске улице да угаси пламен. Пронађи прави пролаз кроз цео град!',
+    startIcon: '🚒', endIcon: '🔥', startLabel: 'Ватрогасац', endLabel: 'Ватра',
+    cols: 11, rows: 10, seed: 1877, extraOpenings: 0,
+    theme: { wall: '#D64545', wallShadow: '#A12626', bg: '#FFF6F6', trail: '#3B9EFF' }
+  },
+  {
+    id: 'mz-19', level: 4, number: 4,
+    title: 'Чаробњак и звезда жеља',
+    story: 'Мали чаробњак пролази кроз велики замак до сјајне звезде жеља. Само прави мајстор пролази ове ходнике!',
+    startIcon: '🧙', endIcon: '⭐', startLabel: 'Чаробњак', endLabel: 'Звезда',
+    cols: 12, rows: 10, seed: 1993, extraOpenings: 0,
+    theme: { wall: '#3A66B8', wallShadow: '#234382', bg: '#F4F8FF', trail: '#F5B400' }
+  },
+  {
+    id: 'mz-20', level: 4, number: 5,
+    title: 'Добри змај и дворац',
+    story: 'Добри змај се враћа кући у велики дворац на врху планине. Помози му да савлада последњи, најтежи лавиринт!',
+    startIcon: '🐉', endIcon: '🏰', startLabel: 'Змај', endLabel: 'Дворац',
+    cols: 12, rows: 10, seed: 2089, extraOpenings: 0,
+    theme: { wall: '#B84A7A', wallShadow: '#852B53', bg: '#FFF5FA', trail: '#24C48E' }
   }
 ];
 
@@ -4839,7 +4853,6 @@ class SoundEngine {
     });
   }
 }
-
 const soundEngine = new SoundEngine();
 
 
@@ -5005,7 +5018,6 @@ class Confetti3D {
     }
   }
 }
-
 const confetti3d = new Confetti3D();
 
 
@@ -5014,7 +5026,6 @@ const confetti3d = new Confetti3D();
  * Складиштење у localStorage, компресија слика на Canvas-у (макс. 400x400px)
  * и JSON експорт/импорт базе података и шаблона.
  */
-
 const STORAGE_KEY = 'pametnica_3d_data_v1';
 
 /**
@@ -5032,7 +5043,6 @@ function loadStoredData() {
     return defaults;
   }
 }
-
 function normalizeDatabase(parsed, fallback = createDefaultData()) {
   if (!parsed || typeof parsed !== 'object') return fallback;
 
@@ -5571,7 +5581,6 @@ class AppState {
     return this.persist({ scoreChanged: true, starsChanged: true, contentChanged: true });
   }
 }
-
 const appState = new AppState();
 
 
@@ -5580,7 +5589,6 @@ const appState = new AppState();
  * UI помоћне функције: Toast поруке, кастом потврдни модали (без alert/confirm),
  * лебдећи беџеви поена, 3Д нагињање картица и анимација лета коцкице у слот.
  */
-
 function escapeHtml(str) {
   return String(str ?? '')
     .replaceAll('&', '&amp;')
@@ -5849,11 +5857,9 @@ const FALLBACK_PHONEME = {
   'П': 'p', 'Р': 'rr', 'С': 'ss', 'Т': 't', 'Ћ': 'ch', 'У': 'u',
   'Ф': 'ff', 'Х': 'hh', 'Ц': 'ts', 'Ч': 'ch', 'Џ': 'dj', 'Ш': 'sh'
 };
-
 function cyrillicToSerbianLatin(text) {
   return [...String(text || '')].map((ch) => CYR_TO_LAT[ch] ?? ch).join('');
 }
-
 function cyrillicToEnglishPhonetic(text) {
   const lat = cyrillicToSerbianLatin(text).toLowerCase();
   return lat
@@ -6367,7 +6373,6 @@ class SpeechEngine {
     }
   }
 }
-
 const speechEngine = new SpeechEngine();
 
 
@@ -6390,10 +6395,11 @@ const LEVEL_META = [
   { level: 3, title: 'Ниво 3', desc: '5 слова' },
   { level: 4, title: 'Ниво 4', desc: '6 слова' }
 ];
-
 function mountWordGame(container, { onBackHome } = {}) {
   let currentLevel = Math.min(appState.data.progress.wordUnlockedLevel, 4);
+  let deck = [];
   let currentIndex = 0;
+  let lastWordId = null;
   let slots = [];
   let reservedSlots = [];
   let goldFlags = [];
@@ -6417,6 +6423,25 @@ function mountWordGame(container, { onBackHome } = {}) {
 
   function getWordsForLevel(lvl) {
     return appState.data.words.filter((w) => w.level === lvl);
+  }
+
+  /**
+   * Прави насумичан шпил речи за ниво без понављања (прво нерешене, па решене).
+   */
+  function buildShuffledDeck(lvl, avoidFirstId = null) {
+    const words = getWordsForLevel(lvl);
+    const solved = new Set(appState.data.progress.wordSolvedIds || []);
+    const unsolved = shuffleArray(words.filter((w) => !solved.has(w.id)));
+    const alreadySolved = shuffleArray(words.filter((w) => solved.has(w.id)));
+    const nextDeck = [...unsolved, ...alreadySolved];
+
+    if (avoidFirstId && nextDeck.length > 1 && nextDeck[0].id === avoidFirstId) {
+      const swapIdx = nextDeck.findIndex((w, i) => i > 0 && w.id !== avoidFirstId);
+      if (swapIdx > 0) {
+        [nextDeck[0], nextDeck[swapIdx]] = [nextDeck[swapIdx], nextDeck[0]];
+      }
+    }
+    return nextDeck;
   }
 
   function buildCubesForWord(wordStr) {
@@ -6447,22 +6472,32 @@ function mountWordGame(container, { onBackHome } = {}) {
     return shuffleArray(result);
   }
 
-  function pickFirstUnsolvedIndex(lvl) {
-    const words = getWordsForLevel(lvl);
-    const solved = appState.data.progress.wordSolvedIds;
-    const idx = words.findIndex((w) => !solved.includes(w.id));
-    return idx >= 0 ? idx : 0;
+  function startLevel(lvl) {
+    currentLevel = lvl;
+    deck = buildShuffledDeck(lvl, lastWordId);
+    startWord(0);
   }
 
   function startWord(index = 0) {
     clearTimers();
-    const words = getWordsForLevel(currentLevel);
-    if (words.length === 0) {
+    if (deck.length === 0) {
+      deck = buildShuffledDeck(currentLevel, lastWordId);
+    }
+    if (deck.length === 0) {
       renderFull();
       return;
     }
-    currentIndex = ((index % words.length) + words.length) % words.length;
-    const wordObj = words[currentIndex];
+    if (index >= deck.length) {
+      // Кад се прођу све речи у шпилу, промешај нови шпил без понављања последње речи
+      deck = buildShuffledDeck(currentLevel, lastWordId);
+      currentIndex = 0;
+    } else if (index < 0) {
+      currentIndex = deck.length - 1;
+    } else {
+      currentIndex = index;
+    }
+    const wordObj = deck[currentIndex];
+    lastWordId = wordObj.id;
     const letters = [...wordObj.word.toUpperCase()];
     slots = new Array(letters.length).fill(null);
     reservedSlots = new Array(letters.length).fill(null);
@@ -6596,15 +6631,14 @@ function mountWordGame(container, { onBackHome } = {}) {
         if (goBtn) {
           goBtn.addEventListener('click', () => {
             soundEngine.click();
-            currentLevel += 1;
-            startWord(pickFirstUnsolvedIndex(currentLevel));
+            startLevel(currentLevel + 1);
           });
         }
       } else if (currentLevel < 4) {
         const rem = Math.max(0, Math.min(3, words.length) - solvedInLevel);
         rightEl.innerHTML = `<span class="streak-badge">🔓 Још ${rem} за Ниво ${currentLevel + 1}</span>`;
       } else {
-        rightEl.innerHTML = `<span class="streak-badge">✨ Реч ${words.length ? currentIndex + 1 : 0} од ${words.length}</span>`;
+        rightEl.innerHTML = `<span class="streak-badge">✨ Реч ${deck.length ? currentIndex + 1 : 0} од ${deck.length}</span>`;
       }
     }
 
@@ -6621,8 +6655,7 @@ function mountWordGame(container, { onBackHome } = {}) {
 
   function handleCubeClick(cubeId, btnEl) {
     if (completed || destroyed) return;
-    const words = getWordsForLevel(currentLevel);
-    const wordObj = words[currentIndex];
+    const wordObj = deck[currentIndex];
     if (!wordObj) return;
 
     const cube = cubes.find((c) => c.id === cubeId);
@@ -6746,8 +6779,7 @@ function mountWordGame(container, { onBackHome } = {}) {
         });
         if (destroyed) return;
         if (goHarder) {
-          currentLevel = nextLvl;
-          startWord(pickFirstUnsolvedIndex(nextLvl));
+          startLevel(nextLvl);
         } else {
           startWord(currentIndex + 1);
         }
@@ -6765,7 +6797,7 @@ function mountWordGame(container, { onBackHome } = {}) {
     const solvedIds = appState.data.progress.wordSolvedIds;
     const solvedInLevel = words.filter((w) => solvedIds.includes(w.id)).length;
     const pct = words.length > 0 ? Math.round((solvedInLevel / words.length) * 100) : 0;
-    const wordObj = words[currentIndex];
+    const wordObj = deck[currentIndex];
     const nextEmptyIdx = reservedSlots.findIndex((s) => s === null);
     const enterCls = firstRender ? 'game-view-enter' : '';
     firstRender = false;
@@ -6873,8 +6905,7 @@ function mountWordGame(container, { onBackHome } = {}) {
         const lvl = Number(btn.dataset.level);
         if (lvl === currentLevel) return;
         soundEngine.click();
-        currentLevel = lvl;
-        startWord(pickFirstUnsolvedIndex(lvl));
+        startLevel(lvl);
       });
     });
 
@@ -6935,11 +6966,11 @@ function mountWordGame(container, { onBackHome } = {}) {
     if (nextBtn) nextBtn.addEventListener('click', () => { soundEngine.click(); startWord(currentIndex + 1); });
   }
 
-  startWord(pickFirstUnsolvedIndex(currentLevel));
+  startLevel(currentLevel);
 
   return {
     refresh() {
-      if (!destroyed) startWord(0);
+      if (!destroyed) startLevel(currentLevel);
     },
     destroy() {
       destroyed = true;
@@ -6965,10 +6996,11 @@ const SENTENCE_LEVELS = [
   { level: 2, title: 'Ниво 2', desc: '4 речи' },
   { level: 3, title: 'Ниво 3', desc: '5+ речи' }
 ];
-
 function mountSentenceGame(container, { onBackHome } = {}) {
   let currentLevel = Math.min(appState.data.progress.sentenceUnlockedLevel, 3);
+  let deck = [];
   let currentIndex = 0;
+  let lastSentenceId = null;
   let targetTokens = [];
   let slots = [];
   let reservedSlots = [];
@@ -6999,23 +7031,49 @@ function mountSentenceGame(container, { onBackHome } = {}) {
     return str.trim().split(/\s+/).filter(Boolean);
   }
 
-  function pickFirstUnsolved(lvl) {
+  function buildShuffledDeck(lvl, avoidFirstId = null) {
     const items = getItemsForLevel(lvl);
-    const solved = appState.data.progress.sentenceSolvedIds;
-    const idx = items.findIndex((s) => !solved.includes(s.id));
-    return idx >= 0 ? idx : 0;
+    const solved = new Set(appState.data.progress.sentenceSolvedIds || []);
+    const unsolved = shuffleArray(items.filter((s) => !solved.has(s.id)));
+    const alreadySolved = shuffleArray(items.filter((s) => solved.has(s.id)));
+    const nextDeck = [...unsolved, ...alreadySolved];
+
+    if (avoidFirstId && nextDeck.length > 1 && nextDeck[0].id === avoidFirstId) {
+      const swapIdx = nextDeck.findIndex((s, i) => i > 0 && s.id !== avoidFirstId);
+      if (swapIdx > 0) {
+        [nextDeck[0], nextDeck[swapIdx]] = [nextDeck[swapIdx], nextDeck[0]];
+      }
+    }
+    return nextDeck;
+  }
+
+  function startLevel(lvl) {
+    currentLevel = lvl;
+    deck = buildShuffledDeck(lvl, lastSentenceId);
+    startSentence(0);
   }
 
   function startSentence(index = 0) {
     clearTimers();
-    const items = getItemsForLevel(currentLevel);
-    if (items.length === 0) {
+    if (deck.length === 0) {
+      deck = buildShuffledDeck(currentLevel, lastSentenceId);
+    }
+    if (deck.length === 0) {
       renderFull();
       return;
     }
 
-    currentIndex = ((index % items.length) + items.length) % items.length;
-    const item = items[currentIndex];
+    if (index >= deck.length) {
+      deck = buildShuffledDeck(currentLevel, lastSentenceId);
+      currentIndex = 0;
+    } else if (index < 0) {
+      currentIndex = deck.length - 1;
+    } else {
+      currentIndex = index;
+    }
+
+    const item = deck[currentIndex];
+    lastSentenceId = item.id;
     targetTokens = tokenizeSentence(item.sentence);
     slots = new Array(targetTokens.length).fill(null);
     reservedSlots = new Array(targetTokens.length).fill(null);
@@ -7161,15 +7219,14 @@ function mountSentenceGame(container, { onBackHome } = {}) {
         if (goBtn) {
           goBtn.addEventListener('click', () => {
             soundEngine.click();
-            currentLevel += 1;
-            startSentence(pickFirstUnsolved(currentLevel));
+            startLevel(currentLevel + 1);
           });
         }
       } else if (currentLevel < 3) {
         const rem = Math.max(0, Math.min(2, items.length) - solvedInLevel);
         rightEl.innerHTML = `<span class="streak-badge">🔓 Још ${rem} за Ниво ${currentLevel + 1}</span>`;
       } else {
-        rightEl.innerHTML = `<span class="streak-badge">📖 Реченица ${items.length ? currentIndex + 1 : 0} од ${items.length}</span>`;
+        rightEl.innerHTML = `<span class="streak-badge">📖 Реченица ${deck.length ? currentIndex + 1 : 0} од ${deck.length}</span>`;
       }
     }
 
@@ -7185,8 +7242,7 @@ function mountSentenceGame(container, { onBackHome } = {}) {
 
   function handleTileClick(tileId, btnEl) {
     if (completed || destroyed) return;
-    const items = getItemsForLevel(currentLevel);
-    const item = items[currentIndex];
+    const item = deck[currentIndex];
     if (!item) return;
 
     const tile = tiles.find((t) => t.id === tileId);
@@ -7308,8 +7364,7 @@ function mountSentenceGame(container, { onBackHome } = {}) {
         });
         if (destroyed) return;
         if (goHarder) {
-          currentLevel = nextLvl;
-          startSentence(pickFirstUnsolved(nextLvl));
+          startLevel(nextLvl);
         } else {
           startSentence(currentIndex + 1);
         }
@@ -7327,7 +7382,7 @@ function mountSentenceGame(container, { onBackHome } = {}) {
     const solvedIds = appState.data.progress.sentenceSolvedIds;
     const solvedInLevel = items.filter((s) => solvedIds.includes(s.id)).length;
     const pct = items.length ? Math.round((solvedInLevel / items.length) * 100) : 0;
-    const item = items[currentIndex];
+    const item = deck[currentIndex];
     const nextEmptyIdx = reservedSlots.findIndex((s) => s === null);
     const enterCls = firstRender ? 'game-view-enter' : '';
     firstRender = false;
@@ -7434,8 +7489,7 @@ function mountSentenceGame(container, { onBackHome } = {}) {
         const lvl = Number(btn.dataset.level);
         if (lvl === currentLevel) return;
         soundEngine.click();
-        currentLevel = lvl;
-        startSentence(pickFirstUnsolved(lvl));
+        startLevel(lvl);
       });
     });
 
@@ -7494,11 +7548,11 @@ function mountSentenceGame(container, { onBackHome } = {}) {
     if (nextBtn) nextBtn.addEventListener('click', () => { soundEngine.click(); startSentence(currentIndex + 1); });
   }
 
-  startSentence(pickFirstUnsolved(currentLevel));
+  startLevel(currentLevel);
 
   return {
     refresh() {
-      if (!destroyed) startSentence(0);
+      if (!destroyed) startLevel(currentLevel);
     },
     destroy() {
       destroyed = true;
@@ -7674,10 +7728,33 @@ function buildSpokenMathText(q) {
     .trim();
   return `Колико је ${spoken}?`;
 }
-
 function mountMathGame(container, { onBackHome } = {}) {
   let currentLevel = Math.min(appState.data.progress.mathUnlockedLevel, 3);
-  let question = generateQuestion(currentLevel);
+  const seenByLevel = { 1: new Set(), 2: new Set(), 3: new Set() };
+  let lastExpression = '';
+
+  function generateUniqueQuestion(lvl) {
+    const seen = seenByLevel[lvl] || (seenByLevel[lvl] = new Set());
+    let candidate = generateQuestion(lvl);
+    for (let attempt = 0; attempt < 90; attempt++) {
+      if (!seen.has(candidate.expression) && candidate.expression !== lastExpression) {
+        break;
+      }
+      candidate = generateQuestion(lvl);
+    }
+    if (seen.has(candidate.expression)) {
+      // Кад су сви могући задаци на нивоу искоришћени, ресетуј скуп али избегни последњи задатак
+      seen.clear();
+      for (let attempt = 0; attempt < 30 && candidate.expression === lastExpression; attempt++) {
+        candidate = generateQuestion(lvl);
+      }
+    }
+    seen.add(candidate.expression);
+    lastExpression = candidate.expression;
+    return candidate;
+  }
+
+  let question = generateUniqueQuestion(currentLevel);
   let streak = 0;
   let answered = false;
   let wrongChoices = new Set();
@@ -7694,7 +7771,7 @@ function mountMathGame(container, { onBackHome } = {}) {
 
   function nextQuestion() {
     clearTimer();
-    question = generateQuestion(currentLevel);
+    question = generateUniqueQuestion(currentLevel);
     answered = false;
     wrongChoices = new Set();
     render();
@@ -7938,16 +8015,11 @@ function mountMathGame(container, { onBackHome } = {}) {
  * Категорије: Предшколско, 1. разред, 2. разред, 3. разред
  * 5 понуђених одговора (А, Б, В, Г, Д) + опциона слика/цртеж + објашњење решења.
  */
-
-
-
-
-
-
-
 function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
   let activeGrade = 'all';
+  let deck = [];
   let currentIndex = 0;
+  let lastTaskId = null;
   let wrongIndices = new Set();
   let solvedNow = false;
   let showExplanation = false;
@@ -7958,19 +8030,51 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     return appState.data.mislisa.filter((t) => t.grade === activeGrade);
   }
 
+  function buildShuffledDeck(avoidFirstId = null) {
+    const filtered = getFilteredTasks();
+    const solved = new Set(appState.data.progress.mislisaSolvedIds || []);
+    const unsolved = shuffleArray(filtered.filter((t) => !solved.has(t.id)));
+    const alreadySolved = shuffleArray(filtered.filter((t) => solved.has(t.id)));
+    const nextDeck = [...unsolved, ...alreadySolved];
+
+    if (avoidFirstId && nextDeck.length > 1 && nextDeck[0].id === avoidFirstId) {
+      const swapIdx = nextDeck.findIndex((t, i) => i > 0 && t.id !== avoidFirstId);
+      if (swapIdx > 0) {
+        [nextDeck[0], nextDeck[swapIdx]] = [nextDeck[swapIdx], nextDeck[0]];
+      }
+    }
+    return nextDeck;
+  }
+
   function getGradeLabel(gradeId) {
     return MISLISA_GRADES.find((g) => g.id === gradeId)?.label || 'Такмичење';
   }
 
+  function startGrade(grade) {
+    activeGrade = grade;
+    deck = buildShuffledDeck(lastTaskId);
+    loadTask(0);
+  }
+
   function loadTask(index = 0) {
     speechEngine.stop();
-    const tasks = getFilteredTasks();
-    if (tasks.length === 0) {
+    if (deck.length === 0) {
+      deck = buildShuffledDeck(lastTaskId);
+    }
+    if (deck.length === 0) {
       currentIndex = 0;
       render();
       return;
     }
-    currentIndex = ((index % tasks.length) + tasks.length) % tasks.length;
+    if (index >= deck.length) {
+      deck = buildShuffledDeck(lastTaskId);
+      currentIndex = 0;
+    } else if (index < 0) {
+      currentIndex = deck.length - 1;
+    } else {
+      currentIndex = index;
+    }
+    lastTaskId = deck[currentIndex].id;
     wrongIndices = new Set();
     solvedNow = false;
     showExplanation = false;
@@ -7979,8 +8083,7 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
 
   function handleOptionClick(optIdx, btnEl) {
     if (solvedNow || destroyed) return;
-    const tasks = getFilteredTasks();
-    const task = tasks[currentIndex];
+    const task = deck[currentIndex];
     if (!task) return;
 
     if (optIdx === Number(task.correctIndex)) {
@@ -8077,7 +8180,7 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
 
   function render() {
     const tasks = getFilteredTasks();
-    const task = tasks[currentIndex];
+    const task = deck[currentIndex];
     const solvedIds = appState.data.progress.mislisaSolvedIds;
     const solvedInFilter = tasks.filter((t) => solvedIds.includes(t.id)).length;
     const pct = tasks.length ? Math.round((solvedInFilter / tasks.length) * 100) : 0;
@@ -8192,8 +8295,7 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     container.querySelectorAll('.level-pill[data-grade]').forEach((btn) => {
       btn.addEventListener('click', () => {
         soundEngine.click();
-        activeGrade = btn.dataset.grade;
-        loadTask(0);
+        startGrade(btn.dataset.grade);
       });
     });
 
@@ -8249,11 +8351,11 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     }
   }
 
-  loadTask(0);
+  startGrade('all');
 
   return {
     refresh() {
-      if (!destroyed) loadTask(currentIndex);
+      if (!destroyed) startGrade(activeGrade);
     },
     destroy() {
       destroyed = true;
@@ -8265,24 +8367,22 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
 
 // === src/games/funMazeGame.js ===
 /**
- * ЗАБАВА — Први модул: Лавиринти (10 прича за децу од 7–8 година)
- * - Прича изнад лавиринта + гласовно читање приче
- * - Иконица на улазу (која се креће) и иконица на излазу
- * - Ради глатко на телефону (превлачење прстом, додир, 3Д стрелице) и рачунару (миш, стрелице/WASD)
- * - Потпуно без треперења и блинкања
+ * ЗАБАВА — Лавиринти: 4 нивоа × 5 лавирината (укупно 20 прича)
+ * - Ниво 1 (Лако), Ниво 2 (Средње), Ниво 3 (Теже), Ниво 4 (Мајстор)
+ * - Прича изнад табле + иконица на улазу и излазу + гласовно читање приче
+ * - Управљање прстом, мишем, 3Д стрелицама и тастатуром без треперења
  */
-
-
-
-
-
-
 function mountFunMazeGame(container, { onBackHome } = {}) {
   const solvedStart = appState.data.progress.mazeSolvedIds || [];
-  const firstUnsolvedIdx = MAZE_STORIES.findIndex((m) => !solvedStart.includes(m.id));
-  let currentIndex = firstUnsolvedIdx >= 0 ? firstUnsolvedIdx : 0;
+  const firstUnsolved = MAZE_STORIES.find((m) => !solvedStart.includes(m.id)) || MAZE_STORIES[0];
 
-  let maze = MAZE_STORIES[currentIndex];
+  let currentLevel = firstUnsolved.level;
+  let indexInLevel = Math.max(
+    0,
+    MAZE_STORIES.filter((m) => m.level === currentLevel).findIndex((m) => m.id === firstUnsolved.id)
+  );
+
+  let maze = firstUnsolved;
   let walls = [];
   let player = { x: 0, y: 0 };
   let trail = [{ x: 0, y: 0 }];
@@ -8291,19 +8391,27 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
   let dragging = false;
   let destroyed = false;
   let firstRender = true;
-  let cellSize = 48;
-  let padX = 28;
-  let padY = 20;
+  let offeredLevels = new Set();
+
+  let cellSize = 44;
+  let padX = 24;
+  let padY = 18;
 
   let canvasEl = null;
   let ctx = null;
   let keyHandler = null;
   let resizeHandler = null;
 
-  function loadMaze(index) {
+  function getMazesForLevel(lvl) {
+    return MAZE_STORIES.filter((m) => m.level === lvl);
+  }
+
+  function loadMaze(lvl, idx = 0) {
     speechEngine.stop();
-    currentIndex = ((index % MAZE_STORIES.length) + MAZE_STORIES.length) % MAZE_STORIES.length;
-    maze = MAZE_STORIES[currentIndex];
+    currentLevel = Math.min(4, Math.max(1, lvl));
+    const list = getMazesForLevel(currentLevel);
+    indexInLevel = ((idx % list.length) + list.length) % list.length;
+    maze = list[indexInLevel];
     walls = buildMazeGrid(maze.cols, maze.rows, maze.seed, maze.extraOpenings);
     player = { x: 0, y: 0 };
     trail = [{ x: 0, y: 0 }];
@@ -8311,6 +8419,29 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
     solvedNow = false;
     dragging = false;
     renderView();
+  }
+
+  function goToNextMaze() {
+    const list = getMazesForLevel(currentLevel);
+    if (indexInLevel + 1 < list.length) {
+      loadMaze(currentLevel, indexInLevel + 1);
+    } else if (currentLevel < 4) {
+      loadMaze(currentLevel + 1, 0);
+    } else {
+      loadMaze(1, 0);
+    }
+  }
+
+  function goToPrevMaze() {
+    const list = getMazesForLevel(currentLevel);
+    if (indexInLevel > 0) {
+      loadMaze(currentLevel, indexInLevel - 1);
+    } else if (currentLevel > 1) {
+      const prevList = getMazesForLevel(currentLevel - 1);
+      loadMaze(currentLevel - 1, prevList.length - 1);
+    } else {
+      loadMaze(currentLevel, list.length - 1);
+    }
   }
 
   function canMoveDir(x, y, dx, dy) {
@@ -8334,7 +8465,6 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
     player = { x: nx, y: ny };
     hintPath = [];
 
-    // Ако се дете враћа уназад по свом трагу, уредно скрати траг
     const prevIdx = trail.length >= 2 ? trail.length - 2 : -1;
     if (prevIdx >= 0 && trail[prevIdx].x === nx && trail[prevIdx].y === ny) {
       trail.pop();
@@ -8363,61 +8493,103 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
     solvedNow = true;
     dragging = false;
     const isFirstTime = appState.markMazeSolved(maze.id);
-    const pts = isFirstTime ? 25 : 10;
+    const basePts = 15 + currentLevel * 10; // Ниво 1: +25, Ниво 2: +35, Ниво 3: +45, Ниво 4: +55!
+    const pts = isFirstTime ? basePts : 10;
     appState.addScore(pts);
-    if (isFirstTime) appState.addStars(2);
+    if (isFirstTime) appState.addStars(currentLevel >= 3 ? 3 : 2);
 
     soundEngine.win();
     confetti3d.celebrationRain();
-    spawnFloatingScore(isFirstTime ? '+25 🏆' : '+10 ⭐', canvasEl, isFirstTime ? 'bonus' : 'good');
+    spawnFloatingScore(`+${pts} 🏆`, canvasEl, isFirstTime ? 'bonus' : 'good');
     showToast(`Браво! ${maze.startLabel} је стигао/ла до циља (${maze.endLabel})!`, {
       type: 'success',
       icon: maze.endIcon
     });
 
-    // Ажурирај пилуле, траку напретка и прикажи миран банер завршетка без блинкања целе стране
     updateMazeProgressDom();
+
+    const list = getMazesForLevel(currentLevel);
+    const solvedIds = appState.data.progress.mazeSolvedIds || [];
+    const solvedInLevel = list.filter((m) => solvedIds.includes(m.id)).length;
+    const finishedWholeLevel = currentLevel < 4 && solvedInLevel >= list.length && !offeredLevels.has(currentLevel + 1);
+
     const bannerWrap = container.querySelector('#maze-win-slot');
     if (bannerWrap) {
-      const hasNext = currentIndex < MAZE_STORIES.length - 1;
+      const nextBtnLabel =
+        indexInLevel + 1 < list.length
+          ? 'Следећи лавиринт →'
+          : currentLevel < 4
+            ? `Пређи на Ниво ${currentLevel + 1} →`
+            : 'Поново од Нивоа 1 →';
+
       bannerWrap.innerHTML = `
         <div class="maze-win-banner">
           <span>🎉 <strong>Одлично!</strong> ${escapeHtml(maze.startLabel)} ${maze.startIcon} → ${maze.endIcon} ${escapeHtml(maze.endLabel)}!</span>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn-3d btn-3d-sun" id="btn-maze-replay-win" style="padding:8px 14px;font-size:14px;">↻ Поново</button>
-            ${hasNext
-              ? `<button type="button" class="btn-3d btn-3d-mint" id="btn-maze-next-win" style="padding:8px 16px;font-size:14px;">Следећи лавиринт →</button>`
-              : `<button type="button" class="btn-3d btn-3d-mint" id="btn-maze-next-win" style="padding:8px 16px;font-size:14px;">Од почетка (1) →</button>`
-            }
+            <button type="button" class="btn-3d btn-3d-mint" id="btn-maze-next-win" style="padding:8px 16px;font-size:14px;">${nextBtnLabel}</button>
           </div>
         </div>
       `;
       bannerWrap.querySelector('#btn-maze-replay-win')?.addEventListener('click', () => {
         soundEngine.click();
-        loadMaze(currentIndex);
+        loadMaze(currentLevel, indexInLevel);
       });
       bannerWrap.querySelector('#btn-maze-next-win')?.addEventListener('click', () => {
         soundEngine.click();
-        loadMaze(currentIndex + 1);
+        goToNextMaze();
       });
+    }
+
+    if (finishedWholeLevel) {
+      const nextLvl = currentLevel + 1;
+      offeredLevels.add(nextLvl);
+      setTimeout(async () => {
+        if (destroyed) return;
+        soundEngine.levelUp();
+        const nextMeta = MAZE_LEVELS.find((l) => l.level === nextLvl);
+        const goNext = await showLevelUpOfferModal({
+          title: `Сјајно! Завршен је Ниво ${currentLevel}!`,
+          message: `Решио/ла си свих 5 лавирината на Нивоу ${currentLevel}. Желиш ли да пређеш на тежи Ниво ${nextLvl} (${nextMeta?.desc || ''})?`,
+          nextLabel: `Пређи на Ниво ${nextLvl} →`,
+          stayLabel: `Остани на Нивоу ${currentLevel}`
+        });
+        if (!destroyed && goNext) {
+          loadMaze(nextLvl, 0);
+        }
+      }, 950);
     }
   }
 
   function updateMazeProgressDom() {
     const solvedIds = appState.data.progress.mazeSolvedIds || [];
-    const solvedCount = MAZE_STORIES.filter((m) => solvedIds.includes(m.id)).length;
-    const pct = Math.round((solvedCount / MAZE_STORIES.length) * 100);
+    const list = getMazesForLevel(currentLevel);
+    const solvedInLevel = list.filter((m) => solvedIds.includes(m.id)).length;
+    const totalSolved = MAZE_STORIES.filter((m) => solvedIds.includes(m.id)).length;
+    const pct = Math.round((solvedInLevel / list.length) * 100);
+
     const lbl = container.querySelector('#maze-progress-label');
     const fill = container.querySelector('#maze-progress-fill');
-    if (lbl) lbl.textContent = `Решено лавирината: ${solvedCount} / ${MAZE_STORIES.length}`;
+    const totalChip = container.querySelector('#maze-total-chip');
+    if (lbl) lbl.textContent = `Ниво ${currentLevel}: решено ${solvedInLevel} / ${list.length}`;
     if (fill) fill.style.width = `${pct}%`;
+    if (totalChip) totalChip.textContent = `🧭 Укупно: ${totalSolved} / ${MAZE_STORIES.length}`;
 
     container.querySelectorAll('.maze-num-pill[data-maze-idx]').forEach((pill) => {
       const idx = Number(pill.dataset.mazeIdx);
-      const item = MAZE_STORIES[idx];
+      const item = list[idx];
+      if (!item) return;
       const isSolved = solvedIds.includes(item.id);
       pill.classList.toggle('solved', isSolved);
       pill.innerHTML = `${item.number}${isSolved ? ' ✓' : ''}`;
+    });
+
+    container.querySelectorAll('.level-pill[data-maze-level]').forEach((pill) => {
+      const lvl = Number(pill.dataset.mazeLevel);
+      const lvlItems = getMazesForLevel(lvl);
+      const lvlSolved = lvlItems.filter((m) => solvedIds.includes(m.id)).length;
+      const cntEl = pill.querySelector('.maze-lvl-cnt');
+      if (cntEl) cntEl.textContent = `${lvlSolved}/${lvlItems.length}`;
     });
   }
 
@@ -8425,11 +8597,11 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
   function layoutCanvas() {
     if (!canvasEl) return;
     const stageWrap = canvasEl.parentElement;
-    const availW = Math.min(540, Math.max(280, (stageWrap?.clientWidth || 420) - 8));
-    padX = Math.max(22, Math.round(availW * 0.065));
-    padY = 18;
+    const availW = Math.min(600, Math.max(280, (stageWrap?.clientWidth || 440) - 8));
+    padX = Math.max(18, Math.round(availW * 0.05));
+    padY = 16;
     const rawCell = Math.floor((availW - padX * 2) / maze.cols);
-    cellSize = Math.max(30, Math.min(54, rawCell));
+    cellSize = Math.max(22, Math.min(52, rawCell));
 
     const cssW = maze.cols * cellSize + padX * 2;
     const cssH = maze.rows * cellSize + padY * 2;
@@ -8475,12 +8647,10 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
 
     ctx.clearRect(0, 0, cssW, cssH);
 
-    // Позадина табле лавиринта
-    drawRoundedRect(ctx, padX - 6, padY - 6, gridW + 12, gridH + 12, 18);
+    drawRoundedRect(ctx, padX - 5, padY - 5, gridW + 10, gridH + 10, 16);
     ctx.fillStyle = maze.theme.bg;
     ctx.fill();
 
-    // Дискретна мрежа поља ради лакшег праћења оком
     ctx.strokeStyle = 'rgba(36, 48, 74, 0.05)';
     ctx.lineWidth = 1;
     for (let x = 1; x < maze.cols; x++) {
@@ -8496,40 +8666,37 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
       ctx.stroke();
     }
 
-    // Ознака поља УЛАЗ (0, 0) и ИЗЛАЗ (cols-1, rows-1)
-    drawRoundedRect(ctx, padX + 3, padY + 3, cellSize - 6, cellSize - 6, 10);
-    ctx.fillStyle = 'rgba(36, 196, 142, 0.2)';
+    drawRoundedRect(ctx, padX + 2, padY + 2, cellSize - 4, cellSize - 4, 8);
+    ctx.fillStyle = 'rgba(36, 196, 142, 0.22)';
     ctx.fill();
 
     drawRoundedRect(
       ctx,
-      padX + (maze.cols - 1) * cellSize + 3,
-      padY + (maze.rows - 1) * cellSize + 3,
-      cellSize - 6,
-      cellSize - 6,
-      10
+      padX + (maze.cols - 1) * cellSize + 2,
+      padY + (maze.rows - 1) * cellSize + 2,
+      cellSize - 4,
+      cellSize - 4,
+      8
     );
-    ctx.fillStyle = 'rgba(255, 185, 48, 0.34)';
+    ctx.fillStyle = 'rgba(255, 185, 48, 0.36)';
     ctx.fill();
 
-    // Стрелице улаза и излаза споља
     ctx.fillStyle = '#16A34A';
-    ctx.font = `900 ${Math.max(13, Math.round(cellSize * 0.34))}px Nunito, sans-serif`;
+    ctx.font = `900 ${Math.max(11, Math.round(cellSize * 0.36))}px Nunito, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('➜', padX / 2 - 2, padY + cellSize / 2);
+    ctx.fillText('➜', padX / 2 - 1, padY + cellSize / 2);
 
     ctx.fillStyle = '#D68A00';
-    ctx.fillText('➜', padX + gridW + padX / 2 + 2, padY + (maze.rows - 1) * cellSize + cellSize / 2);
+    ctx.fillText('➜', padX + gridW + padX / 2 + 1, padY + (maze.rows - 1) * cellSize + cellSize / 2);
 
-    // Путоказ (помоћ: наредна 3 корака)
     if (hintPath.length > 1) {
       ctx.save();
       ctx.strokeStyle = '#FFB930';
-      ctx.lineWidth = Math.max(5, cellSize * 0.14);
+      ctx.lineWidth = Math.max(4, cellSize * 0.14);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.setLineDash([7, 7]);
+      ctx.setLineDash([6, 6]);
       ctx.beginPath();
       hintPath.forEach((pt, idx) => {
         const { cx, cy } = cellCenter(pt.x, pt.y);
@@ -8540,12 +8707,11 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
       ctx.restore();
     }
 
-    // Траг путање којом дете иде
     if (trail.length > 1) {
       ctx.save();
       ctx.strokeStyle = maze.theme.trail;
       ctx.globalAlpha = 0.62;
-      ctx.lineWidth = Math.max(7, cellSize * 0.22);
+      ctx.lineWidth = Math.max(5, cellSize * 0.22);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.beginPath();
@@ -8558,8 +8724,7 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
       ctx.restore();
     }
 
-    // 3Д зидови лавиринта (прво сенка доле, па главни обојени зид)
-    const wallWidth = Math.max(5, Math.round(cellSize * 0.13));
+    const wallWidth = Math.max(3.5, Math.min(6, Math.round(cellSize * 0.13)));
 
     const drawAllWallSegments = (offsetY, color) => {
       ctx.save();
@@ -8580,12 +8745,10 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
             ctx.moveTo(x0, y0);
             ctx.lineTo(x1, y0);
           }
-          // Остави отворен улаз са леве стране поља (0,0)
           if ((w & WALL_LEFT) && !(x === 0 && y === 0)) {
             ctx.moveTo(x0, y0);
             ctx.lineTo(x0, y1);
           }
-          // Остави отворен излаз са десне стране последњег поља
           if ((w & WALL_RIGHT) && !(x === maze.cols - 1 && y === maze.rows - 1)) {
             ctx.moveTo(x1, y0);
             ctx.lineTo(x1, y1);
@@ -8600,12 +8763,11 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
       ctx.restore();
     };
 
-    drawAllWallSegments(3, maze.theme.wallShadow);
+    drawAllWallSegments(2.5, maze.theme.wallShadow);
     drawAllWallSegments(0, maze.theme.wall);
 
-    // Иконица на ИЗЛАЗУ (циљ, нпр. 🧀)
     const goalPos = cellCenter(maze.cols - 1, maze.rows - 1);
-    const iconFont = `${Math.round(cellSize * 0.6)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+    const iconFont = `${Math.max(15, Math.round(cellSize * 0.62))}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
     ctx.font = iconFont;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -8613,21 +8775,19 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
       ctx.fillText(maze.endIcon, goalPos.cx, goalPos.cy + 1);
     }
 
-    // Иконица играча (са улаза, нпр. 🐭) на тренутној позицији
     const pPos = cellCenter(player.x, player.y);
     ctx.beginPath();
-    ctx.arc(pPos.cx, pPos.cy, cellSize * 0.37, 0, Math.PI * 2);
+    ctx.arc(pPos.cx, pPos.cy, cellSize * 0.39, 0, Math.PI * 2);
     ctx.fillStyle = solvedNow ? '#DFF9EF' : '#FFFFFF';
     ctx.fill();
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 2;
     ctx.strokeStyle = solvedNow ? '#24C48E' : maze.theme.wall;
     ctx.stroke();
 
     ctx.font = iconFont;
-    ctx.fillText(solvedNow ? `${maze.endIcon}` : maze.startIcon, pPos.cx, pPos.cy + 1);
+    ctx.fillText(solvedNow ? maze.endIcon : maze.startIcon, pPos.cx, pPos.cy + 1);
   }
 
-  // === Управљање прстом и мишем директно по лавиринту ===
   function pointerToCell(clientX, clientY) {
     if (!canvasEl) return null;
     const rect = canvasEl.getBoundingClientRect();
@@ -8649,7 +8809,6 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
       return;
     }
 
-    // Толерантно праћење прста/клика: ако је до 5 отворених корака (или праволинијски ходник), помери глатко!
     const path = findShortestPath(walls, player.x, player.y, target.x, target.y);
     const maxSteps = isDrag ? 4 : 6;
     if (path.length >= 2 && path.length - 1 <= maxSteps) {
@@ -8662,8 +8821,10 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
 
   function renderView() {
     const solvedIds = appState.data.progress.mazeSolvedIds || [];
-    const solvedCount = MAZE_STORIES.filter((m) => solvedIds.includes(m.id)).length;
-    const pct = Math.round((solvedCount / MAZE_STORIES.length) * 100);
+    const levelList = getMazesForLevel(currentLevel);
+    const solvedInLevel = levelList.filter((m) => solvedIds.includes(m.id)).length;
+    const totalSolved = MAZE_STORIES.filter((m) => solvedIds.includes(m.id)).length;
+    const pct = Math.round((solvedInLevel / levelList.length) * 100);
     const enterCls = firstRender ? 'game-view-enter' : '';
     firstRender = false;
 
@@ -8675,31 +8836,44 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
             <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">🎮</div>
             <div>
               <h1>Забава — Лавиринти</h1>
-              <p class="game-subtitle">Превлачи прстом, кликћи по путу или користи стрелице да стигнеш до циља!</p>
+              <p class="game-subtitle">4 нивоа по 5 лавирината • Превлачи прстом, кликћи или користи стрелице!</p>
             </div>
           </div>
 
-          <div class="level-pills" role="tablist" aria-label="Игре у Забави">
-            <button type="button" class="level-pill active" aria-selected="true">
-              <span>🧭</span>
-              <span>Лавиринти (${MAZE_STORIES.length})</span>
-            </button>
+          <div class="level-pills" role="tablist" aria-label="Нивои лавирината">
+            ${MAZE_LEVELS.map((m) => {
+              const items = getMazesForLevel(m.level);
+              const done = items.filter((x) => solvedIds.includes(x.id)).length;
+              const isActive = m.level === currentLevel;
+              return `
+                <button
+                  type="button"
+                  class="level-pill ${isActive ? 'active' : ''}"
+                  data-maze-level="${m.level}"
+                  aria-selected="${isActive}"
+                >
+                  <span>${done === items.length ? '🏆' : '🧭'}</span>
+                  <span>${m.title} (${m.desc})</span>
+                  <span class="maze-lvl-cnt" style="opacity:0.85;font-size:12px;">${done}/${items.length}</span>
+                </button>
+              `;
+            }).join('')}
           </div>
         </div>
 
         <div class="progress-strip">
-          <span class="progress-label" id="maze-progress-label">Решено лавирината: ${solvedCount} / ${MAZE_STORIES.length}</span>
+          <span class="progress-label" id="maze-progress-label">Ниво ${currentLevel}: решено ${solvedInLevel} / ${levelList.length}</span>
           <div class="progress-track">
             <div class="progress-fill" id="maze-progress-fill" style="width:${pct}%"></div>
           </div>
-          <span class="streak-badge">🧭 Лавиринт ${maze.number} од ${MAZE_STORIES.length}</span>
+          <span class="streak-badge" id="maze-total-chip">🧭 Укупно: ${totalSolved} / ${MAZE_STORIES.length}</span>
         </div>
 
-        <!-- Избор 1–10 лавирината -->
-        <div class="maze-selector-row" role="tablist" aria-label="Изабери лавиринт">
-          ${MAZE_STORIES.map((m, idx) => {
+        <!-- 5 лавирината у изабраном нивоу -->
+        <div class="maze-selector-row" role="tablist" aria-label="Лавиринти у нивоу">
+          ${levelList.map((m, idx) => {
             const isSolved = solvedIds.includes(m.id);
-            const isActive = idx === currentIndex;
+            const isActive = idx === indexInLevel;
             return `
               <button
                 type="button"
@@ -8714,7 +8888,6 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
         </div>
 
         <div class="game-stage">
-          <!-- Картица приче изнад лавиринта са иконицама улаза и излаза -->
           <div class="maze-story-card">
             <div class="maze-story-icons" aria-hidden="true">
               <div class="maze-endpoint-badge maze-start-badge">
@@ -8736,7 +8909,6 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
 
           <div id="maze-win-slot" style="width:100%;display:flex;justify-content:center;"></div>
 
-          <!-- Табла лавиринта + 3Д стрелице за управљање -->
           <div class="maze-play-layout">
             <div class="maze-board-wrap">
               <canvas id="maze-canvas" class="maze-canvas" aria-label="Лавиринт ${escapeHtml(maze.title)}"></canvas>
@@ -8770,7 +8942,6 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
     canvasEl = container.querySelector('#maze-canvas');
     layoutCanvas();
 
-    // Pointer (додир + миш) превлачење и клик по лавиринту
     canvasEl.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       dragging = true;
@@ -8792,7 +8963,6 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
     canvasEl.addEventListener('pointerup', stopDrag);
     canvasEl.addEventListener('pointercancel', stopDrag);
 
-    // 3Д стрелице
     container.querySelectorAll('.dpad-btn[data-dir]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const d = btn.dataset.dir;
@@ -8805,20 +8975,30 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
 
     container.querySelector('#btn-maze-dpad-reset')?.addEventListener('click', () => {
       soundEngine.click();
-      loadMaze(currentIndex);
+      loadMaze(currentLevel, indexInLevel);
     });
 
-    // Избор 1–10
-    container.querySelectorAll('.maze-num-pill[data-maze-idx]').forEach((btn) => {
+    container.querySelectorAll('.level-pill[data-maze-level]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.mazeIdx);
-        if (idx === currentIndex) return;
+        const lvl = Number(btn.dataset.mazeLevel);
+        if (lvl === currentLevel) return;
         soundEngine.click();
-        loadMaze(idx);
+        const sIds = appState.data.progress.mazeSolvedIds || [];
+        const items = getMazesForLevel(lvl);
+        const firstNew = items.findIndex((x) => !sIds.includes(x.id));
+        loadMaze(lvl, firstNew >= 0 ? firstNew : 0);
       });
     });
 
-    // Читање приче
+    container.querySelectorAll('.maze-num-pill[data-maze-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.mazeIdx);
+        if (idx === indexInLevel) return;
+        soundEngine.click();
+        loadMaze(currentLevel, idx);
+      });
+    });
+
     const readStoryBtn = container.querySelector('#btn-maze-read-story');
     if (readStoryBtn) {
       readStoryBtn.addEventListener('click', () => {
@@ -8835,7 +9015,6 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
       });
     }
 
-    // Путоказ (показује следећа 3 корака од тренутне позиције)
     const hintBtn = container.querySelector('#btn-maze-hint');
     if (hintBtn) {
       hintBtn.addEventListener('click', () => {
@@ -8852,15 +9031,15 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
 
     container.querySelector('#btn-maze-prev')?.addEventListener('click', () => {
       soundEngine.click();
-      loadMaze(currentIndex - 1);
+      goToPrevMaze();
     });
     container.querySelector('#btn-maze-reset')?.addEventListener('click', () => {
       soundEngine.click();
-      loadMaze(currentIndex);
+      loadMaze(currentLevel, indexInLevel);
     });
     container.querySelector('#btn-maze-next')?.addEventListener('click', () => {
       soundEngine.click();
-      loadMaze(currentIndex + 1);
+      goToNextMaze();
     });
   }
 
@@ -8890,11 +9069,11 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
   };
   window.addEventListener('resize', resizeHandler);
 
-  loadMaze(currentIndex);
+  loadMaze(currentLevel, indexInLevel);
 
   return {
     refresh() {
-      if (!destroyed) loadMaze(currentIndex);
+      if (!destroyed) loadMaze(currentLevel, indexInLevel);
     },
     destroy() {
       destroyed = true;
@@ -10750,7 +10929,7 @@ function renderHome() {
             <span class="menu-badge-pill">🧭 Лавиринти: ${solvedMazes} / ${MAZE_STORIES.length}</span>
           </div>
           <h2 class="menu-card-title">Забава (Лавиринти)</h2>
-          <p class="menu-card-desc">Помози мишу да нађе сир, зеки да дође до шаргарепе и истражи 10 веселих лавирината са причама!</p>
+          <p class="menu-card-desc">Помози мишу да нађе сир, зеки до шаргарепе и освоји 20 лавирината кроз 4 нивоа тежине!</p>
           <span class="menu-card-cta">Крени у авантуру →</span>
         </button>
       </div>

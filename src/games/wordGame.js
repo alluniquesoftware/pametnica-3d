@@ -28,7 +28,9 @@ const LEVEL_META = [
 
 export function mountWordGame(container, { onBackHome } = {}) {
   let currentLevel = Math.min(appState.data.progress.wordUnlockedLevel, 4);
+  let deck = [];
   let currentIndex = 0;
+  let lastWordId = null;
   let slots = [];
   let reservedSlots = [];
   let goldFlags = [];
@@ -52,6 +54,25 @@ export function mountWordGame(container, { onBackHome } = {}) {
 
   function getWordsForLevel(lvl) {
     return appState.data.words.filter((w) => w.level === lvl);
+  }
+
+  /**
+   * Прави насумичан шпил речи за ниво без понављања (прво нерешене, па решене).
+   */
+  function buildShuffledDeck(lvl, avoidFirstId = null) {
+    const words = getWordsForLevel(lvl);
+    const solved = new Set(appState.data.progress.wordSolvedIds || []);
+    const unsolved = shuffleArray(words.filter((w) => !solved.has(w.id)));
+    const alreadySolved = shuffleArray(words.filter((w) => solved.has(w.id)));
+    const nextDeck = [...unsolved, ...alreadySolved];
+
+    if (avoidFirstId && nextDeck.length > 1 && nextDeck[0].id === avoidFirstId) {
+      const swapIdx = nextDeck.findIndex((w, i) => i > 0 && w.id !== avoidFirstId);
+      if (swapIdx > 0) {
+        [nextDeck[0], nextDeck[swapIdx]] = [nextDeck[swapIdx], nextDeck[0]];
+      }
+    }
+    return nextDeck;
   }
 
   function buildCubesForWord(wordStr) {
@@ -82,22 +103,32 @@ export function mountWordGame(container, { onBackHome } = {}) {
     return shuffleArray(result);
   }
 
-  function pickFirstUnsolvedIndex(lvl) {
-    const words = getWordsForLevel(lvl);
-    const solved = appState.data.progress.wordSolvedIds;
-    const idx = words.findIndex((w) => !solved.includes(w.id));
-    return idx >= 0 ? idx : 0;
+  function startLevel(lvl) {
+    currentLevel = lvl;
+    deck = buildShuffledDeck(lvl, lastWordId);
+    startWord(0);
   }
 
   function startWord(index = 0) {
     clearTimers();
-    const words = getWordsForLevel(currentLevel);
-    if (words.length === 0) {
+    if (deck.length === 0) {
+      deck = buildShuffledDeck(currentLevel, lastWordId);
+    }
+    if (deck.length === 0) {
       renderFull();
       return;
     }
-    currentIndex = ((index % words.length) + words.length) % words.length;
-    const wordObj = words[currentIndex];
+    if (index >= deck.length) {
+      // Кад се прођу све речи у шпилу, промешај нови шпил без понављања последње речи
+      deck = buildShuffledDeck(currentLevel, lastWordId);
+      currentIndex = 0;
+    } else if (index < 0) {
+      currentIndex = deck.length - 1;
+    } else {
+      currentIndex = index;
+    }
+    const wordObj = deck[currentIndex];
+    lastWordId = wordObj.id;
     const letters = [...wordObj.word.toUpperCase()];
     slots = new Array(letters.length).fill(null);
     reservedSlots = new Array(letters.length).fill(null);
@@ -231,15 +262,14 @@ export function mountWordGame(container, { onBackHome } = {}) {
         if (goBtn) {
           goBtn.addEventListener('click', () => {
             soundEngine.click();
-            currentLevel += 1;
-            startWord(pickFirstUnsolvedIndex(currentLevel));
+            startLevel(currentLevel + 1);
           });
         }
       } else if (currentLevel < 4) {
         const rem = Math.max(0, Math.min(3, words.length) - solvedInLevel);
         rightEl.innerHTML = `<span class="streak-badge">🔓 Још ${rem} за Ниво ${currentLevel + 1}</span>`;
       } else {
-        rightEl.innerHTML = `<span class="streak-badge">✨ Реч ${words.length ? currentIndex + 1 : 0} од ${words.length}</span>`;
+        rightEl.innerHTML = `<span class="streak-badge">✨ Реч ${deck.length ? currentIndex + 1 : 0} од ${deck.length}</span>`;
       }
     }
 
@@ -256,8 +286,7 @@ export function mountWordGame(container, { onBackHome } = {}) {
 
   function handleCubeClick(cubeId, btnEl) {
     if (completed || destroyed) return;
-    const words = getWordsForLevel(currentLevel);
-    const wordObj = words[currentIndex];
+    const wordObj = deck[currentIndex];
     if (!wordObj) return;
 
     const cube = cubes.find((c) => c.id === cubeId);
@@ -381,8 +410,7 @@ export function mountWordGame(container, { onBackHome } = {}) {
         });
         if (destroyed) return;
         if (goHarder) {
-          currentLevel = nextLvl;
-          startWord(pickFirstUnsolvedIndex(nextLvl));
+          startLevel(nextLvl);
         } else {
           startWord(currentIndex + 1);
         }
@@ -400,7 +428,7 @@ export function mountWordGame(container, { onBackHome } = {}) {
     const solvedIds = appState.data.progress.wordSolvedIds;
     const solvedInLevel = words.filter((w) => solvedIds.includes(w.id)).length;
     const pct = words.length > 0 ? Math.round((solvedInLevel / words.length) * 100) : 0;
-    const wordObj = words[currentIndex];
+    const wordObj = deck[currentIndex];
     const nextEmptyIdx = reservedSlots.findIndex((s) => s === null);
     const enterCls = firstRender ? 'game-view-enter' : '';
     firstRender = false;
@@ -508,8 +536,7 @@ export function mountWordGame(container, { onBackHome } = {}) {
         const lvl = Number(btn.dataset.level);
         if (lvl === currentLevel) return;
         soundEngine.click();
-        currentLevel = lvl;
-        startWord(pickFirstUnsolvedIndex(lvl));
+        startLevel(lvl);
       });
     });
 
@@ -570,11 +597,11 @@ export function mountWordGame(container, { onBackHome } = {}) {
     if (nextBtn) nextBtn.addEventListener('click', () => { soundEngine.click(); startWord(currentIndex + 1); });
   }
 
-  startWord(pickFirstUnsolvedIndex(currentLevel));
+  startLevel(currentLevel);
 
   return {
     refresh() {
-      if (!destroyed) startWord(0);
+      if (!destroyed) startLevel(currentLevel);
     },
     destroy() {
       destroyed = true;
