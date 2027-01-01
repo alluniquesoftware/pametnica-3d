@@ -26,7 +26,7 @@ export const MEMORY_LEVELS = [
   { level: 4, title: 'Ниво 4', desc: '6×5', cols: 6, rows: 5, pairs: 15, rewardPts: 80, rewardStars: 3 }
 ];
 
-const MEMORY_CARD_POOL = [
+export const MEMORY_CARD_POOL = [
   { key: 'dog', icon: '🐶', label: 'КУЦА', tint: '#FFF2E6' },
   { key: 'cat', icon: '🐱', label: 'МАЦА', tint: '#FFF5EB' },
   { key: 'rabbit', icon: '🐰', label: 'ЗЕКА', tint: '#FFF0F6' },

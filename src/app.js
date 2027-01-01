@@ -11,10 +11,11 @@ import { mountWordGame } from './games/wordGame.js?v=6';
 import { mountSentenceGame } from './games/sentenceGame.js?v=6';
 import { mountMathGame } from './games/mathGame.js?v=6';
 import { mountMislisaGame } from './games/mislisaGame.js?v=6';
-import { mountFunHub } from './games/funHub.js?v=9';
-import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=7';
+import { mountFunHub } from './games/funHub.js?v=10';
+import { mountDuelGame } from './games/duelGame.js?v=10';
+import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=10';
 import { MAZE_STORIES } from './data/mazesData.js?v=6';
-import { FUN_QUIZ_QUESTIONS } from './data/funQuizData.js?v=8';
+import { FUN_QUIZ_QUESTIONS } from './data/funQuizData.js?v=9';
 import { openAdminFlow, openPinPromptModal } from './admin/adminPanel.js';
 import { showToast } from './core/ui.js';
 
@@ -78,6 +79,8 @@ function navigate(route) {
     activeController = mountMislisaGame(mainEl, { onOpenAdmin: openAdmin, onBackHome: goHome });
   } else if (route === 'fun') {
     activeController = mountFunHub(mainEl, { onBackHome: goHome });
+  } else if (route === 'duel') {
+    activeController = mountDuelGame(mainEl, { onBackHome: goHome });
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -149,8 +152,18 @@ function renderHome() {
             <span class="menu-badge-pill">🧭 ${solvedMazes}/${MAZE_STORIES.length} • 🃏 ${solvedMem}/${MEMORY_LEVELS.length} • ❓ ${solvedFunQuiz}/${FUN_QUIZ_QUESTIONS.length}</span>
           </div>
           <h2 class="menu-card-title">Забава (Лавиринти, Меморија и Квиз)</h2>
-          <p class="menu-card-desc">Решавај 20 лавирината, играј 3Д меморију и одговарај на 45 забавних ИЛИ-ИЛИ питања!</p>
-          <span class="menu-card-cta">Крени у авантуру →</span>
+          <p class="menu-card-desc">Изабери 20 лавирината, 3Д меморију или 45 забавних ИЛИ-ИЛИ питања!</p>
+          <span class="menu-card-cta">Отвори забаву →</span>
+        </button>
+
+        <button type="button" class="menu-card-3d menu-card-duel" data-route="duel" id="card-duel">
+          <div class="menu-card-top">
+            <div class="menu-icon-3d" aria-hidden="true">⚔️</div>
+            <span class="menu-badge-pill">👥 2 играча • Уживо</span>
+          </div>
+          <h2 class="menu-card-title">Дуел мод (2 играча)</h2>
+          <p class="menu-card-desc">Упишите два имена и такмичите се у Меморији, Лавиринтима на време или по 5 питања!</p>
+          <span class="menu-card-cta">Започни дуел →</span>
         </button>
       </div>
     </section>
