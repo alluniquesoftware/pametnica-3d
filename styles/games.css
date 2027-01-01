@@ -1223,6 +1223,11 @@
   box-shadow: 0 5px 0 var(--sky-dark), 0 10px 20px rgba(59, 158, 255, 0.24);
 }
 
+.fun-tab-btn[data-fun-tab="quiz"].active {
+  background: linear-gradient(180deg, #FFCA4D 0%, #F59E0B 100%);
+  box-shadow: 0 5px 0 #C97700, 0 10px 20px rgba(245, 158, 11, 0.26);
+}
+
 .fun-tab-emoji {
   font-size: 26px;
   line-height: 1;
@@ -1443,6 +1448,305 @@
 }
 
 /* =========================================================
+   Game 7: Забава — Забавни квиз (ИЛИ — ИЛИ са неонским светлом)
+   ========================================================= */
+.fq-stage {
+  gap: 22px;
+}
+
+.fq-question-banner {
+  width: min(740px, 100%);
+  background: linear-gradient(155deg, #FFFFFF 0%, #FFFBF0 100%);
+  border: 3px solid #F7E2B2;
+  border-radius: 26px;
+  padding: 18px 24px 22px;
+  text-align: center;
+  box-shadow: 0 7px 0 #E8D29F, 0 12px 26px rgba(214, 138, 0, 0.09);
+}
+
+.fq-question-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fq-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--sky-soft);
+  color: var(--sky-dark);
+  border: 2px solid #BFE0FF;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.fq-question-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(20px, 2.8vw, 27px);
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.fq-versus-arena {
+  width: min(760px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 12px 8px;
+}
+
+.fq-or-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FFD35C 0%, var(--sun) 100%);
+  color: #6B3E00;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 5px 0 var(--sun-dark), 0 10px 20px rgba(214, 138, 0, 0.2);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  z-index: 2;
+}
+
+.fq-choice-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.fq-choice-card {
+  position: relative;
+  width: 100%;
+  min-height: 224px;
+  padding: 26px 18px 22px;
+  border-radius: 28px;
+  background: linear-gradient(165deg, #FFFFFF 0%, #F5F9FF 100%);
+  border: 3px solid #D9E6F7;
+  box-shadow: 0 8px 0 #C5D7EE, 0 14px 28px rgba(36, 48, 74, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-bounce), box-shadow 0.28s ease, background 0.28s ease, border-color 0.28s ease;
+}
+
+/* Позадински неонски ореол иза картице (активира се на одговор) */
+.fq-choice-card::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 36px;
+  z-index: -1;
+  opacity: 0;
+  filter: blur(20px);
+  pointer-events: none;
+  transition: opacity 0.32s ease, transform 0.32s ease;
+  transform: scale(0.92);
+}
+
+.fq-choice-card:hover:not(:disabled) {
+  transform: translateY(-5px) scale(1.015);
+  border-color: #9CCBFF;
+  box-shadow: 0 12px 0 #B6CEF0, 0 18px 34px rgba(59, 158, 255, 0.18);
+}
+
+.fq-choice-card:active:not(:disabled) {
+  transform: translateY(3px) scale(0.99);
+  box-shadow: 0 4px 0 #B6CEF0;
+}
+
+.fq-choice-emoji-circle {
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  background: #EDF5FF;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 6px 14px rgba(36, 48, 74, 0.08), inset 0 -4px 8px rgba(59, 158, 255, 0.12);
+  display: grid;
+  place-items: center;
+  transition: background 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+}
+
+.fq-choice-side-1 .fq-choice-emoji-circle {
+  background: #FFF2E6;
+  box-shadow: 0 6px 14px rgba(36, 48, 74, 0.08), inset 0 -4px 8px rgba(255, 138, 61, 0.14);
+}
+
+.fq-choice-emoji {
+  font-size: 60px;
+  line-height: 1;
+}
+
+.fq-choice-label {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(19px, 2.3vw, 24px);
+  color: var(--ink-primary);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.fq-result-badge {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.9);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-bounce);
+  pointer-events: none;
+}
+
+.fq-result-badge.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* НЕОНСКО ЗЕЛЕНО — Тачна картица + позадинско неонско светло */
+.fq-choice-card.fq-card-correct {
+  background: linear-gradient(160deg, #EBFFF5 0%, #B8FAD9 100%);
+  border-color: #00E676;
+  box-shadow:
+    0 8px 0 #0EB864,
+    0 0 20px rgba(0, 245, 138, 0.85),
+    0 0 46px rgba(0, 230, 118, 0.58),
+    inset 0 0 18px rgba(0, 245, 138, 0.22);
+}
+
+.fq-choice-card.fq-card-correct::before {
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.95) 0%, rgba(0, 230, 118, 0.6) 55%, transparent 82%);
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.fq-choice-card.fq-card-correct .fq-choice-emoji-circle {
+  background: #FFFFFF;
+  box-shadow: 0 0 20px rgba(0, 230, 118, 0.45);
+  transform: scale(1.06);
+}
+
+.fq-choice-card.fq-card-correct .fq-choice-label {
+  color: #094E2C;
+}
+
+.fq-choice-card.fq-card-correct .fq-result-badge {
+  background: #00C867;
+  color: #FFFFFF;
+  box-shadow: 0 0 14px rgba(0, 230, 118, 0.75);
+}
+
+.fq-choice-card.fq-card-picked-correct {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* НЕОНСКО ЦРВЕНО — Нетачна картица + позадинско неонско светло */
+.fq-choice-card.fq-card-wrong {
+  background: linear-gradient(160deg, #FFF0F3 0%, #FFC4D0 100%);
+  border-color: #FF2E5B;
+  box-shadow:
+    0 8px 0 #C81941,
+    0 0 20px rgba(255, 46, 91, 0.82),
+    0 0 46px rgba(255, 46, 91, 0.52),
+    inset 0 0 18px rgba(255, 46, 91, 0.2);
+}
+
+.fq-choice-card.fq-card-wrong::before {
+  background: radial-gradient(circle, rgba(255, 36, 84, 0.92) 0%, rgba(255, 59, 98, 0.56) 55%, transparent 82%);
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.fq-choice-card.fq-card-wrong .fq-choice-emoji-circle {
+  background: #FFFFFF;
+  box-shadow: 0 0 18px rgba(255, 46, 91, 0.35);
+}
+
+.fq-choice-card.fq-card-wrong .fq-choice-label {
+  color: #7D0F29;
+}
+
+.fq-choice-card.fq-card-wrong .fq-result-badge {
+  background: #E81E4B;
+  color: #FFFFFF;
+  box-shadow: 0 0 14px rgba(255, 46, 91, 0.7);
+}
+
+.fq-choice-card.fq-card-picked-wrong {
+  animation: shakeError 0.42s ease;
+}
+
+/* Картица са објашњењем зашто је одговор тачан */
+.fq-fact-slot {
+  width: min(740px, 100%);
+  display: flex;
+  justify-content: center;
+}
+
+.fq-fact-card {
+  width: 100%;
+  padding: 18px 22px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #ECFFF5 0%, #F7FFFB 100%);
+  border: 3px solid #6FE8AE;
+  box-shadow: 0 6px 0 #4AD192, 0 0 24px rgba(0, 230, 118, 0.18);
+  animation: fadeSlideUp 0.28s var(--ease-smooth);
+}
+
+.fq-fact-card.fq-fact-learn {
+  background: linear-gradient(155deg, #FFFDF0 0%, #F2FFF8 100%);
+  border-color: #7FE3B5;
+}
+
+.fq-fact-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.fq-fact-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  color: #0D633B;
+}
+
+.fq-fact-text {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink-primary);
+}
+
+.fq-fact-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* =========================================================
    Responsive Adjustments for Games
    ========================================================= */
 @media (max-width: 680px) {
@@ -1550,5 +1854,36 @@
 
   .memory-grid-lvl-4 .memory-front-label {
     font-size: 8px;
+  }
+
+  .fq-versus-arena {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 8px 4px;
+  }
+
+  .fq-or-badge {
+    width: 46px;
+    height: 46px;
+    margin: -6px auto;
+    font-size: 14px;
+  }
+
+  .fq-choice-card {
+    min-height: 158px;
+    padding: 20px 14px 18px;
+  }
+
+  .fq-choice-emoji-circle {
+    width: 80px;
+    height: 80px;
+  }
+
+  .fq-choice-emoji {
+    font-size: 46px;
+  }
+
+  .fq-question-banner {
+    padding: 15px 16px 18px;
   }
 }

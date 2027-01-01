@@ -2208,6 +2208,11 @@ button {
   box-shadow: 0 5px 0 var(--sky-dark), 0 10px 20px rgba(59, 158, 255, 0.24);
 }
 
+.fun-tab-btn[data-fun-tab="quiz"].active {
+  background: linear-gradient(180deg, #FFCA4D 0%, #F59E0B 100%);
+  box-shadow: 0 5px 0 #C97700, 0 10px 20px rgba(245, 158, 11, 0.26);
+}
+
 .fun-tab-emoji {
   font-size: 26px;
   line-height: 1;
@@ -2428,6 +2433,305 @@ button {
 }
 
 /* =========================================================
+   Game 7: Забава — Забавни квиз (ИЛИ — ИЛИ са неонским светлом)
+   ========================================================= */
+.fq-stage {
+  gap: 22px;
+}
+
+.fq-question-banner {
+  width: min(740px, 100%);
+  background: linear-gradient(155deg, #FFFFFF 0%, #FFFBF0 100%);
+  border: 3px solid #F7E2B2;
+  border-radius: 26px;
+  padding: 18px 24px 22px;
+  text-align: center;
+  box-shadow: 0 7px 0 #E8D29F, 0 12px 26px rgba(214, 138, 0, 0.09);
+}
+
+.fq-question-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fq-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--sky-soft);
+  color: var(--sky-dark);
+  border: 2px solid #BFE0FF;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.fq-question-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(20px, 2.8vw, 27px);
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.fq-versus-arena {
+  width: min(760px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 12px 8px;
+}
+
+.fq-or-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FFD35C 0%, var(--sun) 100%);
+  color: #6B3E00;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 5px 0 var(--sun-dark), 0 10px 20px rgba(214, 138, 0, 0.2);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  z-index: 2;
+}
+
+.fq-choice-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.fq-choice-card {
+  position: relative;
+  width: 100%;
+  min-height: 224px;
+  padding: 26px 18px 22px;
+  border-radius: 28px;
+  background: linear-gradient(165deg, #FFFFFF 0%, #F5F9FF 100%);
+  border: 3px solid #D9E6F7;
+  box-shadow: 0 8px 0 #C5D7EE, 0 14px 28px rgba(36, 48, 74, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-bounce), box-shadow 0.28s ease, background 0.28s ease, border-color 0.28s ease;
+}
+
+/* Позадински неонски ореол иза картице (активира се на одговор) */
+.fq-choice-card::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 36px;
+  z-index: -1;
+  opacity: 0;
+  filter: blur(20px);
+  pointer-events: none;
+  transition: opacity 0.32s ease, transform 0.32s ease;
+  transform: scale(0.92);
+}
+
+.fq-choice-card:hover:not(:disabled) {
+  transform: translateY(-5px) scale(1.015);
+  border-color: #9CCBFF;
+  box-shadow: 0 12px 0 #B6CEF0, 0 18px 34px rgba(59, 158, 255, 0.18);
+}
+
+.fq-choice-card:active:not(:disabled) {
+  transform: translateY(3px) scale(0.99);
+  box-shadow: 0 4px 0 #B6CEF0;
+}
+
+.fq-choice-emoji-circle {
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  background: #EDF5FF;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 6px 14px rgba(36, 48, 74, 0.08), inset 0 -4px 8px rgba(59, 158, 255, 0.12);
+  display: grid;
+  place-items: center;
+  transition: background 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+}
+
+.fq-choice-side-1 .fq-choice-emoji-circle {
+  background: #FFF2E6;
+  box-shadow: 0 6px 14px rgba(36, 48, 74, 0.08), inset 0 -4px 8px rgba(255, 138, 61, 0.14);
+}
+
+.fq-choice-emoji {
+  font-size: 60px;
+  line-height: 1;
+}
+
+.fq-choice-label {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(19px, 2.3vw, 24px);
+  color: var(--ink-primary);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.fq-result-badge {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.9);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-bounce);
+  pointer-events: none;
+}
+
+.fq-result-badge.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* НЕОНСКО ЗЕЛЕНО — Тачна картица + позадинско неонско светло */
+.fq-choice-card.fq-card-correct {
+  background: linear-gradient(160deg, #EBFFF5 0%, #B8FAD9 100%);
+  border-color: #00E676;
+  box-shadow:
+    0 8px 0 #0EB864,
+    0 0 20px rgba(0, 245, 138, 0.85),
+    0 0 46px rgba(0, 230, 118, 0.58),
+    inset 0 0 18px rgba(0, 245, 138, 0.22);
+}
+
+.fq-choice-card.fq-card-correct::before {
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.95) 0%, rgba(0, 230, 118, 0.6) 55%, transparent 82%);
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.fq-choice-card.fq-card-correct .fq-choice-emoji-circle {
+  background: #FFFFFF;
+  box-shadow: 0 0 20px rgba(0, 230, 118, 0.45);
+  transform: scale(1.06);
+}
+
+.fq-choice-card.fq-card-correct .fq-choice-label {
+  color: #094E2C;
+}
+
+.fq-choice-card.fq-card-correct .fq-result-badge {
+  background: #00C867;
+  color: #FFFFFF;
+  box-shadow: 0 0 14px rgba(0, 230, 118, 0.75);
+}
+
+.fq-choice-card.fq-card-picked-correct {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* НЕОНСКО ЦРВЕНО — Нетачна картица + позадинско неонско светло */
+.fq-choice-card.fq-card-wrong {
+  background: linear-gradient(160deg, #FFF0F3 0%, #FFC4D0 100%);
+  border-color: #FF2E5B;
+  box-shadow:
+    0 8px 0 #C81941,
+    0 0 20px rgba(255, 46, 91, 0.82),
+    0 0 46px rgba(255, 46, 91, 0.52),
+    inset 0 0 18px rgba(255, 46, 91, 0.2);
+}
+
+.fq-choice-card.fq-card-wrong::before {
+  background: radial-gradient(circle, rgba(255, 36, 84, 0.92) 0%, rgba(255, 59, 98, 0.56) 55%, transparent 82%);
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.fq-choice-card.fq-card-wrong .fq-choice-emoji-circle {
+  background: #FFFFFF;
+  box-shadow: 0 0 18px rgba(255, 46, 91, 0.35);
+}
+
+.fq-choice-card.fq-card-wrong .fq-choice-label {
+  color: #7D0F29;
+}
+
+.fq-choice-card.fq-card-wrong .fq-result-badge {
+  background: #E81E4B;
+  color: #FFFFFF;
+  box-shadow: 0 0 14px rgba(255, 46, 91, 0.7);
+}
+
+.fq-choice-card.fq-card-picked-wrong {
+  animation: shakeError 0.42s ease;
+}
+
+/* Картица са објашњењем зашто је одговор тачан */
+.fq-fact-slot {
+  width: min(740px, 100%);
+  display: flex;
+  justify-content: center;
+}
+
+.fq-fact-card {
+  width: 100%;
+  padding: 18px 22px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #ECFFF5 0%, #F7FFFB 100%);
+  border: 3px solid #6FE8AE;
+  box-shadow: 0 6px 0 #4AD192, 0 0 24px rgba(0, 230, 118, 0.18);
+  animation: fadeSlideUp 0.28s var(--ease-smooth);
+}
+
+.fq-fact-card.fq-fact-learn {
+  background: linear-gradient(155deg, #FFFDF0 0%, #F2FFF8 100%);
+  border-color: #7FE3B5;
+}
+
+.fq-fact-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.fq-fact-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  color: #0D633B;
+}
+
+.fq-fact-text {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink-primary);
+}
+
+.fq-fact-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* =========================================================
    Responsive Adjustments for Games
    ========================================================= */
 @media (max-width: 680px) {
@@ -2535,6 +2839,37 @@ button {
 
   .memory-grid-lvl-4 .memory-front-label {
     font-size: 8px;
+  }
+
+  .fq-versus-arena {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 8px 4px;
+  }
+
+  .fq-or-badge {
+    width: 46px;
+    height: 46px;
+    margin: -6px auto;
+    font-size: 14px;
+  }
+
+  .fq-choice-card {
+    min-height: 158px;
+    padding: 20px 14px 18px;
+  }
+
+  .fq-choice-emoji-circle {
+    width: 80px;
+    height: 80px;
+  }
+
+  .fq-choice-emoji {
+    font-size: 46px;
+  }
+
+  .fq-question-banner {
+    padding: 15px 16px 18px;
   }
 }
 
@@ -4571,7 +4906,8 @@ function createDefaultData() {
       mislisaSolvedIds: [],
       mazeSolvedIds: [],
       memorySolvedLevels: [],
-      memoryBestMoves: {}
+      memoryBestMoves: {},
+      funQuizSolvedIds: []
     },
     words: [
       // === Ниво 1: 3 слова ===
@@ -5092,6 +5428,531 @@ const MAZE_STORIES = [
 ];
 
 
+// === src/data/funQuizData.js ===
+/**
+ * ЗАБАВА — Забавни квиз (ИЛИ — ИЛИ, 2 картице)
+ * 45 занимљивих питања у 3 категорије (по 15 питања):
+ * - ❄️ Зимски квиз (по узору на дечји зимски квиз)
+ * - 🐾 Животиње и природа
+ * - 🌍 Свет око нас
+ * Искључиво српска штампана ћирилица. Свако питање има 2 опције и објашњење зашто је одговор тачан.
+ */
+const FUN_QUIZ_CATEGORIES = [
+  { id: 'all', label: 'Све теме', icon: '🎲' },
+  { id: 'winter', label: 'Зимски квиз', icon: '❄️' },
+  { id: 'nature', label: 'Животиње и природа', icon: '🐾' },
+  { id: 'world', label: 'Свет око нас', icon: '🌍' }
+];
+const FUN_QUIZ_QUESTIONS = [
+  // =========================================================
+  // ❄️ ЗИМСКИ КВИЗ (15 питања)
+  // =========================================================
+  {
+    id: 'fq-1',
+    category: 'winter',
+    question: 'Која животиња живи на Северном полу, а НЕ живи на Јужном полу?',
+    options: [
+      { icon: '🐻‍❄️', label: 'Поларни медвед' },
+      { icon: '🐧', label: 'Пингвин' }
+    ],
+    correctIndex: 0,
+    fact: 'Поларни медведи живе на хладном Арктику (Северни пол), док пингвини живе на Антарктику (Јужни пол), па се у природи никада не срећу!'
+  },
+  {
+    id: 'fq-2',
+    category: 'winter',
+    question: 'Која животиња у зимским причама вуче санке Деда Мраза?',
+    options: [
+      { icon: '🦌', label: 'Ирвас' },
+      { icon: '🐴', label: 'Коњ' }
+    ],
+    correctIndex: 0,
+    fact: 'Ирваси живе у хладним северним крајевима, имају широка копита за лак ход по снегу и у бајкама вуку санке Деда Мраза!'
+  },
+  {
+    id: 'fq-3',
+    category: 'winter',
+    question: 'Шта обувамо када желимо да клизамо по залеђеном клизалишту?',
+    options: [
+      { icon: '⛸️', label: 'Клизаљке' },
+      { icon: '🎿', label: 'Скије' }
+    ],
+    correctIndex: 0,
+    fact: 'Клизаљке имају танке металне оштрице које глатко клизе по леду, док скије служе за спуштање по снежним падинама!'
+  },
+  {
+    id: 'fq-4',
+    category: 'winter',
+    question: 'Колико кракова увек има права пахуљица снега?',
+    options: [
+      { icon: '❄️', label: 'Шест кракова' },
+      { icon: '⭐', label: 'Пет кракова' }
+    ],
+    correctIndex: 0,
+    fact: 'Због начина на који се кристали воде смрзавају, свака права пахуљица има тачно 6 симетричних кракова — и ниједна није иста!'
+  },
+  {
+    id: 'fq-5',
+    category: 'winter',
+    question: 'Која животиња зими спава дуги зимски сан у топлом брлогу?',
+    options: [
+      { icon: '🐻', label: 'Мрки медвед' },
+      { icon: '🐺', label: 'Вук' }
+    ],
+    correctIndex: 0,
+    fact: 'Мрки медвед у јесен прикупи залихе енергије и преспава хладну зиму у брлогу, док вукови остају активни целе зиме!'
+  },
+  {
+    id: 'fq-6',
+    category: 'winter',
+    question: 'Од чега се гради игло, традиционална зимска кућица на северу?',
+    options: [
+      { icon: '🧊', label: 'Од снега и леда' },
+      { icon: '🪵', label: 'Од дрвета' }
+    ],
+    correctIndex: 0,
+    fact: 'Игло се прави од чврстих блокова сабијеног снега који одлично чувају топлоту унутра и штите од леденог ветра!'
+  },
+  {
+    id: 'fq-7',
+    category: 'winter',
+    question: 'Које дрво остаје зелено и усред најхладније зиме?',
+    options: [
+      { icon: '🌲', label: 'Јела' },
+      { icon: '🌳', label: 'Храст' }
+    ],
+    correctIndex: 0,
+    fact: 'Јела је зимзелено дрво са чврстим иглицама које не опадају зими, док храст у јесен одбаци лишће да би се заштитио од мраза!'
+  },
+  {
+    id: 'fq-8',
+    category: 'winter',
+    question: 'Шта нам најбоље греје врат када дува хладан зимски ветар?',
+    options: [
+      { icon: '🧣', label: 'Шал' },
+      { icon: '🧢', label: 'Качкет' }
+    ],
+    correctIndex: 0,
+    fact: 'Топао вунени шал обавија врат и чува телесну топлоту на хладноћи, док летњи качкет штити очи од сунца!'
+  },
+  {
+    id: 'fq-9',
+    category: 'winter',
+    question: 'На којој температури се вода мрзне и претвара у лед?',
+    options: [
+      { icon: '🌡️', label: 'На 0 степени' },
+      { icon: '☀️', label: 'На 20 степени' }
+    ],
+    correctIndex: 0,
+    fact: 'Када температура падне на 0 степени Целзијуса или ниже, течна вода се мрзне и претвара у чврст лед!'
+  },
+  {
+    id: 'fq-10',
+    category: 'winter',
+    question: 'Која птица пред зиму одлети у топлије јужне крајеве?',
+    options: [
+      { icon: '🐦', label: 'Ласта' },
+      { icon: '🐤', label: 'Врабац' }
+    ],
+    correctIndex: 0,
+    fact: 'Ласта је птица селица јер се храни инсектима којих зими нема, док врабац остаје код нас целе године!'
+  },
+  {
+    id: 'fq-11',
+    category: 'winter',
+    question: 'Који топли напитак се прави од какаа и топлог млека?',
+    options: [
+      { icon: '☕', label: 'Топла чоколада' },
+      { icon: '🍋', label: 'Лимунада' }
+    ],
+    correctIndex: 0,
+    fact: 'Топла чоколада се прави од млека и какаа и дивно греје после санкања, док је лимунада освежавајући напитак од лимуна!'
+  },
+  {
+    id: 'fq-12',
+    category: 'winter',
+    question: 'Која животиња зими добија бело крзно да се сакрије у снегу?',
+    options: [
+      { icon: '🦊', label: 'Поларна лисица' },
+      { icon: '🦁', label: 'Лав' }
+    ],
+    correctIndex: 0,
+    fact: 'Поларна лисица зими промени крзно у густо бело као савршену камуфлажу у снегу, док лав живи у топлој савани!'
+  },
+  {
+    id: 'fq-13',
+    category: 'winter',
+    question: 'Чиме се деца најчешће спуштају низ снежно брдо?',
+    options: [
+      { icon: '🛷', label: 'Санкама' },
+      { icon: '🚲', label: 'Бициклом' }
+    ],
+    correctIndex: 0,
+    fact: 'Санке имају глатке клизаче који лако клизе низ снег, док точкови бицикла проклизавају на снегу и леду!'
+  },
+  {
+    id: 'fq-14',
+    category: 'winter',
+    question: 'Шта се традиционално ставља Снешку Белићу уместо носа?',
+    options: [
+      { icon: '🥕', label: 'Шаргарепа' },
+      { icon: '🍌', label: 'Банана' }
+    ],
+    correctIndex: 0,
+    fact: 'Наранџаста шаргарепа је чврста и шиљата, па савршено стоји у снегу и већ генерацијама краси лице Снешка Белића!'
+  },
+  {
+    id: 'fq-15',
+    category: 'winter',
+    question: 'Који је зимски месец у коме почиње Нова година?',
+    options: [
+      { icon: '📅', label: 'Јануар' },
+      { icon: '🏖️', label: 'Јул' }
+    ],
+    correctIndex: 0,
+    fact: 'Јануар је први месец у години и доноси снег и зимске празнике, док је јул један од најтоплијих летњих месеци!'
+  },
+
+  // =========================================================
+  // 🐾 ЖИВОТИЊЕ И ПРИРОДА (15 питања)
+  // =========================================================
+  {
+    id: 'fq-16',
+    category: 'nature',
+    question: 'Која животиња може да живи дуже — чак и преко 100 година?',
+    options: [
+      { icon: '🐢', label: 'Џиновска корњача' },
+      { icon: '🐰', label: 'Зец' }
+    ],
+    correctIndex: 0,
+    fact: 'Џиновске корњаче имају веома спор метаболизам и могу доживети и преко 150 година, док зечеви живе око 8 до 10 година!'
+  },
+  {
+    id: 'fq-17',
+    category: 'nature',
+    question: 'Која копнена животиња је најбржи тркач на свету?',
+    options: [
+      { icon: '🐆', label: 'Гепард' },
+      { icon: '🐎', label: 'Коњ' }
+    ],
+    correctIndex: 0,
+    fact: 'Гепард може да достигне брзину већу од 100 километара на сат у кратком спринту, што га чини најбржим на копну!'
+  },
+  {
+    id: 'fq-18',
+    category: 'nature',
+    question: 'Која животиња је највећа на целој планети Земљи?',
+    options: [
+      { icon: '🐋', label: 'Плави кит' },
+      { icon: '🐘', label: 'Слон' }
+    ],
+    correctIndex: 0,
+    fact: 'Плави кит може бити дугачак и до 30 метара — највећа је животиња која је икада живела на Земљи, већи чак и од диносауруса!'
+  },
+  {
+    id: 'fq-19',
+    category: 'nature',
+    question: 'Који вредни инсект прави укусан слатки мед?',
+    options: [
+      { icon: '🐝', label: 'Пчела' },
+      { icon: '🦋', label: 'Лептир' }
+    ],
+    correctIndex: 0,
+    fact: 'Пчеле скупљају цветни нектар и у својим кошницама га претварају у здрави мед, док лептири пију нектар само за себе!'
+  },
+  {
+    id: 'fq-20',
+    category: 'nature',
+    question: 'Колико ногу има прави паук?',
+    options: [
+      { icon: '🕷️', label: 'Осам ногу' },
+      { icon: '🐜', label: 'Шест ногу' }
+    ],
+    correctIndex: 0,
+    fact: 'Паукови припадају пауколиким животињама и увек имају 8 ногу, док прави инсекти (попут мрава и пчела) имају 6 ногу!'
+  },
+  {
+    id: 'fq-21',
+    category: 'nature',
+    question: 'Која птица једина може да лети и уназад?',
+    options: [
+      { icon: '🐦', label: 'Колибри' },
+      { icon: '🦅', label: 'Орао' }
+    ],
+    correctIndex: 0,
+    fact: 'Сићушни колибри маше крилима и до 80 пута у секунди, па може да лебди у месту као хеликоптер и да лети уназад!'
+  },
+  {
+    id: 'fq-22',
+    category: 'nature',
+    question: 'Која животиња има најдужи врат на свету?',
+    options: [
+      { icon: '🦒', label: 'Жирафа' },
+      { icon: '🐪', label: 'Камила' }
+    ],
+    correctIndex: 0,
+    fact: 'Жирафин врат може бити дугачак скоро 2 метра да би без муке дохватила највише и најсвежије лишће са дрвећа!'
+  },
+  {
+    id: 'fq-23',
+    category: 'nature',
+    question: 'Која морска животиња има чак три срца и осам пипака?',
+    options: [
+      { icon: '🐙', label: 'Хоботница' },
+      { icon: '🐬', label: 'Делфин' }
+    ],
+    correctIndex: 0,
+    fact: 'Хоботница има два срца за шкрге, једно за тело и осам вештих пипака, а позната је и по својој великој памети!'
+  },
+  {
+    id: 'fq-24',
+    category: 'nature',
+    question: 'Која животиња носи своје младунче у торби на стомаку?',
+    options: [
+      { icon: '🦘', label: 'Кенгур' },
+      { icon: '🐼', label: 'Панда' }
+    ],
+    correctIndex: 0,
+    fact: 'Кенгур је торбар из Аустралије и његова беба расте на сигурном у маминој топлој торби све док не ојача!'
+  },
+  {
+    id: 'fq-25',
+    category: 'nature',
+    question: 'Која животиња мења боју коже да би се уклопила у околину?',
+    options: [
+      { icon: '🦎', label: 'Камелеон' },
+      { icon: '🐸', label: 'Жаба' }
+    ],
+    correctIndex: 0,
+    fact: 'Камелеон има посебне ћелије у кожи које мењају боју у складу са светлошћу, температуром и расположењем!'
+  },
+  {
+    id: 'fq-26',
+    category: 'nature',
+    question: 'Која птица је будна ноћу и одлично види у мраку?',
+    options: [
+      { icon: '🦉', label: 'Сова' },
+      { icon: '🐓', label: 'Петао' }
+    ],
+    correctIndex: 0,
+    fact: 'Сова има крупне очи прилагођене ноћном виду и меко перје за бешуман лет, док се петао буди рано у зору!'
+  },
+  {
+    id: 'fq-27',
+    category: 'nature',
+    question: 'Која животиња гради бране на рекама од грана и блата?',
+    options: [
+      { icon: '🦫', label: 'Дабар' },
+      { icon: '🐿️', label: 'Веверица' }
+    ],
+    correctIndex: 0,
+    fact: 'Дабар својим снажним предњим зубима обара гране и гради бране како би направио мирно и безбедно језерце за свој дом!'
+  },
+  {
+    id: 'fq-28',
+    category: 'nature',
+    question: 'Из чега настаје шарени лептир?',
+    options: [
+      { icon: '🐛', label: 'Из гусенице' },
+      { icon: '🐌', label: 'Из пужа' }
+    ],
+    correctIndex: 0,
+    fact: 'Гусеница се умота у чауру (лутку) и након чудесне преобразбе из ње изађе као прелепи лептир!'
+  },
+  {
+    id: 'fq-29',
+    category: 'nature',
+    question: 'Која животиња користи своју дугу сурлу као руку и нос?',
+    options: [
+      { icon: '🐘', label: 'Слон' },
+      { icon: '🦏', label: 'Носорог' }
+    ],
+    correctIndex: 0,
+    fact: 'Слонова сурла има хиљаде мишића — њоме дише, мирише, пије воду, бере воће и може да подигне тешко дебло!'
+  },
+  {
+    id: 'fq-30',
+    category: 'nature',
+    question: 'Које воће расте на дрвету, а НЕ по земљи?',
+    options: [
+      { icon: '🍎', label: 'Јабука' },
+      { icon: '🍉', label: 'Лубеница' }
+    ],
+    correctIndex: 0,
+    fact: 'Јабуке расту на гранама дрвета, док велике и тешке лубенице расту на пузећим стабљикама по земљи!'
+  },
+
+  // =========================================================
+  // 🌍 СВЕТ ОКО НАС (15 питања)
+  // =========================================================
+  {
+    id: 'fq-31',
+    category: 'world',
+    question: 'Која ужина је здравија за зубе и снагу тела?',
+    options: [
+      { icon: '🍓', label: 'Свеже јагоде' },
+      { icon: '🍭', label: 'Лизалица' }
+    ],
+    correctIndex: 0,
+    fact: 'Свеже јагоде су пуне витамина Ц и природних влакана, док лизалица има много шећера који може да поквари зубе!'
+  },
+  {
+    id: 'fq-32',
+    category: 'world',
+    question: 'Која планета је позната по својим великим, сјајним прстеновима?',
+    options: [
+      { icon: '🪐', label: 'Сатурн' },
+      { icon: '🌍', label: 'Земља' }
+    ],
+    correctIndex: 0,
+    fact: 'Сатурн окружују величанствени прстенови сачињени од милијарди комадића леда, прашине и стена!'
+  },
+  {
+    id: 'fq-33',
+    category: 'world',
+    question: 'Ко гаси пожаре и спасава људе из невоље?',
+    options: [
+      { icon: '👨‍🚒', label: 'Ватрогасац' },
+      { icon: '👨‍🍳', label: 'Кувар' }
+    ],
+    correctIndex: 0,
+    fact: 'Ватрогасци су храбри људи обучени да гасе ватру и спасавају људе и животиње, док кувар припрема укусне оброке!'
+  },
+  {
+    id: 'fq-34',
+    category: 'world',
+    question: 'Који напитак је најздравији да утоли жеђ сваког дана?',
+    options: [
+      { icon: '💧', label: 'Чиста вода' },
+      { icon: '🥤', label: 'Газирани сок' }
+    ],
+    correctIndex: 0,
+    fact: 'Чиста вода освежава цело тело, помаже мозгу да боље учи и нема шећера, па је увек најбољи избор!'
+  },
+  {
+    id: 'fq-35',
+    category: 'world',
+    question: 'У ком спорту играчи шутирају лопту ногом ка голу?',
+    options: [
+      { icon: '⚽', label: 'Фудбал' },
+      { icon: '🏀', label: 'Кошарка' }
+    ],
+    correctIndex: 0,
+    fact: 'У фудбалу се лопта води и шутира ногама ка голу, док се у кошарци лопта води рукама и убацује у кош!'
+  },
+  {
+    id: 'fq-36',
+    category: 'world',
+    question: 'Шта нам даје светлост и топлоту на Земљи током дана?',
+    options: [
+      { icon: '☀️', label: 'Сунце' },
+      { icon: '🌙', label: 'Месец' }
+    ],
+    correctIndex: 0,
+    fact: 'Сунце је наша звезда која сама ствара светлост и топлоту, док Месец ноћу само одбија Сунчеву светлост!'
+  },
+  {
+    id: 'fq-37',
+    category: 'world',
+    question: 'Које две боје помешамо да бисмо добили ЗЕЛЕНУ боју?',
+    options: [
+      { icon: '🔵', label: 'Плава и жута' },
+      { icon: '🔴', label: 'Црвена и жута' }
+    ],
+    correctIndex: 0,
+    fact: 'Мешањем плаве и жуте боје добијамо зелену, а када помешамо црвену и жуту настаје наранџаста боја!'
+  },
+  {
+    id: 'fq-38',
+    category: 'world',
+    question: 'Који музички инструмент има црно-беле дирке?',
+    options: [
+      { icon: '🎹', label: 'Клавир' },
+      { icon: '🥁', label: 'Бубањ' }
+    ],
+    correctIndex: 0,
+    fact: 'Клавир има 88 црних и белих дирки на којима се свира прстима, док се бубањ свира ударањем палицама!'
+  },
+  {
+    id: 'fq-39',
+    category: 'world',
+    question: 'Ко прегледа пацијенте и помаже нам да брзо оздравимо?',
+    options: [
+      { icon: '👩‍⚕️', label: 'Лекар' },
+      { icon: '👨‍✈️', label: 'Пилот' }
+    ],
+    correctIndex: 0,
+    fact: 'Лекари брину о нашем здрављу и помажу нам када смо болесни, док пилоти безбедно управљају авионима!'
+  },
+  {
+    id: 'fq-40',
+    category: 'world',
+    question: 'Колико боја традиционално бројимо у дуги после кише?',
+    options: [
+      { icon: '🌈', label: 'Седам боја' },
+      { icon: '🎨', label: 'Три боје' }
+    ],
+    correctIndex: 0,
+    fact: 'У дуги бројимо 7 боја: црвену, наранџасту, жуту, зелену, светлоплаву, тамноплаву и љубичасту!'
+  },
+  {
+    id: 'fq-41',
+    category: 'world',
+    question: 'Шта обавезно стављамо на главу док возимо бицикл?',
+    options: [
+      { icon: '🪖', label: 'Кацигу' },
+      { icon: '🕶️', label: 'Наочаре за сунце' }
+    ],
+    correctIndex: 0,
+    fact: 'Заштитна кацига чува главу у случају пада и најважнија је опрема за сигурну вожњу бицикла или тротинета!'
+  },
+  {
+    id: 'fq-42',
+    category: 'world',
+    question: 'Које превозно средство путује у свемир до звезда и планета?',
+    options: [
+      { icon: '🚀', label: 'Ракета' },
+      { icon: '🚂', label: 'Воз' }
+    ],
+    correctIndex: 0,
+    fact: 'Ракета има изузетно снажне моторе који је подижу изнад Земљине атмосфере право у свемир!'
+  },
+  {
+    id: 'fq-43',
+    category: 'world',
+    question: 'Које годишње доба долази одмах после зиме када цвета цвеће?',
+    options: [
+      { icon: '🌸', label: 'Пролеће' },
+      { icon: '🍂', label: 'Јесен' }
+    ],
+    correctIndex: 0,
+    fact: 'После хладне зиме долази пролеће: дани постају дужи и топлији, природа се буди и цвета цвеће!'
+  },
+  {
+    id: 'fq-44',
+    category: 'world',
+    question: 'Којим чулом осећамо мирис цвета или свежег хлеба?',
+    options: [
+      { icon: '👃', label: 'Носом' },
+      { icon: '👂', label: 'Ухом' }
+    ],
+    correctIndex: 0,
+    fact: 'Нос је орган чула мириса којим препознајемо разне мирисе око нас, док ушима слушамо гласове и музику!'
+  },
+  {
+    id: 'fq-45',
+    category: 'world',
+    question: 'Који спорт се игра рекетом и жутом лоптицом преко мреже?',
+    options: [
+      { icon: '🎾', label: 'Тенис' },
+      { icon: '🏊', label: 'Пливање' }
+    ],
+    correctIndex: 0,
+    fact: 'У тенису играчи рекетом пребацују лоптицу преко мреже, док је пливање водени спорт у базену или мору!'
+  }
+];
+
+
 // === src/audio/soundEngine.js ===
 /**
  * Web Audio API звучни синтесајзер (без екстерних аудио фајлова)
@@ -5456,7 +6317,8 @@ function normalizeDatabase(parsed, fallback = createDefaultData()) {
       memorySolvedLevels: Array.isArray(parsed.progress?.memorySolvedLevels) ? parsed.progress.memorySolvedLevels : [],
       memoryBestMoves: parsed.progress?.memoryBestMoves && typeof parsed.progress.memoryBestMoves === 'object'
         ? { ...parsed.progress.memoryBestMoves }
-        : {}
+        : {},
+      funQuizSolvedIds: Array.isArray(parsed.progress?.funQuizSolvedIds) ? parsed.progress.funQuizSolvedIds : []
     },
     words,
     sentences,
@@ -5792,6 +6654,17 @@ class AppState {
 
     this.persist();
     return { isNew, isNewRecord, bestMoves: this.data.progress.memoryBestMoves[lvl] };
+  }
+
+  markFunQuizSolved(questionId) {
+    if (!Array.isArray(this.data.progress.funQuizSolvedIds)) {
+      this.data.progress.funQuizSolvedIds = [];
+    }
+    const solved = this.data.progress.funQuizSolvedIds;
+    const isNew = !solved.includes(questionId);
+    if (isNew) solved.push(questionId);
+    this.persist();
+    return isNew;
   }
 
   // === Админ CRUD: Речи ===
@@ -9984,13 +10857,423 @@ function mountMemoryGame(container, { onBackHome, embeddedInFunHub = false } = {
 }
 
 
+// === src/games/funQuizGame.js ===
+/**
+ * ЗАБАВА — Забавни квиз (ИЛИ — ИЛИ, 2 картице са неонским позадинским светлом)
+ * - Питање + 2 визуелне картице (лева и десна страна се насумично мешају)
+ * - Насумичан шпил без понављања (прво нерешена питања)
+ * - Након одговора: тачна картица добија неонско ЗЕЛЕНО позадинско светло,
+ *   а нетачна неонско ЦРВЕНО позадинско светло
+ * - Исписује се јасно објашњење зашто је тај одговор тачан (+ гласовно читање)
+ */
+function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = {}) {
+  let activeCategory = 'all';
+  let deck = [];
+  let currentIndex = 0;
+  let lastQuestionId = null;
+  let presentedOptions = [];
+  let answered = false;
+  let streak = 0;
+  let destroyed = false;
+  let firstRender = true;
+  let keyHandler = null;
+
+  function getFilteredQuestions(cat = activeCategory) {
+    if (cat === 'all') return FUN_QUIZ_QUESTIONS;
+    return FUN_QUIZ_QUESTIONS.filter((q) => q.category === cat);
+  }
+
+  function getCategoryMeta(catId) {
+    return FUN_QUIZ_CATEGORIES.find((c) => c.id === catId) || FUN_QUIZ_CATEGORIES[0];
+  }
+
+  function buildShuffledDeck(cat, avoidFirstId = null) {
+    const pool = getFilteredQuestions(cat);
+    const solved = new Set(appState.data.progress.funQuizSolvedIds || []);
+    const unsolved = shuffleArray(pool.filter((q) => !solved.has(q.id)));
+    const alreadySolved = shuffleArray(pool.filter((q) => solved.has(q.id)));
+    const nextDeck = [...unsolved, ...alreadySolved];
+
+    if (avoidFirstId && nextDeck.length > 1 && nextDeck[0].id === avoidFirstId) {
+      const swapIdx = nextDeck.findIndex((q, i) => i > 0 && q.id !== avoidFirstId);
+      if (swapIdx > 0) {
+        [nextDeck[0], nextDeck[swapIdx]] = [nextDeck[swapIdx], nextDeck[0]];
+      }
+    }
+    return nextDeck;
+  }
+
+  function markQuestionSolvedSafe(qId) {
+    if (typeof appState.markFunQuizSolved === 'function') {
+      return appState.markFunQuizSolved(qId);
+    }
+    if (!Array.isArray(appState.data.progress.funQuizSolvedIds)) {
+      appState.data.progress.funQuizSolvedIds = [];
+    }
+    const solved = appState.data.progress.funQuizSolvedIds;
+    const isNew = !solved.includes(qId);
+    if (isNew) solved.push(qId);
+    appState.persist();
+    return isNew;
+  }
+
+  function startCategory(cat) {
+    activeCategory = cat;
+    deck = buildShuffledDeck(cat, lastQuestionId);
+    loadQuestion(0);
+  }
+
+  function loadQuestion(index = 0) {
+    speechEngine.stop();
+    if (deck.length === 0) {
+      deck = buildShuffledDeck(activeCategory, lastQuestionId);
+    }
+    if (deck.length === 0) {
+      renderView();
+      return;
+    }
+
+    if (index >= deck.length) {
+      deck = buildShuffledDeck(activeCategory, lastQuestionId);
+      currentIndex = 0;
+    } else if (index < 0) {
+      currentIndex = deck.length - 1;
+    } else {
+      currentIndex = index;
+    }
+
+    const q = deck[currentIndex];
+    lastQuestionId = q.id;
+    answered = false;
+
+    // Насумично измешај леву и десну картицу да дете не памти позицију
+    presentedOptions = shuffleArray(
+      q.options.map((opt, origIdx) => ({
+        ...opt,
+        isCorrect: origIdx === q.correctIndex
+      }))
+    );
+
+    renderView();
+  }
+
+  function updateProgressDom() {
+    const pool = getFilteredQuestions(activeCategory);
+    const solvedIds = appState.data.progress.funQuizSolvedIds || [];
+    const solvedInCat = pool.filter((q) => solvedIds.includes(q.id)).length;
+    const pct = pool.length ? Math.round((solvedInCat / pool.length) * 100) : 0;
+
+    const labelEl = container.querySelector('#fq-progress-label');
+    const fillEl = container.querySelector('#fq-progress-fill');
+    const streakEl = container.querySelector('#fq-streak-chip');
+
+    if (labelEl) labelEl.textContent = `Тачно решено: ${solvedInCat} / ${pool.length}`;
+    if (fillEl) fillEl.style.width = `${pct}%`;
+    if (streakEl) {
+      streakEl.textContent = streak >= 2
+        ? `🔥 Серија ×${streak}`
+        : `❓ Питање ${currentIndex + 1} од ${deck.length}`;
+    }
+  }
+
+  function handleChoice(slotIdx, clickedBtn) {
+    if (answered || destroyed) return;
+    const q = deck[currentIndex];
+    const chosen = presentedOptions[slotIdx];
+    if (!q || !chosen) return;
+
+    answered = true;
+    speechEngine.stop();
+
+    const cards = container.querySelectorAll('.fq-choice-card[data-slot-idx]');
+    cards.forEach((cardEl) => {
+      const idx = Number(cardEl.dataset.slotIdx);
+      const opt = presentedOptions[idx];
+      const badgeEl = cardEl.querySelector('.fq-result-badge');
+      cardEl.disabled = true;
+
+      if (opt.isCorrect) {
+        cardEl.classList.add('fq-card-correct');
+        if (idx === slotIdx) cardEl.classList.add('fq-card-picked-correct');
+        if (badgeEl) {
+          badgeEl.textContent = '✓ ТАЧНО!';
+          badgeEl.classList.add('visible');
+        }
+      } else {
+        cardEl.classList.add('fq-card-wrong');
+        if (idx === slotIdx) cardEl.classList.add('fq-card-picked-wrong');
+        if (badgeEl) {
+          badgeEl.textContent = '✕ НЕТАЧНО';
+          badgeEl.classList.add('visible');
+        }
+      }
+    });
+
+    const correctOpt = presentedOptions.find((o) => o.isCorrect);
+
+    if (chosen.isCorrect) {
+      streak += 1;
+      const isStreakBonus = streak >= 3;
+      const pts = isStreakBonus ? 20 : 15;
+      appState.addScore(pts);
+      const isNew = markQuestionSolvedSafe(q.id);
+      if (isNew || streak % 3 === 0) {
+        appState.addStars(1);
+      }
+
+      if (isStreakBonus) {
+        soundEngine.bonus();
+        spawnFloatingScore(`+${pts} ★`, clickedBtn, 'bonus');
+      } else {
+        soundEngine.correct();
+        spawnFloatingScore(`+${pts}`, clickedBtn, 'good');
+      }
+      confetti3d.burst(
+        clickedBtn.getBoundingClientRect().left + clickedBtn.offsetWidth / 2,
+        clickedBtn.getBoundingClientRect().top + 30,
+        28
+      );
+      showToast(
+        isStreakBonus ? `Браво! Серија од ${streak} тачних одговора (+${pts})!` : `Тачно! ${correctOpt.label}!`,
+        { type: 'success', icon: '✨', duration: 2400 }
+      );
+    } else {
+      streak = 0;
+      soundEngine.wrong();
+      showToast(`Тачан одговор је: ${correctOpt.label}! Погледај објашњење испод.`, {
+        type: 'info',
+        icon: '💡',
+        duration: 2800
+      });
+    }
+
+    updateProgressDom();
+
+    // Прикажи објашњење зашто је одговор тачан
+    const factSlot = container.querySelector('#fq-fact-slot');
+    if (factSlot) {
+      factSlot.innerHTML = `
+        <div class="fq-fact-card ${chosen.isCorrect ? 'fq-fact-win' : 'fq-fact-learn'}">
+          <div class="fq-fact-header">
+            <span class="fq-fact-title">
+              ${chosen.isCorrect ? '🎉 Браво! ' : '💡 '}Зашто је „${escapeHtml(correctOpt.label)}“ тачан одговор?
+            </span>
+            <button type="button" class="btn-audio-3d" id="btn-fq-read-fact">🔊 Прочитај објашњење</button>
+          </div>
+          <p class="fq-fact-text">${escapeHtml(q.fact)}</p>
+          <div class="fq-fact-actions">
+            <button type="button" class="btn-3d btn-3d-mint" id="btn-fq-next-inline">Следеће питање →</button>
+          </div>
+        </div>
+      `;
+
+      const readFactBtn = factSlot.querySelector('#btn-fq-read-fact');
+      if (readFactBtn) {
+        readFactBtn.addEventListener('click', () => {
+          if (readFactBtn.classList.contains('is-speaking')) {
+            speechEngine.stop();
+            return;
+          }
+          speechEngine.speakText(`Тачан одговор је ${correctOpt.label}. ${q.fact}`, {
+            onStateChange: (active) => {
+              readFactBtn.classList.toggle('is-speaking', active);
+              readFactBtn.textContent = active ? '⏹️ Заустави' : '🔊 Прочитај објашњење';
+            }
+          });
+        });
+      }
+
+      const inlineNextBtn = factSlot.querySelector('#btn-fq-next-inline');
+      if (inlineNextBtn) {
+        inlineNextBtn.addEventListener('click', () => {
+          soundEngine.click();
+          loadQuestion(currentIndex + 1);
+        });
+      }
+    }
+  }
+
+  function renderView() {
+    const pool = getFilteredQuestions(activeCategory);
+    const solvedIds = appState.data.progress.funQuizSolvedIds || [];
+    const solvedInCat = pool.filter((q) => solvedIds.includes(q.id)).length;
+    const pct = pool.length ? Math.round((solvedInCat / pool.length) * 100) : 0;
+    const q = deck[currentIndex];
+    const qCatMeta = q ? getCategoryMeta(q.category) : getCategoryMeta(activeCategory);
+    const enterCls = firstRender ? 'game-view-enter' : '';
+    firstRender = false;
+
+    container.innerHTML = `
+      <section class="game-view ${enterCls}">
+        <div class="game-header-bar">
+          <div class="game-title-group">
+            ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
+            <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">❓</div>
+            <div>
+              <h1>Забавни квиз (ИЛИ — ИЛИ)</h1>
+              <p class="game-subtitle">Изабери једну од две картице, сазнај занимљиву чињеницу и освоји поене!</p>
+            </div>
+          </div>
+
+          <div class="level-pills" role="tablist" aria-label="Теме квиза">
+            ${FUN_QUIZ_CATEGORIES.map((c) => {
+              const cnt = c.id === 'all'
+                ? FUN_QUIZ_QUESTIONS.length
+                : FUN_QUIZ_QUESTIONS.filter((x) => x.category === c.id).length;
+              const isActive = c.id === activeCategory;
+              return `
+                <button
+                  type="button"
+                  class="level-pill ${isActive ? 'active' : ''}"
+                  data-fq-cat="${c.id}"
+                  aria-selected="${isActive}"
+                >
+                  <span>${c.icon}</span>
+                  <span>${escapeHtml(c.label)} (${cnt})</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="progress-strip">
+          <span class="progress-label" id="fq-progress-label">Тачно решено: ${solvedInCat} / ${pool.length}</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="fq-progress-fill" style="width:${pct}%"></div>
+          </div>
+          <span class="streak-badge" id="fq-streak-chip">
+            ${streak >= 2 ? `🔥 Серија ×${streak}` : `❓ Питање ${currentIndex + 1} од ${deck.length}`}
+          </span>
+        </div>
+
+        <div class="game-stage fq-stage">
+          ${!q ? `
+            <div class="empty-state-box">
+              <div class="empty-emoji">❓</div>
+              <h3>Нема питања у овој категорији</h3>
+            </div>
+          ` : `
+            <div class="fq-question-banner">
+              <div class="fq-question-meta">
+                <span class="fq-cat-chip">${qCatMeta.icon} ${escapeHtml(qCatMeta.label)}</span>
+                <button type="button" class="btn-audio-3d" id="btn-fq-read-question">🔊 Прочитај питање</button>
+              </div>
+              <h2 class="fq-question-text">${escapeHtml(q.question)}</h2>
+            </div>
+
+            <div class="fq-versus-arena" role="group" aria-label="Два понуђена одговора">
+              ${presentedOptions.map((opt, idx) => `
+                <div class="fq-choice-wrap">
+                  <button
+                    type="button"
+                    class="fq-choice-card fq-choice-side-${idx}"
+                    data-slot-idx="${idx}"
+                    aria-label="Одговор ${idx + 1}: ${escapeHtml(opt.label)}"
+                  >
+                    <span class="fq-result-badge" aria-live="polite"></span>
+                    <span class="fq-choice-emoji-circle" aria-hidden="true">
+                      <span class="fq-choice-emoji">${opt.icon}</span>
+                    </span>
+                    <span class="fq-choice-label">${escapeHtml(opt.label)}</span>
+                  </button>
+                </div>
+              `).join('<div class="fq-or-badge" aria-hidden="true">ИЛИ</div>')}
+            </div>
+
+            <div id="fq-fact-slot" class="fq-fact-slot"></div>
+
+            <div class="game-actions-row">
+              <button type="button" class="btn-3d btn-3d-neutral" id="btn-fq-prev">← Претходно</button>
+              <button type="button" class="btn-3d btn-3d-mint" id="btn-fq-next">Следеће питање →</button>
+            </div>
+          `}
+        </div>
+      </section>
+    `;
+
+    const backBtn = container.querySelector('#btn-game-back-menu');
+    if (backBtn && onBackHome) backBtn.addEventListener('click', onBackHome);
+
+    container.querySelectorAll('.level-pill[data-fq-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextCat = btn.dataset.fqCat;
+        if (nextCat === activeCategory) return;
+        soundEngine.click();
+        startCategory(nextCat);
+      });
+    });
+
+    container.querySelectorAll('.fq-choice-card[data-slot-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        handleChoice(Number(btn.dataset.slotIdx), btn);
+      });
+    });
+
+    const readQBtn = container.querySelector('#btn-fq-read-question');
+    if (readQBtn && q) {
+      readQBtn.addEventListener('click', () => {
+        if (readQBtn.classList.contains('is-speaking')) {
+          speechEngine.stop();
+          return;
+        }
+        const opt1 = presentedOptions[0]?.label || '';
+        const opt2 = presentedOptions[1]?.label || '';
+        speechEngine.speakText(`${q.question} Да ли је то ${opt1}, или ${opt2}?`, {
+          onStateChange: (active) => {
+            readQBtn.classList.toggle('is-speaking', active);
+            readQBtn.textContent = active ? '⏹️ Заустави' : '🔊 Прочитај питање';
+          }
+        });
+      });
+    }
+
+    const prevBtn = container.querySelector('#btn-fq-prev');
+    const nextBtn = container.querySelector('#btn-fq-next');
+    if (prevBtn) prevBtn.addEventListener('click', () => { soundEngine.click(); loadQuestion(currentIndex - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { soundEngine.click(); loadQuestion(currentIndex + 1); });
+  }
+
+  keyHandler = (e) => {
+    if (destroyed) return;
+    if (document.querySelector('#modal-root:not(.hidden)')) return;
+    if (!answered && (e.key === '1' || e.key === 'ArrowLeft')) {
+      const btn = container.querySelector('.fq-choice-card[data-slot-idx="0"]');
+      if (btn) handleChoice(0, btn);
+    } else if (!answered && (e.key === '2' || e.key === 'ArrowRight')) {
+      const btn = container.querySelector('.fq-choice-card[data-slot-idx="1"]');
+      if (btn) handleChoice(1, btn);
+    } else if (answered && e.key === 'Enter') {
+      soundEngine.click();
+      loadQuestion(currentIndex + 1);
+    }
+  };
+  window.addEventListener('keydown', keyHandler);
+
+  startCategory('all');
+
+  return {
+    refresh() {
+      if (!destroyed) startCategory(activeCategory);
+    },
+    destroy() {
+      destroyed = true;
+      speechEngine.stop();
+      if (keyHandler) {
+        window.removeEventListener('keydown', keyHandler);
+        keyHandler = null;
+      }
+    }
+  };
+}
+
+
 // === src/games/funHub.js ===
 /**
  * ЗАБАВА — Центар забавних игара (Лавиринти + Меморија)
  * Омогућава лако пребацивање између свих игара у секцији Забава једним кликом.
  */
 function mountFunHub(container, { onBackHome, initialTab = 'mazes' } = {}) {
-  let activeTab = initialTab === 'memory' ? 'memory' : 'mazes';
+  let activeTab = ['mazes', 'memory', 'quiz'].includes(initialTab) ? initialTab : 'mazes';
   let subController = null;
   let destroyed = false;
 
@@ -10013,6 +11296,13 @@ function mountFunHub(container, { onBackHome, initialTab = 'mazes' } = {}) {
               <span class="fun-tab-meta" id="fun-tab-memory-meta">0 / ${MEMORY_LEVELS.length} нивоа</span>
             </span>
           </button>
+          <button type="button" class="fun-tab-btn" id="fun-tab-quiz" data-fun-tab="quiz" role="tab">
+            <span class="fun-tab-emoji" aria-hidden="true">❓</span>
+            <span class="fun-tab-text">
+              <span class="fun-tab-title">Забавни квиз</span>
+              <span class="fun-tab-meta" id="fun-tab-quiz-meta">0 / ${FUN_QUIZ_QUESTIONS.length}</span>
+            </span>
+          </button>
         </div>
       </div>
       <div id="fun-subgame-root"></div>
@@ -10027,11 +11317,14 @@ function mountFunHub(container, { onBackHome, initialTab = 'mazes' } = {}) {
     if (destroyed) return;
     const mazeSolved = (appState.data.progress.mazeSolvedIds || []).length;
     const memSolved = (appState.data.progress.memorySolvedLevels || []).length;
+    const quizSolved = (appState.data.progress.funQuizSolvedIds || []).length;
 
     const mazeMeta = container.querySelector('#fun-tab-mazes-meta');
     const memMeta = container.querySelector('#fun-tab-memory-meta');
+    const quizMeta = container.querySelector('#fun-tab-quiz-meta');
     if (mazeMeta) mazeMeta.textContent = `${mazeSolved} / ${MAZE_STORIES.length}`;
     if (memMeta) memMeta.textContent = `${memSolved} / ${MEMORY_LEVELS.length} нивоа`;
+    if (quizMeta) quizMeta.textContent = `${quizSolved} / ${FUN_QUIZ_QUESTIONS.length}`;
 
     tabBtns.forEach((btn) => {
       const isActive = btn.dataset.funTab === activeTab;
@@ -10051,6 +11344,8 @@ function mountFunHub(container, { onBackHome, initialTab = 'mazes' } = {}) {
 
     if (activeTab === 'memory') {
       subController = mountMemoryGame(subRoot, { onBackHome, embeddedInFunHub: true });
+    } else if (activeTab === 'quiz') {
+      subController = mountFunQuizGame(subRoot, { onBackHome, embeddedInFunHub: true });
     } else {
       subController = mountFunMazeGame(subRoot, { onBackHome, embeddedInFunHub: true });
     }
@@ -11809,6 +13104,7 @@ function mountAdminPanel({ onContentUpdated, closeModal }) {
 
 
 
+
 let currentRoute = 'home';
 let activeController = null;
 
@@ -11884,6 +13180,7 @@ function renderHome() {
   const solvedMis = progress.mislisaSolvedIds.length;
   const solvedMazes = (progress.mazeSolvedIds || []).length;
   const solvedMem = (progress.memorySolvedLevels || []).length;
+  const solvedFunQuiz = (progress.funQuizSolvedIds || []).length;
 
   mainEl.innerHTML = `
     <section class="home-view">
@@ -11936,10 +13233,10 @@ function renderHome() {
         <button type="button" class="menu-card-3d menu-card-fun" data-route="fun" id="card-fun">
           <div class="menu-card-top">
             <div class="menu-icon-3d" aria-hidden="true">🎮</div>
-            <span class="menu-badge-pill">🧭 ${solvedMazes}/${MAZE_STORIES.length} • 🃏 ${solvedMem}/${MEMORY_LEVELS.length}</span>
+            <span class="menu-badge-pill">🧭 ${solvedMazes}/${MAZE_STORIES.length} • 🃏 ${solvedMem}/${MEMORY_LEVELS.length} • ❓ ${solvedFunQuiz}/${FUN_QUIZ_QUESTIONS.length}</span>
           </div>
-          <h2 class="menu-card-title">Забава (Лавиринти и Меморија)</h2>
-          <p class="menu-card-desc">Решавај 20 забавних лавирината и вежбај памћење кроз 4 нивоа 3Д игре меморије!</p>
+          <h2 class="menu-card-title">Забава (Лавиринти, Меморија и Квиз)</h2>
+          <p class="menu-card-desc">Решавај 20 лавирината, играј 3Д меморију и одговарај на 45 забавних ИЛИ-ИЛИ питања!</p>
           <span class="menu-card-cta">Крени у авантуру →</span>
         </button>
       </div>

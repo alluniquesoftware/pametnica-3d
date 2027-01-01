@@ -7,11 +7,13 @@ import { appState } from '../core/state.js';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { MAZE_STORIES } from '../data/mazesData.js?v=6';
+import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=8';
 import { mountFunMazeGame } from './funMazeGame.js?v=6';
 import { mountMemoryGame, MEMORY_LEVELS } from './funMemoryGame.js?v=7';
+import { mountFunQuizGame } from './funQuizGame.js?v=8';
 
 export function mountFunHub(container, { onBackHome, initialTab = 'mazes' } = {}) {
-  let activeTab = initialTab === 'memory' ? 'memory' : 'mazes';
+  let activeTab = ['mazes', 'memory', 'quiz'].includes(initialTab) ? initialTab : 'mazes';
   let subController = null;
   let destroyed = false;
 
@@ -34,6 +36,13 @@ export function mountFunHub(container, { onBackHome, initialTab = 'mazes' } = {}
               <span class="fun-tab-meta" id="fun-tab-memory-meta">0 / ${MEMORY_LEVELS.length} нивоа</span>
             </span>
           </button>
+          <button type="button" class="fun-tab-btn" id="fun-tab-quiz" data-fun-tab="quiz" role="tab">
+            <span class="fun-tab-emoji" aria-hidden="true">❓</span>
+            <span class="fun-tab-text">
+              <span class="fun-tab-title">Забавни квиз</span>
+              <span class="fun-tab-meta" id="fun-tab-quiz-meta">0 / ${FUN_QUIZ_QUESTIONS.length}</span>
+            </span>
+          </button>
         </div>
       </div>
       <div id="fun-subgame-root"></div>
@@ -48,11 +57,14 @@ export function mountFunHub(container, { onBackHome, initialTab = 'mazes' } = {}
     if (destroyed) return;
     const mazeSolved = (appState.data.progress.mazeSolvedIds || []).length;
     const memSolved = (appState.data.progress.memorySolvedLevels || []).length;
+    const quizSolved = (appState.data.progress.funQuizSolvedIds || []).length;
 
     const mazeMeta = container.querySelector('#fun-tab-mazes-meta');
     const memMeta = container.querySelector('#fun-tab-memory-meta');
+    const quizMeta = container.querySelector('#fun-tab-quiz-meta');
     if (mazeMeta) mazeMeta.textContent = `${mazeSolved} / ${MAZE_STORIES.length}`;
     if (memMeta) memMeta.textContent = `${memSolved} / ${MEMORY_LEVELS.length} нивоа`;
+    if (quizMeta) quizMeta.textContent = `${quizSolved} / ${FUN_QUIZ_QUESTIONS.length}`;
 
     tabBtns.forEach((btn) => {
       const isActive = btn.dataset.funTab === activeTab;
@@ -72,6 +84,8 @@ export function mountFunHub(container, { onBackHome, initialTab = 'mazes' } = {}
 
     if (activeTab === 'memory') {
       subController = mountMemoryGame(subRoot, { onBackHome, embeddedInFunHub: true });
+    } else if (activeTab === 'quiz') {
+      subController = mountFunQuizGame(subRoot, { onBackHome, embeddedInFunHub: true });
     } else {
       subController = mountFunMazeGame(subRoot, { onBackHome, embeddedInFunHub: true });
     }

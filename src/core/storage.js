@@ -96,7 +96,8 @@ export function normalizeDatabase(parsed, fallback = createDefaultData()) {
       memorySolvedLevels: Array.isArray(parsed.progress?.memorySolvedLevels) ? parsed.progress.memorySolvedLevels : [],
       memoryBestMoves: parsed.progress?.memoryBestMoves && typeof parsed.progress.memoryBestMoves === 'object'
         ? { ...parsed.progress.memoryBestMoves }
-        : {}
+        : {},
+      funQuizSolvedIds: Array.isArray(parsed.progress?.funQuizSolvedIds) ? parsed.progress.funQuizSolvedIds : []
     },
     words,
     sentences,

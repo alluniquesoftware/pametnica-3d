@@ -146,6 +146,17 @@ class AppState {
     return { isNew, isNewRecord, bestMoves: this.data.progress.memoryBestMoves[lvl] };
   }
 
+  markFunQuizSolved(questionId) {
+    if (!Array.isArray(this.data.progress.funQuizSolvedIds)) {
+      this.data.progress.funQuizSolvedIds = [];
+    }
+    const solved = this.data.progress.funQuizSolvedIds;
+    const isNew = !solved.includes(questionId);
+    if (isNew) solved.push(questionId);
+    this.persist();
+    return isNew;
+  }
+
   // === Админ CRUD: Речи ===
   saveWord(item) {
     if (item.id) {

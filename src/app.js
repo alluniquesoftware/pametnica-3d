@@ -11,9 +11,10 @@ import { mountWordGame } from './games/wordGame.js?v=6';
 import { mountSentenceGame } from './games/sentenceGame.js?v=6';
 import { mountMathGame } from './games/mathGame.js?v=6';
 import { mountMislisaGame } from './games/mislisaGame.js?v=6';
-import { mountFunHub } from './games/funHub.js?v=7';
+import { mountFunHub } from './games/funHub.js?v=8';
 import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=7';
 import { MAZE_STORIES } from './data/mazesData.js?v=6';
+import { FUN_QUIZ_QUESTIONS } from './data/funQuizData.js?v=8';
 import { openAdminFlow, openPinPromptModal } from './admin/adminPanel.js';
 import { showToast } from './core/ui.js';
 
@@ -92,6 +93,7 @@ function renderHome() {
   const solvedMis = progress.mislisaSolvedIds.length;
   const solvedMazes = (progress.mazeSolvedIds || []).length;
   const solvedMem = (progress.memorySolvedLevels || []).length;
+  const solvedFunQuiz = (progress.funQuizSolvedIds || []).length;
 
   mainEl.innerHTML = `
     <section class="home-view">
@@ -144,10 +146,10 @@ function renderHome() {
         <button type="button" class="menu-card-3d menu-card-fun" data-route="fun" id="card-fun">
           <div class="menu-card-top">
             <div class="menu-icon-3d" aria-hidden="true">🎮</div>
-            <span class="menu-badge-pill">🧭 ${solvedMazes}/${MAZE_STORIES.length} • 🃏 ${solvedMem}/${MEMORY_LEVELS.length}</span>
+            <span class="menu-badge-pill">🧭 ${solvedMazes}/${MAZE_STORIES.length} • 🃏 ${solvedMem}/${MEMORY_LEVELS.length} • ❓ ${solvedFunQuiz}/${FUN_QUIZ_QUESTIONS.length}</span>
           </div>
-          <h2 class="menu-card-title">Забава (Лавиринти и Меморија)</h2>
-          <p class="menu-card-desc">Решавај 20 забавних лавирината и вежбај памћење кроз 4 нивоа 3Д игре меморије!</p>
+          <h2 class="menu-card-title">Забава (Лавиринти, Меморија и Квиз)</h2>
+          <p class="menu-card-desc">Решавај 20 лавирината, играј 3Д меморију и одговарај на 45 забавних ИЛИ-ИЛИ питања!</p>
           <span class="menu-card-cta">Крени у авантуру →</span>
         </button>
       </div>

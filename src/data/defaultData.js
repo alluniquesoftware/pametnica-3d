@@ -53,7 +53,8 @@ export function createDefaultData() {
       mislisaSolvedIds: [],
       mazeSolvedIds: [],
       memorySolvedLevels: [],
-      memoryBestMoves: {}
+      memoryBestMoves: {},
+      funQuizSolvedIds: []
     },
     words: [
       // === Ниво 1: 3 слова ===
