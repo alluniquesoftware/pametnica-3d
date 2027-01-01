@@ -947,6 +947,218 @@
 }
 
 /* =========================================================
+   Game 5: Забава — Лавиринти (прича, табла и 3Д стрелице)
+   ========================================================= */
+.maze-selector-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.maze-num-pill {
+  min-width: 44px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: #FFFFFF;
+  border: 2px solid #E2EAF6;
+  box-shadow: 0 4px 0 #D2DFEF;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.maze-num-pill:hover {
+  transform: translateY(-2px);
+  background: #F4F9FF;
+}
+
+.maze-num-pill.solved {
+  background: var(--mint-soft);
+  border-color: #9EE8C8;
+  color: var(--mint-dark);
+  box-shadow: 0 4px 0 #7EDBB9;
+}
+
+.maze-num-pill.active {
+  background: linear-gradient(180deg, #F584B8 0%, var(--berry) 100%);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 var(--berry-dark);
+}
+
+.maze-story-card {
+  width: min(680px, 100%);
+  background: linear-gradient(160deg, #FFFFFF 0%, #FFFBF2 100%);
+  border: 3px solid #F7E4BA;
+  border-radius: 24px;
+  padding: 16px 20px;
+  text-align: center;
+  box-shadow: 0 6px 0 #EAD6A7, 0 10px 22px rgba(214, 138, 0, 0.08);
+}
+
+.maze-story-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.maze-endpoint-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.maze-start-badge {
+  background: var(--mint-soft);
+  color: var(--mint-dark);
+  border: 2px solid #9AE5C3;
+}
+
+.maze-end-badge {
+  background: var(--sun-soft);
+  color: #8A5200;
+  border: 2px solid #FFE08A;
+}
+
+.maze-ep-emoji {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.maze-story-arrow {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--coral);
+}
+
+.maze-story-text {
+  margin: 0 0 12px;
+  font-size: clamp(16px, 2.2vw, 19px);
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.maze-win-banner {
+  width: min(680px, 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  border-radius: 20px;
+  background: #ECFFF5;
+  border: 2px solid #8CE0B8;
+  color: #146346;
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(36, 196, 142, 0.14);
+  animation: fadeSlideUp 0.26s var(--ease-smooth);
+}
+
+.maze-play-layout {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.maze-board-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  padding: 8px;
+  border-radius: 24px;
+  background: #FFFFFF;
+  border: 3px solid #E5EEF9;
+  box-shadow: 0 8px 0 #D5E2F2, 0 16px 30px rgba(36, 48, 74, 0.1);
+}
+
+.maze-canvas {
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 16px;
+}
+
+.maze-dpad-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 22px;
+  background: #F4F8FE;
+  border: 2px solid #E2ECF8;
+  box-shadow: inset 0 3px 8px rgba(36, 48, 74, 0.06);
+}
+
+.maze-dpad-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.maze-dpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(3, 56px);
+  gap: 8px;
+}
+
+.dpad-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 2px solid #D8E4F3;
+  box-shadow: 0 5px 0 #C5D5EA;
+  font-size: 24px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.dpad-btn:hover {
+  background: #EDF5FF;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #B8CBE5;
+}
+
+.dpad-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #B8CBE5;
+}
+
+.dpad-center {
+  background: var(--sun-soft);
+  border-color: #FFE08A;
+  box-shadow: 0 5px 0 #E8C067;
+  font-weight: 900;
+  color: #8A5200;
+}
+
+/* =========================================================
    Responsive Adjustments for Games
    ========================================================= */
 @media (max-width: 680px) {

@@ -11,6 +11,8 @@ import { mountWordGame } from './games/wordGame.js';
 import { mountSentenceGame } from './games/sentenceGame.js';
 import { mountMathGame } from './games/mathGame.js';
 import { mountMislisaGame } from './games/mislisaGame.js';
+import { mountFunMazeGame } from './games/funMazeGame.js';
+import { MAZE_STORIES } from './data/mazesData.js';
 import { openAdminFlow, openPinPromptModal } from './admin/adminPanel.js';
 import { showToast } from './core/ui.js';
 
@@ -72,6 +74,8 @@ function navigate(route) {
     activeController = mountMathGame(mainEl, { onBackHome: goHome });
   } else if (route === 'mislisa') {
     activeController = mountMislisaGame(mainEl, { onOpenAdmin: openAdmin, onBackHome: goHome });
+  } else if (route === 'fun') {
+    activeController = mountFunMazeGame(mainEl, { onBackHome: goHome });
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -85,12 +89,13 @@ function renderHome() {
     (progress.mathSolvedCountByLevel[2] || 0) +
     (progress.mathSolvedCountByLevel[3] || 0);
   const solvedMis = progress.mislisaSolvedIds.length;
+  const solvedMazes = (progress.mazeSolvedIds || []).length;
 
   mainEl.innerHTML = `
     <section class="home-view">
       <div class="home-hero">
         <h1>Здраво! Шта данас играмо?</h1>
-        <p>Изабери једну од четири 3Д образовне авантуре, скупљај звездице и откључавај нове нивое!</p>
+        <p>Изабери једну од 3Д образовних и забавних авантура, скупљај звездице и откључавај нове нивое!</p>
       </div>
 
       <div class="menu-grid">
@@ -132,6 +137,16 @@ function renderHome() {
           <h2 class="menu-card-title">Мислиша (Такмичарски задаци)</h2>
           <p class="menu-card-desc">Занимљиви логички задаци са 5 одговора (А–Д) и објашњењем решења.</p>
           <span class="menu-card-cta">Вежбај сада →</span>
+        </button>
+
+        <button type="button" class="menu-card-3d menu-card-fun" data-route="fun" id="card-fun">
+          <div class="menu-card-top">
+            <div class="menu-icon-3d" aria-hidden="true">🎮</div>
+            <span class="menu-badge-pill">🧭 Лавиринти: ${solvedMazes} / ${MAZE_STORIES.length}</span>
+          </div>
+          <h2 class="menu-card-title">Забава (Лавиринти)</h2>
+          <p class="menu-card-desc">Помози мишу да нађе сир, зеки да дође до шаргарепе и истражи 10 веселих лавирината са причама!</p>
+          <span class="menu-card-cta">Крени у авантуру →</span>
         </button>
       </div>
     </section>

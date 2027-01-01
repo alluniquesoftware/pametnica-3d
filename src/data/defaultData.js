@@ -50,7 +50,8 @@ export function createDefaultData() {
       sentenceSolvedIds: [],
       mathUnlockedLevel: 1,
       mathSolvedCountByLevel: { 1: 0, 2: 0, 3: 0 },
-      mislisaSolvedIds: []
+      mislisaSolvedIds: [],
+      mazeSolvedIds: []
     },
     words: [
       // === Ниво 1: 3 слова ===

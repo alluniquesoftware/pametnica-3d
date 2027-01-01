@@ -91,7 +91,8 @@ export function normalizeDatabase(parsed, fallback = createDefaultData()) {
         2: Number(parsed.progress?.mathSolvedCountByLevel?.[2]) || 0,
         3: Number(parsed.progress?.mathSolvedCountByLevel?.[3]) || 0
       },
-      mislisaSolvedIds: Array.isArray(parsed.progress?.mislisaSolvedIds) ? parsed.progress.mislisaSolvedIds : []
+      mislisaSolvedIds: Array.isArray(parsed.progress?.mislisaSolvedIds) ? parsed.progress.mislisaSolvedIds : [],
+      mazeSolvedIds: Array.isArray(parsed.progress?.mazeSolvedIds) ? parsed.progress.mazeSolvedIds : []
     },
     words,
     sentences,

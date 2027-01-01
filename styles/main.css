@@ -677,6 +677,16 @@ button {
   box-shadow: 0 14px 0 #DFB14B, 0 28px 44px rgba(245, 180, 0, 0.28);
 }
 
+.menu-card-fun {
+  grid-column: 1 / -1;
+  min-height: 196px;
+  background: linear-gradient(145deg, #FFF0F7 0%, #FFD6EA 100%);
+  box-shadow: 0 10px 0 #EA9CC2, 0 22px 36px rgba(232, 93, 158, 0.2);
+}
+.menu-card-fun:hover {
+  box-shadow: 0 14px 0 #E086B2, 0 28px 44px rgba(232, 93, 158, 0.28);
+}
+
 .menu-card-top {
   width: 100%;
   display: flex;

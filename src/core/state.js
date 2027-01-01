@@ -113,6 +113,17 @@ class AppState {
     return isNew;
   }
 
+  markMazeSolved(mazeId) {
+    if (!Array.isArray(this.data.progress.mazeSolvedIds)) {
+      this.data.progress.mazeSolvedIds = [];
+    }
+    const solved = this.data.progress.mazeSolvedIds;
+    const isNew = !solved.includes(mazeId);
+    if (isNew) solved.push(mazeId);
+    this.persist();
+    return isNew;
+  }
+
   // === Админ CRUD: Речи ===
   saveWord(item) {
     if (item.id) {
