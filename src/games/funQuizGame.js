@@ -7,7 +7,7 @@
  * - Исписује се јасно објашњење зашто је тај одговор тачан (+ гласовно читање)
  */
 
-import { FUN_QUIZ_CATEGORIES, FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=8';
+import { FUN_QUIZ_CATEGORIES, FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=9';
 import { appState } from '../core/state.js';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
