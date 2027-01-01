@@ -528,7 +528,7 @@ export function mountWordGame(container) {
           return;
         }
         const len = [...wordObj.word].length;
-        speechEngine.speakText(`Сложи реч: ${wordObj.word}. Реч има ${len} слова.`, {
+        speechEngine.speakText(`Погледај пажљиво слику и сложи реч од ${len} слова.`, {
           onStateChange: (active) => {
             readTaskBtn.classList.toggle('is-speaking', active);
             readTaskBtn.textContent = active ? '⏹️ Заустави' : '🔊 Прочитај задатак';

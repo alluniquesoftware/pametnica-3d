@@ -53,42 +53,42 @@ export function createDefaultData() {
       // === Ниво 1: 3 слова ===
       { id: 'w1-1', level: 1, word: 'ПАС', svgKey: 'dog', icon: '🐶', imageData: null },
       { id: 'w1-2', level: 1, word: 'САТ', svgKey: 'clock', icon: '⏰', imageData: null },
-      { id: 'w1-3', level: 1, word: 'ЛУК', svgKey: null, icon: '🧅', imageData: null },
-      { id: 'w1-4', level: 1, word: 'ОКО', svgKey: null, icon: '👁️', imageData: null },
-      { id: 'w1-5', level: 1, word: 'НОС', svgKey: null, icon: '👃', imageData: null },
-      { id: 'w1-6', level: 1, word: 'МЕД', svgKey: null, icon: '🍯', imageData: null },
-      { id: 'w1-7', level: 1, word: 'МИШ', svgKey: null, icon: '🐭', imageData: null },
-      { id: 'w1-8', level: 1, word: 'ЗЕЦ', svgKey: null, icon: '🐰', imageData: null },
+      { id: 'w1-3', level: 1, word: 'ЛУК', svgKey: 'onion', icon: '🧅', imageData: null },
+      { id: 'w1-4', level: 1, word: 'ОКО', svgKey: 'eye', icon: '👁️', imageData: null },
+      { id: 'w1-5', level: 1, word: 'НОС', svgKey: 'nose', icon: '👃', imageData: null },
+      { id: 'w1-6', level: 1, word: 'МЕД', svgKey: 'honey', icon: '🍯', imageData: null },
+      { id: 'w1-7', level: 1, word: 'МИШ', svgKey: 'mouse', icon: '🐭', imageData: null },
+      { id: 'w1-8', level: 1, word: 'ЗЕЦ', svgKey: 'rabbit', icon: '🐰', imageData: null },
 
       // === Ниво 2: 4 слова ===
-      { id: 'w2-1', level: 2, word: 'МАМА', svgKey: null, icon: '👩‍👧', imageData: null },
-      { id: 'w2-2', level: 2, word: 'ТАТА', svgKey: null, icon: '👨‍👧', imageData: null },
+      { id: 'w2-1', level: 2, word: 'МАМА', svgKey: 'mama', icon: '👩', imageData: null },
+      { id: 'w2-2', level: 2, word: 'ТАТА', svgKey: 'tata', icon: '👨', imageData: null },
       { id: 'w2-3', level: 2, word: 'КУЋА', svgKey: 'house', icon: '🏠', imageData: null },
-      { id: 'w2-4', level: 2, word: 'ВОДА', svgKey: null, icon: '💧', imageData: null },
+      { id: 'w2-4', level: 2, word: 'ВОДА', svgKey: 'water', icon: '💧', imageData: null },
       { id: 'w2-5', level: 2, word: 'АУТО', svgKey: 'car', icon: '🚗', imageData: null },
-      { id: 'w2-6', level: 2, word: 'СЛОН', svgKey: null, icon: '🐘', imageData: null },
-      { id: 'w2-7', level: 2, word: 'РИБА', svgKey: null, icon: '🐟', imageData: null },
-      { id: 'w2-8', level: 2, word: 'СНЕГ', svgKey: null, icon: '❄️', imageData: null },
+      { id: 'w2-6', level: 2, word: 'СЛОН', svgKey: 'elephant', icon: '🐘', imageData: null },
+      { id: 'w2-7', level: 2, word: 'РИБА', svgKey: 'fish', icon: '🐟', imageData: null },
+      { id: 'w2-8', level: 2, word: 'СНЕГ', svgKey: 'snow', icon: '❄️', imageData: null },
 
       // === Ниво 3: 5 слова ===
       { id: 'w3-1', level: 3, word: 'МАЧКА', svgKey: 'cat', icon: '🐱', imageData: null },
       { id: 'w3-2', level: 3, word: 'ЛОПТА', svgKey: 'ball', icon: '⚽', imageData: null },
-      { id: 'w3-3', level: 3, word: 'ПТИЦА', svgKey: null, icon: '🐦', imageData: null },
+      { id: 'w3-3', level: 3, word: 'ПТИЦА', svgKey: 'bird', icon: '🐦', imageData: null },
       { id: 'w3-4', level: 3, word: 'СУНЦЕ', svgKey: 'sun', icon: '☀️', imageData: null },
-      { id: 'w3-5', level: 3, word: 'ШКОЛА', svgKey: null, icon: '🏫', imageData: null },
-      { id: 'w3-6', level: 3, word: 'ЦВЕЋЕ', svgKey: null, icon: '🌸', imageData: null },
-      { id: 'w3-7', level: 3, word: 'КЊИГА', svgKey: null, icon: '📚', imageData: null },
-      { id: 'w3-8', level: 3, word: 'БАЛОН', svgKey: null, icon: '🎈', imageData: null },
+      { id: 'w3-5', level: 3, word: 'ШКОЛА', svgKey: 'school', icon: '🏫', imageData: null },
+      { id: 'w3-6', level: 3, word: 'ЦВЕЋЕ', svgKey: 'flowers', icon: '🌸', imageData: null },
+      { id: 'w3-7', level: 3, word: 'КЊИГА', svgKey: 'book', icon: '📚', imageData: null },
+      { id: 'w3-8', level: 3, word: 'БАЛОН', svgKey: 'balloon', icon: '🎈', imageData: null },
 
       // === Ниво 4: 6 слова ===
       { id: 'w4-1', level: 4, word: 'ЈАБУКА', svgKey: 'apple', icon: '🍎', imageData: null },
-      { id: 'w4-2', level: 4, word: 'КОЊИЋИ', svgKey: null, icon: '🐴', imageData: null },
+      { id: 'w4-2', level: 4, word: 'КОЊИЋИ', svgKey: 'horses', icon: '🐴', imageData: null },
       { id: 'w4-3', level: 4, word: 'ЗВЕЗДА', svgKey: 'star', icon: '⭐', imageData: null },
       { id: 'w4-4', level: 4, word: 'РАКЕТА', svgKey: 'rocket', icon: '🚀', imageData: null },
-      { id: 'w4-5', level: 4, word: 'ЛЕПТИР', svgKey: null, icon: '🦋', imageData: null },
-      { id: 'w4-6', level: 4, word: 'МЕДВЕД', svgKey: null, icon: '🐻', imageData: null },
-      { id: 'w4-7', level: 4, word: 'ЖИРАФА', svgKey: null, icon: '🦒', imageData: null },
-      { id: 'w4-8', level: 4, word: 'КРУШКА', svgKey: null, icon: '🍐', imageData: null }
+      { id: 'w4-5', level: 4, word: 'ЛЕПТИР', svgKey: 'butterfly', icon: '🦋', imageData: null },
+      { id: 'w4-6', level: 4, word: 'МЕДВЕД', svgKey: 'bear', icon: '🐻', imageData: null },
+      { id: 'w4-7', level: 4, word: 'ЖИРАФА', svgKey: 'giraffe', icon: '🦒', imageData: null },
+      { id: 'w4-8', level: 4, word: 'КРУШКА', svgKey: 'pear', icon: '🍐', imageData: null }
     ],
     sentences: [
       // === Ниво 1: 3 речи ===
@@ -97,7 +97,7 @@ export function createDefaultData() {
         level: 1,
         sentence: 'МАЧКА ПИЈЕ ВОДУ.',
         distractors: ['АУТО', 'КЊИГА'],
-        svgKey: 'cat',
+        svgKey: 'scene_cat_water',
         icon: '🐱',
         imageData: null
       },
@@ -106,7 +106,7 @@ export function createDefaultData() {
         level: 1,
         sentence: 'ПАС ЈУРИ ЛОПТУ.',
         distractors: ['СУНЦЕ', 'СНЕГ'],
-        svgKey: 'dog',
+        svgKey: 'scene_dog_ball',
         icon: '🐶',
         imageData: null
       },
@@ -124,7 +124,7 @@ export function createDefaultData() {
         level: 1,
         sentence: 'ПТИЦА ПЕВА ПЕСМУ.',
         distractors: ['МЕД', 'КУЋА'],
-        svgKey: null,
+        svgKey: 'scene_bird_sing',
         icon: '🐦',
         imageData: null
       },
@@ -135,7 +135,7 @@ export function createDefaultData() {
         level: 2,
         sentence: 'ТАТА ВОЗИ ПЛАВИ АУТО.',
         distractors: ['МАЧКА', 'ЦВЕТ', 'БАЛОН'],
-        svgKey: 'car',
+        svgKey: 'scene_dad_car',
         icon: '🚗',
         imageData: null
       },
@@ -144,7 +144,7 @@ export function createDefaultData() {
         level: 2,
         sentence: 'МАМА ПЕЧЕ УКУСАН КОЛАЧ.',
         distractors: ['РАКЕТА', 'СЛОН'],
-        svgKey: null,
+        svgKey: 'scene_mom_cake',
         icon: '🎂',
         imageData: null
       },
@@ -153,7 +153,7 @@ export function createDefaultData() {
         level: 2,
         sentence: 'МАЛИ ЗЕЦ ЈЕДЕ ШАРГАРЕПУ.',
         distractors: ['АВИОН', 'КЛУПА', 'САТ'],
-        svgKey: null,
+        svgKey: 'scene_rabbit_carrot',
         icon: '🐰',
         imageData: null
       },
@@ -162,7 +162,7 @@ export function createDefaultData() {
         level: 2,
         sentence: 'ЦРВЕНА ЈАБУКА РАСТЕ ВИСОКО.',
         distractors: ['РИБА', 'МОРЕ'],
-        svgKey: 'apple',
+        svgKey: 'scene_apple_tree',
         icon: '🍎',
         imageData: null
       },
@@ -173,7 +173,7 @@ export function createDefaultData() {
         level: 3,
         sentence: 'МАЛА ПТИЦА ЛЕТИ ИЗНАД ЗЕЛЕНОГ ДРВЕТА.',
         distractors: ['АУТО', 'КРЕВЕТ', 'СИР'],
-        svgKey: null,
+        svgKey: 'scene_bird_tree',
         icon: '🌳',
         imageData: null
       },
@@ -182,7 +182,7 @@ export function createDefaultData() {
         level: 3,
         sentence: 'ВЕСЕЛА ДЕЦА ИДУ У ШКОЛУ СВАКОГ ЈУТРА.',
         distractors: ['КИТ', 'СНЕГ', 'ЛОПТА'],
-        svgKey: null,
+        svgKey: 'scene_kids_school',
         icon: '🏫',
         imageData: null
       },
@@ -191,7 +191,7 @@ export function createDefaultData() {
         level: 3,
         sentence: 'ШАРЕНИ ЛЕПТИР СЛЕЋЕ НА ЦРВЕНИ ЦВЕТ.',
         distractors: ['РАКЕТА', 'КАМИОН', 'ЛУК'],
-        svgKey: null,
+        svgKey: 'scene_butterfly_flower',
         icon: '🦋',
         imageData: null
       },
@@ -200,7 +200,7 @@ export function createDefaultData() {
         level: 3,
         sentence: 'ДОБРИ МЕДА СКУПЉА СЛАТКИ МЕД У ШУМИ.',
         distractors: ['САТ', 'ОЛОВКА'],
-        svgKey: null,
+        svgKey: 'scene_bear_honey',
         icon: '🐻',
         imageData: null
       }

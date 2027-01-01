@@ -57,8 +57,24 @@ export function normalizeDatabase(parsed, fallback = createDefaultData()) {
       },
       mislisaSolvedIds: Array.isArray(parsed.progress?.mislisaSolvedIds) ? parsed.progress.mislisaSolvedIds : []
     },
-    words: Array.isArray(parsed.words) ? parsed.words : fallback.words,
-    sentences: Array.isArray(parsed.sentences) ? parsed.sentences : fallback.sentences,
+    words: Array.isArray(parsed.words)
+      ? parsed.words.map((w) => {
+          const def = fallback.words.find((dw) => dw.id === w.id);
+          if (def && !w.imageData && !w.svgKey && def.svgKey) {
+            return { ...w, svgKey: def.svgKey, icon: def.icon };
+          }
+          return w;
+        })
+      : fallback.words,
+    sentences: Array.isArray(parsed.sentences)
+      ? parsed.sentences.map((s) => {
+          const def = fallback.sentences.find((ds) => ds.id === s.id);
+          if (def && !s.imageData && def.svgKey && (!s.svgKey || !s.svgKey.startsWith('scene_'))) {
+            return { ...s, svgKey: def.svgKey };
+          }
+          return s;
+        })
+      : fallback.sentences,
     mislisa: Array.isArray(parsed.mislisa) ? parsed.mislisa : fallback.mislisa,
     customLetterAudio:
       parsed.customLetterAudio && typeof parsed.customLetterAudio === 'object'

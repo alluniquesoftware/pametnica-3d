@@ -510,7 +510,7 @@ export function mountSentenceGame(container) {
           speechEngine.stop();
           return;
         }
-        speechEngine.speakText(`Сложи реченицу: ${item.sentence}`, {
+        speechEngine.speakText(`Погледај слику и сложи реченицу од ${targetTokens.length} речи правим редоследом.`, {
           onStateChange: (active) => {
             readTaskBtn.classList.toggle('is-speaking', active);
             readTaskBtn.textContent = active ? '⏹️ Заустави' : '🔊 Прочитај задатак';

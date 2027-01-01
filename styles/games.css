@@ -221,8 +221,10 @@
 }
 
 .picture-card-wide svg {
-  width: 116px;
-  height: 116px;
+  width: 100%;
+  height: 100%;
+  max-width: 248px;
+  max-height: 128px;
 }
 
 .picture-card-wide .picture-card-emoji {
