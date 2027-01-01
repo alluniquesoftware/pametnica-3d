@@ -23,7 +23,7 @@ const SENTENCE_LEVELS = [
   { level: 3, title: 'Ниво 3', desc: '5+ речи' }
 ];
 
-export function mountSentenceGame(container) {
+export function mountSentenceGame(container, { onBackHome } = {}) {
   let currentLevel = Math.min(appState.data.progress.sentenceUnlockedLevel, 3);
   let currentIndex = 0;
   let targetTokens = [];
@@ -393,6 +393,7 @@ export function mountSentenceGame(container) {
       <section class="game-view ${enterCls}">
         <div class="game-header-bar">
           <div class="game-title-group">
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
             <div class="game-title-icon" style="background:var(--mint-soft);box-shadow:0 4px 0 #97E5C8;" aria-hidden="true">📝</div>
             <div>
               <h1>Слагање реченица</h1>
@@ -538,6 +539,9 @@ export function mountSentenceGame(container) {
         });
       });
     }
+
+    const backBtn = container.querySelector('#btn-game-back-menu');
+    if (backBtn && onBackHome) backBtn.addEventListener('click', onBackHome);
 
     const prevBtn = container.querySelector('#btn-sent-prev');
     const resetBtn = container.querySelector('#btn-sent-reset');

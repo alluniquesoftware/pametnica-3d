@@ -166,7 +166,7 @@ function buildSpokenMathText(q) {
   return `Колико је ${spoken}?`;
 }
 
-export function mountMathGame(container) {
+export function mountMathGame(container, { onBackHome } = {}) {
   let currentLevel = Math.min(appState.data.progress.mathUnlockedLevel, 3);
   let question = generateQuestion(currentLevel);
   let streak = 0;
@@ -296,6 +296,7 @@ export function mountMathGame(container) {
       <section class="game-view">
         <div class="game-header-bar">
           <div class="game-title-group">
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
             <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #9ED0FA;" aria-hidden="true">🧮</div>
             <div>
               <h1>Математички квиз</h1>
@@ -395,6 +396,9 @@ export function mountMathGame(container) {
         });
       });
     }
+
+    const backBtn = container.querySelector('#btn-game-back-menu');
+    if (backBtn && onBackHome) backBtn.addEventListener('click', onBackHome);
 
     const skipBtn = container.querySelector('#btn-math-skip');
     if (skipBtn) {

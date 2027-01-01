@@ -26,7 +26,7 @@ const LEVEL_META = [
   { level: 4, title: 'Ниво 4', desc: '6 слова' }
 ];
 
-export function mountWordGame(container) {
+export function mountWordGame(container, { onBackHome } = {}) {
   let currentLevel = Math.min(appState.data.progress.wordUnlockedLevel, 4);
   let currentIndex = 0;
   let slots = [];
@@ -409,6 +409,7 @@ export function mountWordGame(container) {
       <section class="game-view ${enterCls}">
         <div class="game-header-bar">
           <div class="game-title-group">
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
             <div class="game-title-icon" aria-hidden="true"><span class="cyr-icon" style="font-size:15px;">АБВ</span></div>
             <div>
               <h1>Слагање речи</h1>
@@ -556,6 +557,9 @@ export function mountWordGame(container) {
         });
       });
     }
+
+    const backBtn = container.querySelector('#btn-game-back-menu');
+    if (backBtn && onBackHome) backBtn.addEventListener('click', onBackHome);
 
     const prevBtn = container.querySelector('#btn-word-prev');
     const resetBtn = container.querySelector('#btn-word-reset');

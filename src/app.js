@@ -11,7 +11,8 @@ import { mountWordGame } from './games/wordGame.js';
 import { mountSentenceGame } from './games/sentenceGame.js';
 import { mountMathGame } from './games/mathGame.js';
 import { mountMislisaGame } from './games/mislisaGame.js';
-import { openAdminFlow } from './admin/adminPanel.js';
+import { openAdminFlow, openPinPromptModal } from './admin/adminPanel.js';
+import { showToast } from './core/ui.js';
 
 let currentRoute = 'home';
 let activeController = null;
@@ -21,11 +22,11 @@ const scoreEl = document.getElementById('header-score');
 const starsEl = document.getElementById('header-stars');
 const scorePillEl = document.getElementById('stat-points-pill');
 const starsPillEl = document.getElementById('stat-stars-pill');
+const resetScoreBtn = document.getElementById('btn-reset-score-pin');
 const soundBtn = document.getElementById('btn-sound');
 const soundIcon = document.getElementById('sound-icon');
 const adminBtn = document.getElementById('btn-admin');
 const homeBtn = document.getElementById('btn-home');
-const backMenuBtn = document.getElementById('btn-back-menu');
 
 function syncHeader(data, meta = {}) {
   scoreEl.textContent = data.progress.score;
@@ -48,6 +49,11 @@ function syncHeader(data, meta = {}) {
   soundBtn.setAttribute('aria-pressed', String(enabled));
 }
 
+function goHome() {
+  soundEngine.click();
+  navigate('home');
+}
+
 function navigate(route) {
   speechEngine.stop();
   if (activeController && activeController.destroy) {
@@ -55,18 +61,17 @@ function navigate(route) {
     activeController = null;
   }
   currentRoute = route;
-  backMenuBtn.classList.toggle('hidden', route === 'home');
 
   if (route === 'home') {
     renderHome();
   } else if (route === 'words') {
-    activeController = mountWordGame(mainEl);
+    activeController = mountWordGame(mainEl, { onBackHome: goHome });
   } else if (route === 'sentences') {
-    activeController = mountSentenceGame(mainEl);
+    activeController = mountSentenceGame(mainEl, { onBackHome: goHome });
   } else if (route === 'math') {
-    activeController = mountMathGame(mainEl);
+    activeController = mountMathGame(mainEl, { onBackHome: goHome });
   } else if (route === 'mislisa') {
-    activeController = mountMislisaGame(mainEl, { onOpenAdmin: openAdmin });
+    activeController = mountMislisaGame(mainEl, { onOpenAdmin: openAdmin, onBackHome: goHome });
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -143,15 +148,32 @@ function renderHome() {
   });
 }
 
+function refreshCurrentView() {
+  if (currentRoute === 'home') {
+    renderHome();
+  } else if (activeController && activeController.refresh) {
+    activeController.refresh();
+  }
+}
+
 function openAdmin() {
   speechEngine.stop();
   openAdminFlow({
-    onContentUpdated: () => {
-      if (currentRoute === 'home') {
-        renderHome();
-      } else if (activeController && activeController.refresh) {
-        activeController.refresh();
-      }
+    onContentUpdated: refreshCurrentView
+  });
+}
+
+function openScoreResetPin() {
+  speechEngine.stop();
+  openPinPromptModal({
+    icon: '↺',
+    title: 'Ресетовање поена',
+    subtitle: 'Унесите ПИН (подразумевано 1234) да вратите поене и звездице на нулу.',
+    onSuccess: () => {
+      appState.resetProgress();
+      soundEngine.correct();
+      showToast('Сви поени и звездице су враћени на 0!', { type: 'success', icon: '↺' });
+      refreshCurrentView();
     }
   });
 }
@@ -165,15 +187,14 @@ function bootstrap() {
     syncHeader(data, meta);
   });
 
-  homeBtn.addEventListener('click', () => {
-    soundEngine.click();
-    navigate('home');
-  });
+  homeBtn.addEventListener('click', goHome);
 
-  backMenuBtn.addEventListener('click', () => {
-    soundEngine.click();
-    navigate('home');
-  });
+  if (resetScoreBtn) {
+    resetScoreBtn.addEventListener('click', () => {
+      soundEngine.click();
+      openScoreResetPin();
+    });
+  }
 
   soundBtn.addEventListener('click', () => {
     const enabled = appState.toggleSound();

@@ -12,7 +12,7 @@ import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';
 import { escapeHtml, showToast, spawnFloatingScore } from '../core/ui.js';
 
-export function mountMislisaGame(container, { onOpenAdmin } = {}) {
+export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
   let activeGrade = 'all';
   let currentIndex = 0;
   let wrongIndices = new Set();
@@ -153,6 +153,7 @@ export function mountMislisaGame(container, { onOpenAdmin } = {}) {
       <section class="game-view">
         <div class="game-header-bar">
           <div class="game-title-group">
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
             <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">🧠</div>
             <div>
               <h1>Мислиша — Такмичарски задаци</h1>
@@ -288,6 +289,9 @@ export function mountMislisaGame(container, { onOpenAdmin } = {}) {
         });
       });
     }
+
+    const backBtn = container.querySelector('#btn-game-back-menu');
+    if (backBtn && onBackHome) backBtn.addEventListener('click', onBackHome);
 
     const prevBtn = container.querySelector('#btn-mis-prev');
     const nextBtn = container.querySelector('#btn-mis-next');
