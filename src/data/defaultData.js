@@ -3,6 +3,8 @@
  * Свака реч има тачно онолико ћириличних слова колико захтева њен ниво.
  */
 
+import { EXTRA_WORDS, EXTRA_SENTENCES, EXTRA_MISLISA } from './extraTasks.js';
+
 export const SERBIAN_CYRILLIC_ALPHABET = [
   'А', 'Б', 'В', 'Г', 'Д', 'Ђ', 'Е', 'Ж', 'З', 'И',
   'Ј', 'К', 'Л', 'Љ', 'М', 'Н', 'Њ', 'О', 'П', 'Р',
@@ -31,6 +33,7 @@ export const MISLISA_LETTERS = ['А', 'Б', 'В', 'Г', 'Д'];
 export function createDefaultData() {
   return {
     version: 1,
+    seedVersion: 2,
     settings: {
       adminPin: '1234',
       soundEnabled: true,
@@ -88,7 +91,8 @@ export function createDefaultData() {
       { id: 'w4-5', level: 4, word: 'ЛЕПТИР', svgKey: 'butterfly', icon: '🦋', imageData: null },
       { id: 'w4-6', level: 4, word: 'МЕДВЕД', svgKey: 'bear', icon: '🐻', imageData: null },
       { id: 'w4-7', level: 4, word: 'ЖИРАФА', svgKey: 'giraffe', icon: '🦒', imageData: null },
-      { id: 'w4-8', level: 4, word: 'КРУШКА', svgKey: 'pear', icon: '🍐', imageData: null }
+      { id: 'w4-8', level: 4, word: 'КРУШКА', svgKey: 'pear', icon: '🍐', imageData: null },
+      ...EXTRA_WORDS
     ],
     sentences: [
       // === Ниво 1: 3 речи ===
@@ -203,7 +207,8 @@ export function createDefaultData() {
         svgKey: 'scene_bear_honey',
         icon: '🐻',
         imageData: null
-      }
+      },
+      ...EXTRA_SENTENCES
     ],
     mislisa: [
       {
@@ -255,7 +260,8 @@ export function createDefaultData() {
         options: ['8', '11', '12', '13', '15'],
         correctIndex: 3,
         explanation: 'Петар има 5 + 3 = 8 оловака. Када саберемо Милине и Петрове оловке: 5 + 8 = 13 оловака заједно.'
-      }
+      },
+      ...EXTRA_MISLISA
     ]
   };
 }

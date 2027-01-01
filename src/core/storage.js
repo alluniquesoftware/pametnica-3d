@@ -26,8 +26,44 @@ export function loadStoredData() {
 export function normalizeDatabase(parsed, fallback = createDefaultData()) {
   if (!parsed || typeof parsed !== 'object') return fallback;
 
+  const prevSeedVersion = Number(parsed.seedVersion) || 1;
+  const targetSeedVersion = fallback.seedVersion || 2;
+
+  const mergeMissingSeedItems = (existingArr, fallbackArr) => {
+    if (prevSeedVersion >= targetSeedVersion) return existingArr;
+    const ids = new Set(existingArr.map((x) => x.id));
+    const additions = fallbackArr.filter((item) => !ids.has(item.id));
+    return [...existingArr, ...additions];
+  };
+
+  let words = Array.isArray(parsed.words)
+    ? parsed.words.map((w) => {
+        const def = fallback.words.find((dw) => dw.id === w.id);
+        if (def && !w.imageData && !w.svgKey && def.svgKey) {
+          return { ...w, svgKey: def.svgKey, icon: def.icon };
+        }
+        return w;
+      })
+    : fallback.words;
+  words = mergeMissingSeedItems(words, fallback.words);
+
+  let sentences = Array.isArray(parsed.sentences)
+    ? parsed.sentences.map((s) => {
+        const def = fallback.sentences.find((ds) => ds.id === s.id);
+        if (def && !s.imageData && def.svgKey && (!s.svgKey || !s.svgKey.startsWith('scene_'))) {
+          return { ...s, svgKey: def.svgKey };
+        }
+        return s;
+      })
+    : fallback.sentences;
+  sentences = mergeMissingSeedItems(sentences, fallback.sentences);
+
+  let mislisa = Array.isArray(parsed.mislisa) ? parsed.mislisa : fallback.mislisa;
+  mislisa = mergeMissingSeedItems(mislisa, fallback.mislisa);
+
   return {
     version: 1,
+    seedVersion: targetSeedVersion,
     settings: {
       adminPin: typeof parsed.settings?.adminPin === 'string' && parsed.settings.adminPin.length >= 4
         ? parsed.settings.adminPin
@@ -57,25 +93,9 @@ export function normalizeDatabase(parsed, fallback = createDefaultData()) {
       },
       mislisaSolvedIds: Array.isArray(parsed.progress?.mislisaSolvedIds) ? parsed.progress.mislisaSolvedIds : []
     },
-    words: Array.isArray(parsed.words)
-      ? parsed.words.map((w) => {
-          const def = fallback.words.find((dw) => dw.id === w.id);
-          if (def && !w.imageData && !w.svgKey && def.svgKey) {
-            return { ...w, svgKey: def.svgKey, icon: def.icon };
-          }
-          return w;
-        })
-      : fallback.words,
-    sentences: Array.isArray(parsed.sentences)
-      ? parsed.sentences.map((s) => {
-          const def = fallback.sentences.find((ds) => ds.id === s.id);
-          if (def && !s.imageData && def.svgKey && (!s.svgKey || !s.svgKey.startsWith('scene_'))) {
-            return { ...s, svgKey: def.svgKey };
-          }
-          return s;
-        })
-      : fallback.sentences,
-    mislisa: Array.isArray(parsed.mislisa) ? parsed.mislisa : fallback.mislisa,
+    words,
+    sentences,
+    mislisa,
     customLetterAudio:
       parsed.customLetterAudio && typeof parsed.customLetterAudio === 'object'
         ? parsed.customLetterAudio
