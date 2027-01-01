@@ -1,128 +1,131 @@
 /**
- * ЗАБАВА — Центар забавних игара (Лавиринти + Меморија)
- * Омогућава лако пребацивање између свих игара у секцији Забава једним кликом.
+ * ЗАБАВА — Почетни избор забавних игара кроз 3Д картице
+ * - На уласку у Забаву приказују се 3 велике 3Д картице: Лавиринти, Меморија и Забавни квиз.
+ * - Када се уђе у изабрану игру, игра се приказује самостално без пребацивача на друге игре
+ *   све док се корисник не врати на главни мени (🏠 МЕНИ).
  */
 
 import { appState } from '../core/state.js';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
+import { attach3DTilt } from '../core/ui.js';
 import { MAZE_STORIES } from '../data/mazesData.js?v=6';
 import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=8';
 import { mountFunMazeGame } from './funMazeGame.js?v=6';
 import { mountMemoryGame, MEMORY_LEVELS } from './funMemoryGame.js?v=7';
-import { mountFunQuizGame } from './funQuizGame.js?v=8';
+import { mountFunQuizGame } from './funQuizGame.js?v=9';
 
-export function mountFunHub(container, { onBackHome, initialTab = 'mazes' } = {}) {
-  let activeTab = ['mazes', 'memory', 'quiz'].includes(initialTab) ? initialTab : 'mazes';
+export function mountFunHub(container, { onBackHome } = {}) {
+  let activeGame = null; // null = Забава мени са картицама; 'mazes' | 'memory' | 'quiz'
   let subController = null;
   let destroyed = false;
 
-  container.innerHTML = `
-    <div class="fun-hub-shell">
-      <div class="fun-hub-bar" role="navigation" aria-label="Игре у секцији Забава">
-        <button type="button" class="btn-game-menu" id="btn-fun-back-menu">🏠 МЕНИ</button>
-        <div class="fun-hub-tabs" role="tablist" aria-label="Избор забавне игре">
-          <button type="button" class="fun-tab-btn" id="fun-tab-mazes" data-fun-tab="mazes" role="tab">
-            <span class="fun-tab-emoji" aria-hidden="true">🧭</span>
-            <span class="fun-tab-text">
-              <span class="fun-tab-title">Лавиринти</span>
-              <span class="fun-tab-meta" id="fun-tab-mazes-meta">0 / ${MAZE_STORIES.length}</span>
-            </span>
-          </button>
-          <button type="button" class="fun-tab-btn" id="fun-tab-memory" data-fun-tab="memory" role="tab">
-            <span class="fun-tab-emoji" aria-hidden="true">🃏</span>
-            <span class="fun-tab-text">
-              <span class="fun-tab-title">Меморија</span>
-              <span class="fun-tab-meta" id="fun-tab-memory-meta">0 / ${MEMORY_LEVELS.length} нивоа</span>
-            </span>
-          </button>
-          <button type="button" class="fun-tab-btn" id="fun-tab-quiz" data-fun-tab="quiz" role="tab">
-            <span class="fun-tab-emoji" aria-hidden="true">❓</span>
-            <span class="fun-tab-text">
-              <span class="fun-tab-title">Забавни квиз</span>
-              <span class="fun-tab-meta" id="fun-tab-quiz-meta">0 / ${FUN_QUIZ_QUESTIONS.length}</span>
-            </span>
-          </button>
-        </div>
-      </div>
-      <div id="fun-subgame-root"></div>
-    </div>
-  `;
-
-  const subRoot = container.querySelector('#fun-subgame-root');
-  const backBtn = container.querySelector('#btn-fun-back-menu');
-  const tabBtns = container.querySelectorAll('.fun-tab-btn[data-fun-tab]');
-
-  function syncTabBadges() {
-    if (destroyed) return;
-    const mazeSolved = (appState.data.progress.mazeSolvedIds || []).length;
-    const memSolved = (appState.data.progress.memorySolvedLevels || []).length;
-    const quizSolved = (appState.data.progress.funQuizSolvedIds || []).length;
-
-    const mazeMeta = container.querySelector('#fun-tab-mazes-meta');
-    const memMeta = container.querySelector('#fun-tab-memory-meta');
-    const quizMeta = container.querySelector('#fun-tab-quiz-meta');
-    if (mazeMeta) mazeMeta.textContent = `${mazeSolved} / ${MAZE_STORIES.length}`;
-    if (memMeta) memMeta.textContent = `${memSolved} / ${MEMORY_LEVELS.length} нивоа`;
-    if (quizMeta) quizMeta.textContent = `${quizSolved} / ${FUN_QUIZ_QUESTIONS.length}`;
-
-    tabBtns.forEach((btn) => {
-      const isActive = btn.dataset.funTab === activeTab;
-      btn.classList.toggle('active', isActive);
-      btn.setAttribute('aria-selected', String(isActive));
-    });
-  }
-
-  function mountTab(tab) {
+  function destroySubGame() {
     speechEngine.stop();
     if (subController && subController.destroy) {
       subController.destroy();
       subController = null;
     }
-    activeTab = tab;
-    syncTabBadges();
+  }
 
-    if (activeTab === 'memory') {
-      subController = mountMemoryGame(subRoot, { onBackHome, embeddedInFunHub: true });
-    } else if (activeTab === 'quiz') {
-      subController = mountFunQuizGame(subRoot, { onBackHome, embeddedInFunHub: true });
-    } else {
-      subController = mountFunMazeGame(subRoot, { onBackHome, embeddedInFunHub: true });
+  function renderFunMenu() {
+    destroySubGame();
+    activeGame = null;
+
+    const { progress } = appState.data;
+    const solvedMazes = (progress.mazeSolvedIds || []).length;
+    const solvedMem = (progress.memorySolvedLevels || []).length;
+    const solvedQuiz = (progress.funQuizSolvedIds || []).length;
+
+    container.innerHTML = `
+      <section class="home-view fun-menu-view">
+        <div class="fun-menu-header">
+          <button type="button" class="btn-game-menu" id="btn-fun-back-menu">🏠 МЕНИ</button>
+          <div>
+            <h1>🎮 Забава — Изабери игру!</h1>
+            <p>Кликни на једну од 3Д картица и започни забавну авантуру!</p>
+          </div>
+        </div>
+
+        <div class="fun-cards-grid">
+          <button type="button" class="menu-card-3d menu-card-fun-mazes" data-fun-game="mazes" id="fun-card-mazes">
+            <div class="menu-card-top">
+              <div class="menu-icon-3d" aria-hidden="true">🧭</div>
+              <span class="menu-badge-pill">Решено: ${solvedMazes} / ${MAZE_STORIES.length}</span>
+            </div>
+            <h2 class="menu-card-title">Лавиринти</h2>
+            <p class="menu-card-desc">Помози мишу до сира, зеки до шаргарепе и освоји 20 лавирината кроз 4 нивоа тежине!</p>
+            <span class="menu-card-cta">Играј лавиринте →</span>
+          </button>
+
+          <button type="button" class="menu-card-3d menu-card-fun-memory" data-fun-game="memory" id="fun-card-memory">
+            <div class="menu-card-top">
+              <div class="menu-icon-3d" aria-hidden="true">🃏</div>
+              <span class="menu-badge-pill">Нивои: ${solvedMem} / ${MEMORY_LEVELS.length}</span>
+            </div>
+            <h2 class="menu-card-title">Игра меморије</h2>
+            <p class="menu-card-desc">Окрећи 3Д картице и пронађи све парове кроз 4 нивоа — од 4×4 све до 6×5!</p>
+            <span class="menu-card-cta">Играј меморију →</span>
+          </button>
+
+          <button type="button" class="menu-card-3d menu-card-fun-quiz" data-fun-game="quiz" id="fun-card-quiz">
+            <div class="menu-card-top">
+              <div class="menu-icon-3d" aria-hidden="true">❓</div>
+              <span class="menu-badge-pill">Тачних: ${solvedQuiz} / ${FUN_QUIZ_QUESTIONS.length}</span>
+            </div>
+            <h2 class="menu-card-title">Забавни квиз</h2>
+            <p class="menu-card-desc">Изабери једну од две картице, откриј неонски одговор и сазнај занимљиво објашњење!</p>
+            <span class="menu-card-cta">Покрени квиз →</span>
+          </button>
+        </div>
+      </section>
+    `;
+
+    const backBtn = container.querySelector('#btn-fun-back-menu');
+    if (backBtn && onBackHome) {
+      backBtn.addEventListener('click', onBackHome);
     }
-  }
 
-  if (backBtn && onBackHome) {
-    backBtn.addEventListener('click', onBackHome);
-  }
+    const cards = container.querySelectorAll('.menu-card-3d[data-fun-game]');
+    attach3DTilt(cards, 9);
 
-  tabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = btn.dataset.funTab;
-      if (next === activeTab) return;
-      soundEngine.click();
-      mountTab(next);
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        soundEngine.click();
+        openFunGame(card.dataset.funGame);
+      });
     });
-  });
+  }
 
-  const unsubscribe = appState.subscribe(() => {
-    syncTabBadges();
-  });
+  function openFunGame(gameId) {
+    destroySubGame();
+    activeGame = gameId;
 
-  mountTab(activeTab);
+    // Унутар изабране игре НЕМА табова ни избора других игара — само дугме 🏠 МЕНИ!
+    if (gameId === 'memory') {
+      subController = mountMemoryGame(container, { onBackHome, embeddedInFunHub: false });
+    } else if (gameId === 'quiz') {
+      subController = mountFunQuizGame(container, { onBackHome, embeddedInFunHub: false });
+    } else {
+      subController = mountFunMazeGame(container, { onBackHome, embeddedInFunHub: false });
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  renderFunMenu();
 
   return {
     refresh() {
-      syncTabBadges();
-      if (subController && subController.refresh) subController.refresh();
+      if (destroyed) return;
+      if (activeGame === null) {
+        renderFunMenu();
+      } else if (subController && subController.refresh) {
+        subController.refresh();
+      }
     },
     destroy() {
       destroyed = true;
-      unsubscribe();
-      speechEngine.stop();
-      if (subController && subController.destroy) {
-        subController.destroy();
-        subController = null;
-      }
+      destroySubGame();
     }
   };
 }

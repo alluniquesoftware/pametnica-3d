@@ -13,9 +13,9 @@
   --surface-soft: #FFFDF8;
   --surface-tint: #F4F7FC;
 
-  --ink-primary: #24304A;
-  --ink-secondary: #566482;
-  --ink-muted: #8492AE;
+  --ink-primary: #182238;
+  --ink-secondary: #384764;
+  --ink-muted: #5A6A87;
 
   /* Tactile Toy Colors */
   --coral: #FF6B57;
@@ -48,9 +48,9 @@
   --success: #22C55E;
   --success-dark: #15803D;
 
-  /* Typography */
-  --font-display: 'Rubik', 'Nunito', system-ui, -apple-system, sans-serif;
-  --font-body: 'Nunito', 'Rubik', system-ui, -apple-system, sans-serif;
+  /* Typography — кристално јасна српска штампана ћирилица */
+  --font-display: 'Noto Sans', 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-body: 'Noto Sans', 'Segoe UI', Roboto, Arial, sans-serif;
 
   /* Radii & Shadows */
   --radius-sm: 12px;
@@ -76,6 +76,9 @@ html, body {
   padding: 0;
   min-height: 100%;
   font-family: var(--font-body);
+  font-feature-settings: "locl" 1;
+  text-rendering: optimizeLegibility;
+  letter-spacing: 0.01em;
   color: var(--ink-primary);
   background: linear-gradient(155deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
   background-attachment: fixed;
@@ -591,20 +594,21 @@ button {
 
 .home-hero h1 {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(28px, 4.2vw, 44px);
-  letter-spacing: 0.01em;
+  font-weight: 800;
+  font-size: clamp(27px, 4vw, 42px);
+  letter-spacing: 0;
   color: var(--ink-primary);
   margin: 0 0 10px;
-  line-height: 1.15;
+  line-height: 1.22;
 }
 
 .home-hero p {
-  font-size: clamp(16px, 2vw, 19px);
-  font-weight: 700;
+  font-size: clamp(16px, 2vw, 18px);
+  font-weight: 500;
   color: var(--ink-secondary);
   margin: 0 auto;
-  max-width: 620px;
+  max-width: 640px;
+  line-height: 1.55;
 }
 
 .menu-grid {
@@ -612,6 +616,55 @@ button {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   perspective: 1200px;
+}
+
+.fun-menu-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 16px 22px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  border: 2px solid #FFFFFF;
+}
+
+.fun-menu-header h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(22px, 3vw, 30px);
+  color: var(--ink-primary);
+  margin: 0 0 4px;
+  line-height: 1.2;
+}
+
+.fun-menu-header p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.fun-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  perspective: 1200px;
+}
+
+@media (max-width: 960px) {
+  .fun-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .fun-cards-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .menu-card-3d {
@@ -687,6 +740,30 @@ button {
   box-shadow: 0 14px 0 #E086B2, 0 28px 44px rgba(232, 93, 158, 0.28);
 }
 
+.menu-card-fun-mazes {
+  background: linear-gradient(145deg, #FFF0F7 0%, #FFD6EA 100%);
+  box-shadow: 0 10px 0 #EA9CC2, 0 22px 36px rgba(232, 93, 158, 0.2);
+}
+.menu-card-fun-mazes:hover {
+  box-shadow: 0 14px 0 #E086B2, 0 28px 44px rgba(232, 93, 158, 0.28);
+}
+
+.menu-card-fun-memory {
+  background: linear-gradient(145deg, #EDF6FF 0%, #D1E9FF 100%);
+  box-shadow: 0 10px 0 #8AC4F8, 0 22px 36px rgba(59, 158, 255, 0.18);
+}
+.menu-card-fun-memory:hover {
+  box-shadow: 0 14px 0 #70B5F4, 0 28px 44px rgba(59, 158, 255, 0.26);
+}
+
+.menu-card-fun-quiz {
+  background: linear-gradient(145deg, #FFF8E6 0%, #FFE7AB 100%);
+  box-shadow: 0 10px 0 #E8C067, 0 22px 36px rgba(245, 180, 0, 0.2);
+}
+.menu-card-fun-quiz:hover {
+  box-shadow: 0 14px 0 #DFB14B, 0 28px 44px rgba(245, 180, 0, 0.28);
+}
+
 .menu-card-top {
   width: 100%;
   display: flex;
@@ -716,7 +793,7 @@ button {
 .menu-badge-pill {
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.9);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 13px;
@@ -726,19 +803,20 @@ button {
 
 .menu-card-title {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 24px;
+  font-weight: 800;
+  font-size: 23px;
   color: var(--ink-primary);
   margin: 0 0 8px;
+  line-height: 1.25;
   transform: translateZ(22px);
 }
 
 .menu-card-desc {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 15.5px;
+  font-weight: 500;
   color: var(--ink-secondary);
   margin: 0 0 20px;
-  line-height: 1.45;
+  line-height: 1.52;
   transform: translateZ(16px);
 }
 
@@ -751,8 +829,8 @@ button {
   border-radius: 14px;
   background: #FFFFFF;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 14px;
+  font-weight: 700;
+  font-size: 14.5px;
   color: var(--ink-primary);
   box-shadow: 0 4px 0 rgba(36, 48, 74, 0.12);
   transform: translateZ(24px);

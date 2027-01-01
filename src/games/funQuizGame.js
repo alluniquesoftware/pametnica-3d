@@ -25,6 +25,15 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
   let destroyed = false;
   let firstRender = true;
   let keyHandler = null;
+  let autoSpeakTimer = null;
+
+  function clearAudioAndTimers() {
+    if (autoSpeakTimer) {
+      clearTimeout(autoSpeakTimer);
+      autoSpeakTimer = null;
+    }
+    speechEngine.stop();
+  }
 
   function getFilteredQuestions(cat = activeCategory) {
     if (cat === 'all') return FUN_QUIZ_QUESTIONS;
@@ -72,7 +81,7 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
   }
 
   function loadQuestion(index = 0) {
-    speechEngine.stop();
+    clearAudioAndTimers();
     if (deck.length === 0) {
       deck = buildShuffledDeck(activeCategory, lastQuestionId);
     }
@@ -131,7 +140,7 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
     if (!q || !chosen) return;
 
     answered = true;
-    speechEngine.stop();
+    clearAudioAndTimers();
 
     const cards = container.querySelectorAll('.fq-choice-card[data-slot-idx]');
     cards.forEach((cardEl) => {
@@ -188,9 +197,9 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
     } else {
       streak = 0;
       soundEngine.wrong();
-      showToast(`Тачан одговор је: ${correctOpt.label}! Погледај објашњење испод.`, {
+      showToast(`Тачан одговор је: ${correctOpt.label}!`, {
         type: 'info',
-        icon: '💡',
+        icon: '🔊',
         duration: 2800
       });
     }
@@ -216,19 +225,36 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
       `;
 
       const readFactBtn = factSlot.querySelector('#btn-fq-read-fact');
+      const speakFactNow = () => {
+        speechEngine.speakText(`Тачан одговор је ${correctOpt.label}. ${q.fact}`, {
+          onStateChange: (active) => {
+            if (readFactBtn) {
+              readFactBtn.classList.toggle('is-speaking', active);
+              readFactBtn.textContent = active ? '⏹️ Заустави' : '🔊 Прочитај објашњење';
+            }
+          }
+        });
+      };
+
       if (readFactBtn) {
         readFactBtn.addEventListener('click', () => {
           if (readFactBtn.classList.contains('is-speaking')) {
             speechEngine.stop();
             return;
           }
-          speechEngine.speakText(`Тачан одговор је ${correctOpt.label}. ${q.fact}`, {
-            onStateChange: (active) => {
-              readFactBtn.classList.toggle('is-speaking', active);
-              readFactBtn.textContent = active ? '⏹️ Заустави' : '🔊 Прочитај објашњење';
-            }
-          });
+          speakFactNow();
         });
+      }
+
+      // Када се одговори НЕТАЧНО, одмах аутоматски прочитај тачан одговор и објашњење!
+      if (!chosen.isCorrect && appState.data.settings.soundEnabled) {
+        const currentQId = q.id;
+        autoSpeakTimer = setTimeout(() => {
+          autoSpeakTimer = null;
+          if (!destroyed && answered && lastQuestionId === currentQId) {
+            speakFactNow();
+          }
+        }, 320);
       }
 
       const inlineNextBtn = factSlot.querySelector('#btn-fq-next-inline');
@@ -405,7 +431,7 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
     },
     destroy() {
       destroyed = true;
-      speechEngine.stop();
+      clearAudioAndTimers();
       if (keyHandler) {
         window.removeEventListener('keydown', keyHandler);
         keyHandler = null;

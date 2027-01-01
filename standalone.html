@@ -9,7 +9,7 @@
   <meta name="description" content="Интерактивна 3Д образовна апликација за децу на српској штампаној ћирилици: слагање речи, реченица, математички квиз и Мислиша задаци." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Rubik:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
 /* === styles/main.css === */
 /* =========================================================
@@ -27,9 +27,9 @@
   --surface-soft: #FFFDF8;
   --surface-tint: #F4F7FC;
 
-  --ink-primary: #24304A;
-  --ink-secondary: #566482;
-  --ink-muted: #8492AE;
+  --ink-primary: #182238;
+  --ink-secondary: #384764;
+  --ink-muted: #5A6A87;
 
   /* Tactile Toy Colors */
   --coral: #FF6B57;
@@ -62,9 +62,9 @@
   --success: #22C55E;
   --success-dark: #15803D;
 
-  /* Typography */
-  --font-display: 'Rubik', 'Nunito', system-ui, -apple-system, sans-serif;
-  --font-body: 'Nunito', 'Rubik', system-ui, -apple-system, sans-serif;
+  /* Typography — кристално јасна српска штампана ћирилица */
+  --font-display: 'Noto Sans', 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-body: 'Noto Sans', 'Segoe UI', Roboto, Arial, sans-serif;
 
   /* Radii & Shadows */
   --radius-sm: 12px;
@@ -90,6 +90,9 @@ html, body {
   padding: 0;
   min-height: 100%;
   font-family: var(--font-body);
+  font-feature-settings: "locl" 1;
+  text-rendering: optimizeLegibility;
+  letter-spacing: 0.01em;
   color: var(--ink-primary);
   background: linear-gradient(155deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
   background-attachment: fixed;
@@ -605,20 +608,21 @@ button {
 
 .home-hero h1 {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(28px, 4.2vw, 44px);
-  letter-spacing: 0.01em;
+  font-weight: 800;
+  font-size: clamp(27px, 4vw, 42px);
+  letter-spacing: 0;
   color: var(--ink-primary);
   margin: 0 0 10px;
-  line-height: 1.15;
+  line-height: 1.22;
 }
 
 .home-hero p {
-  font-size: clamp(16px, 2vw, 19px);
-  font-weight: 700;
+  font-size: clamp(16px, 2vw, 18px);
+  font-weight: 500;
   color: var(--ink-secondary);
   margin: 0 auto;
-  max-width: 620px;
+  max-width: 640px;
+  line-height: 1.55;
 }
 
 .menu-grid {
@@ -626,6 +630,55 @@ button {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   perspective: 1200px;
+}
+
+.fun-menu-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 16px 22px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  border: 2px solid #FFFFFF;
+}
+
+.fun-menu-header h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(22px, 3vw, 30px);
+  color: var(--ink-primary);
+  margin: 0 0 4px;
+  line-height: 1.2;
+}
+
+.fun-menu-header p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.fun-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  perspective: 1200px;
+}
+
+@media (max-width: 960px) {
+  .fun-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .fun-cards-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .menu-card-3d {
@@ -701,6 +754,30 @@ button {
   box-shadow: 0 14px 0 #E086B2, 0 28px 44px rgba(232, 93, 158, 0.28);
 }
 
+.menu-card-fun-mazes {
+  background: linear-gradient(145deg, #FFF0F7 0%, #FFD6EA 100%);
+  box-shadow: 0 10px 0 #EA9CC2, 0 22px 36px rgba(232, 93, 158, 0.2);
+}
+.menu-card-fun-mazes:hover {
+  box-shadow: 0 14px 0 #E086B2, 0 28px 44px rgba(232, 93, 158, 0.28);
+}
+
+.menu-card-fun-memory {
+  background: linear-gradient(145deg, #EDF6FF 0%, #D1E9FF 100%);
+  box-shadow: 0 10px 0 #8AC4F8, 0 22px 36px rgba(59, 158, 255, 0.18);
+}
+.menu-card-fun-memory:hover {
+  box-shadow: 0 14px 0 #70B5F4, 0 28px 44px rgba(59, 158, 255, 0.26);
+}
+
+.menu-card-fun-quiz {
+  background: linear-gradient(145deg, #FFF8E6 0%, #FFE7AB 100%);
+  box-shadow: 0 10px 0 #E8C067, 0 22px 36px rgba(245, 180, 0, 0.2);
+}
+.menu-card-fun-quiz:hover {
+  box-shadow: 0 14px 0 #DFB14B, 0 28px 44px rgba(245, 180, 0, 0.28);
+}
+
 .menu-card-top {
   width: 100%;
   display: flex;
@@ -730,7 +807,7 @@ button {
 .menu-badge-pill {
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.9);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 13px;
@@ -740,19 +817,20 @@ button {
 
 .menu-card-title {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 24px;
+  font-weight: 800;
+  font-size: 23px;
   color: var(--ink-primary);
   margin: 0 0 8px;
+  line-height: 1.25;
   transform: translateZ(22px);
 }
 
 .menu-card-desc {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 15.5px;
+  font-weight: 500;
   color: var(--ink-secondary);
   margin: 0 0 20px;
-  line-height: 1.45;
+  line-height: 1.52;
   transform: translateZ(16px);
 }
 
@@ -765,8 +843,8 @@ button {
   border-radius: 14px;
   background: #FFFFFF;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 14px;
+  font-weight: 700;
+  font-size: 14.5px;
   color: var(--ink-primary);
   box-shadow: 0 4px 0 rgba(36, 48, 74, 0.12);
   transform: translateZ(24px);
@@ -1029,17 +1107,19 @@ button {
 
 .game-title-group h1 {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(20px, 2.8vw, 26px);
+  line-height: 1.25;
   margin: 0;
   color: var(--ink-primary);
 }
 
 .game-subtitle {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
   color: var(--ink-secondary);
-  margin: 2px 0 0;
+  margin: 3px 0 0;
 }
 
 /* Level Pills Bar */
@@ -2031,8 +2111,8 @@ button {
 .maze-story-text {
   margin: 0 0 12px;
   font-size: clamp(16px, 2.2vw, 19px);
-  font-weight: 800;
-  line-height: 1.45;
+  font-weight: 600;
+  line-height: 1.55;
   color: var(--ink-primary);
 }
 
@@ -2475,9 +2555,9 @@ button {
 .fq-question-text {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(20px, 2.8vw, 27px);
-  line-height: 1.35;
+  font-weight: 800;
+  font-size: clamp(20px, 2.7vw, 26px);
+  line-height: 1.42;
   color: var(--ink-primary);
 }
 
@@ -2579,11 +2659,11 @@ button {
 
 .fq-choice-label {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(19px, 2.3vw, 24px);
+  font-weight: 700;
+  font-size: clamp(19px, 2.3vw, 23px);
   color: var(--ink-primary);
   text-align: center;
-  line-height: 1.2;
+  line-height: 1.3;
 }
 
 .fq-result-badge {
@@ -2713,16 +2793,17 @@ button {
 
 .fq-fact-title {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 800;
   font-size: 18px;
+  line-height: 1.35;
   color: #0D633B;
 }
 
 .fq-fact-text {
   margin: 0 0 14px;
   font-size: 17px;
-  font-weight: 700;
-  line-height: 1.5;
+  font-weight: 500;
+  line-height: 1.6;
   color: var(--ink-primary);
 }
 
@@ -2834,11 +2915,13 @@ button {
   }
 
   .memory-front-label {
-    font-size: 9px;
+    font-size: 10.5px;
+    font-weight: 700;
   }
 
   .memory-grid-lvl-4 .memory-front-label {
-    font-size: 8px;
+    font-size: 9.5px;
+    font-weight: 700;
   }
 
   .fq-versus-arena {
@@ -10877,6 +10960,15 @@ function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = 
   let destroyed = false;
   let firstRender = true;
   let keyHandler = null;
+  let autoSpeakTimer = null;
+
+  function clearAudioAndTimers() {
+    if (autoSpeakTimer) {
+      clearTimeout(autoSpeakTimer);
+      autoSpeakTimer = null;
+    }
+    speechEngine.stop();
+  }
 
   function getFilteredQuestions(cat = activeCategory) {
     if (cat === 'all') return FUN_QUIZ_QUESTIONS;
@@ -10924,7 +11016,7 @@ function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = 
   }
 
   function loadQuestion(index = 0) {
-    speechEngine.stop();
+    clearAudioAndTimers();
     if (deck.length === 0) {
       deck = buildShuffledDeck(activeCategory, lastQuestionId);
     }
@@ -10983,7 +11075,7 @@ function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = 
     if (!q || !chosen) return;
 
     answered = true;
-    speechEngine.stop();
+    clearAudioAndTimers();
 
     const cards = container.querySelectorAll('.fq-choice-card[data-slot-idx]');
     cards.forEach((cardEl) => {
@@ -11040,9 +11132,9 @@ function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = 
     } else {
       streak = 0;
       soundEngine.wrong();
-      showToast(`Тачан одговор је: ${correctOpt.label}! Погледај објашњење испод.`, {
+      showToast(`Тачан одговор је: ${correctOpt.label}!`, {
         type: 'info',
-        icon: '💡',
+        icon: '🔊',
         duration: 2800
       });
     }
@@ -11068,19 +11160,36 @@ function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = 
       `;
 
       const readFactBtn = factSlot.querySelector('#btn-fq-read-fact');
+      const speakFactNow = () => {
+        speechEngine.speakText(`Тачан одговор је ${correctOpt.label}. ${q.fact}`, {
+          onStateChange: (active) => {
+            if (readFactBtn) {
+              readFactBtn.classList.toggle('is-speaking', active);
+              readFactBtn.textContent = active ? '⏹️ Заустави' : '🔊 Прочитај објашњење';
+            }
+          }
+        });
+      };
+
       if (readFactBtn) {
         readFactBtn.addEventListener('click', () => {
           if (readFactBtn.classList.contains('is-speaking')) {
             speechEngine.stop();
             return;
           }
-          speechEngine.speakText(`Тачан одговор је ${correctOpt.label}. ${q.fact}`, {
-            onStateChange: (active) => {
-              readFactBtn.classList.toggle('is-speaking', active);
-              readFactBtn.textContent = active ? '⏹️ Заустави' : '🔊 Прочитај објашњење';
-            }
-          });
+          speakFactNow();
         });
+      }
+
+      // Када се одговори НЕТАЧНО, одмах аутоматски прочитај тачан одговор и објашњење!
+      if (!chosen.isCorrect && appState.data.settings.soundEnabled) {
+        const currentQId = q.id;
+        autoSpeakTimer = setTimeout(() => {
+          autoSpeakTimer = null;
+          if (!destroyed && answered && lastQuestionId === currentQId) {
+            speakFactNow();
+          }
+        }, 320);
       }
 
       const inlineNextBtn = factSlot.querySelector('#btn-fq-next-inline');
@@ -11257,7 +11366,7 @@ function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = 
     },
     destroy() {
       destroyed = true;
-      speechEngine.stop();
+      clearAudioAndTimers();
       if (keyHandler) {
         window.removeEventListener('keydown', keyHandler);
         keyHandler = null;
@@ -11269,120 +11378,122 @@ function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = 
 
 // === src/games/funHub.js ===
 /**
- * ЗАБАВА — Центар забавних игара (Лавиринти + Меморија)
- * Омогућава лако пребацивање између свих игара у секцији Забава једним кликом.
+ * ЗАБАВА — Почетни избор забавних игара кроз 3Д картице
+ * - На уласку у Забаву приказују се 3 велике 3Д картице: Лавиринти, Меморија и Забавни квиз.
+ * - Када се уђе у изабрану игру, игра се приказује самостално без пребацивача на друге игре
+ *   све док се корисник не врати на главни мени (🏠 МЕНИ).
  */
-function mountFunHub(container, { onBackHome, initialTab = 'mazes' } = {}) {
-  let activeTab = ['mazes', 'memory', 'quiz'].includes(initialTab) ? initialTab : 'mazes';
+function mountFunHub(container, { onBackHome } = {}) {
+  let activeGame = null; // null = Забава мени са картицама; 'mazes' | 'memory' | 'quiz'
   let subController = null;
   let destroyed = false;
 
-  container.innerHTML = `
-    <div class="fun-hub-shell">
-      <div class="fun-hub-bar" role="navigation" aria-label="Игре у секцији Забава">
-        <button type="button" class="btn-game-menu" id="btn-fun-back-menu">🏠 МЕНИ</button>
-        <div class="fun-hub-tabs" role="tablist" aria-label="Избор забавне игре">
-          <button type="button" class="fun-tab-btn" id="fun-tab-mazes" data-fun-tab="mazes" role="tab">
-            <span class="fun-tab-emoji" aria-hidden="true">🧭</span>
-            <span class="fun-tab-text">
-              <span class="fun-tab-title">Лавиринти</span>
-              <span class="fun-tab-meta" id="fun-tab-mazes-meta">0 / ${MAZE_STORIES.length}</span>
-            </span>
-          </button>
-          <button type="button" class="fun-tab-btn" id="fun-tab-memory" data-fun-tab="memory" role="tab">
-            <span class="fun-tab-emoji" aria-hidden="true">🃏</span>
-            <span class="fun-tab-text">
-              <span class="fun-tab-title">Меморија</span>
-              <span class="fun-tab-meta" id="fun-tab-memory-meta">0 / ${MEMORY_LEVELS.length} нивоа</span>
-            </span>
-          </button>
-          <button type="button" class="fun-tab-btn" id="fun-tab-quiz" data-fun-tab="quiz" role="tab">
-            <span class="fun-tab-emoji" aria-hidden="true">❓</span>
-            <span class="fun-tab-text">
-              <span class="fun-tab-title">Забавни квиз</span>
-              <span class="fun-tab-meta" id="fun-tab-quiz-meta">0 / ${FUN_QUIZ_QUESTIONS.length}</span>
-            </span>
-          </button>
-        </div>
-      </div>
-      <div id="fun-subgame-root"></div>
-    </div>
-  `;
-
-  const subRoot = container.querySelector('#fun-subgame-root');
-  const backBtn = container.querySelector('#btn-fun-back-menu');
-  const tabBtns = container.querySelectorAll('.fun-tab-btn[data-fun-tab]');
-
-  function syncTabBadges() {
-    if (destroyed) return;
-    const mazeSolved = (appState.data.progress.mazeSolvedIds || []).length;
-    const memSolved = (appState.data.progress.memorySolvedLevels || []).length;
-    const quizSolved = (appState.data.progress.funQuizSolvedIds || []).length;
-
-    const mazeMeta = container.querySelector('#fun-tab-mazes-meta');
-    const memMeta = container.querySelector('#fun-tab-memory-meta');
-    const quizMeta = container.querySelector('#fun-tab-quiz-meta');
-    if (mazeMeta) mazeMeta.textContent = `${mazeSolved} / ${MAZE_STORIES.length}`;
-    if (memMeta) memMeta.textContent = `${memSolved} / ${MEMORY_LEVELS.length} нивоа`;
-    if (quizMeta) quizMeta.textContent = `${quizSolved} / ${FUN_QUIZ_QUESTIONS.length}`;
-
-    tabBtns.forEach((btn) => {
-      const isActive = btn.dataset.funTab === activeTab;
-      btn.classList.toggle('active', isActive);
-      btn.setAttribute('aria-selected', String(isActive));
-    });
-  }
-
-  function mountTab(tab) {
+  function destroySubGame() {
     speechEngine.stop();
     if (subController && subController.destroy) {
       subController.destroy();
       subController = null;
     }
-    activeTab = tab;
-    syncTabBadges();
+  }
 
-    if (activeTab === 'memory') {
-      subController = mountMemoryGame(subRoot, { onBackHome, embeddedInFunHub: true });
-    } else if (activeTab === 'quiz') {
-      subController = mountFunQuizGame(subRoot, { onBackHome, embeddedInFunHub: true });
-    } else {
-      subController = mountFunMazeGame(subRoot, { onBackHome, embeddedInFunHub: true });
+  function renderFunMenu() {
+    destroySubGame();
+    activeGame = null;
+
+    const { progress } = appState.data;
+    const solvedMazes = (progress.mazeSolvedIds || []).length;
+    const solvedMem = (progress.memorySolvedLevels || []).length;
+    const solvedQuiz = (progress.funQuizSolvedIds || []).length;
+
+    container.innerHTML = `
+      <section class="home-view fun-menu-view">
+        <div class="fun-menu-header">
+          <button type="button" class="btn-game-menu" id="btn-fun-back-menu">🏠 МЕНИ</button>
+          <div>
+            <h1>🎮 Забава — Изабери игру!</h1>
+            <p>Кликни на једну од 3Д картица и започни забавну авантуру!</p>
+          </div>
+        </div>
+
+        <div class="fun-cards-grid">
+          <button type="button" class="menu-card-3d menu-card-fun-mazes" data-fun-game="mazes" id="fun-card-mazes">
+            <div class="menu-card-top">
+              <div class="menu-icon-3d" aria-hidden="true">🧭</div>
+              <span class="menu-badge-pill">Решено: ${solvedMazes} / ${MAZE_STORIES.length}</span>
+            </div>
+            <h2 class="menu-card-title">Лавиринти</h2>
+            <p class="menu-card-desc">Помози мишу до сира, зеки до шаргарепе и освоји 20 лавирината кроз 4 нивоа тежине!</p>
+            <span class="menu-card-cta">Играј лавиринте →</span>
+          </button>
+
+          <button type="button" class="menu-card-3d menu-card-fun-memory" data-fun-game="memory" id="fun-card-memory">
+            <div class="menu-card-top">
+              <div class="menu-icon-3d" aria-hidden="true">🃏</div>
+              <span class="menu-badge-pill">Нивои: ${solvedMem} / ${MEMORY_LEVELS.length}</span>
+            </div>
+            <h2 class="menu-card-title">Игра меморије</h2>
+            <p class="menu-card-desc">Окрећи 3Д картице и пронађи све парове кроз 4 нивоа — од 4×4 све до 6×5!</p>
+            <span class="menu-card-cta">Играј меморију →</span>
+          </button>
+
+          <button type="button" class="menu-card-3d menu-card-fun-quiz" data-fun-game="quiz" id="fun-card-quiz">
+            <div class="menu-card-top">
+              <div class="menu-icon-3d" aria-hidden="true">❓</div>
+              <span class="menu-badge-pill">Тачних: ${solvedQuiz} / ${FUN_QUIZ_QUESTIONS.length}</span>
+            </div>
+            <h2 class="menu-card-title">Забавни квиз</h2>
+            <p class="menu-card-desc">Изабери једну од две картице, откриј неонски одговор и сазнај занимљиво објашњење!</p>
+            <span class="menu-card-cta">Покрени квиз →</span>
+          </button>
+        </div>
+      </section>
+    `;
+
+    const backBtn = container.querySelector('#btn-fun-back-menu');
+    if (backBtn && onBackHome) {
+      backBtn.addEventListener('click', onBackHome);
     }
-  }
 
-  if (backBtn && onBackHome) {
-    backBtn.addEventListener('click', onBackHome);
-  }
+    const cards = container.querySelectorAll('.menu-card-3d[data-fun-game]');
+    attach3DTilt(cards, 9);
 
-  tabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = btn.dataset.funTab;
-      if (next === activeTab) return;
-      soundEngine.click();
-      mountTab(next);
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        soundEngine.click();
+        openFunGame(card.dataset.funGame);
+      });
     });
-  });
+  }
 
-  const unsubscribe = appState.subscribe(() => {
-    syncTabBadges();
-  });
+  function openFunGame(gameId) {
+    destroySubGame();
+    activeGame = gameId;
 
-  mountTab(activeTab);
+    // Унутар изабране игре НЕМА табова ни избора других игара — само дугме 🏠 МЕНИ!
+    if (gameId === 'memory') {
+      subController = mountMemoryGame(container, { onBackHome, embeddedInFunHub: false });
+    } else if (gameId === 'quiz') {
+      subController = mountFunQuizGame(container, { onBackHome, embeddedInFunHub: false });
+    } else {
+      subController = mountFunMazeGame(container, { onBackHome, embeddedInFunHub: false });
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  renderFunMenu();
 
   return {
     refresh() {
-      syncTabBadges();
-      if (subController && subController.refresh) subController.refresh();
+      if (destroyed) return;
+      if (activeGame === null) {
+        renderFunMenu();
+      } else if (subController && subController.refresh) {
+        subController.refresh();
+      }
     },
     destroy() {
       destroyed = true;
-      unsubscribe();
-      speechEngine.stop();
-      if (subController && subController.destroy) {
-        subController.destroy();
-        subController = null;
-      }
+      destroySubGame();
     }
   };
 }
