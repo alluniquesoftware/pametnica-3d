@@ -1,0 +1,270 @@
+/**
+ * Централно реактивно стање апликације (поени, звезде, нивои, садржај)
+ */
+
+import { createDefaultData } from '../data/defaultData.js';
+import { loadStoredData, saveStoredData, generateId } from './storage.js';
+import { soundEngine } from '../audio/soundEngine.js';
+
+class AppState {
+  constructor() {
+    this.data = loadStoredData();
+    this.listeners = new Set();
+    soundEngine.setEnabled(this.data.settings.soundEnabled);
+  }
+
+  subscribe(fn) {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  notify(meta = {}) {
+    this.listeners.forEach((fn) => fn(this.data, meta));
+  }
+
+  persist(meta = {}) {
+    const res = saveStoredData(this.data);
+    this.notify({ ...meta, saveResult: res });
+    return res;
+  }
+
+  // === Поени и звездице ===
+  addScore(delta) {
+    const prev = this.data.progress.score;
+    const next = Math.max(0, prev + delta);
+    this.data.progress.score = next;
+    this.persist({ scoreDelta: delta, scoreChanged: true });
+    return next;
+  }
+
+  addStars(count = 1) {
+    this.data.progress.stars = Math.max(0, this.data.progress.stars + count);
+    this.persist({ starsDelta: count, starsChanged: true });
+    return this.data.progress.stars;
+  }
+
+  // === Звук ===
+  toggleSound() {
+    const next = !this.data.settings.soundEnabled;
+    this.data.settings.soundEnabled = next;
+    soundEngine.setEnabled(next);
+    this.persist({ soundChanged: true });
+    return next;
+  }
+
+  // === Напредак у играма ===
+  markWordSolved(wordId, level) {
+    const solved = this.data.progress.wordSolvedIds;
+    if (!solved.includes(wordId)) {
+      solved.push(wordId);
+    }
+
+    const levelWords = this.data.words.filter((w) => w.level === level);
+    const solvedInLevel = levelWords.filter((w) => solved.includes(w.id)).length;
+    const requiredToUnlock = Math.min(3, Math.max(1, levelWords.length));
+
+    let unlockedNew = null;
+    if (level < 4 && solvedInLevel >= requiredToUnlock && this.data.progress.wordUnlockedLevel < level + 1) {
+      this.data.progress.wordUnlockedLevel = level + 1;
+      unlockedNew = level + 1;
+    }
+
+    this.persist({ contentChanged: false });
+    return { solvedInLevel, totalInLevel: levelWords.length, requiredToUnlock, unlockedNew };
+  }
+
+  markSentenceSolved(sentenceId, level) {
+    const solved = this.data.progress.sentenceSolvedIds;
+    if (!solved.includes(sentenceId)) {
+      solved.push(sentenceId);
+    }
+
+    const levelItems = this.data.sentences.filter((s) => s.level === level);
+    const solvedInLevel = levelItems.filter((s) => solved.includes(s.id)).length;
+    const requiredToUnlock = Math.min(2, Math.max(1, levelItems.length));
+
+    let unlockedNew = null;
+    if (level < 3 && solvedInLevel >= requiredToUnlock && this.data.progress.sentenceUnlockedLevel < level + 1) {
+      this.data.progress.sentenceUnlockedLevel = level + 1;
+      unlockedNew = level + 1;
+    }
+
+    this.persist();
+    return { solvedInLevel, totalInLevel: levelItems.length, requiredToUnlock, unlockedNew };
+  }
+
+  recordMathSolved(level) {
+    const map = this.data.progress.mathSolvedCountByLevel;
+    map[level] = (map[level] || 0) + 1;
+    let unlockedNew = null;
+    if (level < 3 && map[level] >= 5 && this.data.progress.mathUnlockedLevel < level + 1) {
+      this.data.progress.mathUnlockedLevel = level + 1;
+      unlockedNew = level + 1;
+    }
+    this.persist();
+    return { count: map[level], unlockedNew };
+  }
+
+  markMislisaSolved(taskId) {
+    const solved = this.data.progress.mislisaSolvedIds;
+    const isNew = !solved.includes(taskId);
+    if (isNew) solved.push(taskId);
+    this.persist();
+    return isNew;
+  }
+
+  // === Админ CRUD: Речи ===
+  saveWord(item) {
+    if (item.id) {
+      const idx = this.data.words.findIndex((w) => w.id === item.id);
+      if (idx !== -1) {
+        this.data.words[idx] = { ...this.data.words[idx], ...item };
+        return this.persist({ contentChanged: true });
+      }
+    }
+    this.data.words.push({
+      id: generateId('w'),
+      level: Number(item.level) || 1,
+      word: item.word,
+      svgKey: item.svgKey || null,
+      icon: item.icon || '🌟',
+      imageData: item.imageData || null
+    });
+    return this.persist({ contentChanged: true });
+  }
+
+  deleteWord(id) {
+    this.data.words = this.data.words.filter((w) => w.id !== id);
+    this.data.progress.wordSolvedIds = this.data.progress.wordSolvedIds.filter((sid) => sid !== id);
+    return this.persist({ contentChanged: true });
+  }
+
+  // === Админ CRUD: Реченице ===
+  saveSentence(item) {
+    if (item.id) {
+      const idx = this.data.sentences.findIndex((s) => s.id === item.id);
+      if (idx !== -1) {
+        this.data.sentences[idx] = { ...this.data.sentences[idx], ...item };
+        return this.persist({ contentChanged: true });
+      }
+    }
+    this.data.sentences.push({
+      id: generateId('s'),
+      level: Number(item.level) || 1,
+      sentence: item.sentence,
+      distractors: Array.isArray(item.distractors) ? item.distractors : [],
+      svgKey: item.svgKey || null,
+      icon: item.icon || '📖',
+      imageData: item.imageData || null
+    });
+    return this.persist({ contentChanged: true });
+  }
+
+  deleteSentence(id) {
+    this.data.sentences = this.data.sentences.filter((s) => s.id !== id);
+    this.data.progress.sentenceSolvedIds = this.data.progress.sentenceSolvedIds.filter((sid) => sid !== id);
+    return this.persist({ contentChanged: true });
+  }
+
+  // === Админ CRUD: Мислиша ===
+  saveMislisaTask(item) {
+    if (item.id) {
+      const idx = this.data.mislisa.findIndex((m) => m.id === item.id);
+      if (idx !== -1) {
+        this.data.mislisa[idx] = { ...this.data.mislisa[idx], ...item };
+        return this.persist({ contentChanged: true });
+      }
+    }
+    this.data.mislisa.push({
+      id: generateId('m'),
+      grade: item.grade || 'razred1',
+      question: item.question,
+      svgKey: item.svgKey || null,
+      imageData: item.imageData || null,
+      options: item.options,
+      correctIndex: Number(item.correctIndex) || 0,
+      explanation: item.explanation || ''
+    });
+    return this.persist({ contentChanged: true });
+  }
+
+  deleteMislisaTask(id) {
+    this.data.mislisa = this.data.mislisa.filter((m) => m.id !== id);
+    this.data.progress.mislisaSolvedIds = this.data.progress.mislisaSolvedIds.filter((sid) => sid !== id);
+    return this.persist({ contentChanged: true });
+  }
+
+  // === Шаблони (JSON импорт) ===
+  importTemplate(parsed, mode = 'replace') {
+    if (mode === 'replace') {
+      if (Array.isArray(parsed.words)) this.data.words = parsed.words;
+      if (Array.isArray(parsed.sentences)) this.data.sentences = parsed.sentences;
+      if (Array.isArray(parsed.mislisa)) this.data.mislisa = parsed.mislisa;
+      if (parsed.customLetterAudio && typeof parsed.customLetterAudio === 'object') {
+        this.data.customLetterAudio = { ...parsed.customLetterAudio };
+      }
+    } else {
+      const mergeById = (current, incoming, prefix) => {
+        const existingIds = new Set(current.map((x) => x.id));
+        const next = [...current];
+        for (const item of incoming || []) {
+          const copy = { ...item };
+          if (!copy.id || existingIds.has(copy.id)) {
+            copy.id = generateId(prefix);
+          }
+          existingIds.add(copy.id);
+          next.push(copy);
+        }
+        return next;
+      };
+      if (Array.isArray(parsed.words)) this.data.words = mergeById(this.data.words, parsed.words, 'w');
+      if (Array.isArray(parsed.sentences)) this.data.sentences = mergeById(this.data.sentences, parsed.sentences, 's');
+      if (Array.isArray(parsed.mislisa)) this.data.mislisa = mergeById(this.data.mislisa, parsed.mislisa, 'm');
+      if (parsed.customLetterAudio && typeof parsed.customLetterAudio === 'object') {
+        this.data.customLetterAudio = { ...(this.data.customLetterAudio || {}), ...parsed.customLetterAudio };
+      }
+    }
+    return this.persist({ contentChanged: true });
+  }
+
+  // === Подешавања и Ресет ===
+  setAdminPin(newPin) {
+    this.data.settings.adminPin = newPin;
+    return this.persist();
+  }
+
+  setSpeechSettings({ speechMode, speechVoiceUri }) {
+    if (speechMode) this.data.settings.speechMode = speechMode;
+    if (typeof speechVoiceUri === 'string') this.data.settings.speechVoiceUri = speechVoiceUri;
+    return this.persist();
+  }
+
+  saveLetterAudio(letter, dataUrl) {
+    if (!this.data.customLetterAudio) this.data.customLetterAudio = {};
+    this.data.customLetterAudio[letter] = dataUrl;
+    return this.persist();
+  }
+
+  deleteLetterAudio(letter) {
+    if (this.data.customLetterAudio && letter in this.data.customLetterAudio) {
+      delete this.data.customLetterAudio[letter];
+      return this.persist();
+    }
+    return { ok: true };
+  }
+
+  resetProgress() {
+    const fresh = createDefaultData().progress;
+    this.data.progress = fresh;
+    return this.persist({ scoreChanged: true, starsChanged: true, contentChanged: true });
+  }
+
+  resetAllToDefaults() {
+    const fresh = createDefaultData();
+    this.data = fresh;
+    soundEngine.setEnabled(this.data.settings.soundEnabled);
+    return this.persist({ scoreChanged: true, starsChanged: true, contentChanged: true });
+  }
+}
+
+export const appState = new AppState();

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="sr-Cyrl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Паметница 3Д — Образовне игре за децу</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF6B57'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='38' fill='%23FFFFFF'%3E%D0%9F%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Интерактивна 3Д образовна апликација за децу на српској штампаној ћирилици: слагање речи, реченица, математички квиз и Мислиша задаци." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Rubik:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/games.css" />
+  <link rel="stylesheet" href="./styles/admin.css" />
+</head>
+<body>
+  <!-- Decorative Floating 3D Shapes Background -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+    <div class="bg-blob bg-blob-3"></div>
+    <div class="bg-shape bg-cube-1"></div>
+    <div class="bg-shape bg-cube-2"></div>
+    <div class="bg-shape bg-ring-1"></div>
+    <div class="bg-shape bg-star-1">★</div>
+    <div class="bg-shape bg-star-2">✦</div>
+  </div>
+
+  <!-- 3D Confetti & Particles Canvas Overlay -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <!-- Top Header Navigation -->
+    <header class="top-bar" role="banner">
+      <div class="top-bar-left">
+        <button id="btn-home" class="brand-btn" type="button" aria-label="Почетни екран">
+          <span class="brand-cube" aria-hidden="true">
+            <span class="brand-cube-face">П</span>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">ПАМЕТНИЦА</span>
+            <span class="brand-sub">3Д УЧИОНИЦА</span>
+          </span>
+        </button>
+        <button id="btn-back-menu" class="nav-pill-btn hidden" type="button">
+          <span aria-hidden="true">←</span>
+          <span>МЕНИ</span>
+        </button>
+      </div>
+
+      <div class="top-bar-right">
+        <div class="stat-pill stat-points" id="stat-points-pill" title="Укупни поени">
+          <span class="stat-icon" aria-hidden="true">🏆</span>
+          <div class="stat-meta">
+            <span class="stat-label">ПОЕНИ</span>
+            <span class="stat-value" id="header-score">0</span>
+          </div>
+        </div>
+
+        <div class="stat-pill stat-stars" id="stat-stars-pill" title="Освојене звездице">
+          <span class="stat-icon" aria-hidden="true">⭐</span>
+          <div class="stat-meta">
+            <span class="stat-label">ЗВЕЗДЕ</span>
+            <span class="stat-value" id="header-stars">0</span>
+          </div>
+        </div>
+
+        <button id="btn-sound" class="icon-btn-3d" type="button" aria-label="Укључи или искључи звук" title="Звук">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+        </button>
+
+        <button id="btn-admin" class="icon-btn-3d icon-btn-admin" type="button" aria-label="Отвори админ панел" title="Админ панел">
+          <span aria-hidden="true">⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="app-main" class="app-main" role="main">
+      <!-- Views rendered dynamically by src/app.js -->
+    </main>
+  </div>
+
+  <!-- Floating Score Badges Layer -->
+  <div id="floating-badges-layer" class="floating-badges-layer" aria-hidden="true"></div>
+
+  <!-- Toast Notifications Container -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- Global Modal Container (PIN, Admin, Confirmations) -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

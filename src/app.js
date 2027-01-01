@@ -1,0 +1,195 @@
+/**
+ * ПАМЕТНИЦА 3Д — Главни модул, рутер и почетни 3Д екран
+ */
+
+import { appState } from './core/state.js';
+import { soundEngine } from './audio/soundEngine.js';
+import { speechEngine } from './audio/speechEngine.js';
+import { confetti3d } from './effects/confetti3d.js';
+import { attach3DTilt } from './core/ui.js';
+import { mountWordGame } from './games/wordGame.js';
+import { mountSentenceGame } from './games/sentenceGame.js';
+import { mountMathGame } from './games/mathGame.js';
+import { mountMislisaGame } from './games/mislisaGame.js';
+import { openAdminFlow } from './admin/adminPanel.js';
+
+let currentRoute = 'home';
+let activeController = null;
+
+const mainEl = document.getElementById('app-main');
+const scoreEl = document.getElementById('header-score');
+const starsEl = document.getElementById('header-stars');
+const scorePillEl = document.getElementById('stat-points-pill');
+const starsPillEl = document.getElementById('stat-stars-pill');
+const soundBtn = document.getElementById('btn-sound');
+const soundIcon = document.getElementById('sound-icon');
+const adminBtn = document.getElementById('btn-admin');
+const homeBtn = document.getElementById('btn-home');
+const backMenuBtn = document.getElementById('btn-back-menu');
+
+function syncHeader(data, meta = {}) {
+  scoreEl.textContent = data.progress.score;
+  starsEl.textContent = data.progress.stars;
+
+  if (meta.scoreChanged) {
+    scorePillEl.classList.remove('bump');
+    void scorePillEl.offsetWidth;
+    scorePillEl.classList.add('bump');
+  }
+  if (meta.starsChanged) {
+    starsPillEl.classList.remove('bump');
+    void starsPillEl.offsetWidth;
+    starsPillEl.classList.add('bump');
+  }
+
+  const enabled = data.settings.soundEnabled;
+  soundIcon.textContent = enabled ? '🔊' : '🔇';
+  soundBtn.classList.toggle('muted', !enabled);
+  soundBtn.setAttribute('aria-pressed', String(enabled));
+}
+
+function navigate(route) {
+  speechEngine.stop();
+  if (activeController && activeController.destroy) {
+    activeController.destroy();
+    activeController = null;
+  }
+  currentRoute = route;
+  backMenuBtn.classList.toggle('hidden', route === 'home');
+
+  if (route === 'home') {
+    renderHome();
+  } else if (route === 'words') {
+    activeController = mountWordGame(mainEl);
+  } else if (route === 'sentences') {
+    activeController = mountSentenceGame(mainEl);
+  } else if (route === 'math') {
+    activeController = mountMathGame(mainEl);
+  } else if (route === 'mislisa') {
+    activeController = mountMislisaGame(mainEl, { onOpenAdmin: openAdmin });
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderHome() {
+  const { progress, words, sentences, mislisa } = appState.data;
+  const solvedWords = progress.wordSolvedIds.length;
+  const solvedSents = progress.sentenceSolvedIds.length;
+  const totalMath =
+    (progress.mathSolvedCountByLevel[1] || 0) +
+    (progress.mathSolvedCountByLevel[2] || 0) +
+    (progress.mathSolvedCountByLevel[3] || 0);
+  const solvedMis = progress.mislisaSolvedIds.length;
+
+  mainEl.innerHTML = `
+    <section class="home-view">
+      <div class="home-hero">
+        <h1>Здраво! Шта данас играмо?</h1>
+        <p>Изабери једну од четири 3Д образовне авантуре, скупљај звездице и откључавај нове нивое!</p>
+      </div>
+
+      <div class="menu-grid">
+        <button type="button" class="menu-card-3d menu-card-words" data-route="words" id="card-words">
+          <div class="menu-card-top">
+            <div class="menu-icon-3d" aria-hidden="true"><span class="cyr-icon">АБВ</span></div>
+            <span class="menu-badge-pill">Решено: ${solvedWords} / ${words.length}</span>
+          </div>
+          <h2 class="menu-card-title">Слагање речи (Слова)</h2>
+          <p class="menu-card-desc">Погледај 3Д сличицу и сложи реч од веселих ћириличних коцкица кроз 4 нивоа.</p>
+          <span class="menu-card-cta">Играј сада →</span>
+        </button>
+
+        <button type="button" class="menu-card-3d menu-card-sentences" data-route="sentences" id="card-sentences">
+          <div class="menu-card-top">
+            <div class="menu-icon-3d" aria-hidden="true">📝</div>
+            <span class="menu-badge-pill">Решено: ${solvedSents} / ${sentences.length}</span>
+          </div>
+          <h2 class="menu-card-title">Слагање реченица</h2>
+          <p class="menu-card-desc">Споји 3Д плочице са речима у правилну реченицу и пронађи скривене сметње.</p>
+          <span class="menu-card-cta">Играј сада →</span>
+        </button>
+
+        <button type="button" class="menu-card-3d menu-card-math" data-route="math" id="card-math">
+          <div class="menu-card-top">
+            <div class="menu-icon-3d" aria-hidden="true">🧮</div>
+            <span class="menu-badge-pill">Тачних: ${totalMath} • Ниво ${progress.mathUnlockedLevel}</span>
+          </div>
+          <h2 class="menu-card-title">Математички квиз</h2>
+          <p class="menu-card-desc">Сабирање, одузимање, множење и бројевни низови уз серију бонус поена!</p>
+          <span class="menu-card-cta">Играј сада →</span>
+        </button>
+
+        <button type="button" class="menu-card-3d menu-card-mislisa" data-route="mislisa" id="card-mislisa">
+          <div class="menu-card-top">
+            <div class="menu-icon-3d" aria-hidden="true">🧠</div>
+            <span class="menu-badge-pill">Решено: ${solvedMis} / ${mislisa.length}</span>
+          </div>
+          <h2 class="menu-card-title">Мислиша (Такмичарски задаци)</h2>
+          <p class="menu-card-desc">Занимљиви логички задаци са 5 одговора (А–Д) и објашњењем решења.</p>
+          <span class="menu-card-cta">Вежбај сада →</span>
+        </button>
+      </div>
+    </section>
+  `;
+
+  const cards = mainEl.querySelectorAll('.menu-card-3d');
+  attach3DTilt(cards, 9);
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      soundEngine.click();
+      navigate(card.dataset.route);
+    });
+  });
+}
+
+function openAdmin() {
+  speechEngine.stop();
+  openAdminFlow({
+    onContentUpdated: () => {
+      if (currentRoute === 'home') {
+        renderHome();
+      } else if (activeController && activeController.refresh) {
+        activeController.refresh();
+      }
+    }
+  });
+}
+
+// Иницијализација
+function bootstrap() {
+  confetti3d.init(document.getElementById('confetti-canvas'));
+  syncHeader(appState.data);
+
+  appState.subscribe((data, meta) => {
+    syncHeader(data, meta);
+  });
+
+  homeBtn.addEventListener('click', () => {
+    soundEngine.click();
+    navigate('home');
+  });
+
+  backMenuBtn.addEventListener('click', () => {
+    soundEngine.click();
+    navigate('home');
+  });
+
+  soundBtn.addEventListener('click', () => {
+    const enabled = appState.toggleSound();
+    if (!enabled) {
+      speechEngine.stop();
+    } else {
+      soundEngine.click();
+    }
+  });
+
+  adminBtn.addEventListener('click', () => {
+    soundEngine.click();
+    openAdmin();
+  });
+
+  navigate('home');
+}
+
+bootstrap();
