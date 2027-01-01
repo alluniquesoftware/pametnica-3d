@@ -92,7 +92,11 @@ export function normalizeDatabase(parsed, fallback = createDefaultData()) {
         3: Number(parsed.progress?.mathSolvedCountByLevel?.[3]) || 0
       },
       mislisaSolvedIds: Array.isArray(parsed.progress?.mislisaSolvedIds) ? parsed.progress.mislisaSolvedIds : [],
-      mazeSolvedIds: Array.isArray(parsed.progress?.mazeSolvedIds) ? parsed.progress.mazeSolvedIds : []
+      mazeSolvedIds: Array.isArray(parsed.progress?.mazeSolvedIds) ? parsed.progress.mazeSolvedIds : [],
+      memorySolvedLevels: Array.isArray(parsed.progress?.memorySolvedLevels) ? parsed.progress.memorySolvedLevels : [],
+      memoryBestMoves: parsed.progress?.memoryBestMoves && typeof parsed.progress.memoryBestMoves === 'object'
+        ? { ...parsed.progress.memoryBestMoves }
+        : {}
     },
     words,
     sentences,

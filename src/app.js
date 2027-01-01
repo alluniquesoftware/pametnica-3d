@@ -7,12 +7,13 @@ import { soundEngine } from './audio/soundEngine.js';
 import { speechEngine } from './audio/speechEngine.js';
 import { confetti3d } from './effects/confetti3d.js';
 import { attach3DTilt } from './core/ui.js';
-import { mountWordGame } from './games/wordGame.js?v=5';
-import { mountSentenceGame } from './games/sentenceGame.js?v=5';
-import { mountMathGame } from './games/mathGame.js?v=5';
-import { mountMislisaGame } from './games/mislisaGame.js?v=5';
-import { mountFunMazeGame } from './games/funMazeGame.js?v=5';
-import { MAZE_STORIES } from './data/mazesData.js?v=5';
+import { mountWordGame } from './games/wordGame.js?v=6';
+import { mountSentenceGame } from './games/sentenceGame.js?v=6';
+import { mountMathGame } from './games/mathGame.js?v=6';
+import { mountMislisaGame } from './games/mislisaGame.js?v=6';
+import { mountFunHub } from './games/funHub.js?v=7';
+import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=7';
+import { MAZE_STORIES } from './data/mazesData.js?v=6';
 import { openAdminFlow, openPinPromptModal } from './admin/adminPanel.js';
 import { showToast } from './core/ui.js';
 
@@ -75,7 +76,7 @@ function navigate(route) {
   } else if (route === 'mislisa') {
     activeController = mountMislisaGame(mainEl, { onOpenAdmin: openAdmin, onBackHome: goHome });
   } else if (route === 'fun') {
-    activeController = mountFunMazeGame(mainEl, { onBackHome: goHome });
+    activeController = mountFunHub(mainEl, { onBackHome: goHome });
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -90,6 +91,7 @@ function renderHome() {
     (progress.mathSolvedCountByLevel[3] || 0);
   const solvedMis = progress.mislisaSolvedIds.length;
   const solvedMazes = (progress.mazeSolvedIds || []).length;
+  const solvedMem = (progress.memorySolvedLevels || []).length;
 
   mainEl.innerHTML = `
     <section class="home-view">
@@ -142,10 +144,10 @@ function renderHome() {
         <button type="button" class="menu-card-3d menu-card-fun" data-route="fun" id="card-fun">
           <div class="menu-card-top">
             <div class="menu-icon-3d" aria-hidden="true">🎮</div>
-            <span class="menu-badge-pill">🧭 Лавиринти: ${solvedMazes} / ${MAZE_STORIES.length}</span>
+            <span class="menu-badge-pill">🧭 ${solvedMazes}/${MAZE_STORIES.length} • 🃏 ${solvedMem}/${MEMORY_LEVELS.length}</span>
           </div>
-          <h2 class="menu-card-title">Забава (Лавиринти)</h2>
-          <p class="menu-card-desc">Помози мишу да нађе сир, зеки до шаргарепе и освоји 20 лавирината кроз 4 нивоа тежине!</p>
+          <h2 class="menu-card-title">Забава (Лавиринти и Меморија)</h2>
+          <p class="menu-card-desc">Решавај 20 забавних лавирината и вежбај памћење кроз 4 нивоа 3Д игре меморије!</p>
           <span class="menu-card-cta">Крени у авантуру →</span>
         </button>
       </div>

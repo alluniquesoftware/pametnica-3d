@@ -1064,7 +1064,7 @@ button {
   transition: transform 0.16s var(--ease-bounce), background 0.16s ease, box-shadow 0.16s ease;
 }
 
-.level-pill:hover:not(:disabled) {
+.level-pill:hover:not(:disabled):not(.active) {
   transform: translateY(-2px);
   background: #E6F0FD;
 }
@@ -2144,6 +2144,290 @@ button {
 }
 
 /* =========================================================
+   Забава Hub Bar (Лавиринти / Меморија пребацивач)
+   ========================================================= */
+.fun-hub-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fun-hub-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+.fun-hub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1;
+}
+
+.fun-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  background: #F4F8FE;
+  border: 2px solid #E1EAF6;
+  box-shadow: 0 5px 0 #D2DFEF;
+  color: var(--ink-secondary);
+  text-align: left;
+  transition: transform 0.16s var(--ease-bounce), box-shadow 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.fun-tab-btn:hover:not(.active) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #C4D5EB;
+  background: #EDF5FF;
+}
+
+.fun-tab-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #C4D5EB;
+}
+
+.fun-tab-btn.active {
+  background: linear-gradient(180deg, #F584B8 0%, var(--berry) 100%);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  box-shadow: 0 5px 0 var(--berry-dark), 0 10px 20px rgba(232, 92, 159, 0.22);
+}
+
+.fun-tab-btn[data-fun-tab="memory"].active {
+  background: linear-gradient(180deg, #5EB2FF 0%, var(--sky) 100%);
+  box-shadow: 0 5px 0 var(--sky-dark), 0 10px 20px rgba(59, 158, 255, 0.24);
+}
+
+.fun-tab-emoji {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.fun-tab-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.fun-tab-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.fun-tab-meta {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* =========================================================
+   Game 6: Забава — 3Д Игра меморије (4 нивоа: 4×4 до 6×5)
+   ========================================================= */
+.memory-toolbar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.memory-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #F4F8FE;
+  border: 2px solid #DDE7F5;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+
+.memory-stat-best {
+  background: var(--sun-soft);
+  border-color: #FFE08A;
+  color: #8A5200;
+}
+
+.memory-grid {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  justify-content: center;
+  margin: 4px auto;
+  perspective: 1100px;
+}
+
+.memory-grid-lvl-1 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 480px;
+}
+
+.memory-grid-lvl-2 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 580px;
+}
+
+.memory-grid-lvl-3 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-width: 660px;
+}
+
+.memory-grid-lvl-4 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-width: 660px;
+  gap: 9px;
+}
+
+.memory-card-btn {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: none;
+  background: transparent;
+  perspective: 800px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s ease;
+}
+
+.memory-card-btn:hover:not(:disabled):not(.is-flipped) {
+  transform: translateY(-3px);
+}
+
+.memory-card-btn:active:not(:disabled):not(.is-flipped) {
+  transform: translateY(1px) scale(0.97);
+}
+
+.memory-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.44s cubic-bezier(0.34, 1.4, 0.64, 1);
+  border-radius: 18px;
+}
+
+.memory-card-btn.is-flipped .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card-back,
+.memory-card-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.memory-card-back {
+  background: linear-gradient(155deg, #5EB2FF 0%, var(--sky) 100%);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 6px 0 var(--sky-dark), 0 10px 18px rgba(36, 48, 74, 0.12);
+}
+
+.memory-theme-2 .memory-card-back {
+  background: linear-gradient(155deg, #4CDAA7 0%, var(--mint) 100%);
+  box-shadow: 0 6px 0 var(--mint-dark), 0 10px 18px rgba(24, 155, 110, 0.15);
+}
+
+.memory-theme-3 .memory-card-back {
+  background: linear-gradient(155deg, #FF917F 0%, var(--coral) 100%);
+  box-shadow: 0 6px 0 var(--coral-dark), 0 10px 18px rgba(227, 74, 54, 0.15);
+}
+
+.memory-theme-4 .memory-card-back {
+  background: linear-gradient(155deg, #A374FF 0%, #7C4DFF 100%);
+  box-shadow: 0 6px 0 #5C2FD1, 0 10px 18px rgba(103, 62, 196, 0.22);
+}
+
+.memory-back-star {
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  display: grid;
+  place-items: center;
+  font-size: clamp(18px, 3vw, 28px);
+  color: #FFFFFF;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.memory-card-front {
+  transform: rotateY(180deg);
+  border: 3px solid #E2ECF8;
+  box-shadow: 0 6px 0 #CFDCEF, 0 10px 18px rgba(36, 48, 74, 0.1);
+  padding: 6px 4px;
+  gap: 3px;
+}
+
+.memory-front-emoji {
+  font-size: clamp(26px, 4.4vw, 44px);
+  line-height: 1.05;
+}
+
+.memory-front-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(9px, 1.3vw, 12px);
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+  text-align: center;
+  line-height: 1.1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.memory-grid-lvl-3 .memory-front-emoji,
+.memory-grid-lvl-4 .memory-front-emoji {
+  font-size: clamp(24px, 3.6vw, 38px);
+}
+
+.memory-card-btn.is-matched .memory-card-front {
+  border-color: var(--mint);
+  box-shadow: 0 5px 0 var(--mint-dark), 0 0 0 3px rgba(36, 196, 142, 0.22);
+}
+
+.memory-card-btn.is-hint-peek .memory-card-front {
+  border-color: var(--sun);
+  box-shadow: 0 5px 0 var(--sun-dark), 0 0 0 4px rgba(255, 196, 61, 0.35);
+}
+
+.memory-card-btn.is-mismatch .memory-card-front {
+  border-color: var(--danger);
+  box-shadow: 0 5px 0 var(--danger-dark);
+}
+
+.memory-card-btn.is-mismatch {
+  animation: shakeError 0.4s ease;
+}
+
+/* =========================================================
    Responsive Adjustments for Games
    ========================================================= */
 @media (max-width: 680px) {
@@ -2202,6 +2486,55 @@ button {
 
   .mislisa-card-3d {
     padding: 20px 16px;
+  }
+
+  .fun-hub-bar {
+    padding: 10px 12px;
+  }
+
+  .fun-tab-btn {
+    flex: 1 1 140px;
+    padding: 9px 12px;
+  }
+
+  .memory-grid-lvl-1,
+  .memory-grid-lvl-2,
+  .memory-grid-lvl-3 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .memory-grid-lvl-4 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .memory-card-back,
+  .memory-card-front,
+  .memory-card-inner {
+    border-radius: 13px;
+  }
+
+  .memory-card-back,
+  .memory-card-front {
+    border-width: 2px;
+    box-shadow: 0 4px 0 rgba(36, 48, 74, 0.16);
+  }
+
+  .memory-front-emoji {
+    font-size: 28px;
+  }
+
+  .memory-grid-lvl-4 .memory-front-emoji {
+    font-size: 23px;
+  }
+
+  .memory-front-label {
+    font-size: 9px;
+  }
+
+  .memory-grid-lvl-4 .memory-front-label {
+    font-size: 8px;
   }
 }
 
@@ -4236,7 +4569,9 @@ function createDefaultData() {
       mathUnlockedLevel: 1,
       mathSolvedCountByLevel: { 1: 0, 2: 0, 3: 0 },
       mislisaSolvedIds: [],
-      mazeSolvedIds: []
+      mazeSolvedIds: [],
+      memorySolvedLevels: [],
+      memoryBestMoves: {}
     },
     words: [
       // === Ниво 1: 3 слова ===
@@ -4846,6 +5181,11 @@ class SoundEngine {
     });
   }
 
+  hint() {
+    this.playTone({ freq: 587.33, duration: 0.11, type: 'sine', volume: 0.14, delay: 0 });
+    this.playTone({ freq: 880, duration: 0.16, type: 'triangle', volume: 0.14, delay: 0.08 });
+  }
+
   levelUp() {
     const notes = [523.25, 587.33, 659.25, 783.99, 987.77, 1046.5];
     notes.forEach((f, idx) => {
@@ -5112,7 +5452,11 @@ function normalizeDatabase(parsed, fallback = createDefaultData()) {
         3: Number(parsed.progress?.mathSolvedCountByLevel?.[3]) || 0
       },
       mislisaSolvedIds: Array.isArray(parsed.progress?.mislisaSolvedIds) ? parsed.progress.mislisaSolvedIds : [],
-      mazeSolvedIds: Array.isArray(parsed.progress?.mazeSolvedIds) ? parsed.progress.mazeSolvedIds : []
+      mazeSolvedIds: Array.isArray(parsed.progress?.mazeSolvedIds) ? parsed.progress.mazeSolvedIds : [],
+      memorySolvedLevels: Array.isArray(parsed.progress?.memorySolvedLevels) ? parsed.progress.memorySolvedLevels : [],
+      memoryBestMoves: parsed.progress?.memoryBestMoves && typeof parsed.progress.memoryBestMoves === 'object'
+        ? { ...parsed.progress.memoryBestMoves }
+        : {}
     },
     words,
     sentences,
@@ -5426,6 +5770,28 @@ class AppState {
     if (isNew) solved.push(mazeId);
     this.persist();
     return isNew;
+  }
+
+  markMemoryLevelSolved(level, moves) {
+    const lvl = Number(level);
+    if (!Array.isArray(this.data.progress.memorySolvedLevels)) {
+      this.data.progress.memorySolvedLevels = [];
+    }
+    if (!this.data.progress.memoryBestMoves || typeof this.data.progress.memoryBestMoves !== 'object') {
+      this.data.progress.memoryBestMoves = {};
+    }
+    const solved = this.data.progress.memorySolvedLevels;
+    const isNew = !solved.includes(lvl);
+    if (isNew) solved.push(lvl);
+
+    const prevBest = Number(this.data.progress.memoryBestMoves[lvl]) || 0;
+    const isNewRecord = moves > 0 && (prevBest === 0 || moves < prevBest);
+    if (isNewRecord) {
+      this.data.progress.memoryBestMoves[lvl] = moves;
+    }
+
+    this.persist();
+    return { isNew, isNewRecord, bestMoves: this.data.progress.memoryBestMoves[lvl] };
   }
 
   // === Админ CRUD: Речи ===
@@ -8372,7 +8738,7 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
  * - Прича изнад табле + иконица на улазу и излазу + гласовно читање приче
  * - Управљање прстом, мишем, 3Д стрелицама и тастатуром без треперења
  */
-function mountFunMazeGame(container, { onBackHome } = {}) {
+function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = {}) {
   const solvedStart = appState.data.progress.mazeSolvedIds || [];
   const firstUnsolved = MAZE_STORIES.find((m) => !solvedStart.includes(m.id)) || MAZE_STORIES[0];
 
@@ -8832,10 +9198,10 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
       <section class="game-view ${enterCls}">
         <div class="game-header-bar">
           <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">🎮</div>
+            ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
+            <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">🧭</div>
             <div>
-              <h1>Забава — Лавиринти</h1>
+              <h1>Лавиринти</h1>
               <p class="game-subtitle">4 нивоа по 5 лавирината • Превлачи прстом, кликћи или користи стрелице!</p>
             </div>
           </div>
@@ -9080,6 +9446,648 @@ function mountFunMazeGame(container, { onBackHome } = {}) {
       speechEngine.stop();
       if (keyHandler) window.removeEventListener('keydown', keyHandler);
       if (resizeHandler) window.removeEventListener('resize', resizeHandler);
+    }
+  };
+}
+
+
+// === src/games/funMemoryGame.js ===
+/**
+ * ЗАБАВА — Игра меморије (3Д картице, 4 нивоа тежине)
+ * - Ниво 1 (Лако): 4×4 (16 картица — 8 парова)
+ * - Ниво 2 (Средње): 5×4 (20 картица — 10 парова)
+ * - Ниво 3 (Теже): 6×4 (24 картице — 12 парова)
+ * - Ниво 4 (Мајстор): 6×5 (30 картица — 15 парова)
+ * Глатка 3Д окретања без треперења (циљано ажурирање DOM-а), насумичан избор картица сваку партију.
+ */
+const MEMORY_LEVELS = [
+  { level: 1, title: 'Ниво 1', desc: '4×4', cols: 4, rows: 4, pairs: 8, rewardPts: 30, rewardStars: 1 },
+  { level: 2, title: 'Ниво 2', desc: '5×4', cols: 5, rows: 4, pairs: 10, rewardPts: 45, rewardStars: 2 },
+  { level: 3, title: 'Ниво 3', desc: '6×4', cols: 6, rows: 4, pairs: 12, rewardPts: 60, rewardStars: 2 },
+  { level: 4, title: 'Ниво 4', desc: '6×5', cols: 6, rows: 5, pairs: 15, rewardPts: 80, rewardStars: 3 }
+];
+
+const MEMORY_CARD_POOL = [
+  { key: 'dog', icon: '🐶', label: 'КУЦА', tint: '#FFF2E6' },
+  { key: 'cat', icon: '🐱', label: 'МАЦА', tint: '#FFF5EB' },
+  { key: 'rabbit', icon: '🐰', label: 'ЗЕКА', tint: '#FFF0F6' },
+  { key: 'bear', icon: '🐻', label: 'МЕДА', tint: '#FBF2E6' },
+  { key: 'fox', icon: '🦊', label: 'ЛИЈА', tint: '#FFF1E6' },
+  { key: 'lion', icon: '🦁', label: 'ЛАВ', tint: '#FFF7E0' },
+  { key: 'panda', icon: '🐼', label: 'ПАНДА', tint: '#F0F6FA' },
+  { key: 'frog', icon: '🐸', label: 'ЖАБА', tint: '#ECFFF2' },
+  { key: 'butterfly', icon: '🦋', label: 'ЛЕПТИР', tint: '#EDF6FF' },
+  { key: 'bee', icon: '🐝', label: 'ПЧЕЛА', tint: '#FFFBE6' },
+  { key: 'turtle', icon: '🐢', label: 'КОРЊАЧА', tint: '#EBFFF3' },
+  { key: 'dolphin', icon: '🐬', label: 'ДЕЛФИН', tint: '#EAF7FF' },
+  { key: 'owl', icon: '🦉', label: 'СОВА', tint: '#F5F0FF' },
+  { key: 'unicorn', icon: '🦄', label: 'ЈЕДНОРОГ', tint: '#FDF0FF' },
+  { key: 'dino', icon: '🦖', label: 'ДИНО', tint: '#EEFFF2' },
+  { key: 'apple', icon: '🍎', label: 'ЈАБУКА', tint: '#FFF0F0' },
+  { key: 'strawberry', icon: '🍓', label: 'ЈАГОДА', tint: '#FFF0F4' },
+  { key: 'watermelon', icon: '🍉', label: 'ЛУБЕНИЦА', tint: '#EEFFF4' },
+  { key: 'banana', icon: '🍌', label: 'БАНАНА', tint: '#FFFCE6' },
+  { key: 'sunflower', icon: '🌻', label: 'ЦВЕТ', tint: '#FFF9E3' },
+  { key: 'rainbow', icon: '🌈', label: 'ДУГА', tint: '#F0F8FF' },
+  { key: 'star', icon: '⭐', label: 'ЗВЕЗДА', tint: '#FFFCE5' },
+  { key: 'rocket', icon: '🚀', label: 'РАКЕТА', tint: '#EEF4FF' },
+  { key: 'train', icon: '🚂', label: 'ВОЗ', tint: '#FFF2EE' },
+  { key: 'balloon', icon: '🎈', label: 'БАЛОН', tint: '#FFF0F2' },
+  { key: 'ball', icon: '⚽', label: 'ЛОПТА', tint: '#F2F6FA' },
+  { key: 'icecream', icon: '🍦', label: 'СЛАДОЛЕД', tint: '#FFF3F8' },
+  { key: 'cake', icon: '🎂', label: 'ТОРТА', tint: '#FFF4EC' }
+];
+function mountMemoryGame(container, { onBackHome, embeddedInFunHub = false } = {}) {
+  const solvedStart = appState.data.progress.memorySolvedLevels || [];
+  const firstUnsolved = MEMORY_LEVELS.find((l) => !solvedStart.includes(l.level)) || MEMORY_LEVELS[0];
+
+  let currentLevel = firstUnsolved.level;
+  let cards = [];
+  let flippedIndices = [];
+  let matchedCount = 0;
+  let moves = 0;
+  let streak = 0;
+  let boardLocked = false;
+  let completed = false;
+  let destroyed = false;
+  let firstRender = true;
+  let offeredLevels = new Set();
+  let activeTimers = new Set();
+
+  function scheduleTimer(fn, ms) {
+    const id = setTimeout(() => {
+      activeTimers.delete(id);
+      if (!destroyed) fn();
+    }, ms);
+    activeTimers.add(id);
+    return id;
+  }
+
+  function clearAllTimers() {
+    speechEngine.stop();
+    activeTimers.forEach((id) => clearTimeout(id));
+    activeTimers.clear();
+  }
+
+  function getLevelConfig(lvl) {
+    return MEMORY_LEVELS.find((l) => l.level === lvl) || MEMORY_LEVELS[0];
+  }
+
+  function buildDeckForLevel(lvl) {
+    const cfg = getLevelConfig(lvl);
+    const chosen = shuffleArray(MEMORY_CARD_POOL).slice(0, cfg.pairs);
+    const doubled = [];
+    chosen.forEach((item, pairIdx) => {
+      doubled.push({ uid: `${item.key}-a-${pairIdx}`, ...item, flipped: false, matched: false });
+      doubled.push({ uid: `${item.key}-b-${pairIdx}`, ...item, flipped: false, matched: false });
+    });
+    return shuffleArray(doubled);
+  }
+
+  function startLevel(lvl) {
+    clearAllTimers();
+    currentLevel = Math.min(4, Math.max(1, lvl));
+    cards = buildDeckForLevel(currentLevel);
+    flippedIndices = [];
+    matchedCount = 0;
+    moves = 0;
+    streak = 0;
+    boardLocked = false;
+    completed = false;
+    renderView();
+  }
+
+  function getCardEl(idx) {
+    return container.querySelector(`.memory-card-btn[data-card-idx="${idx}"]`);
+  }
+
+  function updateHudDom() {
+    const cfg = getLevelConfig(currentLevel);
+    const pct = Math.round((matchedCount / cfg.pairs) * 100);
+    const solvedLevels = appState.data.progress.memorySolvedLevels || [];
+    const bestMoves = appState.data.progress.memoryBestMoves?.[currentLevel] || 0;
+
+    const progLabel = container.querySelector('#mem-progress-label');
+    const progFill = container.querySelector('#mem-progress-fill');
+    const movesChip = container.querySelector('#mem-moves-chip');
+    const streakChip = container.querySelector('#mem-streak-chip');
+    const bestChip = container.querySelector('#mem-best-chip');
+
+    if (progLabel) progLabel.textContent = `Пронађени парови: ${matchedCount} / ${cfg.pairs}`;
+    if (progFill) progFill.style.width = `${pct}%`;
+    if (movesChip) movesChip.textContent = `👆 Потези: ${moves}`;
+    if (streakChip) {
+      streakChip.textContent = streak >= 2 ? `🔥 Серија ×${streak}` : `🃏 ${cfg.cols * cfg.rows} картица`;
+    }
+    if (bestChip) {
+      bestChip.textContent = bestMoves > 0 ? `🏅 Рекорд: ${bestMoves} потеза` : `🎯 Ниво ${currentLevel}`;
+    }
+
+    container.querySelectorAll('.level-pill[data-mem-level]').forEach((btn) => {
+      const lvl = Number(btn.dataset.memLevel);
+      const isDone = solvedLevels.includes(lvl);
+      const iconEl = btn.querySelector('.mem-lvl-icon');
+      if (iconEl) iconEl.textContent = isDone ? '🏆' : '🃏';
+    });
+  }
+
+  function renderWinBanner(isNewRecord) {
+    const winSlot = container.querySelector('#mem-win-slot');
+    if (!winSlot) return;
+    const cfg = getLevelConfig(currentLevel);
+    const hasNext = currentLevel < 4;
+    winSlot.innerHTML = `
+      <div class="maze-win-banner">
+        <span>
+          🎉 Браво! Сви парови су пронађени за <strong>${moves}</strong> потеза!
+          ${isNewRecord ? ' 🏆 Нови рекорд!' : ''}
+        </span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-3d btn-3d-sun" id="btn-mem-win-replay" style="padding:8px 14px;font-size:14px;">↻ Играј опет</button>
+          ${hasNext
+            ? `<button type="button" class="btn-3d btn-3d-mint" id="btn-mem-win-next" style="padding:8px 14px;font-size:14px;">Ниво ${currentLevel + 1} (${getLevelConfig(currentLevel + 1).desc}) →</button>`
+            : ''
+          }
+        </div>
+      </div>
+    `;
+
+    const replayBtn = winSlot.querySelector('#btn-mem-win-replay');
+    if (replayBtn) {
+      replayBtn.addEventListener('click', () => {
+        soundEngine.click();
+        startLevel(currentLevel);
+      });
+    }
+    const nextBtn = winSlot.querySelector('#btn-mem-win-next');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        soundEngine.click();
+        startLevel(currentLevel + 1);
+      });
+    }
+  }
+
+  function handleWin(anchorEl) {
+    completed = true;
+    const cfg = getLevelConfig(currentLevel);
+    let isNewRecord = false;
+    if (typeof appState.markMemoryLevelSolved === 'function') {
+      ({ isNewRecord } = appState.markMemoryLevelSolved(currentLevel, moves));
+    } else {
+      if (!Array.isArray(appState.data.progress.memorySolvedLevels)) {
+        appState.data.progress.memorySolvedLevels = [];
+      }
+      if (!appState.data.progress.memorySolvedLevels.includes(currentLevel)) {
+        appState.data.progress.memorySolvedLevels.push(currentLevel);
+      }
+      if (!appState.data.progress.memoryBestMoves) appState.data.progress.memoryBestMoves = {};
+      const prev = Number(appState.data.progress.memoryBestMoves[currentLevel]) || 0;
+      if (prev === 0 || moves < prev) {
+        appState.data.progress.memoryBestMoves[currentLevel] = moves;
+        isNewRecord = true;
+      }
+      appState.persist();
+    }
+
+    appState.addScore(cfg.rewardPts);
+    appState.addStars(cfg.rewardStars);
+    soundEngine.win();
+    confetti3d.celebrationRain();
+
+    spawnFloatingScore(`+${cfg.rewardPts} 🏆`, anchorEl, 'bonus');
+    showToast(
+      `Одлично памћење! Ниво ${currentLevel} (${cfg.desc}) решен за ${moves} потеза (+${cfg.rewardPts} поена)!`,
+      { type: 'success', icon: '🃏', duration: 3600 }
+    );
+
+    updateHudDom();
+    renderWinBanner(isNewRecord);
+
+    if (currentLevel < 4 && !offeredLevels.has(currentLevel)) {
+      offeredLevels.add(currentLevel);
+      const nextCfg = getLevelConfig(currentLevel + 1);
+      scheduleTimer(() => {
+        showLevelUpOfferModal({
+          title: `Ниво ${currentLevel} (${cfg.desc}) је освојен!`,
+          message: `Сјајно си пронашао/ла свих ${cfg.pairs} парова! Да ли желиш да испробаш тежи Ниво ${nextCfg.level} са ${nextCfg.cols * nextCfg.rows} картица (${nextCfg.desc})?`,
+          nextLabel: `Пређи на Ниво ${nextCfg.level} (${nextCfg.desc}) →`,
+          stayLabel: `Остани на Нивоу ${currentLevel}`,
+          onAccept: () => {
+            if (!destroyed) startLevel(nextCfg.level);
+          }
+        });
+      }, 950);
+    }
+  }
+
+  function handleCardClick(idx, btnEl) {
+    if (destroyed || boardLocked || completed) return;
+    const card = cards[idx];
+    if (!card || card.flipped || card.matched) return;
+
+    card.flipped = true;
+    btnEl.classList.add('is-flipped');
+    btnEl.setAttribute('aria-pressed', 'true');
+    soundEngine.click();
+
+    flippedIndices.push(idx);
+    if (flippedIndices.length < 2) return;
+
+    moves += 1;
+    const [firstIdx, secondIdx] = flippedIndices;
+    const firstCard = cards[firstIdx];
+    const secondCard = cards[secondIdx];
+    const firstEl = getCardEl(firstIdx);
+    const secondEl = getCardEl(secondIdx);
+
+    if (firstCard.key === secondCard.key) {
+      // Погодак пара!
+      firstCard.matched = true;
+      secondCard.matched = true;
+      matchedCount += 1;
+      streak += 1;
+      flippedIndices = [];
+
+      const pts = streak >= 2 ? 15 : 10;
+      appState.addScore(pts);
+      if (streak >= 2) {
+        soundEngine.bonus();
+        spawnFloatingScore(`+${pts} ★`, btnEl, 'bonus');
+      } else {
+        soundEngine.correct();
+        spawnFloatingScore(`+${pts}`, btnEl, 'good');
+      }
+
+      if (firstEl) {
+        firstEl.classList.add('is-matched');
+        firstEl.disabled = true;
+      }
+      if (secondEl) {
+        secondEl.classList.add('is-matched');
+        secondEl.disabled = true;
+      }
+
+      updateHudDom();
+
+      const cfg = getLevelConfig(currentLevel);
+      if (matchedCount >= cfg.pairs) {
+        handleWin(btnEl);
+      }
+    } else {
+      // Промашај — кратко прикажи обе картице да дете запамти, па их врати
+      streak = 0;
+      boardLocked = true;
+      updateHudDom();
+
+      scheduleTimer(() => {
+        soundEngine.wrong();
+        if (firstEl) firstEl.classList.add('is-mismatch');
+        if (secondEl) secondEl.classList.add('is-mismatch');
+      }, 180);
+
+      scheduleTimer(() => {
+        firstCard.flipped = false;
+        secondCard.flipped = false;
+        if (firstEl) {
+          firstEl.classList.remove('is-flipped', 'is-mismatch');
+          firstEl.setAttribute('aria-pressed', 'false');
+        }
+        if (secondEl) {
+          secondEl.classList.remove('is-flipped', 'is-mismatch');
+          secondEl.setAttribute('aria-pressed', 'false');
+        }
+        flippedIndices = [];
+        boardLocked = false;
+      }, 820);
+    }
+  }
+
+  function showPairHint() {
+    if (destroyed || boardLocked || completed) return;
+
+    // Пронађи први неупарен пар чије обе картице нису окренуте
+    const byKey = new Map();
+    let pairIndices = null;
+    for (let i = 0; i < cards.length; i++) {
+      const c = cards[i];
+      if (c.matched || c.flipped) continue;
+      if (byKey.has(c.key)) {
+        pairIndices = [byKey.get(c.key), i];
+        break;
+      }
+      byKey.set(c.key, i);
+    }
+
+    if (!pairIndices) {
+      showToast('Све преостале картице су већ окренуте!', { type: 'info', icon: '💡' });
+      return;
+    }
+
+    boardLocked = true;
+    if (typeof soundEngine.hint === 'function') {
+      soundEngine.hint();
+    } else {
+      soundEngine.click();
+    }
+    const [a, b] = pairIndices;
+    const elA = getCardEl(a);
+    const elB = getCardEl(b);
+
+    [elA, elB].forEach((el) => {
+      if (el) el.classList.add('is-flipped', 'is-hint-peek');
+    });
+
+    showToast('Погледај брзо овај пар и запамти где се налази!', { type: 'info', icon: '👀', duration: 2000 });
+
+    scheduleTimer(() => {
+      [elA, elB].forEach((el) => {
+        if (el) el.classList.remove('is-flipped', 'is-hint-peek');
+      });
+      boardLocked = false;
+    }, 1300);
+  }
+
+  function renderView() {
+    const cfg = getLevelConfig(currentLevel);
+    const solvedLevels = appState.data.progress.memorySolvedLevels || [];
+    const bestMoves = appState.data.progress.memoryBestMoves?.[currentLevel] || 0;
+    const pct = Math.round((matchedCount / cfg.pairs) * 100);
+    const enterCls = firstRender ? 'game-view-enter' : '';
+    firstRender = false;
+
+    container.innerHTML = `
+      <section class="game-view ${enterCls}">
+        <div class="game-header-bar">
+          <div class="game-title-group">
+            ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
+            <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #B5D9FF;" aria-hidden="true">🃏</div>
+            <div>
+              <h1>Игра меморије</h1>
+              <p class="game-subtitle">Окрећи по две 3Д картице и пронађи све исте парове • 4 нивоа тежине!</p>
+            </div>
+          </div>
+
+          <div class="level-pills" role="tablist" aria-label="Нивои игре меморије">
+            ${MEMORY_LEVELS.map((m) => {
+              const isDone = solvedLevels.includes(m.level);
+              const isActive = m.level === currentLevel;
+              return `
+                <button
+                  type="button"
+                  class="level-pill ${isActive ? 'active' : ''}"
+                  data-mem-level="${m.level}"
+                  aria-selected="${isActive}"
+                >
+                  <span class="mem-lvl-icon">${isDone ? '🏆' : '🃏'}</span>
+                  <span>${m.title} (${m.desc})</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="progress-strip">
+          <span class="progress-label" id="mem-progress-label">Пронађени парови: ${matchedCount} / ${cfg.pairs}</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="mem-progress-fill" style="width:${pct}%"></div>
+          </div>
+          <span class="streak-badge" id="mem-moves-chip">👆 Потези: ${moves}</span>
+        </div>
+
+        <div class="game-stage">
+          <div class="memory-toolbar">
+            <span class="memory-stat-chip" id="mem-streak-chip">🃏 ${cfg.cols * cfg.rows} картица</span>
+            <span class="memory-stat-chip memory-stat-best" id="mem-best-chip">
+              ${bestMoves > 0 ? `🏅 Рекорд: ${bestMoves} потеза` : `🎯 Ниво ${currentLevel}`}
+            </span>
+            <button type="button" class="btn-audio-3d" id="btn-mem-read-help">🔊 Прочитај упутство</button>
+            <button type="button" class="btn-audio-3d btn-audio-spell" id="btn-mem-hint">💡 Откриј пар</button>
+          </div>
+
+          <div id="mem-win-slot" style="width:100%;display:flex;justify-content:center;"></div>
+
+          <div
+            class="memory-grid memory-grid-lvl-${currentLevel}"
+            data-level="${currentLevel}"
+            role="grid"
+            aria-label="Табла меморије ${cfg.desc}"
+          >
+            ${cards.map((card, idx) => `
+              <button
+                type="button"
+                class="memory-card-btn memory-theme-${currentLevel}"
+                data-card-idx="${idx}"
+                aria-label="Картица ${idx + 1}"
+                aria-pressed="false"
+              >
+                <span class="memory-card-inner">
+                  <span class="memory-card-back" aria-hidden="true">
+                    <span class="memory-back-star">★</span>
+                  </span>
+                  <span class="memory-card-front" style="background:${card.tint};">
+                    <span class="memory-front-emoji" aria-hidden="true">${card.icon}</span>
+                    <span class="memory-front-label">${escapeHtml(card.label)}</span>
+                  </span>
+                </span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="game-actions-row">
+            <button type="button" class="btn-3d btn-3d-sun" id="btn-mem-restart">↻ Нова игра (промешај)</button>
+            ${currentLevel < 4
+              ? `<button type="button" class="btn-3d btn-3d-mint" id="btn-mem-next-lvl">Тежи ниво (${getLevelConfig(currentLevel + 1).desc}) →</button>`
+              : `<button type="button" class="btn-3d btn-3d-neutral" id="btn-mem-first-lvl">← Врати на Ниво 1 (4×4)</button>`
+            }
+          </div>
+        </div>
+      </section>
+    `;
+
+    const backBtn = container.querySelector('#btn-game-back-menu');
+    if (backBtn && onBackHome) backBtn.addEventListener('click', onBackHome);
+
+    container.querySelectorAll('.level-pill[data-mem-level]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lvl = Number(btn.dataset.memLevel);
+        if (lvl === currentLevel) return;
+        soundEngine.click();
+        startLevel(lvl);
+      });
+    });
+
+    container.querySelectorAll('.memory-card-btn[data-card-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        handleCardClick(Number(btn.dataset.cardIdx), btn);
+      });
+    });
+
+    const readBtn = container.querySelector('#btn-mem-read-help');
+    if (readBtn) {
+      readBtn.addEventListener('click', () => {
+        if (readBtn.classList.contains('is-speaking')) {
+          speechEngine.stop();
+          return;
+        }
+        speechEngine.speakText(
+          `Игра меморије, ниво ${currentLevel}. Окрећи по две картице и пронађи свих ${cfg.pairs} истих парова.`,
+          {
+            onStateChange: (active) => {
+              readBtn.classList.toggle('is-speaking', active);
+              readBtn.textContent = active ? '⏹️ Заустави' : '🔊 Прочитај упутство';
+            }
+          }
+        );
+      });
+    }
+
+    const hintBtn = container.querySelector('#btn-mem-hint');
+    if (hintBtn) hintBtn.addEventListener('click', showPairHint);
+
+    const restartBtn = container.querySelector('#btn-mem-restart');
+    if (restartBtn) {
+      restartBtn.addEventListener('click', () => {
+        soundEngine.click();
+        startLevel(currentLevel);
+      });
+    }
+
+    const nextLvlBtn = container.querySelector('#btn-mem-next-lvl');
+    if (nextLvlBtn) {
+      nextLvlBtn.addEventListener('click', () => {
+        soundEngine.click();
+        startLevel(currentLevel + 1);
+      });
+    }
+
+    const firstLvlBtn = container.querySelector('#btn-mem-first-lvl');
+    if (firstLvlBtn) {
+      firstLvlBtn.addEventListener('click', () => {
+        soundEngine.click();
+        startLevel(1);
+      });
+    }
+  }
+
+  startLevel(currentLevel);
+
+  return {
+    refresh() {
+      if (!destroyed) startLevel(currentLevel);
+    },
+    destroy() {
+      destroyed = true;
+      clearAllTimers();
+    }
+  };
+}
+
+
+// === src/games/funHub.js ===
+/**
+ * ЗАБАВА — Центар забавних игара (Лавиринти + Меморија)
+ * Омогућава лако пребацивање између свих игара у секцији Забава једним кликом.
+ */
+function mountFunHub(container, { onBackHome, initialTab = 'mazes' } = {}) {
+  let activeTab = initialTab === 'memory' ? 'memory' : 'mazes';
+  let subController = null;
+  let destroyed = false;
+
+  container.innerHTML = `
+    <div class="fun-hub-shell">
+      <div class="fun-hub-bar" role="navigation" aria-label="Игре у секцији Забава">
+        <button type="button" class="btn-game-menu" id="btn-fun-back-menu">🏠 МЕНИ</button>
+        <div class="fun-hub-tabs" role="tablist" aria-label="Избор забавне игре">
+          <button type="button" class="fun-tab-btn" id="fun-tab-mazes" data-fun-tab="mazes" role="tab">
+            <span class="fun-tab-emoji" aria-hidden="true">🧭</span>
+            <span class="fun-tab-text">
+              <span class="fun-tab-title">Лавиринти</span>
+              <span class="fun-tab-meta" id="fun-tab-mazes-meta">0 / ${MAZE_STORIES.length}</span>
+            </span>
+          </button>
+          <button type="button" class="fun-tab-btn" id="fun-tab-memory" data-fun-tab="memory" role="tab">
+            <span class="fun-tab-emoji" aria-hidden="true">🃏</span>
+            <span class="fun-tab-text">
+              <span class="fun-tab-title">Меморија</span>
+              <span class="fun-tab-meta" id="fun-tab-memory-meta">0 / ${MEMORY_LEVELS.length} нивоа</span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div id="fun-subgame-root"></div>
+    </div>
+  `;
+
+  const subRoot = container.querySelector('#fun-subgame-root');
+  const backBtn = container.querySelector('#btn-fun-back-menu');
+  const tabBtns = container.querySelectorAll('.fun-tab-btn[data-fun-tab]');
+
+  function syncTabBadges() {
+    if (destroyed) return;
+    const mazeSolved = (appState.data.progress.mazeSolvedIds || []).length;
+    const memSolved = (appState.data.progress.memorySolvedLevels || []).length;
+
+    const mazeMeta = container.querySelector('#fun-tab-mazes-meta');
+    const memMeta = container.querySelector('#fun-tab-memory-meta');
+    if (mazeMeta) mazeMeta.textContent = `${mazeSolved} / ${MAZE_STORIES.length}`;
+    if (memMeta) memMeta.textContent = `${memSolved} / ${MEMORY_LEVELS.length} нивоа`;
+
+    tabBtns.forEach((btn) => {
+      const isActive = btn.dataset.funTab === activeTab;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+    });
+  }
+
+  function mountTab(tab) {
+    speechEngine.stop();
+    if (subController && subController.destroy) {
+      subController.destroy();
+      subController = null;
+    }
+    activeTab = tab;
+    syncTabBadges();
+
+    if (activeTab === 'memory') {
+      subController = mountMemoryGame(subRoot, { onBackHome, embeddedInFunHub: true });
+    } else {
+      subController = mountFunMazeGame(subRoot, { onBackHome, embeddedInFunHub: true });
+    }
+  }
+
+  if (backBtn && onBackHome) {
+    backBtn.addEventListener('click', onBackHome);
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.funTab;
+      if (next === activeTab) return;
+      soundEngine.click();
+      mountTab(next);
+    });
+  });
+
+  const unsubscribe = appState.subscribe(() => {
+    syncTabBadges();
+  });
+
+  mountTab(activeTab);
+
+  return {
+    refresh() {
+      syncTabBadges();
+      if (subController && subController.refresh) subController.refresh();
+    },
+    destroy() {
+      destroyed = true;
+      unsubscribe();
+      speechEngine.stop();
+      if (subController && subController.destroy) {
+        subController.destroy();
+        subController = null;
+      }
     }
   };
 }
@@ -10800,6 +11808,7 @@ function mountAdminPanel({ onContentUpdated, closeModal }) {
 
 
 
+
 let currentRoute = 'home';
 let activeController = null;
 
@@ -10859,7 +11868,7 @@ function navigate(route) {
   } else if (route === 'mislisa') {
     activeController = mountMislisaGame(mainEl, { onOpenAdmin: openAdmin, onBackHome: goHome });
   } else if (route === 'fun') {
-    activeController = mountFunMazeGame(mainEl, { onBackHome: goHome });
+    activeController = mountFunHub(mainEl, { onBackHome: goHome });
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -10874,6 +11883,7 @@ function renderHome() {
     (progress.mathSolvedCountByLevel[3] || 0);
   const solvedMis = progress.mislisaSolvedIds.length;
   const solvedMazes = (progress.mazeSolvedIds || []).length;
+  const solvedMem = (progress.memorySolvedLevels || []).length;
 
   mainEl.innerHTML = `
     <section class="home-view">
@@ -10926,10 +11936,10 @@ function renderHome() {
         <button type="button" class="menu-card-3d menu-card-fun" data-route="fun" id="card-fun">
           <div class="menu-card-top">
             <div class="menu-icon-3d" aria-hidden="true">🎮</div>
-            <span class="menu-badge-pill">🧭 Лавиринти: ${solvedMazes} / ${MAZE_STORIES.length}</span>
+            <span class="menu-badge-pill">🧭 ${solvedMazes}/${MAZE_STORIES.length} • 🃏 ${solvedMem}/${MEMORY_LEVELS.length}</span>
           </div>
-          <h2 class="menu-card-title">Забава (Лавиринти)</h2>
-          <p class="menu-card-desc">Помози мишу да нађе сир, зеки до шаргарепе и освоји 20 лавирината кроз 4 нивоа тежине!</p>
+          <h2 class="menu-card-title">Забава (Лавиринти и Меморија)</h2>
+          <p class="menu-card-desc">Решавај 20 забавних лавирината и вежбај памћење кроз 4 нивоа 3Д игре меморије!</p>
           <span class="menu-card-cta">Крени у авантуру →</span>
         </button>
       </div>

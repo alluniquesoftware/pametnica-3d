@@ -51,7 +51,9 @@ export function createDefaultData() {
       mathUnlockedLevel: 1,
       mathSolvedCountByLevel: { 1: 0, 2: 0, 3: 0 },
       mislisaSolvedIds: [],
-      mazeSolvedIds: []
+      mazeSolvedIds: [],
+      memorySolvedLevels: [],
+      memoryBestMoves: {}
     },
     words: [
       // === Ниво 1: 3 слова ===

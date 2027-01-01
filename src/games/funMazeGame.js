@@ -14,14 +14,14 @@ import {
   WALL_LEFT,
   buildMazeGrid,
   findShortestPath
-} from '../data/mazesData.js?v=5';
+} from '../data/mazesData.js?v=6';
 import { appState } from '../core/state.js';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';
 import { escapeHtml, showToast, showLevelUpOfferModal, spawnFloatingScore } from '../core/ui.js';
 
-export function mountFunMazeGame(container, { onBackHome } = {}) {
+export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = {}) {
   const solvedStart = appState.data.progress.mazeSolvedIds || [];
   const firstUnsolved = MAZE_STORIES.find((m) => !solvedStart.includes(m.id)) || MAZE_STORIES[0];
 
@@ -481,10 +481,10 @@ export function mountFunMazeGame(container, { onBackHome } = {}) {
       <section class="game-view ${enterCls}">
         <div class="game-header-bar">
           <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">🎮</div>
+            ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
+            <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">🧭</div>
             <div>
-              <h1>Забава — Лавиринти</h1>
+              <h1>Лавиринти</h1>
               <p class="game-subtitle">4 нивоа по 5 лавирината • Превлачи прстом, кликћи или користи стрелице!</p>
             </div>
           </div>

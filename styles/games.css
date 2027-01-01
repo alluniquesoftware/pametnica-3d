@@ -79,7 +79,7 @@
   transition: transform 0.16s var(--ease-bounce), background 0.16s ease, box-shadow 0.16s ease;
 }
 
-.level-pill:hover:not(:disabled) {
+.level-pill:hover:not(:disabled):not(.active) {
   transform: translateY(-2px);
   background: #E6F0FD;
 }
@@ -1159,6 +1159,290 @@
 }
 
 /* =========================================================
+   Забава Hub Bar (Лавиринти / Меморија пребацивач)
+   ========================================================= */
+.fun-hub-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fun-hub-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+.fun-hub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1;
+}
+
+.fun-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  background: #F4F8FE;
+  border: 2px solid #E1EAF6;
+  box-shadow: 0 5px 0 #D2DFEF;
+  color: var(--ink-secondary);
+  text-align: left;
+  transition: transform 0.16s var(--ease-bounce), box-shadow 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.fun-tab-btn:hover:not(.active) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #C4D5EB;
+  background: #EDF5FF;
+}
+
+.fun-tab-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #C4D5EB;
+}
+
+.fun-tab-btn.active {
+  background: linear-gradient(180deg, #F584B8 0%, var(--berry) 100%);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  box-shadow: 0 5px 0 var(--berry-dark), 0 10px 20px rgba(232, 92, 159, 0.22);
+}
+
+.fun-tab-btn[data-fun-tab="memory"].active {
+  background: linear-gradient(180deg, #5EB2FF 0%, var(--sky) 100%);
+  box-shadow: 0 5px 0 var(--sky-dark), 0 10px 20px rgba(59, 158, 255, 0.24);
+}
+
+.fun-tab-emoji {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.fun-tab-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.fun-tab-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.fun-tab-meta {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* =========================================================
+   Game 6: Забава — 3Д Игра меморије (4 нивоа: 4×4 до 6×5)
+   ========================================================= */
+.memory-toolbar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.memory-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #F4F8FE;
+  border: 2px solid #DDE7F5;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+
+.memory-stat-best {
+  background: var(--sun-soft);
+  border-color: #FFE08A;
+  color: #8A5200;
+}
+
+.memory-grid {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  justify-content: center;
+  margin: 4px auto;
+  perspective: 1100px;
+}
+
+.memory-grid-lvl-1 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 480px;
+}
+
+.memory-grid-lvl-2 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 580px;
+}
+
+.memory-grid-lvl-3 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-width: 660px;
+}
+
+.memory-grid-lvl-4 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-width: 660px;
+  gap: 9px;
+}
+
+.memory-card-btn {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: none;
+  background: transparent;
+  perspective: 800px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s ease;
+}
+
+.memory-card-btn:hover:not(:disabled):not(.is-flipped) {
+  transform: translateY(-3px);
+}
+
+.memory-card-btn:active:not(:disabled):not(.is-flipped) {
+  transform: translateY(1px) scale(0.97);
+}
+
+.memory-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.44s cubic-bezier(0.34, 1.4, 0.64, 1);
+  border-radius: 18px;
+}
+
+.memory-card-btn.is-flipped .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card-back,
+.memory-card-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.memory-card-back {
+  background: linear-gradient(155deg, #5EB2FF 0%, var(--sky) 100%);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 6px 0 var(--sky-dark), 0 10px 18px rgba(36, 48, 74, 0.12);
+}
+
+.memory-theme-2 .memory-card-back {
+  background: linear-gradient(155deg, #4CDAA7 0%, var(--mint) 100%);
+  box-shadow: 0 6px 0 var(--mint-dark), 0 10px 18px rgba(24, 155, 110, 0.15);
+}
+
+.memory-theme-3 .memory-card-back {
+  background: linear-gradient(155deg, #FF917F 0%, var(--coral) 100%);
+  box-shadow: 0 6px 0 var(--coral-dark), 0 10px 18px rgba(227, 74, 54, 0.15);
+}
+
+.memory-theme-4 .memory-card-back {
+  background: linear-gradient(155deg, #A374FF 0%, #7C4DFF 100%);
+  box-shadow: 0 6px 0 #5C2FD1, 0 10px 18px rgba(103, 62, 196, 0.22);
+}
+
+.memory-back-star {
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  display: grid;
+  place-items: center;
+  font-size: clamp(18px, 3vw, 28px);
+  color: #FFFFFF;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.memory-card-front {
+  transform: rotateY(180deg);
+  border: 3px solid #E2ECF8;
+  box-shadow: 0 6px 0 #CFDCEF, 0 10px 18px rgba(36, 48, 74, 0.1);
+  padding: 6px 4px;
+  gap: 3px;
+}
+
+.memory-front-emoji {
+  font-size: clamp(26px, 4.4vw, 44px);
+  line-height: 1.05;
+}
+
+.memory-front-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(9px, 1.3vw, 12px);
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+  text-align: center;
+  line-height: 1.1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.memory-grid-lvl-3 .memory-front-emoji,
+.memory-grid-lvl-4 .memory-front-emoji {
+  font-size: clamp(24px, 3.6vw, 38px);
+}
+
+.memory-card-btn.is-matched .memory-card-front {
+  border-color: var(--mint);
+  box-shadow: 0 5px 0 var(--mint-dark), 0 0 0 3px rgba(36, 196, 142, 0.22);
+}
+
+.memory-card-btn.is-hint-peek .memory-card-front {
+  border-color: var(--sun);
+  box-shadow: 0 5px 0 var(--sun-dark), 0 0 0 4px rgba(255, 196, 61, 0.35);
+}
+
+.memory-card-btn.is-mismatch .memory-card-front {
+  border-color: var(--danger);
+  box-shadow: 0 5px 0 var(--danger-dark);
+}
+
+.memory-card-btn.is-mismatch {
+  animation: shakeError 0.4s ease;
+}
+
+/* =========================================================
    Responsive Adjustments for Games
    ========================================================= */
 @media (max-width: 680px) {
@@ -1217,5 +1501,54 @@
 
   .mislisa-card-3d {
     padding: 20px 16px;
+  }
+
+  .fun-hub-bar {
+    padding: 10px 12px;
+  }
+
+  .fun-tab-btn {
+    flex: 1 1 140px;
+    padding: 9px 12px;
+  }
+
+  .memory-grid-lvl-1,
+  .memory-grid-lvl-2,
+  .memory-grid-lvl-3 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .memory-grid-lvl-4 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .memory-card-back,
+  .memory-card-front,
+  .memory-card-inner {
+    border-radius: 13px;
+  }
+
+  .memory-card-back,
+  .memory-card-front {
+    border-width: 2px;
+    box-shadow: 0 4px 0 rgba(36, 48, 74, 0.16);
+  }
+
+  .memory-front-emoji {
+    font-size: 28px;
+  }
+
+  .memory-grid-lvl-4 .memory-front-emoji {
+    font-size: 23px;
+  }
+
+  .memory-front-label {
+    font-size: 9px;
+  }
+
+  .memory-grid-lvl-4 .memory-front-label {
+    font-size: 8px;
   }
 }

@@ -86,6 +86,11 @@ class SoundEngine {
     });
   }
 
+  hint() {
+    this.playTone({ freq: 587.33, duration: 0.11, type: 'sine', volume: 0.14, delay: 0 });
+    this.playTone({ freq: 880, duration: 0.16, type: 'triangle', volume: 0.14, delay: 0.08 });
+  }
+
   levelUp() {
     const notes = [523.25, 587.33, 659.25, 783.99, 987.77, 1046.5];
     notes.forEach((f, idx) => {

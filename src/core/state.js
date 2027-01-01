@@ -124,6 +124,28 @@ class AppState {
     return isNew;
   }
 
+  markMemoryLevelSolved(level, moves) {
+    const lvl = Number(level);
+    if (!Array.isArray(this.data.progress.memorySolvedLevels)) {
+      this.data.progress.memorySolvedLevels = [];
+    }
+    if (!this.data.progress.memoryBestMoves || typeof this.data.progress.memoryBestMoves !== 'object') {
+      this.data.progress.memoryBestMoves = {};
+    }
+    const solved = this.data.progress.memorySolvedLevels;
+    const isNew = !solved.includes(lvl);
+    if (isNew) solved.push(lvl);
+
+    const prevBest = Number(this.data.progress.memoryBestMoves[lvl]) || 0;
+    const isNewRecord = moves > 0 && (prevBest === 0 || moves < prevBest);
+    if (isNewRecord) {
+      this.data.progress.memoryBestMoves[lvl] = moves;
+    }
+
+    this.persist();
+    return { isNew, isNewRecord, bestMoves: this.data.progress.memoryBestMoves[lvl] };
+  }
+
   // === Админ CRUD: Речи ===
   saveWord(item) {
     if (item.id) {
