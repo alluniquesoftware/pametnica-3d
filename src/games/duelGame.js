@@ -25,7 +25,8 @@ import {
   buildMazeGrid
 } from '../data/mazesData.js?v=6';
 import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=9';
-import { MEMORY_LEVELS, MEMORY_CARD_POOL } from './funMemoryGame.js?v=11';
+import { renderKidsIcon, getKidsIconCanvasImage } from '../data/iconPack.js?v=14';
+import { MEMORY_LEVELS, MEMORY_CARD_POOL } from './funMemoryGame.js?v=14';
 
 let rememberedNames = ['', ''];
 
@@ -246,7 +247,7 @@ export function mountDuelGame(container, { onBackHome } = {}) {
         <div class="game-header-bar">
           <div class="game-title-group">
             <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:#F3E8FF;box-shadow:0 4px 0 #D8B4FE;" aria-hidden="true">⚔️</div>
+            <div class="game-title-icon" style="background:#F3E8FF;box-shadow:0 4px 0 #D8B4FE;" aria-hidden="true">${renderKidsIcon('ui_duel', 'title-svg-icon')}</div>
             <div>
               <h1>Дуел мод (2 играча)</h1>
               <p class="game-subtitle">Упишите два имена, изаберите игру и нека бољи победи!</p>
@@ -289,19 +290,19 @@ export function mountDuelGame(container, { onBackHome } = {}) {
             <h2 class="duel-section-heading">Изабери игру за такмичење</h2>
             <div class="duel-mode-grid" role="radiogroup" aria-label="Избор дуел игре">
               <button type="button" class="duel-mode-card ${selectedMode === 'memory' ? 'active' : ''}" data-duel-mode="memory" id="duel-mode-memory">
-                <span class="duel-mode-icon">🃏</span>
+                <span class="duel-mode-icon">${renderKidsIcon('ui_memory', 'duel-mode-svg')}</span>
                 <span class="duel-mode-title">Меморија</span>
                 <span class="duel-mode-desc">Наизменично по 1 потез уз прозивку док се не отвори цела табла.</span>
               </button>
 
               <button type="button" class="duel-mode-card ${selectedMode === 'mazes' ? 'active' : ''}" data-duel-mode="mazes" id="duel-mode-mazes">
-                <span class="duel-mode-icon">🧭</span>
+                <span class="duel-mode-icon">${renderKidsIcon('ui_maze', 'duel-mode-svg')}</span>
                 <span class="duel-mode-title">Лавиринти</span>
                 <span class="duel-mode-desc">Свако добија различит лавиринт — мери се време, бржи побеђује!</span>
               </button>
 
               <button type="button" class="duel-mode-card ${selectedMode === 'questions' ? 'active' : ''}" data-duel-mode="questions" id="duel-mode-questions">
-                <span class="duel-mode-icon">❓</span>
+                <span class="duel-mode-icon">${renderKidsIcon('ui_quiz', 'duel-mode-svg')}</span>
                 <span class="duel-mode-title">Питања (по 5)</span>
                 <span class="duel-mode-desc">Свако добија 5 питања наизменично — мање покушаја побеђује!</span>
               </button>
@@ -480,7 +481,7 @@ export function mountDuelGame(container, { onBackHome } = {}) {
         <div class="game-header-bar">
           <div class="game-title-group">
             <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #B5D9FF;" aria-hidden="true">🃏</div>
+            <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #B5D9FF;" aria-hidden="true">${renderKidsIcon('ui_memory', 'title-svg-icon')}</div>
             <div>
               <h1>Дуел: Меморија (${cfg.desc})</h1>
               <p class="game-subtitle">Свако игра по 1 потез наизменично док се не отвори цела табла!</p>
@@ -510,7 +511,7 @@ export function mountDuelGame(container, { onBackHome } = {}) {
                       <span class="memory-back-star">★</span>
                     </span>
                     <span class="memory-card-front" style="background:${card.tint};">
-                      <span class="memory-front-emoji" aria-hidden="true">${card.icon}</span>
+                      ${renderKidsIcon(card.key, 'memory-svg-icon')}
                       <span class="memory-front-label">${escapeHtml(card.label)}</span>
                     </span>
                   </span>
@@ -799,10 +800,10 @@ export function mountDuelGame(container, { onBackHome } = {}) {
           <div class="game-header-bar">
             <div class="game-title-group">
               <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-              <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">🧭</div>
+              <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">${renderKidsIcon('ui_maze', 'title-svg-icon')}</div>
               <div>
                 <h1>Дуел: Лавиринт — ${escapeHtml(playerName)}</h1>
-                <p class="game-subtitle">${escapeHtml(maze.startIcon)} ${escapeHtml(maze.startLabel)} ➜ ${escapeHtml(maze.endIcon)} ${escapeHtml(maze.endLabel)} • ${escapeHtml(maze.story)}</p>
+                <p class="game-subtitle">${escapeHtml(maze.startLabel)} ➜ ${escapeHtml(maze.endLabel)} • ${escapeHtml(maze.story)}</p>
               </div>
             </div>
             <div class="duel-live-clock" id="duel-live-clock">⏱️ 0.0 сек</div>
@@ -818,15 +819,18 @@ export function mountDuelGame(container, { onBackHome } = {}) {
 
                 <div class="maze-dpad-panel" aria-label="Стрелице за кретање">
                   <div class="maze-dpad-title">КРЕТАЊЕ</div>
+                  <p class="maze-controls-guide">
+                    Крећи се кликом на <strong>стрелице испод</strong>, помоћу <strong>стрелица на тастатури</strong> (или W A S D), или <strong>кликом / превлачењем</strong> по лавиринту (до 2 корака по клику).
+                  </p>
                   <div class="maze-dpad-grid">
                     <div></div>
-                    <button type="button" class="dpad-btn" data-dir="up" aria-label="Горе">⬆️</button>
+                    <button type="button" class="dpad-btn" data-dir="up" aria-label="Горе">${renderKidsIcon('arrow_up', 'dpad-arrow-svg')}</button>
                     <div></div>
-                    <button type="button" class="dpad-btn" data-dir="left" aria-label="Лево">⬅️</button>
-                    <button type="button" class="dpad-btn dpad-center" id="btn-duel-maze-reset" aria-label="Почетак" title="Врати на улаз">↻</button>
-                    <button type="button" class="dpad-btn" data-dir="right" aria-label="Десно">➡️</button>
+                    <button type="button" class="dpad-btn" data-dir="left" aria-label="Лево">${renderKidsIcon('arrow_left', 'dpad-arrow-svg')}</button>
+                    <button type="button" class="dpad-btn dpad-center" id="btn-duel-maze-reset" aria-label="Почетак" title="Врати на улаз">${renderKidsIcon('ui_reset', 'dpad-arrow-svg')}</button>
+                    <button type="button" class="dpad-btn" data-dir="right" aria-label="Десно">${renderKidsIcon('arrow_right', 'dpad-arrow-svg')}</button>
                     <div></div>
-                    <button type="button" class="dpad-btn" data-dir="down" aria-label="Доле">⬇️</button>
+                    <button type="button" class="dpad-btn" data-dir="down" aria-label="Доле">${renderKidsIcon('arrow_down', 'dpad-arrow-svg')}</button>
                     <div></div>
                   </div>
                 </div>
@@ -955,11 +959,22 @@ export function mountDuelGame(container, { onBackHome } = {}) {
         ctx.stroke();
         ctx.restore();
 
-        // Циљ и играч
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.font = `${Math.round(cellSize * 0.62)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
-        ctx.fillText(maze.endIcon, cx(maze.cols - 1), cy(maze.rows - 1) + 1);
+        // Циљ и играч (чисте векторске SVG иконице)
+        const drawCellIcon = (emoji, xPos, yPos, size) => {
+          const img = getKidsIconCanvasImage(emoji, () => {
+            if (!destroyed) drawMaze();
+          });
+          if (img) {
+            ctx.drawImage(img, xPos - size / 2, yPos - size / 2, size, size);
+          } else {
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = `${Math.round(size * 0.82)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+            ctx.fillText(emoji, xPos, yPos + 1);
+          }
+        };
+
+        drawCellIcon(maze.endIcon, cx(maze.cols - 1), cy(maze.rows - 1), Math.max(18, Math.round(cellSize * 0.72)));
 
         const px = cx(player.x);
         const py = cy(player.y);
@@ -968,10 +983,10 @@ export function mountDuelGame(container, { onBackHome } = {}) {
         ctx.shadowColor = 'rgba(24, 34, 56, 0.22)';
         ctx.shadowBlur = 7;
         ctx.beginPath();
-        ctx.arc(px, py, cellSize * 0.36, 0, Math.PI * 2);
+        ctx.arc(px, py, cellSize * 0.4, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
-        ctx.fillText(maze.startIcon, px, py + 1);
+        drawCellIcon(maze.startIcon, px, py, Math.max(16, Math.round(cellSize * 0.66)));
       }
 
       function stepTo(nx, ny, quiet = false) {
@@ -1054,20 +1069,20 @@ export function mountDuelGame(container, { onBackHome } = {}) {
 
       function moveToward(cell, isDrag) {
         if (!cell || solvedNow) return;
-        let guard = 0;
-        while ((cell.x !== player.x || cell.y !== player.y) && guard < 12) {
-          guard++;
-          const dx = cell.x - player.x;
-          const dy = cell.y - player.y;
+        if (cell.x === player.x && cell.y === player.y) return;
+        const maxSteps = 2;
+        const dx = cell.x - player.x;
+        const dy = cell.y - player.y;
+        const stepX = Math.abs(dx) >= Math.abs(dy) ? Math.sign(dx) : 0;
+        const stepY = Math.abs(dy) > Math.abs(dx) ? Math.sign(dy) : 0;
+
+        for (let s = 0; s < maxSteps; s++) {
+          if (cell.x === player.x && cell.y === player.y) break;
           let moved = false;
-          if (Math.abs(dx) >= Math.abs(dy)) {
-            if (dx !== 0) moved = stepTo(player.x + Math.sign(dx), player.y, isDrag);
-            if (!moved && dy !== 0) moved = stepTo(player.x, player.y + Math.sign(dy), isDrag);
-          } else {
-            if (dy !== 0) moved = stepTo(player.x, player.y + Math.sign(dy), isDrag);
-            if (!moved && dx !== 0) moved = stepTo(player.x + Math.sign(dx), player.y, isDrag);
-          }
+          if (stepX !== 0) moved = stepTo(player.x + stepX, player.y, isDrag && s > 0);
+          else if (stepY !== 0) moved = stepTo(player.x, player.y + stepY, isDrag && s > 0);
           if (!moved) break;
+          if (solvedNow) break;
         }
       }
 
@@ -1230,7 +1245,7 @@ export function mountDuelGame(container, { onBackHome } = {}) {
                         <button type="button" class="fq-choice-card fq-choice-side-${idx}" data-duel-opt="${idx}">
                           <span class="fq-result-badge"></span>
                           <span class="fq-choice-emoji-circle" aria-hidden="true">
-                            <span class="fq-choice-emoji">${opt.icon}</span>
+                            ${renderKidsIcon(opt.icon, 'fq-choice-svg')}
                           </span>
                           <span class="fq-choice-label">${escapeHtml(opt.label)}</span>
                         </button>

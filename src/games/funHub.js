@@ -11,9 +11,10 @@ import { speechEngine } from '../audio/speechEngine.js';
 import { attach3DTilt } from '../core/ui.js';
 import { MAZE_STORIES } from '../data/mazesData.js?v=6';
 import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=9';
-import { mountFunMazeGame } from './funMazeGame.js?v=13';
-import { mountMemoryGame, MEMORY_LEVELS } from './funMemoryGame.js?v=11';
-import { mountFunQuizGame } from './funQuizGame.js?v=11';
+import { renderKidsIcon } from '../data/iconPack.js?v=14';
+import { mountFunMazeGame } from './funMazeGame.js?v=14';
+import { mountMemoryGame, MEMORY_LEVELS } from './funMemoryGame.js?v=14';
+import { mountFunQuizGame } from './funQuizGame.js?v=14';
 
 export function mountFunHub(container, { onBackHome } = {}) {
   let activeGame = null; // null = Забава мени са картицама; 'mazes' | 'memory' | 'quiz'
@@ -42,7 +43,7 @@ export function mountFunHub(container, { onBackHome } = {}) {
         <div class="fun-menu-header">
           <button type="button" class="btn-game-menu" id="btn-fun-back-menu">🏠 МЕНИ</button>
           <div>
-            <h1>🎮 Забава — Изабери игру!</h1>
+            <h1>Забава — Изабери игру!</h1>
             <p>Кликни на једну од 3Д картица и започни забавну авантуру!</p>
           </div>
         </div>
@@ -50,7 +51,7 @@ export function mountFunHub(container, { onBackHome } = {}) {
         <div class="fun-cards-grid">
           <button type="button" class="menu-card-3d menu-card-fun-mazes" data-fun-game="mazes" id="fun-card-mazes">
             <div class="menu-card-top">
-              <div class="menu-icon-3d" aria-hidden="true">🧭</div>
+              <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_maze', 'menu-svg-icon')}</div>
               <span class="menu-badge-pill">Решено: ${solvedMazes} / ${MAZE_STORIES.length}</span>
             </div>
             <h2 class="menu-card-title">Лавиринти</h2>
@@ -60,7 +61,7 @@ export function mountFunHub(container, { onBackHome } = {}) {
 
           <button type="button" class="menu-card-3d menu-card-fun-memory" data-fun-game="memory" id="fun-card-memory">
             <div class="menu-card-top">
-              <div class="menu-icon-3d" aria-hidden="true">🃏</div>
+              <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_memory', 'menu-svg-icon')}</div>
               <span class="menu-badge-pill">Нивои: ${solvedMem} / ${MEMORY_LEVELS.length}</span>
             </div>
             <h2 class="menu-card-title">Игра меморије</h2>
@@ -70,7 +71,7 @@ export function mountFunHub(container, { onBackHome } = {}) {
 
           <button type="button" class="menu-card-3d menu-card-fun-quiz" data-fun-game="quiz" id="fun-card-quiz">
             <div class="menu-card-top">
-              <div class="menu-icon-3d" aria-hidden="true">❓</div>
+              <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_quiz', 'menu-svg-icon')}</div>
               <span class="menu-badge-pill">Тачних: ${solvedQuiz} / ${FUN_QUIZ_QUESTIONS.length}</span>
             </div>
             <h2 class="menu-card-title">Забавни квиз</h2>

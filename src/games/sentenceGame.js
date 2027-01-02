@@ -3,7 +3,7 @@
  * Глатка DOM ажурирања без треперења, помоћ након пар промашаја и понуда за тежи ниво.
  */
 
-import { renderMediaHtml } from '../data/illustrations.js';
+import { renderEnhancedMediaHtml, renderKidsIcon } from '../data/iconPack.js?v=14';
 import { appState } from '../core/state.js?v=11';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
@@ -419,7 +419,7 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
         <div class="game-header-bar">
           <div class="game-title-group">
             <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--mint-soft);box-shadow:0 4px 0 #97E5C8;" aria-hidden="true">📝</div>
+            <div class="game-title-icon" style="background:var(--mint-soft);box-shadow:0 4px 0 #97E5C8;" aria-hidden="true">${renderKidsIcon('ui_sentences', 'title-svg-icon')}</div>
             <div>
               <h1>Слагање реченица</h1>
               <p class="game-subtitle">Сложи речи правим редоследом и избегни уљезе!</p>
@@ -463,7 +463,7 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
           ` : `
             <div class="picture-card-wrap">
               <div class="picture-card-3d picture-card-wide ${completed ? 'celebrate' : ''}">
-                ${renderMediaHtml(item)}
+                ${renderEnhancedMediaHtml(item)}
               </div>
             </div>
 

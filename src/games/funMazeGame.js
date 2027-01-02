@@ -15,6 +15,7 @@ import {
   buildMazeGrid,
   findShortestPath
 } from '../data/mazesData.js?v=6';
+import { renderKidsIcon, getKidsIconCanvasImage } from '../data/iconPack.js?v=14';
 import { appState } from '../core/state.js?v=11';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
@@ -474,26 +475,36 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
     drawAllWallSegments(2.5, maze.theme.wallShadow);
     drawAllWallSegments(0, maze.theme.wall);
 
+    const drawCellIcon = (emoji, cx, cy, size) => {
+      const img = getKidsIconCanvasImage(emoji, () => {
+        if (!destroyed) drawCanvas();
+      });
+      if (img) {
+        ctx.drawImage(img, cx - size / 2, cy - size / 2, size, size);
+      } else {
+        ctx.font = `${Math.max(15, Math.round(size * 0.82))}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(emoji, cx, cy + 1);
+      }
+    };
+
     const goalPos = cellCenter(maze.cols - 1, maze.rows - 1);
-    const iconFont = `${Math.max(15, Math.round(cellSize * 0.62))}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
-    ctx.font = iconFont;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    const iconDrawSize = Math.max(18, Math.round(cellSize * 0.72));
     if (!solvedNow) {
-      ctx.fillText(maze.endIcon, goalPos.cx, goalPos.cy + 1);
+      drawCellIcon(maze.endIcon, goalPos.cx, goalPos.cy, iconDrawSize);
     }
 
     const pPos = cellCenter(player.x, player.y);
     ctx.beginPath();
-    ctx.arc(pPos.cx, pPos.cy, cellSize * 0.39, 0, Math.PI * 2);
+    ctx.arc(pPos.cx, pPos.cy, cellSize * 0.41, 0, Math.PI * 2);
     ctx.fillStyle = solvedNow ? '#DFF9EF' : '#FFFFFF';
     ctx.fill();
     ctx.lineWidth = 2;
     ctx.strokeStyle = solvedNow ? '#24C48E' : maze.theme.wall;
     ctx.stroke();
 
-    ctx.font = iconFont;
-    ctx.fillText(solvedNow ? maze.endIcon : maze.startIcon, pPos.cx, pPos.cy + 1);
+    drawCellIcon(solvedNow ? maze.endIcon : maze.startIcon, pPos.cx, pPos.cy, Math.max(16, Math.round(cellSize * 0.66)));
   }
 
   function pointerToCell(clientX, clientY) {
@@ -517,12 +528,35 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
       return;
     }
 
+    // Ограничење: кликом или превлачењем може се направити највише 2 корака одједном
+    // (да се не би једним кликом решило пола лавиринта!)
     const path = findShortestPath(walls, player.x, player.y, target.x, target.y);
-    const maxSteps = isDrag ? 4 : 6;
+    const maxSteps = 2;
     if (path.length >= 2 && path.length - 1 <= maxSteps) {
       for (let i = 1; i < path.length; i++) {
         stepToCell(path[i].x, path[i].y, i === path.length - 1);
         if (solvedNow) break;
+      }
+      return;
+    }
+
+    if (!isDrag && dist > maxSteps) {
+      // Дозволи највише 2 корака само у правој, отвореној линији ка месту клика (без скретања и ауто-решавања!)
+      const dx = target.x - player.x;
+      const dy = target.y - player.y;
+      const stepX = Math.abs(dx) >= Math.abs(dy) ? Math.sign(dx) : 0;
+      const stepY = Math.abs(dy) > Math.abs(dx) ? Math.sign(dy) : 0;
+      let movedCount = 0;
+      for (let s = 0; s < maxSteps; s++) {
+        if (stepToCell(player.x + stepX, player.y + stepY, s === 0)) {
+          movedCount++;
+          if (solvedNow) break;
+        } else {
+          break;
+        }
+      }
+      if (movedCount === 0) {
+        soundEngine.wrong();
       }
     }
   }
@@ -541,10 +575,10 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
         <div class="game-header-bar">
           <div class="game-title-group">
             ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
-            <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">🧭</div>
+            <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">${renderKidsIcon('ui_maze', 'title-svg-icon')}</div>
             <div>
               <h1>Лавиринти</h1>
-              <p class="game-subtitle">4 нивоа по 5 лавирината • Превлачи прстом, кликћи или користи стрелице!</p>
+              <p class="game-subtitle">4 нивоа по 5 лавирината • Свако учитавање даје потпуно нов облик лавиринта!</p>
             </div>
           </div>
 
@@ -599,12 +633,12 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
           <div class="maze-story-card">
             <div class="maze-story-icons" aria-hidden="true">
               <div class="maze-endpoint-badge maze-start-badge">
-                <span class="maze-ep-emoji">${maze.startIcon}</span>
+                ${renderKidsIcon(maze.startIcon, 'maze-ep-svg')}
                 <span class="maze-ep-label">УЛАЗ: ${escapeHtml(maze.startLabel)}</span>
               </div>
               <span class="maze-story-arrow">➜</span>
               <div class="maze-endpoint-badge maze-end-badge">
-                <span class="maze-ep-emoji">${maze.endIcon}</span>
+                ${renderKidsIcon(maze.endIcon, 'maze-ep-svg')}
                 <span class="maze-ep-label">ИЗЛАЗ: ${escapeHtml(maze.endLabel)}</span>
               </div>
             </div>
@@ -624,15 +658,18 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
 
             <div class="maze-dpad-panel" aria-label="Стрелице за кретање">
               <div class="maze-dpad-title">КРЕТАЊЕ</div>
+              <p class="maze-controls-guide">
+                Крећи се кликом на <strong>стрелице испод</strong>, помоћу <strong>стрелица на тастатури</strong> (или W A S D), или <strong>кликом / превлачењем</strong> по лавиринту (до 2 корака по клику).
+              </p>
               <div class="maze-dpad-grid">
                 <div></div>
-                <button type="button" class="dpad-btn" data-dir="up" aria-label="Горе">⬆️</button>
+                <button type="button" class="dpad-btn" data-dir="up" aria-label="Горе">${renderKidsIcon('arrow_up', 'dpad-arrow-svg')}</button>
                 <div></div>
-                <button type="button" class="dpad-btn" data-dir="left" aria-label="Лево">⬅️</button>
-                <button type="button" class="dpad-btn dpad-center" id="btn-maze-dpad-reset" aria-label="Почетак" title="Врати на улаз">↻</button>
-                <button type="button" class="dpad-btn" data-dir="right" aria-label="Десно">➡️</button>
+                <button type="button" class="dpad-btn" data-dir="left" aria-label="Лево">${renderKidsIcon('arrow_left', 'dpad-arrow-svg')}</button>
+                <button type="button" class="dpad-btn dpad-center" id="btn-maze-dpad-reset" aria-label="Почетак" title="Врати на улаз">${renderKidsIcon('ui_reset', 'dpad-arrow-svg')}</button>
+                <button type="button" class="dpad-btn" data-dir="right" aria-label="Десно">${renderKidsIcon('arrow_right', 'dpad-arrow-svg')}</button>
                 <div></div>
-                <button type="button" class="dpad-btn" data-dir="down" aria-label="Доле">⬇️</button>
+                <button type="button" class="dpad-btn" data-dir="down" aria-label="Доле">${renderKidsIcon('arrow_down', 'dpad-arrow-svg')}</button>
                 <div></div>
               </div>
             </div>

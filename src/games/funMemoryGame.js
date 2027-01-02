@@ -8,6 +8,7 @@
  */
 
 import { appState } from '../core/state.js?v=11';
+import { renderKidsIcon } from '../data/iconPack.js?v=14';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';
@@ -381,7 +382,7 @@ export function mountMemoryGame(container, { onBackHome, embeddedInFunHub = fals
         <div class="game-header-bar">
           <div class="game-title-group">
             ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
-            <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #B5D9FF;" aria-hidden="true">🃏</div>
+            <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #B5D9FF;" aria-hidden="true">${renderKidsIcon('ui_memory', 'title-svg-icon')}</div>
             <div>
               <h1>Игра меморије</h1>
               <p class="game-subtitle">Окрећи по две 3Д картице и пронађи све исте парове • 4 нивоа тежине!</p>
@@ -446,7 +447,7 @@ export function mountMemoryGame(container, { onBackHome, embeddedInFunHub = fals
                     <span class="memory-back-star">★</span>
                   </span>
                   <span class="memory-card-front" style="background:${card.tint};">
-                    <span class="memory-front-emoji" aria-hidden="true">${card.icon}</span>
+                    ${renderKidsIcon(card.key, 'memory-svg-icon')}
                     <span class="memory-front-label">${escapeHtml(card.label)}</span>
                   </span>
                 </span>

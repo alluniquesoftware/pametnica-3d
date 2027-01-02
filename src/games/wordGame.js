@@ -5,7 +5,7 @@
  */
 
 import { SERBIAN_CYRILLIC_ALPHABET, CYRILLIC_LETTER_HINTS } from '../data/defaultData.js';
-import { renderMediaHtml } from '../data/illustrations.js';
+import { renderEnhancedMediaHtml, renderKidsIcon } from '../data/iconPack.js?v=14';
 import { appState } from '../core/state.js?v=11';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
@@ -438,7 +438,7 @@ export function mountWordGame(container, { onBackHome } = {}) {
         <div class="game-header-bar">
           <div class="game-title-group">
             <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" aria-hidden="true"><span class="cyr-icon" style="font-size:15px;">АБВ</span></div>
+            <div class="game-title-icon" aria-hidden="true">${renderKidsIcon('ui_words', 'title-svg-icon')}</div>
             <div>
               <h1>Слагање речи</h1>
               <p class="game-subtitle">Изабери 3Д коцкице са словима • Тачан редослед доноси +15 ★</p>
@@ -482,7 +482,7 @@ export function mountWordGame(container, { onBackHome } = {}) {
           ` : `
             <div class="picture-card-wrap">
               <div class="picture-card-3d ${completed ? 'celebrate' : ''}">
-                ${renderMediaHtml(wordObj)}
+                ${renderEnhancedMediaHtml(wordObj)}
               </div>
             </div>
 

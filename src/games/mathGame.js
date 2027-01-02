@@ -6,6 +6,7 @@
  */
 
 import { appState } from '../core/state.js?v=11';
+import { renderKidsIcon } from '../data/iconPack.js?v=14';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';
@@ -321,7 +322,7 @@ export function mountMathGame(container, { onBackHome } = {}) {
         <div class="game-header-bar">
           <div class="game-title-group">
             <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #9ED0FA;" aria-hidden="true">🧮</div>
+            <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #9ED0FA;" aria-hidden="true">${renderKidsIcon('ui_math', 'title-svg-icon')}</div>
             <div>
               <h1>Математички квиз</h1>
               <p class="game-subtitle">Изабери тачан одговор • Серија тачних одговора доноси бонус поене!</p>

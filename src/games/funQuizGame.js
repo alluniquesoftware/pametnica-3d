@@ -8,6 +8,7 @@
  */
 
 import { FUN_QUIZ_CATEGORIES, FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=9';
+import { renderKidsIcon } from '../data/iconPack.js?v=14';
 import { appState } from '../core/state.js?v=11';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
@@ -282,7 +283,7 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
         <div class="game-header-bar">
           <div class="game-title-group">
             ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
-            <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">❓</div>
+            <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">${renderKidsIcon('ui_quiz', 'title-svg-icon')}</div>
             <div>
               <h1>Забавни квиз (ИЛИ — ИЛИ)</h1>
               <p class="game-subtitle">Изабери једну од две картице, сазнај занимљиву чињеницу и освоји поене!</p>
@@ -346,7 +347,7 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
                   >
                     <span class="fq-result-badge" aria-live="polite"></span>
                     <span class="fq-choice-emoji-circle" aria-hidden="true">
-                      <span class="fq-choice-emoji">${opt.icon}</span>
+                      ${renderKidsIcon(opt.icon, 'fq-choice-svg')}
                     </span>
                     <span class="fq-choice-label">${escapeHtml(opt.label)}</span>
                   </button>

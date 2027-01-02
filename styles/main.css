@@ -1097,3 +1097,66 @@ button {
     bottom: 14px;
   }
 }
+
+/* =========================================================
+   Clean Kids Vector SVG Icon Pack Sizing
+   ========================================================= */
+.kids-svg-icon,
+.header-svg-icon,
+.header-svg-icon-sm,
+.menu-svg-icon,
+.title-svg-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.kids-svg-icon svg,
+.header-svg-icon svg,
+.header-svg-icon-sm svg,
+.menu-svg-icon svg,
+.title-svg-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.header-svg-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.header-svg-icon-sm {
+  width: 22px;
+  height: 22px;
+}
+
+.menu-svg-icon {
+  width: 50px;
+  height: 50px;
+}
+
+.title-svg-icon {
+  width: 34px;
+  height: 34px;
+}
+
+@media (max-width: 620px) {
+  .header-svg-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .header-svg-icon-sm {
+    width: 19px;
+    height: 19px;
+  }
+
+  .menu-svg-icon {
+    width: 44px;
+    height: 44px;
+  }
+}
+

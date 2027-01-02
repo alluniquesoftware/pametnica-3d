@@ -6,6 +6,7 @@
 
 import { MISLISA_GRADES, MISLISA_LETTERS } from '../data/defaultData.js';
 import { renderMediaHtml } from '../data/illustrations.js';
+import { renderKidsIcon } from '../data/iconPack.js?v=14';
 import { appState } from '../core/state.js?v=11';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
@@ -187,7 +188,7 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
         <div class="game-header-bar">
           <div class="game-title-group">
             <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">🧠</div>
+            <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">${renderKidsIcon('ui_mislisa', 'title-svg-icon')}</div>
             <div>
               <h1>Мислиша — Такмичарски задаци</h1>
               <p class="game-subtitle">Пажљиво прочитај задатак и изабери један од 5 одговора (А–Д)</p>

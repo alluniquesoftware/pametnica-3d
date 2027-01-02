@@ -7,15 +7,16 @@ import { soundEngine } from './audio/soundEngine.js';
 import { speechEngine } from './audio/speechEngine.js';
 import { confetti3d } from './effects/confetti3d.js';
 import { attach3DTilt } from './core/ui.js';
-import { mountWordGame } from './games/wordGame.js?v=11';
-import { mountSentenceGame } from './games/sentenceGame.js?v=11';
-import { mountMathGame } from './games/mathGame.js?v=11';
-import { mountMislisaGame } from './games/mislisaGame.js?v=11';
-import { mountFunHub } from './games/funHub.js?v=13';
-import { mountDuelGame } from './games/duelGame.js?v=12';
-import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=11';
+import { mountWordGame } from './games/wordGame.js?v=14';
+import { mountSentenceGame } from './games/sentenceGame.js?v=14';
+import { mountMathGame } from './games/mathGame.js?v=14';
+import { mountMislisaGame } from './games/mislisaGame.js?v=14';
+import { mountFunHub } from './games/funHub.js?v=14';
+import { mountDuelGame } from './games/duelGame.js?v=14';
+import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=14';
 import { MAZE_STORIES } from './data/mazesData.js?v=6';
 import { FUN_QUIZ_QUESTIONS } from './data/funQuizData.js?v=9';
+import { renderKidsIcon } from './data/iconPack.js?v=14';
 import { openAdminFlow, openPinPromptModal } from './admin/adminPanel.js?v=11';
 import { openAuthModal } from './auth/authModal.js?v=11';
 import { showToast } from './core/ui.js';
@@ -35,6 +36,19 @@ const soundBtn = document.getElementById('btn-sound');
 const soundIcon = document.getElementById('sound-icon');
 const adminBtn = document.getElementById('btn-admin');
 const homeBtn = document.getElementById('btn-home');
+
+function hydrateHeaderIcons() {
+  const ptIcon = scorePillEl?.querySelector('.stat-icon');
+  const stIcon = starsPillEl?.querySelector('.stat-icon');
+  const userIcon = authProfileBtn?.querySelector('.user-pill-icon');
+  const resetIcon = resetScoreBtn?.querySelector('span');
+  const adminIcon = adminBtn?.querySelector('span');
+  if (ptIcon) ptIcon.innerHTML = renderKidsIcon('ui_trophy', 'header-svg-icon');
+  if (stIcon) stIcon.innerHTML = renderKidsIcon('ui_star', 'header-svg-icon');
+  if (userIcon) userIcon.innerHTML = renderKidsIcon('ui_user', 'header-svg-icon-sm');
+  if (resetIcon) resetIcon.innerHTML = renderKidsIcon('ui_reset', 'header-svg-icon-sm');
+  if (adminIcon) adminIcon.innerHTML = renderKidsIcon('ui_gear', 'header-svg-icon-sm');
+}
 
 function syncHeader(data, meta = {}) {
   scoreEl.textContent = data.progress.score;
@@ -61,7 +75,7 @@ function syncHeader(data, meta = {}) {
   }
 
   const enabled = data.settings.soundEnabled;
-  soundIcon.textContent = enabled ? '🔊' : '🔇';
+  soundIcon.innerHTML = renderKidsIcon(enabled ? 'ui_sound_on' : 'ui_sound_off', 'header-svg-icon-sm');
   soundBtn.classList.toggle('muted', !enabled);
   soundBtn.setAttribute('aria-pressed', String(enabled));
 }
@@ -120,7 +134,7 @@ function renderHome() {
       <div class="menu-grid">
         <button type="button" class="menu-card-3d menu-card-words" data-route="words" id="card-words">
           <div class="menu-card-top">
-            <div class="menu-icon-3d" aria-hidden="true"><span class="cyr-icon">АБВ</span></div>
+            <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_words', 'menu-svg-icon')}</div>
             <span class="menu-badge-pill">Решено: ${solvedWords} / ${words.length}</span>
           </div>
           <h2 class="menu-card-title">Слагање речи (Слова)</h2>
@@ -130,7 +144,7 @@ function renderHome() {
 
         <button type="button" class="menu-card-3d menu-card-sentences" data-route="sentences" id="card-sentences">
           <div class="menu-card-top">
-            <div class="menu-icon-3d" aria-hidden="true">📝</div>
+            <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_sentences', 'menu-svg-icon')}</div>
             <span class="menu-badge-pill">Решено: ${solvedSents} / ${sentences.length}</span>
           </div>
           <h2 class="menu-card-title">Слагање реченица</h2>
@@ -140,7 +154,7 @@ function renderHome() {
 
         <button type="button" class="menu-card-3d menu-card-math" data-route="math" id="card-math">
           <div class="menu-card-top">
-            <div class="menu-icon-3d" aria-hidden="true">🧮</div>
+            <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_math', 'menu-svg-icon')}</div>
             <span class="menu-badge-pill">Тачних: ${totalMath} • Ниво ${progress.mathUnlockedLevel}</span>
           </div>
           <h2 class="menu-card-title">Математички квиз</h2>
@@ -150,7 +164,7 @@ function renderHome() {
 
         <button type="button" class="menu-card-3d menu-card-mislisa" data-route="mislisa" id="card-mislisa">
           <div class="menu-card-top">
-            <div class="menu-icon-3d" aria-hidden="true">🧠</div>
+            <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_mislisa', 'menu-svg-icon')}</div>
             <span class="menu-badge-pill">Решено: ${solvedMis} / ${mislisa.length}</span>
           </div>
           <h2 class="menu-card-title">Мислиша (Такмичарски задаци)</h2>
@@ -160,8 +174,8 @@ function renderHome() {
 
         <button type="button" class="menu-card-3d menu-card-fun" data-route="fun" id="card-fun">
           <div class="menu-card-top">
-            <div class="menu-icon-3d" aria-hidden="true">🎮</div>
-            <span class="menu-badge-pill">🧭 ${solvedMazes}/${MAZE_STORIES.length} • 🃏 ${solvedMem}/${MEMORY_LEVELS.length} • ❓ ${solvedFunQuiz}/${FUN_QUIZ_QUESTIONS.length}</span>
+            <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_fun', 'menu-svg-icon')}</div>
+            <span class="menu-badge-pill">Лавиринти ${solvedMazes}/${MAZE_STORIES.length} • Меморија ${solvedMem}/${MEMORY_LEVELS.length} • Квиз ${solvedFunQuiz}/${FUN_QUIZ_QUESTIONS.length}</span>
           </div>
           <h2 class="menu-card-title">Забава (Лавиринти, Меморија и Квиз)</h2>
           <p class="menu-card-desc">Изабери 20 лавирината, 3Д меморију или 45 забавних ИЛИ-ИЛИ питања!</p>
@@ -170,8 +184,8 @@ function renderHome() {
 
         <button type="button" class="menu-card-3d menu-card-duel" data-route="duel" id="card-duel">
           <div class="menu-card-top">
-            <div class="menu-icon-3d" aria-hidden="true">⚔️</div>
-            <span class="menu-badge-pill">👥 2 играча • Уживо</span>
+            <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_duel', 'menu-svg-icon')}</div>
+            <span class="menu-badge-pill">2 играча • Уживо</span>
           </div>
           <h2 class="menu-card-title">Дуел мод (2 играча)</h2>
           <p class="menu-card-desc">Упишите два имена и такмичите се у Меморији, Лавиринтима на време или по 5 питања!</p>
@@ -251,6 +265,7 @@ function openScoreResetPin() {
 // Иницијализација
 function bootstrap() {
   confetti3d.init(document.getElementById('confetti-canvas'));
+  hydrateHeaderIcons();
   syncHeader(appState.data);
 
   appState.subscribe((data, meta) => {
