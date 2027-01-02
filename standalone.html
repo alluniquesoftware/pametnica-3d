@@ -4853,6 +4853,102 @@ button {
 }
 
 /* =========================================================
+   Дуел: Састави реч / Састави реченицу + 1 покушај по питању
+   ========================================================= */
+.duel-builder-media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 18px;
+}
+
+.duel-sentence-media {
+  width: 100%;
+  max-width: 460px;
+}
+
+.duel-word-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 18px;
+}
+
+.duel-builder-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 18px;
+}
+
+.duel-builder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.duel-slot-btn {
+  cursor: pointer;
+}
+
+.duel-slot-btn:disabled {
+  cursor: default;
+}
+
+.duel-slot-btn.duel-slot-correct {
+  background: #DCFCE7 !important;
+  border-color: #22C55E !important;
+  color: #166534 !important;
+  box-shadow: 0 5px 0 #16A34A !important;
+}
+
+.duel-slot-btn.duel-slot-wrong {
+  background: #FEE2E2 !important;
+  border-color: #EF4444 !important;
+  color: #991B1B !important;
+  box-shadow: 0 5px 0 #DC2626 !important;
+}
+
+.duel-att-dot.duel-dot-ok {
+  background: #DCFCE7;
+  color: #15803D;
+  border-color: #86EFAC;
+  font-weight: 900;
+}
+
+.duel-att-dot.duel-dot-bad {
+  background: #FEE2E2;
+  color: #B91C1C;
+  border-color: #FCA5A5;
+  font-weight: 900;
+}
+
+.fq-fact-card.duel-fb-ok {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+}
+
+.fq-fact-card.duel-fb-wrong {
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+}
+
+.fq-fact-card.duel-fb-wrong .fq-fact-title {
+  color: #991B1B;
+}
+
+.duel-auto-next-note {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-secondary);
+}
+
+/* =========================================================
    ПАМЕТНИЦА 3Д — Модали, ПИН брава и Админ панел
    ========================================================= */
 
@@ -21146,6 +21242,7 @@ function mountFunHub(container, { onBackHome } = {}) {
 
 
 
+
 let rememberedNames = ['', ''];
 
 function formatSeconds(ms) {
@@ -21248,20 +21345,143 @@ function normalizeFunQuizToDuel(q) {
   };
 }
 
+function tokenizeDuelSentence(str) {
+  return String(str || '').trim().split(/\s+/).filter(Boolean);
+}
+
+function buildFairPairedDeck(items, getBucketKey, normalizeFn, rounds = 5) {
+  const buckets = new Map();
+  shuffleArray(items || []).forEach((item) => {
+    const k = String(getBucketKey(item));
+    if (!buckets.has(k)) buckets.set(k, []);
+    buckets.get(k).push(item);
+  });
+
+  const deck = [];
+  const usedBucketOrder = [];
+
+  for (let r = 0; r < rounds; r++) {
+    const eligibleKeys = [...buckets.keys()].filter((k) => buckets.get(k).length >= 2);
+    if (!eligibleKeys.length) break;
+    // Прво бирамо различите дужине/нивое да рунде буду разноврсне, а увек ИСТЕ за оба играча у рунди
+    const freshKeys = eligibleKeys.filter((k) => !usedBucketOrder.includes(k));
+    const pickFrom = freshKeys.length ? freshKeys : eligibleKeys;
+    const chosenKey = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+    usedBucketOrder.push(chosenKey);
+
+    const arr = buckets.get(chosenKey);
+    const itemA = arr.pop();
+    const itemB = arr.pop();
+    deck.push(normalizeFn(itemA, chosenKey));
+    deck.push(normalizeFn(itemB, chosenKey));
+  }
+
+  return deck;
+}
+
+function normalizeWordToDuel(w, letterCountStr) {
+  const upperWord = String(w.word || '').trim().toUpperCase();
+  const targetLetters = [...upperWord];
+  const letterCount = Number(letterCountStr) || targetLetters.length;
+
+  const tiles = targetLetters.map((ch, idx) => ({
+    id: `dw-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+    text: ch,
+    colorIdx: idx % 5
+  }));
+
+  const distractors = shuffleArray(
+    SERBIAN_CYRILLIC_ALPHABET.filter((ch) => !targetLetters.includes(ch))
+  ).slice(0, 2);
+
+  distractors.forEach((ch, idx) => {
+    tiles.push({
+      id: `dwd-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+      text: ch,
+      colorIdx: (targetLetters.length + idx) % 5
+    });
+  });
+
+  return {
+    id: `dw-${w.id}`,
+    source: 'words',
+    badge: `🔤 Састави реч (${letterCount} слова)`,
+    question: 'Погледај сличицу и састави реч од понуђених слова:',
+    wordItem: w,
+    targetTokens: targetLetters,
+    correctAnswer: upperWord,
+    spokenPrompt: upperWord,
+    tiles: shuffleArray(tiles)
+  };
+}
+
+function normalizeSentenceToDuel(s, wordCountStr) {
+  const targetTokens = tokenizeDuelSentence(s.sentence);
+  const wordCount = Number(wordCountStr) || targetTokens.length;
+  const targetUpperSet = new Set(targetTokens.map((t) => t.toUpperCase()));
+
+  const tiles = targetTokens.map((word, idx) => ({
+    id: `ds-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+    text: word,
+    colorIdx: idx % 5
+  }));
+
+  const distractors = (s.distractors || [])
+    .map((d) => String(d).trim())
+    .filter((d) => d && !targetUpperSet.has(d.toUpperCase()))
+    .slice(0, 2);
+
+  distractors.forEach((word, idx) => {
+    tiles.push({
+      id: `dsd-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+      text: word,
+      colorIdx: (targetTokens.length + idx) % 5
+    });
+  });
+
+  return {
+    id: `ds-${s.id}`,
+    source: 'sentences',
+    badge: `📝 Састави реченицу (${wordCount} речи)`,
+    question: 'Погледај сцену и сложи речи у правилну реченицу:',
+    sentenceItem: s,
+    targetTokens,
+    correctAnswer: targetTokens.join(' '),
+    spokenPrompt: s.sentence,
+    tiles: shuffleArray(tiles)
+  };
+}
+
 function buildDuelQuestionDeck(topic) {
   const totalNeeded = 10; // По 5 питања сваком играчу
   const seenMath = new Set();
 
-  if (topic === 'math') {
-    const out = [];
-    for (let i = 0; i < totalNeeded; i++) {
-      const q = generateDuelMathQuestion(seenMath);
-      if (q) out.push(q);
-    }
-    return out;
+  if (topic === 'words') {
+    return buildFairPairedDeck(
+      appState.data.words || [],
+      (w) => [...String(w.word || '').trim()].length,
+      normalizeWordToDuel,
+      5
+    );
+  }
+
+  if (topic === 'sentences') {
+    return buildFairPairedDeck(
+      appState.data.sentences || [],
+      (s) => tokenizeDuelSentence(s.sentence).length,
+      normalizeSentenceToDuel,
+      5
+    );
   }
 
   if (topic === 'mislisa') {
+    const paired = buildFairPairedDeck(
+      appState.data.mislisa || [],
+      (m) => Number(m.points) || 3,
+      (m) => normalizeMislisaToDuel(m),
+      5
+    );
+    if (paired.length === totalNeeded) return paired;
     const pool = shuffleArray(appState.data.mislisa || []);
     return pool.slice(0, totalNeeded).map(normalizeMislisaToDuel);
   }
@@ -21271,22 +21491,13 @@ function buildDuelQuestionDeck(topic) {
     return pool.slice(0, totalNeeded).map(normalizeFunQuizToDuel);
   }
 
-  // 'mixed': 4 математике + 3 Мислише + 3 Забавна квиза = 10 насумичних питања без понављања
-  const mathPart = [];
-  for (let i = 0; i < 4; i++) {
+  // Default: 'math'
+  const out = [];
+  for (let i = 0; i < totalNeeded; i++) {
     const q = generateDuelMathQuestion(seenMath);
-    if (q) mathPart.push(q);
+    if (q) out.push(q);
   }
-  const misPart = shuffleArray(appState.data.mislisa || []).slice(0, 3).map(normalizeMislisaToDuel);
-  const fqPart = shuffleArray(FUN_QUIZ_QUESTIONS).slice(0, 3).map(normalizeFunQuizToDuel);
-  const combined = shuffleArray([...mathPart, ...misPart, ...fqPart]);
-
-  while (combined.length < totalNeeded) {
-    const extra = generateDuelMathQuestion(seenMath);
-    if (!extra) break;
-    combined.push(extra);
-  }
-  return combined.slice(0, totalNeeded);
+  return out;
 }
 
 function mountDuelGame(container, { onBackHome } = {}) {
@@ -21295,7 +21506,7 @@ function mountDuelGame(container, { onBackHome } = {}) {
   let selectedMode = 'memory'; // 'memory' | 'mazes' | 'questions'
   let selectedMemLevel = 1;
   let selectedMazeLevel = 1;
-  let selectedQuizTopic = 'mixed'; // 'mixed' | 'math' | 'mislisa' | 'funquiz'
+  let selectedQuizTopic = 'math'; // 'math' | 'mislisa' | 'funquiz' | 'words' | 'sentences'
 
   let activeTimers = new Set();
   let activeIntervals = new Set();
@@ -21425,7 +21636,7 @@ function mountDuelGame(container, { onBackHome } = {}) {
               <button type="button" class="duel-mode-card ${selectedMode === 'questions' ? 'active' : ''}" data-duel-mode="questions" id="duel-mode-questions">
                 <span class="duel-mode-icon">${renderKidsIcon('ui_quiz', 'duel-mode-svg')}</span>
                 <span class="duel-mode-title">Питања (по 5)</span>
-                <span class="duel-mode-desc">Свако добија 5 питања наизменично — мање покушаја побеђује!</span>
+                <span class="duel-mode-desc">Свако има по 1 покушај на 5 питања — више тачних одговора побеђује!</span>
               </button>
             </div>
           </div>
@@ -21524,13 +21735,14 @@ function mountDuelGame(container, { onBackHome } = {}) {
       `;
     }
     const topics = [
-      { id: 'mixed', label: '🎲 Мешовита питања' },
       { id: 'math', label: '🧮 Математички квиз' },
       { id: 'mislisa', label: '🧠 Мислиша' },
-      { id: 'funquiz', label: '❓ Забавни квиз' }
+      { id: 'funquiz', label: '❓ Забавни квиз' },
+      { id: 'words', label: '🔤 Састави реч' },
+      { id: 'sentences', label: '📝 Састави реченицу' }
     ];
     return `
-      <div class="duel-subopt-title">Врста питања (свако решава по 5 питања наизменично):</div>
+      <div class="duel-subopt-title">Категорија питања (свако има по 1 покушај на 5 питања):</div>
       <div class="level-pills" style="justify-content:center;">
         ${topics.map((t) => `
           <button type="button" class="level-pill ${selectedQuizTopic === t.id ? 'active' : ''}" data-sub-topic="${t.id}">
@@ -22342,54 +22554,70 @@ function mountDuelGame(container, { onBackHome } = {}) {
   }
 
   // =========================================================================
-  // 4. ДУЕЛ: ПИТАЊА (наизменично по 5 питања — мање покушаја побеђује!)
+  // 4. ДУЕЛ: ПИТАЊА (по 5 питања, 1 покушај по питању, више тачних побеђује!)
   // =========================================================================
   function startQuestionsDuel() {
     clearRuntime();
     const [p1, p2] = getDisplayNames();
     const deck = buildDuelQuestionDeck(selectedQuizTopic);
     const totalTurns = deck.length; // 10 (по 5 сваком играчу)
-    const totalAttempts = [0, 0];
-    const history = [[], []]; // низ броја покушаја по питању за сваког играча
+    const roundsTotal = Math.max(1, Math.floor(totalTurns / 2));
+    const correctScores = [0, 0];
+    const history = [[], []]; // низ true (тачно) / false (нетачно) по питању за сваког играча
+
+    const topicTitles = {
+      math: 'Математички квиз',
+      mislisa: 'Мислиша',
+      funquiz: 'Забавни квиз',
+      words: 'Састави реч',
+      sentences: 'Састави реченицу'
+    };
+    const topicTitle = topicTitles[selectedQuizTopic] || 'Питања';
 
     let turnIndex = 0;
+
+    function renderDot(val) {
+      if (val === true) return '<span class="duel-att-dot duel-dot-ok">✓</span>';
+      if (val === false) return '<span class="duel-att-dot duel-dot-bad">✕</span>';
+      return '<span class="duel-att-dot">•</span>';
+    }
 
     function renderQuestionTurn() {
       clearRuntime();
       if (turnIndex >= totalTurns) {
-        const winnerIdx = totalAttempts[0] < totalAttempts[1]
+        const winnerIdx = correctScores[0] > correctScores[1]
           ? 0
-          : totalAttempts[1] < totalAttempts[0]
+          : correctScores[1] > correctScores[0]
             ? 1
             : -1;
         renderWinnerScreen({
-          modeTitle: 'Дуел: Питања (по 5 питања)',
+          modeTitle: `Дуел: ${topicTitle}`,
           winnerIdx,
           p1Label: p1,
           p2Label: p2,
-          p1ScoreText: `${totalAttempts[0]} покушаја`,
-          p2ScoreText: `${totalAttempts[1]} покушаја`,
+          p1ScoreText: `${correctScores[0]} / ${roundsTotal} тачних`,
+          p2ScoreText: `${correctScores[1]} / ${roundsTotal} тачних`,
           summaryText: winnerIdx === -1
-            ? `Нерешено! Оба такмичара су решила свих 5 питања из укупно ${totalAttempts[0]} покушаја!`
-            : `${winnerIdx === 0 ? p1 : p2} побеђује са мање покушаја (${Math.min(totalAttempts[0], totalAttempts[1])} према ${Math.max(totalAttempts[0], totalAttempts[1])})!`,
+            ? `Нерешено! Оба такмичара имају по ${correctScores[0]} тачних одговора од ${roundsTotal}!`
+            : `${winnerIdx === 0 ? p1 : p2} побеђује са ${Math.max(correctScores[0], correctScores[1])} према ${Math.min(correctScores[0], correctScores[1])} тачних одговора!`,
           extraHtml: `
             <div class="duel-rounds-table">
               <div class="duel-rt-row duel-rt-head">
-                <span>Питање</span>
+                <span>Рунда</span>
                 <span>🔵 ${escapeHtml(p1)}</span>
                 <span>🔴 ${escapeHtml(p2)}</span>
               </div>
-              ${[0, 1, 2, 3, 4].map((r) => `
+              ${Array.from({ length: roundsTotal }, (_, r) => `
                 <div class="duel-rt-row">
                   <span>Питање ${r + 1}</span>
-                  <span>${history[0][r] ?? '—'} пок.</span>
-                  <span>${history[1][r] ?? '—'} пок.</span>
+                  <span>${history[0][r] === true ? '✅ Тачно' : history[0][r] === false ? '❌ Нетачно' : '—'}</span>
+                  <span>${history[1][r] === true ? '✅ Тачно' : history[1][r] === false ? '❌ Нетачно' : '—'}</span>
                 </div>
               `).join('')}
               <div class="duel-rt-row duel-rt-total">
                 <span>УКУПНО</span>
-                <span>${totalAttempts[0]} покушаја</span>
-                <span>${totalAttempts[1]} покушаја</span>
+                <span>${correctScores[0]} / ${roundsTotal}</span>
+                <span>${correctScores[1]} / ${roundsTotal}</span>
               </div>
             </div>
           `
@@ -22399,23 +22627,93 @@ function mountDuelGame(container, { onBackHome } = {}) {
 
       const activePlayer = turnIndex % 2;
       const activeName = activePlayer === 0 ? p1 : p2;
+      const activeDot = activePlayer === 0 ? '🔵' : '🔴';
       const nextName = activePlayer === 0 ? p2 : p1;
       const qNumForPlayer = Math.floor(turnIndex / 2) + 1;
       const q = deck[turnIndex];
-      let currentAttempts = 0;
-      let solved = false;
+      let answered = false;
+      let advanced = false;
 
       const isFunQuiz = q.source === 'funquiz';
+      const isWords = q.source === 'words';
+      const isSentences = q.source === 'sentences';
+      const isBuilder = isWords || isSentences;
+      const isMislisa = q.source === 'mislisa';
+      let showMisImg = false;
+
+      function advanceNow() {
+        if (advanced || destroyed) return;
+        advanced = true;
+        turnIndex += 1;
+        renderQuestionTurn();
+      }
+
+      function finishSingleAttempt(isCorrect, correctAnswerText, anchorEl) {
+        if (answered || destroyed) return;
+        answered = true;
+        history[activePlayer].push(Boolean(isCorrect));
+        if (isCorrect) {
+          correctScores[activePlayer] += 1;
+          soundEngine.correct();
+          if (anchorEl) spawnFloatingScore('+1 тачан ★', anchorEl, 'bonus');
+        } else {
+          soundEngine.wrong();
+          if (anchorEl) spawnFloatingScore('Нетачно ✕', anchorEl, 'bad');
+        }
+
+        // Ажурирај бочни семафор одмах
+        const totalEl = container.querySelector(`#duel-q-total-${activePlayer}`);
+        if (totalEl) totalEl.textContent = String(correctScores[activePlayer]);
+        const subEl = container.querySelector(`#duel-q-sub-${activePlayer}`);
+        if (subEl) subEl.textContent = `тачних • одговорено ${history[activePlayer].length} / ${roundsTotal}`;
+        const histEl = container.querySelector(`#duel-q-hist-${activePlayer}`);
+        if (histEl) {
+          histEl.innerHTML = Array.from({ length: roundsTotal }, (_, i) => renderDot(history[activePlayer][i])).join('');
+        }
+
+        const isLast = turnIndex + 1 >= totalTurns;
+        const autoDelayMs = isCorrect ? 1750 : 2700;
+        const fb = container.querySelector('#duel-q-feedback');
+        if (fb) {
+          fb.innerHTML = `
+            <div class="fq-fact-card ${isCorrect ? 'duel-fb-ok' : 'duel-fb-wrong'}" style="margin-top:16px;">
+              <div class="fq-fact-header">
+                <span class="fq-fact-title">
+                  ${isCorrect
+                    ? `✅ Браво, ${escapeHtml(activeName)}! Тачан одговор!`
+                    : `❌ Нетачно! Тачан одговор је: <strong>${escapeHtml(correctAnswerText)}</strong>`
+                  }
+                </span>
+              </div>
+              ${q.explanation ? `<p class="fq-fact-text">${escapeHtml(q.explanation)}</p>` : ''}
+              <div class="fq-fact-actions" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span class="duel-auto-next-note">
+                  ${isLast ? '🏆 Прелазимо на резултате...' : `⏳ Прелазимо на: ${escapeHtml(nextName)}...`}
+                </span>
+                <button type="button" class="btn-3d btn-3d-mint" id="btn-duel-q-next" style="padding:8px 16px;font-size:14px;">
+                  ${isLast ? '🏆 Погледај победника' : `Одмах даље: ${escapeHtml(nextName)} →`}
+                </button>
+              </div>
+            </div>
+          `;
+          fb.querySelector('#btn-duel-q-next').addEventListener('click', () => {
+            soundEngine.click();
+            advanceNow();
+          });
+        }
+
+        scheduleTimer(advanceNow, autoDelayMs);
+      }
 
       container.innerHTML = `
         <section class="game-view">
           <div class="game-header-bar">
             <div class="game-header-top">
               <div class="game-title-group">
-                <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">❓</div>
+                <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">${isWords ? '🔤' : isSentences ? '📝' : '❓'}</div>
                 <div>
-                  <h1>Дуел: Питања (по 5 свакоме)</h1>
-                  <p class="game-subtitle">Сваки покушај се сабира — побеђује такмичар са мање укупних покушаја!</p>
+                  <h1>Дуел: ${escapeHtml(topicTitle)}</h1>
+                  <p class="game-subtitle">Сваки такмичар има право само на 1 одговор по питању — више тачних одговора побеђује!</p>
                 </div>
               </div>
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;">
@@ -22428,7 +22726,7 @@ function mountDuelGame(container, { onBackHome } = {}) {
           <div class="duel-callout-banner ${activePlayer === 0 ? 'duel-turn-p0' : 'duel-turn-p1'}" role="status" aria-live="polite">
             <span class="duel-callout-icon">📢</span>
             <span class="duel-callout-text">
-              На реду је: <strong>${escapeHtml(activeName)}</strong> • Питање <strong>${qNumForPlayer} од 5</strong>
+              На реду је: <strong>${escapeHtml(activeName)}</strong> • Питање <strong>${qNumForPlayer} од ${roundsTotal}</strong> (1 покушај)
             </span>
           </div>
 
@@ -22437,14 +22735,65 @@ function mountDuelGame(container, { onBackHome } = {}) {
               <div class="duel-question-card">
                 <div class="fq-question-meta">
                   <span class="fq-cat-chip">${escapeHtml(q.badge)}</span>
-                  <button type="button" class="btn-audio-3d" id="btn-duel-read-q">🔊 Прочитај питање</button>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn-audio-3d" id="btn-duel-read-q">
+                      ${isWords ? '🔊 Послушај реч' : isSentences ? '🔊 Послушај реченицу' : '🔊 Прочитај питање'}
+                    </button>
+                    ${(isMislisa && q.mediaItem) ? `
+                      <button type="button" class="btn-mislisa-visual mislisa-action-btn" id="btn-duel-mis-img" style="padding:8px 14px;font-size:13.5px;">
+                        🖼️ Прикажи слику
+                      </button>
+                    ` : ''}
+                  </div>
                 </div>
 
                 <h2 class="fq-question-text" style="margin-bottom:16px;">${escapeHtml(q.question)}</h2>
 
-                ${q.mediaItem ? `<div class="mislisa-image-box">${renderMediaHtml(q.mediaItem)}</div>` : ''}
+                ${(isMislisa && q.mediaItem) ? `<div id="duel-mis-img-slot"></div>` : ''}
 
-                ${isFunQuiz ? `
+                ${isWords ? `
+                  <div class="duel-builder-media">
+                    <div class="picture-card-3d" style="width:150px;height:150px;margin:0 auto;">
+                      ${renderEnhancedMediaHtml(q.wordItem)}
+                    </div>
+                  </div>
+                  <div class="duel-builder-slots duel-word-slots" id="duel-builder-slots" aria-label="Места за слова">
+                    ${q.targetTokens.map((_, idx) => `
+                      <button type="button" class="letter-slot-3d duel-slot-btn" data-slot-idx="${idx}" aria-label="Слово ${idx + 1}"></button>
+                    `).join('')}
+                  </div>
+                  <div class="duel-builder-tray" id="duel-builder-tray" aria-label="Понуђена слова">
+                    ${q.tiles.map((tile) => `
+                      <button type="button" class="letter-cube-3d cube-color-${tile.colorIdx} duel-tile-btn" data-tile-id="${tile.id}">
+                        ${escapeHtml(tile.text)}
+                      </button>
+                    `).join('')}
+                  </div>
+                  <div class="duel-builder-actions">
+                    <button type="button" class="btn-3d btn-3d-neutral" id="btn-duel-clear" style="padding:10px 16px;font-size:14px;">↺ Обриши</button>
+                    <button type="button" class="btn-3d btn-3d-mint" id="btn-duel-submit" disabled style="padding:10px 22px;font-size:16px;">✅ Провери одговор</button>
+                  </div>
+                ` : isSentences ? `
+                  <div class="duel-builder-media duel-sentence-media">
+                    ${renderSentenceSceneHtml(q.sentenceItem, renderEnhancedMediaHtml)}
+                  </div>
+                  <div class="sentence-slots-tray duel-builder-slots" id="duel-builder-slots" aria-label="Места за речи у реченици">
+                    ${q.targetTokens.map((_, idx) => `
+                      <button type="button" class="sentence-slot-3d duel-slot-btn" data-slot-idx="${idx}" aria-label="Реч ${idx + 1}"></button>
+                    `).join('')}
+                  </div>
+                  <div class="word-tiles-tray duel-builder-tray" id="duel-builder-tray" aria-label="Понуђене речи">
+                    ${q.tiles.map((tile) => `
+                      <button type="button" class="word-tile-3d cube-color-${tile.colorIdx} duel-tile-btn" data-tile-id="${tile.id}">
+                        ${escapeHtml(tile.text)}
+                      </button>
+                    `).join('')}
+                  </div>
+                  <div class="duel-builder-actions">
+                    <button type="button" class="btn-3d btn-3d-neutral" id="btn-duel-clear" style="padding:10px 16px;font-size:14px;">↺ Обриши</button>
+                    <button type="button" class="btn-3d btn-3d-mint" id="btn-duel-submit" disabled style="padding:10px 22px;font-size:16px;">✅ Провери реченицу</button>
+                  </div>
+                ` : isFunQuiz ? `
                   <div class="fq-versus-arena" style="margin:0 auto;">
                     ${q.options.map((opt, idx) => `
                       <div class="fq-choice-wrap">
@@ -22474,17 +22823,22 @@ function mountDuelGame(container, { onBackHome } = {}) {
             </div>
 
             <aside class="duel-sidebar-score" aria-label="Резултат дуела">
-              <h2 class="duel-sidebar-title">📊 ПОКУШАЈИ</h2>
+              <div class="duel-sb-next-turn ${activePlayer === 0 ? 'duel-turn-p0' : 'duel-turn-p1'}" id="duel-q-next-turn" role="status" aria-live="polite">
+                <span class="duel-sb-next-label">🎯 СЛЕДЕЋИ ИГРА</span>
+                <strong class="duel-sb-next-name">${activeDot} ${escapeHtml(activeName)}</strong>
+              </div>
+
+              <h2 class="duel-sidebar-title">🏆 РЕЗУЛТАТ</h2>
 
               <div class="duel-score-card duel-score-p0 ${activePlayer === 0 ? 'active-turn' : ''}">
                 <div class="duel-sb-head">
                   <span class="duel-sb-name">🔵 ${escapeHtml(p1)}</span>
                   <span class="duel-sb-turn-tag">${activePlayer === 0 ? 'НА РЕДУ' : 'ЧЕКА'}</span>
                 </div>
-                <div class="duel-sb-big" id="duel-q-total-0">${totalAttempts[0]}</div>
-                <div class="duel-sb-sub" id="duel-q-sub-0">покушаја • решено ${history[0].length} / 5</div>
+                <div class="duel-sb-big" id="duel-q-total-0">${correctScores[0]}</div>
+                <div class="duel-sb-sub" id="duel-q-sub-0">тачних • одговорено ${history[0].length} / ${roundsTotal}</div>
                 <div class="duel-attempt-pills" id="duel-q-hist-0">
-                  ${[0, 1, 2, 3, 4].map((i) => `<span class="duel-att-dot ${history[0][i] ? 'done' : ''}">${history[0][i] ?? '•'}</span>`).join('')}
+                  ${Array.from({ length: roundsTotal }, (_, i) => renderDot(history[0][i])).join('')}
                 </div>
               </div>
 
@@ -22493,14 +22847,14 @@ function mountDuelGame(container, { onBackHome } = {}) {
                   <span class="duel-sb-name">🔴 ${escapeHtml(p2)}</span>
                   <span class="duel-sb-turn-tag">${activePlayer === 1 ? 'НА РЕДУ' : 'ЧЕКА'}</span>
                 </div>
-                <div class="duel-sb-big" id="duel-q-total-1">${totalAttempts[1]}</div>
-                <div class="duel-sb-sub" id="duel-q-sub-1">покушаја • решено ${history[1].length} / 5</div>
+                <div class="duel-sb-big" id="duel-q-total-1">${correctScores[1]}</div>
+                <div class="duel-sb-sub" id="duel-q-sub-1">тачних • одговорено ${history[1].length} / ${roundsTotal}</div>
                 <div class="duel-attempt-pills" id="duel-q-hist-1">
-                  ${[0, 1, 2, 3, 4].map((i) => `<span class="duel-att-dot ${history[1][i] ? 'done' : ''}">${history[1][i] ?? '•'}</span>`).join('')}
+                  ${Array.from({ length: roundsTotal }, (_, i) => renderDot(history[1][i])).join('')}
                 </div>
               </div>
 
-              <div class="duel-sb-footer">🎯 Мање покушаја побеђује!</div>
+              <div class="duel-sb-footer">🎯 1 покушај по питању • Више тачних побеђује!</div>
             </aside>
           </div>
         </section>
@@ -22513,6 +22867,22 @@ function mountDuelGame(container, { onBackHome } = {}) {
         renderSetup();
       });
 
+      const misImgBtn = container.querySelector('#btn-duel-mis-img');
+      if (misImgBtn && q.mediaItem) {
+        misImgBtn.addEventListener('click', () => {
+          soundEngine.click();
+          showMisImg = !showMisImg;
+          misImgBtn.classList.toggle('active', showMisImg);
+          misImgBtn.textContent = showMisImg ? '🙈 Сакриј слику' : '🖼️ Прикажи слику';
+          const slot = container.querySelector('#duel-mis-img-slot');
+          if (slot) {
+            slot.innerHTML = showMisImg
+              ? `<div class="mislisa-image-box mislisa-image-reveal"><div class="mislisa-image-canvas">${renderMediaHtml(q.mediaItem)}</div></div>`
+              : '';
+          }
+        });
+      }
+
       const readQBtn = container.querySelector('#btn-duel-read-q');
       if (readQBtn) {
         readQBtn.addEventListener('click', () => {
@@ -22520,107 +22890,143 @@ function mountDuelGame(container, { onBackHome } = {}) {
             speechEngine.stop();
             return;
           }
-          speechEngine.speakText(q.question, {
+          const toRead = isBuilder ? q.spokenPrompt : q.question;
+          speechEngine.speakText(toRead, {
             onStateChange: (active) => {
               readQBtn.classList.toggle('is-speaking', active);
-              readQBtn.textContent = active ? '⏹️ Заустави' : '🔊 Прочитај питање';
+              readQBtn.textContent = active
+                ? '⏹️ Заустави'
+                : isWords ? '🔊 Послушај реч' : isSentences ? '🔊 Послушај реченицу' : '🔊 Прочитај питање';
             }
           });
         });
       }
 
-      container.querySelectorAll('[data-duel-opt]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (solved || destroyed) return;
-          const idx = Number(btn.dataset.duelOpt);
-          const opt = q.options[idx];
-          if (!opt) return;
+      if (isBuilder) {
+        const placed = new Array(q.targetTokens.length).fill(null); // { id, text }
+        const submitBtn = container.querySelector('#btn-duel-submit');
+        const clearBtn = container.querySelector('#btn-duel-clear');
 
-          currentAttempts += 1;
-          totalAttempts[activePlayer] += 1;
+        const syncBuilderDom = () => {
+          const usedIds = new Set(placed.filter(Boolean).map((p) => p.id));
+          container.querySelectorAll('.duel-slot-btn[data-slot-idx]').forEach((slotEl) => {
+            const i = Number(slotEl.dataset.slotIdx);
+            const item = placed[i];
+            slotEl.textContent = item ? item.text : '';
+            slotEl.classList.toggle('filled', Boolean(item));
+            slotEl.disabled = answered || !item;
+          });
+          container.querySelectorAll('.duel-tile-btn[data-tile-id]').forEach((tileEl) => {
+            const isUsed = usedIds.has(tileEl.dataset.tileId);
+            tileEl.classList.toggle('used', isUsed);
+            tileEl.disabled = answered || isUsed;
+          });
+          const allFilled = placed.every(Boolean);
+          if (submitBtn) submitBtn.disabled = answered || !allFilled;
+          if (clearBtn) clearBtn.disabled = answered || placed.every((x) => !x);
+        };
 
-          const totalEl = container.querySelector(`#duel-q-total-${activePlayer}`);
-          if (totalEl) totalEl.textContent = String(totalAttempts[activePlayer]);
+        container.querySelectorAll('.duel-tile-btn[data-tile-id]').forEach((tileEl) => {
+          tileEl.addEventListener('click', () => {
+            if (answered || destroyed) return;
+            const tile = q.tiles.find((t) => t.id === tileEl.dataset.tileId);
+            if (!tile) return;
+            const emptyIdx = placed.findIndex((p) => p === null);
+            if (emptyIdx === -1) return;
+            placed[emptyIdx] = { id: tile.id, text: tile.text };
+            soundEngine.click();
+            syncBuilderDom();
+          });
+        });
 
-          if (opt.isCorrect) {
-            solved = true;
-            history[activePlayer].push(currentAttempts);
-            soundEngine.correct();
-            spawnFloatingScore(
-              currentAttempts === 1 ? 'Из 1. покушаја! ★' : `Из ${currentAttempts}. покушаја`,
-              btn,
-              currentAttempts === 1 ? 'bonus' : 'good'
-            );
+        container.querySelectorAll('.duel-slot-btn[data-slot-idx]').forEach((slotEl) => {
+          slotEl.addEventListener('click', () => {
+            if (answered || destroyed) return;
+            const i = Number(slotEl.dataset.slotIdx);
+            if (!placed[i]) return;
+            placed[i] = null;
+            soundEngine.click();
+            syncBuilderDom();
+          });
+        });
+
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            if (answered || destroyed) return;
+            placed.fill(null);
+            soundEngine.click();
+            syncBuilderDom();
+          });
+        }
+
+        if (submitBtn) {
+          submitBtn.addEventListener('click', () => {
+            if (answered || destroyed || !placed.every(Boolean)) return;
+            const userTokens = placed.map((p) => p.text.toUpperCase());
+            const expectedTokens = q.targetTokens.map((t) => t.toUpperCase());
+            const isCorrect = userTokens.every((t, i) => t === expectedTokens[i]);
+
+            container.querySelectorAll('.duel-slot-btn[data-slot-idx]').forEach((slotEl) => {
+              const i = Number(slotEl.dataset.slotIdx);
+              slotEl.disabled = true;
+              if (isCorrect) {
+                slotEl.classList.add('duel-slot-correct');
+              } else {
+                const slotOk = userTokens[i] === expectedTokens[i];
+                slotEl.classList.add(slotOk ? 'duel-slot-correct' : 'duel-slot-wrong');
+              }
+            });
+            container.querySelectorAll('.duel-tile-btn').forEach((b) => { b.disabled = true; });
+            submitBtn.disabled = true;
+            if (clearBtn) clearBtn.disabled = true;
+
+            if (appState.data.settings.soundEnabled) {
+              scheduleTimer(() => speechEngine.speakText(q.correctAnswer), 220);
+            }
+            finishSingleAttempt(isCorrect, q.correctAnswer, submitBtn);
+          });
+        }
+
+        syncBuilderDom();
+      } else {
+        const correctOpt = q.options.find((o) => o.isCorrect);
+        const correctLabel = correctOpt ? (correctOpt.letter ? `${correctOpt.letter}) ${correctOpt.label}` : correctOpt.label) : '';
+
+        container.querySelectorAll('[data-duel-opt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (answered || destroyed) return;
+            const idx = Number(btn.dataset.duelOpt);
+            const opt = q.options[idx];
+            if (!opt) return;
 
             container.querySelectorAll('[data-duel-opt]').forEach((b) => {
               const bIdx = Number(b.dataset.duelOpt);
+              const bOpt = q.options[bIdx];
               b.disabled = true;
               if (isFunQuiz) {
                 const badge = b.querySelector('.fq-result-badge');
-                if (q.options[bIdx].isCorrect) {
+                if (bOpt.isCorrect) {
                   b.classList.add('fq-card-correct');
                   if (badge) { badge.textContent = '✓ ТАЧНО!'; badge.classList.add('visible'); }
+                } else if (bIdx === idx) {
+                  b.classList.add('fq-card-wrong', 'fq-card-picked-wrong');
+                  if (badge) { badge.textContent = '✕ НЕТАЧНО'; badge.classList.add('visible'); }
                 } else {
                   b.classList.add('fq-card-wrong');
-                  if (badge) { badge.textContent = '✕ НЕТАЧНО'; badge.classList.add('visible'); }
                 }
-              } else if (q.options[bIdx].isCorrect) {
-                b.classList.add('correct-hit');
+              } else {
+                if (bOpt.isCorrect) {
+                  b.classList.add('correct-hit');
+                } else if (bIdx === idx) {
+                  b.classList.add('wrong-flash');
+                }
               }
             });
 
-            const subEl = container.querySelector(`#duel-q-sub-${activePlayer}`);
-            if (subEl) subEl.textContent = `покушаја • решено ${history[activePlayer].length} / 5`;
-
-            const histEl = container.querySelector(`#duel-q-hist-${activePlayer}`);
-            if (histEl) {
-              histEl.innerHTML = [0, 1, 2, 3, 4]
-                .map((i) => `<span class="duel-att-dot ${history[activePlayer][i] ? 'done' : ''}">${history[activePlayer][i] ?? '•'}</span>`)
-                .join('');
-            }
-
-            const isLast = turnIndex + 1 >= totalTurns;
-            const fb = container.querySelector('#duel-q-feedback');
-            if (fb) {
-              fb.innerHTML = `
-                <div class="fq-fact-card" style="margin-top:16px;">
-                  <div class="fq-fact-header">
-                    <span class="fq-fact-title">
-                      ✓ ${escapeHtml(activeName)} решава питање из <strong>${currentAttempts}.</strong> покушаја!
-                    </span>
-                  </div>
-                  ${q.explanation ? `<p class="fq-fact-text">${escapeHtml(q.explanation)}</p>` : ''}
-                  <div class="fq-fact-actions">
-                    <button type="button" class="btn-3d btn-3d-mint" id="btn-duel-q-next">
-                      ${isLast ? '🏆 Погледај победника' : `Следећи: ${escapeHtml(nextName)} →`}
-                    </button>
-                  </div>
-                </div>
-              `;
-              fb.querySelector('#btn-duel-q-next').addEventListener('click', () => {
-                soundEngine.click();
-                turnIndex += 1;
-                renderQuestionTurn();
-              });
-            }
-          } else {
-            soundEngine.wrong();
-            btn.disabled = true;
-            if (isFunQuiz) {
-              btn.classList.add('fq-card-wrong', 'fq-card-picked-wrong');
-              const badge = btn.querySelector('.fq-result-badge');
-              if (badge) { badge.textContent = '✕ НЕТАЧНО'; badge.classList.add('visible'); }
-            } else {
-              btn.classList.add('wrong-flash');
-            }
-            showToast(`Покушај поново! (${activeName}: покушај #${currentAttempts})`, {
-              type: 'warning',
-              icon: '🔄',
-              duration: 1800
-            });
-          }
+            finishSingleAttempt(Boolean(opt.isCorrect), correctLabel, btn);
+          });
         });
-      });
+      }
 
       scheduleTimer(() => {
         announceTurn(`На реду је ${activeName}, питање број ${qNumForPlayer}`);

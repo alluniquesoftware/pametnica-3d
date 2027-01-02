@@ -6,15 +6,15 @@
  * - Филтери по броју бодова (Сви / 3 бода / 4 бода / 5 бодова) и објашњење решења.
  */
 
-import { MISLISA_LETTERS } from '../data/defaultData.js?v=26';
-import { MISLISA_1_TASKS } from '../data/mislisaData.js?v=26';
-import { renderMediaHtml } from '../data/illustrations.js?v=26';
-import { renderKidsIcon } from '../data/iconPack.js?v=26';
-import { appState } from '../core/state.js?v=26';
-import { soundEngine } from '../audio/soundEngine.js?v=26';
-import { speechEngine } from '../audio/speechEngine.js?v=26';
-import { confetti3d } from '../effects/confetti3d.js?v=26';
-import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js?v=26';
+import { MISLISA_LETTERS } from '../data/defaultData.js?v=27';
+import { MISLISA_1_TASKS } from '../data/mislisaData.js?v=27';
+import { renderMediaHtml } from '../data/illustrations.js?v=27';
+import { renderKidsIcon } from '../data/iconPack.js?v=27';
+import { appState } from '../core/state.js?v=27';
+import { soundEngine } from '../audio/soundEngine.js?v=27';
+import { speechEngine } from '../audio/speechEngine.js?v=27';
+import { confetti3d } from '../effects/confetti3d.js?v=27';
+import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js?v=27';
 
 const MISLISA_FILTERS = [
   { id: 'all', label: 'Сви задаци', icon: '✨' },

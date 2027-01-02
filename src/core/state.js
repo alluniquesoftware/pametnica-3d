@@ -2,7 +2,7 @@
  * Централно реактивно стање апликације (поени, звезде, нивои, садржај)
  */
 
-import { createDefaultData } from '../data/defaultData.js?v=26';
+import { createDefaultData } from '../data/defaultData.js?v=27';
 import {
   loadStoredData,
   saveStoredData,
@@ -13,8 +13,8 @@ import {
   saveUsersRegistry,
   loadActiveUser,
   saveActiveUser
-} from './storage.js?v=26';
-import { soundEngine } from '../audio/soundEngine.js?v=26';
+} from './storage.js?v=27';
+import { soundEngine } from '../audio/soundEngine.js?v=27';
 
 export const UNLOCK_THRESHOLDS = {
   words: 8,

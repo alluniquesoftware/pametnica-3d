@@ -3671,3 +3671,99 @@
   45% { transform: scale(1.04); }
   100% { transform: scale(1); }
 }
+
+/* =========================================================
+   Дуел: Састави реч / Састави реченицу + 1 покушај по питању
+   ========================================================= */
+.duel-builder-media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 18px;
+}
+
+.duel-sentence-media {
+  width: 100%;
+  max-width: 460px;
+}
+
+.duel-word-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 18px;
+}
+
+.duel-builder-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 18px;
+}
+
+.duel-builder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.duel-slot-btn {
+  cursor: pointer;
+}
+
+.duel-slot-btn:disabled {
+  cursor: default;
+}
+
+.duel-slot-btn.duel-slot-correct {
+  background: #DCFCE7 !important;
+  border-color: #22C55E !important;
+  color: #166534 !important;
+  box-shadow: 0 5px 0 #16A34A !important;
+}
+
+.duel-slot-btn.duel-slot-wrong {
+  background: #FEE2E2 !important;
+  border-color: #EF4444 !important;
+  color: #991B1B !important;
+  box-shadow: 0 5px 0 #DC2626 !important;
+}
+
+.duel-att-dot.duel-dot-ok {
+  background: #DCFCE7;
+  color: #15803D;
+  border-color: #86EFAC;
+  font-weight: 900;
+}
+
+.duel-att-dot.duel-dot-bad {
+  background: #FEE2E2;
+  color: #B91C1C;
+  border-color: #FCA5A5;
+  font-weight: 900;
+}
+
+.fq-fact-card.duel-fb-ok {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+}
+
+.fq-fact-card.duel-fb-wrong {
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+}
+
+.fq-fact-card.duel-fb-wrong .fq-fact-title {
+  color: #991B1B;
+}
+
+.duel-auto-next-note {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-secondary);
+}
