@@ -10,7 +10,7 @@ import { attach3DTilt } from './core/ui.js';
 import { mountWordGame } from './games/wordGame.js?v=19';
 import { mountSentenceGame } from './games/sentenceGame.js?v=19';
 import { mountMathGame } from './games/mathGame.js?v=22';
-import { mountMislisaGame } from './games/mislisaGame.js?v=19';
+import { mountMislisaGame } from './games/mislisaGame.js?v=23';
 import { mountFunHub } from './games/funHub.js?v=19';
 import { mountDuelGame } from './games/duelGame.js?v=19';
 import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=19';
@@ -167,8 +167,8 @@ function renderHome() {
             <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_mislisa', 'menu-svg-icon')}</div>
             <span class="menu-badge-pill">Решено: ${solvedMis} / ${mislisa.length}</span>
           </div>
-          <h2 class="menu-card-title">Мислиша (Такмичарски задаци)</h2>
-          <p class="menu-card-desc">Занимљиви логички задаци са 5 одговора (А–Д) и објашњењем решења.</p>
+          <h2 class="menu-card-title">Мислиша (1. разред)</h2>
+          <p class="menu-card-desc">54 логичка задатка са преслушавањем питања и помоћном сликом на клик!</p>
           <span class="menu-card-cta">Вежбај сада →</span>
         </button>
 

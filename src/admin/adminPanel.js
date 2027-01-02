@@ -6,8 +6,8 @@
  * - Експлицитно чување преко дугмета „💾 Сачувај“
  */
 
-import { MISLISA_GRADES, MISLISA_LETTERS, SERBIAN_CYRILLIC_ALPHABET } from '../data/defaultData.js';
-import { ICON_GALLERY, renderMediaHtml } from '../data/illustrations.js';
+import { MISLISA_GRADES, MISLISA_LETTERS, SERBIAN_CYRILLIC_ALPHABET } from '../data/defaultData.js?v=23';
+import { ICON_GALLERY, renderMediaHtml } from '../data/illustrations.js?v=23';
 import {
   compressImageFile,
   downloadJsonFile,
@@ -15,7 +15,7 @@ import {
   getStorageUsage,
   isSerbianCyrillicWord,
   latinToSerbianCyrillic
-} from '../core/storage.js?v=11';
+} from '../core/storage.js?v=23';
 import { appState } from '../core/state.js?v=18';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';

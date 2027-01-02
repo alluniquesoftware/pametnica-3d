@@ -3,7 +3,8 @@
  * Свака реч има тачно онолико ћириличних слова колико захтева њен ниво.
  */
 
-import { EXTRA_WORDS, EXTRA_SENTENCES, EXTRA_MISLISA } from './extraTasks.js';
+import { EXTRA_WORDS, EXTRA_SENTENCES } from './extraTasks.js';
+import { MISLISA_1_TASKS } from './mislisaData.js?v=23';
 
 export const SERBIAN_CYRILLIC_ALPHABET = [
   'А', 'Б', 'В', 'Г', 'Д', 'Ђ', 'Е', 'Ж', 'З', 'И',
@@ -33,7 +34,7 @@ export const MISLISA_LETTERS = ['А', 'Б', 'В', 'Г', 'Д'];
 export function createDefaultData() {
   return {
     version: 1,
-    seedVersion: 2,
+    seedVersion: 3,
     settings: {
       adminPin: '1234',
       soundEnabled: true,
@@ -214,58 +215,6 @@ export function createDefaultData() {
       },
       ...EXTRA_SENTENCES
     ],
-    mislisa: [
-      {
-        id: 'm-1',
-        grade: 'predskolsko',
-        question: 'Погледај слику две корпе са јабукама. Колико укупно ЦРВЕНИХ јабука има у обе корпе заједно?',
-        svgKey: 'mislisa_apples',
-        imageData: null,
-        options: ['2', '3', '4', '5', '7'],
-        correctIndex: 2,
-        explanation: 'У првој корпи има 3 црвене јабуке, а у другој корпи 1 црвена јабука. Заједно имају 3 + 1 = 4 црвене јабуке!'
-      },
-      {
-        id: 'm-2',
-        grade: 'razred1',
-        question: 'Погледај низ облика на слици. Који облик треба да стоји на месту знака питања (?) да би се правило наставило?',
-        svgKey: 'mislisa_pattern',
-        imageData: null,
-        options: ['Црвени круг', 'Плави квадрат', 'Зелени троугао', 'Жута звезда', 'Црвени квадрат'],
-        correctIndex: 2,
-        explanation: 'Низ се понавља у групама од по три облика: црвени круг, плави квадрат, зелени троугао. После црвеног круга и плавог квадрата долази зелени троугао!'
-      },
-      {
-        id: 'm-3',
-        grade: 'razred2',
-        question: 'Марко је сложио кулу од коцкица као на слици. Колико је укупно коцкица употребио за целу кулу?',
-        svgKey: 'mislisa_cubes',
-        imageData: null,
-        options: ['6', '7', '8', '9', '10'],
-        correctIndex: 2,
-        explanation: 'У доњем реду има 4 плаве коцкице, у средњем реду 3 зелене коцкице, а на врху 1 црвена коцкица. Укупно: 4 + 3 + 1 = 8 коцкица.'
-      },
-      {
-        id: 'm-4',
-        grade: 'razred3',
-        question: 'Вага на слици је у равнотежи. На десном тасу су три куглице и свака има тежину 3. На левом тасу је жута кутија (?) и једна куглица тежине 2. Колика је тежина жуте кутије?',
-        svgKey: 'mislisa_scale',
-        imageData: null,
-        options: ['5', '6', '7', '8', '9'],
-        correctIndex: 2,
-        explanation: 'На десном тасу је укупно 3 + 3 + 3 = 9. Пошто је вага у равнотежи, и на левом тасу мора бити 9. Када од 9 одузмемо 2, добијамо 9 − 2 = 7!'
-      },
-      {
-        id: 'm-5',
-        grade: 'razred2',
-        question: 'Мила има 5 оловака, а њен брат Петар има 3 оловке више од ње. Колико оловака имају Мила и Петар заједно?',
-        svgKey: null,
-        imageData: null,
-        options: ['8', '11', '12', '13', '15'],
-        correctIndex: 3,
-        explanation: 'Петар има 5 + 3 = 8 оловака. Када саберемо Милине и Петрове оловке: 5 + 8 = 13 оловака заједно.'
-      },
-      ...EXTRA_MISLISA
-    ]
+    mislisa: MISLISA_1_TASKS.map((t) => ({ ...t, options: [...t.options] }))
   };
 }

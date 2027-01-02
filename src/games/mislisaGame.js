@@ -1,11 +1,13 @@
 /**
- * ИГРА 4: Мислиша (Такмичарски задаци из математике)
- * Категорије: Предшколско, 1. разред, 2. разред, 3. разред
- * 5 понуђених одговора (А, Б, В, Г, Д) + опциона слика/цртеж + објашњење решења.
+ * ИГРА 4: Мислиша — 1. разред (54 такмичарска и логичка задатка)
+ * - Питања на српској штампаној ћирилици са 5 понуђених одговора (А–Д)
+ * - Дугме за преслушавање питања (🔊 Преслушај питање)
+ * - Дугме за приказ помоћне слике (🖼️ Прикажи слику) — слика је сакривена док се не кликне!
+ * - Филтери по броју бодова (Сви / 3 бода / 4 бода / 5 бодова) и објашњење решења.
  */
 
-import { MISLISA_GRADES, MISLISA_LETTERS } from '../data/defaultData.js';
-import { renderMediaHtml } from '../data/illustrations.js';
+import { MISLISA_LETTERS } from '../data/defaultData.js?v=23';
+import { renderMediaHtml } from '../data/illustrations.js?v=23';
 import { renderKidsIcon } from '../data/iconPack.js?v=18';
 import { appState } from '../core/state.js?v=18';
 import { soundEngine } from '../audio/soundEngine.js';
@@ -13,51 +15,69 @@ import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';
 import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js';
 
+const MISLISA_FILTERS = [
+  { id: 'all', label: 'Сви задаци', icon: '✨' },
+  { id: '3', label: '3 бода', icon: '⭐' },
+  { id: '4', label: '4 бода', icon: '🌟' },
+  { id: '5', label: '5 бодова', icon: '🏆' }
+];
+
+function formatTextForSpeech(raw) {
+  return String(raw || '')
+    .replace(/\s*[−-]\s*/g, ' минус ')
+    .replace(/\s*\+\s*/g, ' плус ')
+    .replace(/\s*=\s*/g, ' једнако ')
+    .replace(/\s*\*\s*/g, ' звездица ')
+    .replace(/\s*♥\s*/g, ' срце ')
+    .replace(/\s*→\s*/g, ', добијамо ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function pointsLabel(pts) {
+  const n = Number(pts);
+  if (n === 5) return '5 бодова';
+  if (n === 4) return '4 бода';
+  if (n === 3) return '3 бода';
+  return '1. разред';
+}
+
 export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
-  let activeGrade = 'all';
+  let activeFilter = 'all';
+  let shuffledMode = false;
   let deck = [];
   let currentIndex = 0;
-  let lastTaskId = null;
   let wrongIndices = new Set();
   let solvedNow = false;
+  let showVisual = false;
   let showExplanation = false;
   let destroyed = false;
 
-  function getFilteredTasks() {
-    if (activeGrade === 'all') return appState.data.mislisa;
-    return appState.data.mislisa.filter((t) => t.grade === activeGrade);
+  function getFilteredTasks(filterId = activeFilter) {
+    const all = appState.data.mislisa || [];
+    if (filterId === 'all') return all;
+    const pts = Number(filterId);
+    return all.filter((t) => Number(t.points) === pts);
   }
 
-  function buildShuffledDeck(avoidFirstId = null) {
-    const filtered = getFilteredTasks();
-    const solved = new Set(appState.data.progress.mislisaSolvedIds || []);
-    const unsolved = shuffleArray(filtered.filter((t) => !solved.has(t.id)));
-    const alreadySolved = shuffleArray(filtered.filter((t) => solved.has(t.id)));
-    const nextDeck = [...unsolved, ...alreadySolved];
-
-    if (avoidFirstId && nextDeck.length > 1 && nextDeck[0].id === avoidFirstId) {
-      const swapIdx = nextDeck.findIndex((t, i) => i > 0 && t.id !== avoidFirstId);
-      if (swapIdx > 0) {
-        [nextDeck[0], nextDeck[swapIdx]] = [nextDeck[swapIdx], nextDeck[0]];
-      }
+  function buildDeck() {
+    const filtered = [...getFilteredTasks()];
+    if (shuffledMode) {
+      return shuffleArray(filtered);
     }
-    return nextDeck;
+    return filtered.sort((a, b) => (Number(a.num) || 999) - (Number(b.num) || 999));
   }
 
-  function getGradeLabel(gradeId) {
-    return MISLISA_GRADES.find((g) => g.id === gradeId)?.label || 'Такмичење';
-  }
-
-  function startGrade(grade) {
-    activeGrade = grade;
-    deck = buildShuffledDeck(lastTaskId);
+  function startFilter(filterId) {
+    activeFilter = filterId;
+    deck = buildDeck();
     loadTask(0);
   }
 
   function loadTask(index = 0) {
     speechEngine.stop();
     if (deck.length === 0) {
-      deck = buildShuffledDeck(lastTaskId);
+      deck = buildDeck();
     }
     if (deck.length === 0) {
       currentIndex = 0;
@@ -65,18 +85,47 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
       return;
     }
     if (index >= deck.length) {
-      deck = buildShuffledDeck(lastTaskId);
       currentIndex = 0;
     } else if (index < 0) {
       currentIndex = deck.length - 1;
     } else {
       currentIndex = index;
     }
-    lastTaskId = deck[currentIndex].id;
     wrongIndices = new Set();
     solvedNow = false;
+    showVisual = false; // Слика НИЈЕ приказана одмах — тек на клик дугмета!
     showExplanation = false;
     render();
+  }
+
+  function hasVisual(task) {
+    return Boolean(task && (task.imageData || task.svgKey));
+  }
+
+  function toggleVisualDom(task) {
+    if (!hasVisual(task)) return;
+    showVisual = !showVisual;
+    const btn = container.querySelector('#btn-mis-toggle-image');
+    const slot = container.querySelector('#mis-image-slot');
+    if (btn) {
+      btn.classList.toggle('active', showVisual);
+      btn.setAttribute('aria-expanded', String(showVisual));
+      btn.innerHTML = showVisual
+        ? '🙈 Сакриј слику'
+        : '🖼️ Прикажи слику (помоћ)';
+    }
+    if (slot) {
+      if (showVisual) {
+        slot.innerHTML = `
+          <div class="mislisa-image-box mislisa-image-reveal">
+            <div class="mislisa-image-caption">💡 Слика за размишљање (помаже ти да замислиш задатак)</div>
+            <div class="mislisa-image-canvas">${renderMediaHtml(task)}</div>
+          </div>
+        `;
+      } else {
+        slot.innerHTML = '';
+      }
+    }
   }
 
   function handleOptionClick(optIdx, btnEl) {
@@ -153,7 +202,7 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
           speechEngine.stop();
           return;
         }
-        speechEngine.speakText(task.explanation, {
+        speechEngine.speakText(formatTextForSpeech(task.explanation), {
           onStateChange: (active) => {
             explBtn.classList.toggle('is-speaking', active);
             explBtn.textContent = active ? '⏹️ Заустави' : '🔊 Прочитај објашњење';
@@ -188,23 +237,19 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
             <div class="game-title-group">
               <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">${renderKidsIcon('ui_mislisa', 'title-svg-icon')}</div>
               <div>
-                <h1>Мислиша — Такмичарски задаци</h1>
-                <p class="game-subtitle">Пажљиво прочитај задатак и изабери један од 5 одговора (А–Д)</p>
+                <h1>Мислиша — 1. разред</h1>
+                <p class="game-subtitle">Преслушај питање, погледај слику ако ти треба помоћ и изабери одговор (А–Д)</p>
               </div>
             </div>
             <button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>
           </div>
 
-          <div class="level-pills" role="tablist" aria-label="Разреди">
-            <button type="button" class="level-pill" data-grade="all">Сви (${appState.data.mislisa.length})</button>
-            ${MISLISA_GRADES.map((g) => {
-              const count = appState.data.mislisa.filter((t) => t.grade === g.id).length;
-              return `
-                <button type="button" class="level-pill" data-grade="${g.id}">
-                  ${escapeHtml(g.label)} (${count})
-                </button>
-              `;
-            }).join('')}
+          <div class="level-pills" role="tablist" aria-label="Тежина задатака">
+            ${MISLISA_FILTERS.map((f) => `
+              <button type="button" class="level-pill" data-filter="${f.id}">
+                ${f.icon} ${escapeHtml(f.label)}
+              </button>
+            `).join('')}
           </div>
         </div>
 
@@ -223,10 +268,10 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     const backBtn = container.querySelector('#btn-game-back-menu');
     if (backBtn && onBackHome) backBtn.addEventListener('click', onBackHome);
 
-    container.querySelectorAll('.level-pill[data-grade]').forEach((btn) => {
+    container.querySelectorAll('.level-pill[data-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
         soundEngine.click();
-        startGrade(btn.dataset.grade);
+        startFilter(btn.dataset.filter);
       });
     });
   }
@@ -239,18 +284,14 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     const solvedInFilter = tasks.filter((t) => solvedIds.includes(t.id)).length;
     const pct = tasks.length ? Math.round((solvedInFilter / tasks.length) * 100) : 0;
 
-    container.querySelectorAll('.level-pill[data-grade]').forEach((btn) => {
-      const g = btn.dataset.grade;
-      const isActive = g === activeGrade;
+    container.querySelectorAll('.level-pill[data-filter]').forEach((btn) => {
+      const fId = btn.dataset.filter;
+      const meta = MISLISA_FILTERS.find((x) => x.id === fId);
+      const count = getFilteredTasks(fId).length;
+      const isActive = fId === activeFilter;
       btn.classList.toggle('active', isActive);
       btn.setAttribute('aria-selected', String(isActive));
-      if (g === 'all') {
-        btn.textContent = `Сви (${appState.data.mislisa.length})`;
-      } else {
-        const meta = MISLISA_GRADES.find((x) => x.id === g);
-        const count = appState.data.mislisa.filter((t) => t.grade === g).length;
-        if (meta) btn.textContent = `${meta.label} (${count})`;
-      }
+      if (meta) btn.textContent = `${meta.icon} ${meta.label} (${count})`;
     });
 
     const lbl = container.querySelector('#mis-progress-label');
@@ -263,32 +304,59 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     const stageEl = container.querySelector('#mis-game-stage');
     if (!stageEl) return;
 
+    const taskNumText = task?.num ? `#${String(task.num).padStart(2, '0')}` : `#${currentIndex + 1}`;
+    const isLongOpts = task && (task.options || []).some((o) => String(o || '').length > 4);
+    const sourceBadge = task?.source === 'takmicenje'
+      ? '🏆 Такмичење Мислиша'
+      : task?.source === 'vezba'
+        ? '✨ Додатни задатак'
+        : '🧠 1. разред';
+
     stageEl.innerHTML = !task ? `
       <div class="empty-state-box">
         <div class="empty-emoji">💡</div>
-        <h3>Још нема задатака за овај разред</h3>
-        <p>Родитељ или учитељ може лако додати задатке кроз Админ панел.</p>
+        <h3>Нема задатака за овај филтер</h3>
+        <p>Родитељ или учитељ може додати задатке кроз Админ панел.</p>
         <button type="button" class="btn-3d btn-3d-sun" id="btn-mislisa-open-admin">⚙️ Отвори Админ панел</button>
       </div>
     ` : `
       <article class="mislisa-card-3d">
         <div class="mislisa-meta-row">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="mislisa-grade-tag">🏅 ${escapeHtml(getGradeLabel(task.grade))} • Задатак ${currentIndex + 1}</span>
+          <div class="mislisa-meta-badges">
+            <span class="mislisa-grade-tag">🏅 Задатак ${taskNumText} • ${escapeHtml(pointsLabel(task.points))}</span>
+            <span class="mislisa-source-chip">${sourceBadge}</span>
             ${solvedIds.includes(task.id) ? `<span class="mislisa-solved-chip">✓ Решено</span>` : ''}
           </div>
-          <button type="button" class="btn-audio-3d" id="btn-mis-read-task">🔊 Прочитај задатак</button>
         </div>
 
         <p class="mislisa-question-text">${escapeHtml(task.question)}</p>
 
-        ${(task.imageData || task.svgKey) ? `
-          <div class="mislisa-image-box">
-            ${renderMediaHtml(task)}
-          </div>
-        ` : ''}
+        <div class="mislisa-helper-bar">
+          <button type="button" class="btn-audio-3d mislisa-action-btn" id="btn-mis-read-task">
+            🔊 Преслушај питање
+          </button>
+          ${hasVisual(task) ? `
+            <button
+              type="button"
+              class="btn-mislisa-visual mislisa-action-btn ${showVisual ? 'active' : ''}"
+              id="btn-mis-toggle-image"
+              aria-expanded="${showVisual ? 'true' : 'false'}"
+            >
+              ${showVisual ? '🙈 Сакриј слику' : '🖼️ Прикажи слику (помоћ)'}
+            </button>
+          ` : ''}
+        </div>
 
-        <div class="mislisa-options-list" role="group" aria-label="Понуђени одговори А до Д">
+        <div id="mis-image-slot">
+          ${(showVisual && hasVisual(task)) ? `
+            <div class="mislisa-image-box mislisa-image-reveal">
+              <div class="mislisa-image-caption">💡 Слика за размишљање (помаже ти да замислиш задатак)</div>
+              <div class="mislisa-image-canvas">${renderMediaHtml(task)}</div>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="mislisa-options-list ${isLongOpts ? 'mislisa-options-wide' : ''}" role="group" aria-label="Понуђени одговори А до Д">
           ${(task.options || []).slice(0, 5).map((optText, idx) => {
             const isCorrectShown = solvedNow && idx === Number(task.correctIndex);
             const isWrong = wrongIndices.has(idx);
@@ -300,7 +368,7 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
                 ${isWrong || solvedNow ? 'disabled' : ''}
               >
                 <span class="mislisa-opt-letter">${MISLISA_LETTERS[idx]}</span>
-                <span>${escapeHtml(optText)}</span>
+                <span class="mislisa-opt-text">${escapeHtml(optText)}</span>
               </button>
             `;
           }).join('')}
@@ -315,6 +383,9 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
       </article>
 
       <div class="game-tools-row" id="mis-tools-row">
+        <button type="button" class="btn-3d btn-3d-neutral" id="btn-mis-order">
+          ${shuffledMode ? '🔢 Редом (1–54)' : '🔀 Измешај питања'}
+        </button>
         ${(!showExplanation && wrongIndices.size > 0 && task.explanation) ? `
           <button type="button" class="btn-3d btn-3d-sun" id="btn-mis-hint">💡 Прикажи објашњење</button>
         ` : ''}
@@ -348,14 +419,32 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
         }
         const optsSpoken = (task.options || [])
           .slice(0, 5)
-          .map((opt, idx) => `Под ${MISLISA_LETTERS[idx]}: ${opt}.`)
+          .map((opt, idx) => `Под ${MISLISA_LETTERS[idx]}: ${formatTextForSpeech(opt)}.`)
           .join(' ');
-        speechEngine.speakText(`${task.question} Понуђени одговори су: ${optsSpoken}`, {
+        speechEngine.speakText(`${formatTextForSpeech(task.question)} Понуђени одговори су: ${optsSpoken}`, {
           onStateChange: (active) => {
             readTaskBtn.classList.toggle('is-speaking', active);
-            readTaskBtn.textContent = active ? '⏹️ Заустави' : '🔊 Прочитај задатак';
+            readTaskBtn.textContent = active ? '⏹️ Заустави' : '🔊 Преслушај питање';
           }
         });
+      });
+    }
+
+    const toggleImgBtn = stageEl.querySelector('#btn-mis-toggle-image');
+    if (toggleImgBtn && task) {
+      toggleImgBtn.addEventListener('click', () => {
+        soundEngine.click();
+        toggleVisualDom(task);
+      });
+    }
+
+    const orderBtn = stageEl.querySelector('#btn-mis-order');
+    if (orderBtn) {
+      orderBtn.addEventListener('click', () => {
+        soundEngine.click();
+        shuffledMode = !shuffledMode;
+        deck = buildDeck();
+        loadTask(0);
       });
     }
 
@@ -382,11 +471,11 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     }
   }
 
-  startGrade('all');
+  startFilter('all');
 
   return {
     refresh() {
-      if (!destroyed) startGrade(activeGrade);
+      if (!destroyed) startFilter(activeFilter);
     },
     destroy() {
       destroyed = true;

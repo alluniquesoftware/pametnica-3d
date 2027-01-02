@@ -3,6 +3,8 @@
  * за свих 32 речи, 12 сцена реченица и Мислиша такмичарске задатке.
  */
 
+import { getMislisaVisual } from './mislisaVisuals.js?v=23';
+
 export const SVG_ILLUSTRATIONS = {
   // =========================================================
   // НИВО 1 (3 СЛОВА): ПАС, САТ, ЛУК, ОКО, НОС, МЕД, МИШ, ЗЕЦ
@@ -742,8 +744,10 @@ export function renderMediaHtml(item) {
     return `<img src="${item.imageData}" alt="" loading="lazy" />`;
   }
 
-  if (item.svgKey && SVG_ILLUSTRATIONS[item.svgKey]) {
-    return SVG_ILLUSTRATIONS[item.svgKey];
+  if (item.svgKey) {
+    const misVisual = getMislisaVisual(item.svgKey);
+    if (misVisual) return misVisual;
+    if (SVG_ILLUSTRATIONS[item.svgKey]) return SVG_ILLUSTRATIONS[item.svgKey];
   }
 
   const icon = item.icon || '🌟';

@@ -3,7 +3,7 @@
  * и JSON експорт/импорт базе података и шаблона.
  */
 
-import { createDefaultData } from '../data/defaultData.js';
+import { createDefaultData } from '../data/defaultData.js?v=23';
 
 export const STORAGE_KEY = 'pametnica_3d_data_v1';
 export const USERS_REGISTRY_KEY = 'pametnica_3d_users_v1';
@@ -173,7 +173,16 @@ export function normalizeDatabase(parsed, fallback = createDefaultData()) {
   sentences = mergeMissingSeedItems(sentences, fallback.sentences);
 
   let mislisa = Array.isArray(parsed.mislisa) ? parsed.mislisa : fallback.mislisa;
-  mislisa = mergeMissingSeedItems(mislisa, fallback.mislisa);
+  if (prevSeedVersion < 3) {
+    const newSeedIds = new Set(fallback.mislisa.map((x) => x.id));
+    const customOnly = mislisa.filter(
+      (item) => item && typeof item.id === 'string' && !/^m-\d+$/.test(item.id) && !newSeedIds.has(item.id)
+    );
+    mislisa = [...fallback.mislisa, ...customOnly];
+  } else {
+    mislisa = mergeMissingSeedItems(mislisa, fallback.mislisa);
+  }
+  const validMislisaIds = new Set(mislisa.map((m) => m.id));
 
   return {
     version: 1,
@@ -205,7 +214,9 @@ export function normalizeDatabase(parsed, fallback = createDefaultData()) {
         2: Number(parsed.progress?.mathSolvedCountByLevel?.[2]) || 0,
         3: Number(parsed.progress?.mathSolvedCountByLevel?.[3]) || 0
       },
-      mislisaSolvedIds: Array.isArray(parsed.progress?.mislisaSolvedIds) ? parsed.progress.mislisaSolvedIds : [],
+      mislisaSolvedIds: Array.isArray(parsed.progress?.mislisaSolvedIds)
+        ? parsed.progress.mislisaSolvedIds.filter((sid) => validMislisaIds.has(sid))
+        : [],
       mazeSolvedIds: Array.isArray(parsed.progress?.mazeSolvedIds) ? parsed.progress.mazeSolvedIds : [],
       memorySolvedLevels: Array.isArray(parsed.progress?.memorySolvedLevels) ? parsed.progress.memorySolvedLevels : [],
       memoryBestMoves: parsed.progress?.memoryBestMoves && typeof parsed.progress.memoryBestMoves === 'object'
