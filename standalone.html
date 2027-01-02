@@ -11,7 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-/* === styles/main.css === */
 /* =========================================================
    ПАМЕТНИЦА 3Д — Главни стилови и дизајн систем
    Весела, топла 3Д дечја тема за штампану ћирилицу
@@ -1179,8 +1178,6 @@ button {
 }
 
 
-
-/* === styles/games.css === */
 /* =========================================================
    ПАМЕТНИЦА 3Д — Стилови за све 4 образовне игре
    ========================================================= */
@@ -1852,11 +1849,50 @@ button {
 }
 
 /* =========================================================
-   Game 3: Math Quiz 3D Equation Card & Answer Pads
+   Game 3: Math Quiz (Grades, Topics & Rich SVG Diagrams)
    ========================================================= */
+.math-topic-pills {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 2px dashed rgba(148, 163, 184, 0.28);
+}
+
+.math-topic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid #DCE8F8;
+  background: #FFFFFF;
+  color: #334155;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13.5px;
+  box-shadow: 0 3px 0 #CBD5E1;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.math-topic-pill:hover {
+  transform: translateY(-2px);
+  border-color: #93C5FD;
+  color: #1D4ED8;
+}
+
+.math-topic-pill.active {
+  background: linear-gradient(155deg, #3B9EFF 0%, #2563EB 100%);
+  border-color: #1D4ED8;
+  color: #FFFFFF;
+  box-shadow: 0 3px 0 #1E40AF;
+}
+
 .math-card-3d {
-  width: min(560px, 100%);
-  padding: 32px 26px;
+  width: min(640px, 100%);
+  padding: 26px 24px 24px;
   border-radius: 30px;
   background: linear-gradient(155deg, #FFFFFF 0%, #EEF7FF 100%);
   border: 4px solid #FFFFFF;
@@ -1874,54 +1910,334 @@ button {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 13px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
+}
+
+.math-prompt-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(18px, 2.5vw, 22px);
+  color: var(--ink-primary);
+  margin: 0 0 8px;
+  line-height: 1.35;
 }
 
 .math-expression {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(34px, 6vw, 54px);
+  font-size: clamp(32px, 5.5vw, 50px);
   color: var(--ink-primary);
   letter-spacing: 0.04em;
-  margin: 4px 0 10px;
+  margin: 2px 0 10px;
 }
 
-.math-visual-dots {
+.math-svg-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px auto 4px;
+  width: 100%;
+}
+
+.math-diagram-svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+}
+
+.math-geo-svg {
+  max-width: 300px;
+}
+
+.math-clock-svg {
+  max-width: 196px;
+}
+
+/* Sets (Венови дијаграми за 1. разред) */
+.math-set-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 14px auto 4px;
+  width: 100%;
+}
+
+.math-set-pair {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.math-set-oval {
+  position: relative;
+  min-width: 220px;
+  max-width: 380px;
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 44px 26px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3.5px solid #FB923C;
+  box-shadow: 0 6px 16px rgba(36, 48, 74, 0.07);
+}
+
+.math-set-oval.math-set-compact {
+  min-width: 180px;
+  max-width: 240px;
+  padding: 28px 30px 22px;
+}
+
+.math-set-oval.math-set-coral {
+  background: #FFF9F5;
+  border-color: #FB923C;
+}
+
+.math-set-oval.math-set-sky {
+  background: #F4F9FF;
+  border-color: #3B9EFF;
+}
+
+.math-set-oval.math-set-sun {
+  background: #FFFDF2;
+  border-color: #F59E0B;
+  border-radius: 36px;
+  max-width: 480px;
+}
+
+.math-set-label {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: #FB923C;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.math-set-sky .math-set-label {
+  background: #3B9EFF;
+}
+
+.math-set-sun .math-set-label {
+  background: #F59E0B;
+}
+
+.math-set-items {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-  font-size: 22px;
+  gap: 8px;
 }
 
-.math-dot-group {
+.math-set-items-lg {
+  gap: 14px;
+}
+
+.math-set-item {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.math-set-svg {
+  width: 42px;
+  height: 42px;
+  display: block;
+}
+
+.math-set-svg-lg {
+  width: 52px;
+  height: 52px;
+  display: block;
+}
+
+.math-set-labeled-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 2px solid #FDE68A;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--ink-primary);
+}
+
+.math-set-vs-badge,
+.math-set-join-plus {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #EEF7FF;
+  border: 3px solid #3B9EFF;
+  color: #1D4ED8;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.math-set-union-wrap {
+  position: relative;
+  width: 100%;
+  padding: 26px 14px 16px;
+  border-radius: 30px;
+  background: #F0FDF4;
+  border: 3px dashed #10B981;
+}
+
+.math-set-union-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: #10B981;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Comparison stage (<, >, =) */
+.math-compare-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
   flex-wrap: wrap;
-  gap: 5px;
-  padding: 6px 10px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 2px 8px rgba(36, 48, 74, 0.06);
+  margin: 10px auto 4px;
+}
+
+.math-compare-box {
+  min-width: 160px;
+  max-width: 220px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: #FFFFFF;
+  border: 3px solid #93C5FD;
+  box-shadow: 0 5px 14px rgba(59, 158, 255, 0.1);
+}
+
+.math-compare-left {
+  border-color: #FB923C;
+  background: #FFF9F5;
+}
+
+.math-compare-right {
+  border-color: #3B9EFF;
+  background: #F4F9FF;
+}
+
+.math-compare-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 38px;
+  color: var(--ink-primary);
+  line-height: 1.1;
+}
+
+.math-compare-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.math-mini-svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.math-compare-slot {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: #FEF3C7;
+  border: 3px solid #F59E0B;
+  color: #B45309;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .math-answers-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  width: min(560px, 100%);
+  width: min(640px, 100%);
+}
+
+.math-answers-grid.math-answers-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .math-answer-btn {
-  padding: 22px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 16px;
   border-radius: 22px;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 32px;
+  font-size: 30px;
   color: #FFFFFF;
   border: 3px solid rgba(255, 255, 255, 0.55);
   transition: transform 0.16s var(--ease-bounce), box-shadow 0.16s ease;
+}
+
+.math-answer-btn.math-answer-text {
+  font-size: clamp(17px, 2.3vw, 22px);
+  padding: 18px 14px;
+  line-height: 1.25;
+}
+
+.math-choice-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.math-choice-svg {
+  width: 28px;
+  height: 28px;
+  display: block;
 }
 
 .math-answer-btn:hover:not(:disabled) {
@@ -1943,6 +2259,15 @@ button {
   background: linear-gradient(160deg, #FF6B7B 0%, var(--danger) 100%) !important;
   box-shadow: 0 8px 0 var(--danger-dark) !important;
   opacity: 0.72;
+}
+
+@media (max-width: 620px) {
+  .math-answers-grid.math-answers-3 {
+    grid-template-columns: 1fr;
+  }
+  .math-compare-box {
+    min-width: 126px;
+  }
 }
 
 /* =========================================================
@@ -4175,8 +4500,6 @@ button {
 
 
 
-
-/* === styles/admin.css === */
 /* =========================================================
    ПАМЕТНИЦА 3Д — Модали, ПИН брава и Админ панел
    ========================================================= */
@@ -5043,7 +5366,7 @@ button {
   gap: 10px;
 }
 
-</style>
+  </style>
 </head>
 <body>
   <!-- Decorative Floating 3D Shapes Background -->
@@ -5130,11 +5453,13 @@ button {
 
   <script>
 (function(){
-// === src/data/illustrations.js ===
+
+// ===== data/illustrations.js =====
 /**
  * Библиотека уграђених, потпуно јасних и недвосмислених SVG илустрација
  * за свих 32 речи, 12 сцена реченица и Мислиша такмичарске задатке.
  */
+
 const SVG_ILLUSTRATIONS = {
   // =========================================================
   // НИВО 1 (3 СЛОВА): ПАС, САТ, ЛУК, ОКО, НОС, МЕД, МИШ, ЗЕЦ
@@ -5856,6 +6181,7 @@ const SVG_ILLUSTRATIONS = {
     <text x="180" y="34" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="#24304A">ВАГА ЈЕ У РАВНОТЕЖИ (=)</text>
   </svg>`
 };
+
 const ICON_GALLERY = [
   '🐶', '🐱', '🐰', '🐻', '🦁', '🐘', '🦒', '🐟', '🐦', '🦋', '🐴', '🐭',
   '🍎', '🍐', '🍌', '🍓', '🥕', '🧅', '🍯', '🧀', '🎂', '💧',
@@ -5882,13 +6208,16 @@ function renderMediaHtml(item) {
 }
 
 
-// === src/data/iconPack.js ===
+// ===== data/iconPack.js =====
 /**
  * Чисте, јасно исцртане дечје векторске SVG иконице за све игре, меније, заглавље и лавиринте.
  * - 100% офлајн, оштре на свим екранима (телефон, таблет, рачунар)
  * - Уједначен, весео дечји илустровани стил са јасним облицима и топлим бојама
  * - Аутоматски спаја већ постојеће SVG_ILLUSTRATIONS и мапира емоџије у чисте SVG цртеже
  */
+
+
+
 const KIDS_ICON_SVGS = {
   // =========================================================
   // УИ, МЕНИ, ЗАГЛАВЉЕ И 3Д СТРЕЛИЦЕ
@@ -7454,6 +7783,7 @@ const EMOJI_TO_ICON_KEY = {
 };
 
 const svgImageCache = new Map();
+
 function getKidsIconSvg(keyOrEmoji) {
   if (!keyOrEmoji) return null;
   const raw = String(keyOrEmoji).trim();
@@ -7513,7 +7843,665 @@ function renderEnhancedMediaHtml(item) {
 }
 
 
-// === src/data/sentenceScenes.js ===
+// ===== data/mathVisuals.js =====
+/**
+ * Визуелне SVG илустрације и математички дијаграми за Математички квиз
+ * - Смислено сабирање: две јасно уоквирене групе које се спајају стрелицама у „Све заједно = ?“
+ * - Смислено одузимање: цела почетна група + испрекидани црвени оквир, прецртавање (✕) и стрелица напоље (− b)
+ * - Скупови (1. разред): бројање у скупу, поређење два скупа, спајање (унија), уљез у скупу, подскуп
+ * - Геометрија (1. разред): 2Д облици, 3Д тела, линије и слагалице од облика
+ * - Десетице и јединице, бројевна права, једнаке групе (множење), корпе (дељење) и сат
+ */
+
+
+
+const COUNTER_THEMES = [
+  { id: 'dots', labelA: 'кружића', labelB: 'кружића', kind: 'dot' },
+  { id: 'apple', labelA: 'јабука', labelB: 'јабука', iconA: '🍎', iconB: '🍏', kind: 'icon' },
+  { id: 'star', labelA: 'звездица', labelB: 'звездица', iconA: '⭐', iconB: '🌟', kind: 'icon' },
+  { id: 'flower', labelA: 'цветова', labelB: 'цветова', iconA: '🌸', iconB: '🌻', kind: 'icon' },
+  { id: 'balloon', labelA: 'балона', labelB: 'балона', iconA: '🎈', iconB: '🫧', kind: 'icon' },
+  { id: 'bug', labelA: 'бубамара', labelB: 'бубамара', iconA: '🐞', iconB: '🐝', kind: 'icon' },
+  { id: 'berry', labelA: 'јагода', labelB: 'јагода', iconA: '🍓', iconB: '🍒', kind: 'icon' }
+];
+
+function renderSingleCounterSvg(cx, cy, r, styleType, colorMain, colorLight, colorDark) {
+  if (styleType === 'apple_red' || styleType === 'apple_green') {
+    const fill = styleType === 'apple_red' ? '#EF4444' : '#22C55E';
+    const hi = styleType === 'apple_red' ? '#FCA5A5' : '#86EFAC';
+    const stroke = styleType === 'apple_red' ? '#B91C1C' : '#15803D';
+    return `
+      <g transform="translate(${cx},${cy})">
+        <path d="M0,${-r * 0.55} C${r * 0.65},${-r * 1.05} ${r * 1.15},${-r * 0.15} ${r * 0.72},${r * 0.72} C${r * 0.35},${r * 1.08} ${r * 0.1},${r * 0.85} 0,${r * 0.76} C${-r * 0.1},${r * 0.85} ${-r * 0.35},${r * 1.08} ${-r * 0.72},${r * 0.72} C${-r * 1.15},${-r * 0.15} ${-r * 0.65},${-r * 1.05} 0,${-r * 0.55}Z" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
+        <ellipse cx="${-r * 0.32}" cy="${-r * 0.18}" rx="${r * 0.18}" ry="${r * 0.3}" fill="${hi}" opacity="0.65" transform="rotate(-18 ${-r * 0.32} ${-r * 0.18})"/>
+        <path d="M0,${-r * 0.55} Q${r * 0.08},${-r * 1.02} ${r * 0.22},${-r * 1.12}" stroke="#78350F" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="${r * 0.34}" cy="${-r * 0.88}" rx="${r * 0.28}" ry="${r * 0.14}" fill="#4ADE80" stroke="#15803D" stroke-width="1" transform="rotate(-24 ${r * 0.34} ${-r * 0.88})"/>
+      </g>
+    `;
+  }
+  if (styleType === 'star_gold' || styleType === 'star_blue') {
+    const fill = styleType === 'star_gold' ? '#FBBF24' : '#38BDF8';
+    const stroke = styleType === 'star_gold' ? '#B45309' : '#0369A1';
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+      const rad = i % 2 === 0 ? r * 1.06 : r * 0.48;
+      pts.push(`${(cx + Math.cos(ang) * rad).toFixed(1)},${(cy + Math.sin(ang) * rad).toFixed(1)}`);
+    }
+    return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/>`;
+  }
+  if (styleType === 'flower_pink' || styleType === 'flower_sun') {
+    const petal = styleType === 'flower_pink' ? '#F472B6' : '#FACC15';
+    const center = styleType === 'flower_pink' ? '#FDE047' : '#EA580C';
+    const stroke = styleType === 'flower_pink' ? '#BE185D' : '#A16207';
+    let petals = '';
+    for (let i = 0; i < 5; i++) {
+      const ang = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+      const px = cx + Math.cos(ang) * r * 0.56;
+      const py = cy + Math.sin(ang) * r * 0.56;
+      petals += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(r * 0.46).toFixed(1)}" fill="${petal}" stroke="${stroke}" stroke-width="1.2"/>`;
+    }
+    return `<g>${petals}<circle cx="${cx}" cy="${cy}" r="${(r * 0.36).toFixed(1)}" fill="${center}" stroke="${stroke}" stroke-width="1.2"/></g>`;
+  }
+  if (styleType === 'ladybug') {
+    return `
+      <g transform="translate(${cx},${cy})">
+        <circle cx="0" cy="${r * 0.08}" r="${r * 0.85}" fill="#EF4444" stroke="#991B1B" stroke-width="1.5"/>
+        <path d="M${-r * 0.55},${-r * 0.42} A${r * 0.6},${r * 0.6} 0 0 1 ${r * 0.55},${-r * 0.42} Z" fill="#1F2937"/>
+        <line x1="0" y1="${-r * 0.42}" x2="0" y2="${r * 0.92}" stroke="#1F2937" stroke-width="1.6"/>
+        <circle cx="${-r * 0.36}" cy="${r * 0.05}" r="${r * 0.14}" fill="#1F2937"/>
+        <circle cx="${r * 0.36}" cy="${r * 0.05}" r="${r * 0.14}" fill="#1F2937"/>
+        <circle cx="${-r * 0.28}" cy="${r * 0.48}" r="${r * 0.13}" fill="#1F2937"/>
+        <circle cx="${r * 0.28}" cy="${r * 0.48}" r="${r * 0.13}" fill="#1F2937"/>
+      </g>
+    `;
+  }
+  // Default: glossy 3D counter circle (кружић)
+  return `
+    <g>
+      <circle cx="${cx}" cy="${cy + 2}" r="${r}" fill="${colorDark}" opacity="0.28"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${colorMain}" stroke="${colorDark}" stroke-width="1.8"/>
+      <ellipse cx="${cx - r * 0.28}" cy="${cy - r * 0.3}" rx="${r * 0.34}" ry="${r * 0.22}" fill="${colorLight}" opacity="0.72" transform="rotate(-24 ${cx - r * 0.28} ${cy - r * 0.3})"/>
+    </g>
+  `;
+}
+
+/**
+ * Помоћна функција за распоред до 10–15 елемената у прегледне редове по 5 (ten-frame логика)
+ */
+function layoutGridPositions(count, boxX, boxY, boxW, boxH, perRow = 5) {
+  if (count <= 0) return [];
+  const cols = Math.min(perRow, count);
+  const rows = Math.ceil(count / perRow);
+  const cellW = boxW / Math.max(cols, 1);
+  const cellH = boxH / Math.max(rows, 1);
+  const pts = [];
+  for (let i = 0; i < count; i++) {
+    const r = Math.floor(i / perRow);
+    const itemsInThisRow = r === rows - 1 ? count - r * perRow : perRow;
+    const c = i % perRow;
+    const rowWidth = itemsInThisRow * cellW;
+    const startX = boxX + (boxW - rowWidth) / 2 + cellW / 2;
+    const y = boxY + r * cellH + cellH / 2;
+    pts.push({ x: startX + c * cellW, y });
+  }
+  return pts;
+}
+
+/**
+ * 1. СМИСЛЕНО САБИРАЊЕ: две јасне групе (са бројевима) + стрелице које их спајају у „Све заједно = ?“
+ */
+function renderAdditionVisual(a, b, style = 'dots') {
+  const maxPerBox = Math.max(a, b);
+  const perRow = maxPerBox > 10 ? 5 : (maxPerBox <= 4 ? maxPerBox : 5);
+  const rowsA = Math.ceil(a / perRow);
+  const rowsB = Math.ceil(b / perRow);
+  const maxRows = Math.max(rowsA, rowsB, 1);
+
+  const boxW = 196;
+  const boxH = Math.max(82, maxRows * 38 + 20);
+  const topY = 34;
+  const svgW = 480;
+  const svgH = topY + boxH + 62;
+
+  const leftBoxX = 18;
+  const rightBoxX = svgW - 18 - boxW;
+  const radius = maxRows >= 3 ? 11.5 : 13.5;
+
+  const styleMap = {
+    dots: { a: 'dot', b: 'dot', colA: ['#FF8A3D', '#FFE0C2', '#C2410C'], colB: ['#3B9EFF', '#D6ECFF', '#1D4ED8'] },
+    apple: { a: 'apple_red', b: 'apple_green', colA: ['#EF4444', '#FCA5A5', '#B91C1C'], colB: ['#22C55E', '#86EFAC', '#15803D'] },
+    star: { a: 'star_gold', b: 'star_blue', colA: ['#FBBF24', '#FEF08A', '#B45309'], colB: ['#38BDF8', '#BAE6FD', '#0369A1'] },
+    flower: { a: 'flower_pink', b: 'flower_sun', colA: ['#F472B6', '#FBCFE8', '#BE185D'], colB: ['#FACC15', '#FEF08A', '#A16207'] }
+  };
+  const cfg = styleMap[style] || styleMap.dots;
+
+  const ptsA = layoutGridPositions(a, leftBoxX + 12, topY + 12, boxW - 24, boxH - 24, perRow);
+  const ptsB = layoutGridPositions(b, rightBoxX + 12, topY + 12, boxW - 24, boxH - 24, perRow);
+
+  const itemsA = ptsA.map((p) => renderSingleCounterSvg(p.x, p.y, radius, cfg.a, cfg.colA[0], cfg.colA[1], cfg.colA[2])).join('');
+  const itemsB = ptsB.map((p) => renderSingleCounterSvg(p.x, p.y, radius, cfg.b, cfg.colB[0], cfg.colB[1], cfg.colB[2])).join('');
+
+  const midX = svgW / 2;
+  const midY = topY + boxH / 2;
+  const bottomY = topY + boxH;
+
+  return `
+    <div class="math-svg-stage" aria-hidden="true">
+      <svg viewBox="0 0 ${svgW} ${svgH}" class="math-diagram-svg" role="img">
+        <!-- Лева група -->
+        <rect x="${leftBoxX}" y="${topY}" width="${boxW}" height="${boxH}" rx="20" fill="#FFF7ED" stroke="#FB923C" stroke-width="3"/>
+        <rect x="${leftBoxX + boxW / 2 - 28}" y="8" width="56" height="24" rx="12" fill="#FB923C"/>
+        <text x="${leftBoxX + boxW / 2}" y="25" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="800" font-size="14" fill="#FFFFFF">${a}</text>
+        ${itemsA}
+
+        <!-- Знак ПЛУС у средини -->
+        <circle cx="${midX}" cy="${midY}" r="20" fill="#EEF7FF" stroke="#3B9EFF" stroke-width="3"/>
+        <text x="${midX}" y="${midY + 8}" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="26" fill="#1D4ED8">+</text>
+
+        <!-- Десна група -->
+        <rect x="${rightBoxX}" y="${topY}" width="${boxW}" height="${boxH}" rx="20" fill="#EFF6FF" stroke="#3B9EFF" stroke-width="3"/>
+        <rect x="${rightBoxX + boxW / 2 - 28}" y="8" width="56" height="24" rx="12" fill="#3B9EFF"/>
+        <text x="${rightBoxX + boxW / 2}" y="25" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="800" font-size="14" fill="#FFFFFF">${b}</text>
+        ${itemsB}
+
+        <!-- Стрелице спајања ка укупном збиру -->
+        <path d="M${leftBoxX + boxW / 2},${bottomY + 4} Q${leftBoxX + boxW / 2},${bottomY + 34} ${midX - 76},${bottomY + 34}" fill="none" stroke="#FB923C" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4"/>
+        <path d="M${rightBoxX + boxW / 2},${bottomY + 4} Q${rightBoxX + boxW / 2},${bottomY + 34} ${midX + 76},${bottomY + 34}" fill="none" stroke="#3B9EFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4"/>
+        <polygon points="${midX - 80},${bottomY + 29} ${midX - 70},${bottomY + 34} ${midX - 80},${bottomY + 39}" fill="#FB923C"/>
+        <polygon points="${midX + 80},${bottomY + 29} ${midX + 70},${bottomY + 34} ${midX + 80},${bottomY + 39}" fill="#3B9EFF"/>
+
+        <rect x="${midX - 70}" y="${bottomY + 18}" width="140" height="32" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+        <text x="${midX}" y="${bottomY + 39}" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="800" font-size="14" fill="#047857">Све заједно = ?</text>
+      </svg>
+    </div>
+  `;
+}
+
+/**
+ * 2. СМИСЛЕНО ОДУЗИМАЊЕ: цела почетна група (a истих елемената) + јасно одвојених b прецртаних са ✕ и црвеном стрелицом напоље
+ */
+function renderSubtractionVisual(a, b, style = 'dots') {
+  const perRow = a <= 5 ? a : 5;
+  const rows = Math.ceil(a / perRow);
+  const svgW = 480;
+  const boxX = 28;
+  const boxW = 316;
+  const topY = 36;
+  const boxH = Math.max(92, rows * 44 + 24);
+  const svgH = topY + boxH + 40;
+  const radius = rows >= 3 ? 12 : 14;
+
+  const styleMap = {
+    dots: { kind: 'dot', col: ['#10B981', '#A7F3D0', '#047857'] },
+    apple: { kind: 'apple_red', col: ['#EF4444', '#FCA5A5', '#B91C1C'] },
+    star: { kind: 'star_gold', col: ['#FBBF24', '#FEF08A', '#B45309'] },
+    ladybug: { kind: 'ladybug', col: ['#EF4444', '#FCA5A5', '#991B1B'] }
+  };
+  const cfg = styleMap[style] || styleMap.dots;
+
+  // Распореди свих `a` елемената у прегледну мрежу (по 5 у реду),
+  // а последњих `b` означи као одузете (прецртане са ✕ и црвеним прстеном)
+  const pts = layoutGridPositions(a, boxX + 14, topY + 14, boxW - 28, boxH - 28, perRow);
+  const keepCount = a - b;
+
+  const itemsSvg = pts.map((p, idx) => {
+    const isRemoved = idx >= keepCount;
+    const item = renderSingleCounterSvg(p.x, p.y, radius, cfg.kind, cfg.col[0], cfg.col[1], cfg.col[2]);
+    if (!isRemoved) {
+      return item;
+    }
+    return `
+      <g opacity="0.45">${item}</g>
+      <circle cx="${p.x}" cy="${p.y}" r="${radius + 3}" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="4 3"/>
+      <line x1="${p.x - radius * 0.78}" y1="${p.y - radius * 0.78}" x2="${p.x + radius * 0.78}" y2="${p.y + radius * 0.78}" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="${p.x + radius * 0.78}" y1="${p.y - radius * 0.78}" x2="${p.x - radius * 0.78}" y2="${p.y + radius * 0.78}" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>
+    `;
+  }).join('');
+
+  const arrowStartX = boxX + boxW + 6;
+  const midY = topY + boxH / 2;
+
+  return `
+    <div class="math-svg-stage" aria-hidden="true">
+      <svg viewBox="0 0 ${svgW} ${svgH}" class="math-diagram-svg" role="img">
+        <!-- Почетни оквир са свих a елемената -->
+        <rect x="${boxX}" y="${topY}" width="${boxW}" height="${boxH}" rx="22" fill="#F0FDF4" stroke="#34D399" stroke-width="3"/>
+        <rect x="${boxX + 18}" y="8" width="132" height="24" rx="12" fill="#10B981"/>
+        <text x="${boxX + 84}" y="25" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="800" font-size="13" fill="#FFFFFF">Било је: ${a}</text>
+
+        ${itemsSvg}
+
+        <!-- Стрелица која показује да се b елемената одузима / склања -->
+        <path d="M${arrowStartX},${midY} L${arrowStartX + 26},${midY}" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="${arrowStartX + 24},${midY - 7} ${arrowStartX + 36},${midY} ${arrowStartX + 24},${midY + 7}" fill="#EF4444"/>
+
+        <!-- Десна ознака колико се одузима -->
+        <rect x="${arrowStartX + 40}" y="${midY - 36}" width="84" height="72" rx="18" fill="#FEF2F2" stroke="#F87171" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <text x="${arrowStartX + 82}" y="${midY - 4}" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="24" fill="#DC2626">− ${b}</text>
+        <text x="${arrowStartX + 82}" y="${midY + 20}" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="800" font-size="12" fill="#B91C1C">Одузима се</text>
+
+        <!-- Питање испод оквира -->
+        <text x="${boxX + boxW / 2}" y="${topY + boxH + 25}" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="800" font-size="14" fill="#047857">Колико непрецртаних је остало?</text>
+      </svg>
+    </div>
+  `;
+}
+
+/**
+ * 3. СКУПОВИ (1. РАЗРЕД): Венови овали са илустрованим елементима из iconPack.js
+ */
+function renderSetVisual(spec) {
+  if (spec.kind === 'single') {
+    return `
+      <div class="math-set-stage">
+        <div class="math-set-oval math-set-coral">
+          <span class="math-set-label">Скуп ${spec.name || 'А'}</span>
+          <div class="math-set-items">
+            ${spec.items.map((icon) => `<span class="math-set-item">${renderKidsIcon(icon, 'math-set-svg')}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (spec.kind === 'compare') {
+    return `
+      <div class="math-set-stage math-set-pair">
+        <div class="math-set-oval math-set-coral">
+          <span class="math-set-label">Скуп А</span>
+          <div class="math-set-items">
+            ${spec.itemsA.map((icon) => `<span class="math-set-item">${renderKidsIcon(icon, 'math-set-svg')}</span>`).join('')}
+          </div>
+        </div>
+        <div class="math-set-vs-badge">?</div>
+        <div class="math-set-oval math-set-sky">
+          <span class="math-set-label">Скуп Б</span>
+          <div class="math-set-items">
+            ${spec.itemsB.map((icon) => `<span class="math-set-item">${renderKidsIcon(icon, 'math-set-svg')}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (spec.kind === 'union') {
+    return `
+      <div class="math-set-stage">
+        <div class="math-set-union-wrap">
+          <span class="math-set-union-badge">Спајање скупова (А и Б заједно)</span>
+          <div class="math-set-pair">
+            <div class="math-set-oval math-set-coral math-set-compact">
+              <span class="math-set-label">Скуп А</span>
+              <div class="math-set-items">
+                ${spec.itemsA.map((icon) => `<span class="math-set-item">${renderKidsIcon(icon, 'math-set-svg')}</span>`).join('')}
+              </div>
+            </div>
+            <div class="math-set-join-plus">+</div>
+            <div class="math-set-oval math-set-sky math-set-compact">
+              <span class="math-set-label">Скуп Б</span>
+              <div class="math-set-items">
+                ${spec.itemsB.map((icon) => `<span class="math-set-item">${renderKidsIcon(icon, 'math-set-svg')}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Intruder set
+  return `
+    <div class="math-set-stage">
+      <div class="math-set-oval math-set-sun">
+        <span class="math-set-label">${spec.title || 'Пронађи уљеза'}</span>
+        <div class="math-set-items math-set-items-lg">
+          ${spec.items.map((it) => `
+            <div class="math-set-labeled-item">
+              ${renderKidsIcon(it.icon, 'math-set-svg-lg')}
+              <span>${it.label}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * 4. УПОРЕЂИВАЊЕ (<, >, =) и БРОЈЕВНА ПРАВА (1. РАЗРЕД)
+ */
+function renderCompareVisual(a, b, iconA = '🍎', iconB = '🍎') {
+  const showIcons = a <= 10 && b <= 10;
+  return `
+    <div class="math-compare-stage">
+      <div class="math-compare-box math-compare-left">
+        <div class="math-compare-num">${a}</div>
+        ${showIcons ? `<div class="math-compare-icons">${Array.from({ length: a }, () => renderKidsIcon(iconA, 'math-mini-svg')).join('')}</div>` : ''}
+      </div>
+      <div class="math-compare-slot">?</div>
+      <div class="math-compare-box math-compare-right">
+        <div class="math-compare-num">${b}</div>
+        ${showIcons ? `<div class="math-compare-icons">${Array.from({ length: b }, () => renderKidsIcon(iconB, 'math-mini-svg')).join('')}</div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderNumberLineVisual(start, count, missingIdx, hopFromIdx = null, hopLabel = '') {
+  const svgW = 460;
+  const svgH = 112;
+  const padX = 36;
+  const step = (svgW - padX * 2) / Math.max(count - 1, 1);
+  const lineY = 66;
+
+  let ticks = '';
+  for (let i = 0; i < count; i++) {
+    const val = start + i;
+    const x = padX + i * step;
+    const isMissing = i === missingIdx;
+    ticks += `
+      <line x1="${x}" y1="${lineY - 8}" x2="${x}" y2="${lineY + 8}" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+      ${isMissing
+        ? `<circle cx="${x}" cy="${lineY}" r="18" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3"/>
+           <text x="${x}" y="${lineY + 7}" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="20" fill="#B45309">?</text>`
+        : `<circle cx="${x}" cy="${lineY}" r="6" fill="#3B9EFF"/>
+           <text x="${x}" y="${lineY + 30}" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="800" font-size="16" fill="#1E293B">${val}</text>`
+      }
+    `;
+  }
+
+  let hopArc = '';
+  if (hopFromIdx !== null && hopFromIdx !== missingIdx) {
+    const x1 = padX + hopFromIdx * step;
+    const x2 = padX + missingIdx * step;
+    const mid = (x1 + x2) / 2;
+    const dir = x2 > x1 ? 1 : -1;
+    hopArc = `
+      <path d="M${x1},${lineY - 12} Q${mid},${lineY - 52} ${x2 - dir * 8},${lineY - 22}" fill="none" stroke="#FF6B57" stroke-width="3" stroke-linecap="round"/>
+      <polygon points="${x2 - dir * 13},${lineY - 26} ${x2 - dir * 3},${lineY - 18} ${x2 - dir * 12},${lineY - 15}" fill="#FF6B57"/>
+      ${hopLabel ? `<rect x="${mid - 20}" y="8" width="40" height="22" rx="11" fill="#FF6B57"/><text x="${mid}" y="23" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="800" font-size="13" fill="#FFFFFF">${hopLabel}</text>` : ''}
+    `;
+  }
+
+  return `
+    <div class="math-svg-stage" aria-hidden="true">
+      <svg viewBox="0 0 ${svgW} ${svgH}" class="math-diagram-svg" role="img">
+        <line x1="16" y1="${lineY}" x2="${svgW - 16}" y2="${lineY}" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="${svgW - 18},${lineY - 7} ${svgW - 6},${lineY} ${svgW - 18},${lineY + 7}" fill="#94A3B8"/>
+        ${ticks}
+        ${hopArc}
+      </svg>
+    </div>
+  `;
+}
+
+/**
+ * 5. ГЕОМЕТРИЈСКИ ОБЛИЦИ, ТЕЛА И ЛИНИЈЕ (1. РАЗРЕД)
+ */
+function renderGeometryVisual(shapeId) {
+  const shapes = {
+    krug: `
+      <circle cx="140" cy="86" r="56" fill="#FF8A5B" stroke="#C2410C" stroke-width="4"/>
+      <ellipse cx="120" cy="64" rx="16" ry="10" fill="#FED7AA" opacity="0.7" transform="rotate(-24 120 64)"/>
+    `,
+    kvadrat: `
+      <rect x="86" y="32" width="108" height="108" rx="6" fill="#3B9EFF" stroke="#1D4ED8" stroke-width="4"/>
+      <circle cx="86" cy="32" r="5" fill="#FDE047" stroke="#1D4ED8" stroke-width="2"/>
+      <circle cx="194" cy="32" r="5" fill="#FDE047" stroke="#1D4ED8" stroke-width="2"/>
+      <circle cx="86" cy="140" r="5" fill="#FDE047" stroke="#1D4ED8" stroke-width="2"/>
+      <circle cx="194" cy="140" r="5" fill="#FDE047" stroke="#1D4ED8" stroke-width="2"/>
+    `,
+    pravougaonik: `
+      <rect x="52" y="44" width="176" height="86" rx="6" fill="#34D399" stroke="#047857" stroke-width="4"/>
+      <circle cx="52" cy="44" r="5" fill="#FDE047" stroke="#047857" stroke-width="2"/>
+      <circle cx="228" cy="44" r="5" fill="#FDE047" stroke="#047857" stroke-width="2"/>
+      <circle cx="52" cy="130" r="5" fill="#FDE047" stroke="#047857" stroke-width="2"/>
+      <circle cx="228" cy="130" r="5" fill="#FDE047" stroke="#047857" stroke-width="2"/>
+    `,
+    trougao: `
+      <polygon points="140,26 212,140 68,140" fill="#FBBF24" stroke="#B45309" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="140" cy="26" r="5.5" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+      <circle cx="212" cy="140" r="5.5" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+      <circle cx="68" cy="140" r="5.5" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+    `,
+    kocka: `
+      <g>
+        <polygon points="90,56 168,56 198,32 120,32" fill="#93C5FD" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="168,56 198,32 198,110 168,134" fill="#2563EB" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="90" y="56" width="78" height="78" fill="#60A5FA" stroke="#1D4ED8" stroke-width="3"/>
+      </g>
+    `,
+    lopta: `
+      <defs>
+        <radialGradient id="mathBallGrad" cx="35%" cy="30%" r="68%">
+          <stop offset="0%" stop-color="#FDE68A"/>
+          <stop offset="48%" stop-color="#F97316"/>
+          <stop offset="100%" stop-color="#B45309"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="140" cy="146" rx="44" ry="8" fill="#CBD5E1" opacity="0.65"/>
+      <circle cx="140" cy="84" r="56" fill="url(#mathBallGrad)" stroke="#9A3412" stroke-width="3"/>
+      <path d="M88,84 Q140,106 192,84" fill="none" stroke="#FFF7ED" stroke-width="2.5" stroke-dasharray="5 4" opacity="0.8"/>
+    `,
+    valjak: `
+      <ellipse cx="140" cy="134" rx="48" ry="16" fill="#059669" stroke="#065F46" stroke-width="3"/>
+      <rect x="92" y="44" width="96" height="90" fill="#34D399"/>
+      <line x1="92" y1="44" x2="92" y2="134" stroke="#065F46" stroke-width="3"/>
+      <line x1="188" y1="44" x2="188" y2="134" stroke="#065F46" stroke-width="3"/>
+      <path d="M92,134 A48,16 0 0 0 188,134" fill="#34D399" stroke="#065F46" stroke-width="3"/>
+      <ellipse cx="140" cy="44" rx="48" ry="16" fill="#A7F3D0" stroke="#065F46" stroke-width="3"/>
+    `,
+    kupa: `
+      <ellipse cx="140" cy="136" rx="52" ry="15" fill="#A855F7" stroke="#6B21A8" stroke-width="3"/>
+      <polygon points="140,24 88,136 192,136" fill="#C084FC"/>
+      <path d="M88,136 A52,15 0 0 0 192,136" fill="#C084FC" stroke="#6B21A8" stroke-width="3"/>
+      <line x1="140" y1="24" x2="88" y2="136" stroke="#6B21A8" stroke-width="3" stroke-linecap="round"/>
+      <line x1="140" y1="24" x2="192" y2="136" stroke="#6B21A8" stroke-width="3" stroke-linecap="round"/>
+    `,
+    prava_linija: `
+      <line x1="36" y1="86" x2="244" y2="86" stroke="#2563EB" stroke-width="7" stroke-linecap="round"/>
+      <polygon points="36,78 20,86 36,94" fill="#2563EB"/>
+      <polygon points="244,78 260,86 244,94" fill="#2563EB"/>
+    `,
+    kriva_linija: `
+      <path d="M32,114 Q86,28 140,86 T248,66" fill="none" stroke="#EC4899" stroke-width="7" stroke-linecap="round"/>
+    `,
+    izlomljena_linija: `
+      <polyline points="32,122 86,44 142,116 194,42 248,118" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="86" cy="44" r="5" fill="#B45309"/>
+      <circle cx="142" cy="116" r="5" fill="#B45309"/>
+      <circle cx="194" cy="42" r="5" fill="#B45309"/>
+    `,
+    scena_kucica: `
+      <!-- Кућица од облика: 2 троугла (кров + јелка), 2 квадрата (зид + прозор), 1 правоугаоник (врата), 1 круг (сунце) -->
+      <circle cx="46" cy="36" r="18" fill="#FBBF24" stroke="#B45309" stroke-width="2.5"/>
+      <polygon points="140,22 206,74 74,74" fill="#EF4444" stroke="#991B1B" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="86" y="74" width="108" height="78" fill="#93C5FD" stroke="#1D4ED8" stroke-width="3"/>
+      <rect x="98" y="88" width="28" height="28" fill="#FEF08A" stroke="#1D4ED8" stroke-width="2.5"/>
+      <rect x="142" y="102" width="32" height="50" fill="#A16207" stroke="#713F12" stroke-width="2.5"/>
+      <polygon points="240,72 266,144 214,144" fill="#22C55E" stroke="#15803D" stroke-width="2.5" stroke-linejoin="round"/>
+    `,
+    scena_vozic: `
+      <!-- Возић од облика: 3 круга (точкови), 2 правоугаоника (вагон + тело), 1 квадрат (кабина), 1 троугао (браник) -->
+      <rect x="44" y="56" width="54" height="54" fill="#3B9EFF" stroke="#1D4ED8" stroke-width="3"/>
+      <rect x="98" y="74" width="76" height="36" fill="#F97316" stroke="#C2410C" stroke-width="3"/>
+      <rect x="186" y="74" width="56" height="36" fill="#22C55E" stroke="#15803D" stroke-width="3"/>
+      <polygon points="174,110 186,110 174,90" fill="#FBBF24" stroke="#B45309" stroke-width="2.5"/>
+      <circle cx="72" cy="126" r="16" fill="#475569" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="136" cy="126" r="16" fill="#475569" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="214" cy="126" r="16" fill="#475569" stroke="#1E293B" stroke-width="3"/>
+    `
+  };
+
+  return `
+    <div class="math-svg-stage" aria-hidden="true">
+      <svg viewBox="0 0 280 166" class="math-diagram-svg math-geo-svg" role="img">
+        <rect x="6" y="6" width="268" height="154" rx="22" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2.5"/>
+        ${shapes[shapeId] || shapes.krug}
+      </svg>
+    </div>
+  `;
+}
+
+/**
+ * 6. ДЕСЕТИЦЕ И ЈЕДИНИЦЕ (1. И 2. РАЗРЕД): штапићи по 10 + коцкице по 1
+ */
+function renderPlaceValueVisual(tens, ones, labelBottom = '', opts = {}) {
+  const addTens = opts.addTens || 0;
+  const removeTens = opts.removeTens || 0;
+  const svgW = 460;
+  const svgH = 192;
+  const rodW = 20;
+  const cellH = 10;
+  const rodH = 10 * cellH;
+  const startY = 26;
+
+  // Цртај десетице лево
+  const plusGap = addTens > 0 ? 40 : 0;
+  const tensGroupW = Math.max((tens + addTens) * 28, 28) + plusGap;
+  const onesCols = Math.min(5, Math.max(ones, 1));
+  const onesGroupW = ones > 0 ? onesCols * 24 : 0;
+  const gap = ones > 0 && tens > 0 ? 42 : 0;
+  const totalW = tensGroupW + gap + onesGroupW;
+  const startX = (svgW - totalW) / 2;
+
+  let rodsSvg = '';
+  const totalRods = tens + addTens;
+  for (let t = 0; t < totalRods; t++) {
+    const isAdded = t >= tens;
+    const isRemoved = !isAdded && t >= tens - removeTens;
+    const x = startX + t * 28 + (isAdded ? plusGap : 0);
+    const fill = isAdded ? '#34D399' : '#3B9EFF';
+    const stroke = isAdded ? '#047857' : '#1D4ED8';
+    let cells = '';
+    for (let k = 0; k < 10; k++) {
+      cells += `<rect x="${x}" y="${startY + k * cellH}" width="${rodW}" height="${cellH}" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>`;
+    }
+    const cross = isRemoved
+      ? `<line x1="${x - 4}" y1="${startY - 2}" x2="${x + rodW + 4}" y2="${startY + rodH + 2}" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round"/>
+         <line x1="${x + rodW + 4}" y1="${startY - 2}" x2="${x - 4}" y2="${startY + rodH + 2}" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round"/>`
+      : '';
+    rodsSvg += `
+      <g>
+        <g opacity="${isRemoved ? 0.35 : 1}">${cells}</g>
+        ${cross}
+        <text x="${x + rodW / 2}" y="${startY + rodH + 17}" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="800" font-size="12" fill="${isRemoved ? '#EF4444' : stroke}">10</text>
+      </g>
+    `;
+  }
+  if (addTens > 0) {
+    const px = startX + tens * 28 + plusGap / 2 - 4;
+    rodsSvg += `<circle cx="${px}" cy="${startY + rodH / 2}" r="14" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+      <text x="${px}" y="${startY + rodH / 2 + 7}" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="20" fill="#92400E">+</text>`;
+  }
+
+  let onesSvg = '';
+  const onesStartX = startX + tensGroupW + gap;
+  for (let o = 0; o < ones; o++) {
+    const row = Math.floor(o / 5);
+    const col = o % 5;
+    const x = onesStartX + col * 24;
+    const y = startY + rodH - 22 - row * 24;
+    onesSvg += `<rect x="${x}" y="${y}" width="18" height="18" rx="4" fill="#FF8A3D" stroke="#C2410C" stroke-width="1.8"/>`;
+  }
+
+  return `
+    <div class="math-svg-stage" aria-hidden="true">
+      <svg viewBox="0 0 ${svgW} ${svgH}" class="math-diagram-svg" role="img">
+        <rect x="10" y="8" width="${svgW - 20}" height="${svgH - 16}" rx="20" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2.5"/>
+        ${rodsSvg}
+        ${onesSvg}
+        <text x="${svgW / 2}" y="${svgH - 24}" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="800" font-size="12.5" fill="#475569">
+          ${labelBottom || 'Плави штапић = 10 • Наранџаста коцкица = 1'}
+        </text>
+      </svg>
+    </div>
+  `;
+}
+
+/**
+ * 7. МНОЖЕЊЕ (2. РАЗРЕД): једнаке групе (нпр. 3 групе по 4 звездице)
+ */
+function renderMultiplicationGroupsVisual(groups, perGroup) {
+  const svgW = 460;
+  const cols = Math.min(groups, 4);
+  const rows = Math.ceil(groups / cols);
+  const boxW = Math.min(100, Math.floor((svgW - 36 - (cols - 1) * 12) / cols));
+  const boxH = perGroup > 6 ? 78 : 66;
+  const svgH = rows * (boxH + 12) + 34;
+
+  let html = '';
+  for (let g = 0; g < groups; g++) {
+    const r = Math.floor(g / cols);
+    const itemsInRow = r === rows - 1 ? groups - r * cols : cols;
+    const c = g % cols;
+    const rowW = itemsInRow * boxW + (itemsInRow - 1) * 12;
+    const gx = (svgW - rowW) / 2 + c * (boxW + 12);
+    const gy = 14 + r * (boxH + 12);
+
+    const pts = layoutGridPositions(perGroup, gx + 8, gy + 8, boxW - 16, boxH - 16, perGroup <= 4 ? perGroup : 3);
+    const dots = pts.map((p) => renderSingleCounterSvg(p.x, p.y, 7.5, 'star_gold', '#FBBF24', '#FEF08A', '#B45309')).join('');
+    html += `
+      <rect x="${gx}" y="${gy}" width="${boxW}" height="${boxH}" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5"/>
+      ${dots}
+    `;
+  }
+
+  return `
+    <div class="math-svg-stage" aria-hidden="true">
+      <svg viewBox="0 0 ${svgW} ${svgH}" class="math-diagram-svg" role="img">
+        ${html}
+        <text x="${svgW / 2}" y="${svgH - 8}" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="800" font-size="13" fill="#B45309">${groups} једнаке групе по ${perGroup}</text>
+      </svg>
+    </div>
+  `;
+}
+
+/**
+ * 8. АНАЛОГНИ САТ (3. РАЗРЕД — Мере и време)
+ */
+function renderClockVisual(hours, minutes) {
+  const cx = 90;
+  const cy = 90;
+  const r = 72;
+  let marks = '';
+  for (let i = 1; i <= 12; i++) {
+    const ang = ((i * 30 - 90) * Math.PI) / 180;
+    const tx = cx + Math.cos(ang) * (r - 17);
+    const ty = cy + Math.sin(ang) * (r - 17) + 5;
+    const x1 = cx + Math.cos(ang) * (r - 6);
+    const y1 = cy + Math.sin(ang) * (r - 6);
+    const x2 = cx + Math.cos(ang) * (r - 1);
+    const y2 = cy + Math.sin(ang) * (r - 1);
+    marks += `
+      <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#64748B" stroke-width="2.2"/>
+      <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="800" font-size="13" fill="#1E293B">${i}</text>
+    `;
+  }
+  const hourAngle = (((hours % 12) + minutes / 60) * 30 - 90) * (Math.PI / 180);
+  const minAngle = (minutes * 6 - 90) * (Math.PI / 180);
+  const hx = cx + Math.cos(hourAngle) * 36;
+  const hy = cy + Math.sin(hourAngle) * 36;
+  const mx = cx + Math.cos(minAngle) * 52;
+  const my = cy + Math.sin(minAngle) * 52;
+
+  return `
+    <div class="math-svg-stage" aria-hidden="true">
+      <svg viewBox="0 0 180 180" class="math-diagram-svg math-clock-svg" role="img">
+        <circle cx="${cx}" cy="${cy}" r="${r + 6}" fill="#E0F2FE" stroke="#38BDF8" stroke-width="4"/>
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFFFFF" stroke="#0284C7" stroke-width="3"/>
+        ${marks}
+        <line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#EF4444" stroke-width="3.6" stroke-linecap="round"/>
+        <circle cx="${cx}" cy="${cy}" r="5.5" fill="#EF4444"/>
+      </svg>
+    </div>
+  `;
+}
+
+
+// ===== data/sentenceScenes.js =====
 /**
  * Анимиране илустроване сцене (340×190) за СВАКУ од 62 реченице у игри „Слагање реченица”.
  * Свака сцена директно и недвосмислено приказује радњу, ликове, боје и окружење решења,
@@ -7587,6 +8575,7 @@ const FALLING_SNOW = `
 function wrapScene(inner) {
   return `<svg class="sentence-scene-svg" viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">${inner}</svg>`;
 }
+
 const SENTENCE_ANIMATED_SCENES = {
   // =========================================================================
   // НИВО 1 (21 реченица од 3 речи)
@@ -8812,6 +9801,7 @@ const SENTENCE_ANIMATED_SCENES = {
     </g>
   `)
 };
+
 function renderSentenceSceneHtml(item, fallbackRenderer) {
   if (!item) return '';
   if (item.imageData) {
@@ -8825,12 +9815,13 @@ function renderSentenceSceneHtml(item, fallbackRenderer) {
 }
 
 
-// === src/data/extraTasks.js ===
+// ===== data/extraTasks.js =====
 /**
  * Проширена база садржаја: +50 речи (Нивои 1–4), +50 реченица (Нивои 1–3)
  * и +50 Мислиша такмичарских задатака (Предшколско, 1–3. разред).
  * Искључиво српска штампана ћирилица.
  */
+
 const EXTRA_WORDS = [
   // === Ниво 1: +13 речи од тачно 3 слова (укупно 21) ===
   { id: 'w1-9', level: 1, word: 'СИР', svgKey: null, icon: '🧀', imageData: null },
@@ -8890,6 +9881,7 @@ const EXTRA_WORDS = [
   { id: 'w4-19', level: 4, word: 'ДЕЛФИН', svgKey: null, icon: '🐬', imageData: null },
   { id: 'w4-20', level: 4, word: 'ШКОЛКА', svgKey: null, icon: '🐚', imageData: null }
 ];
+
 const EXTRA_SENTENCES = [
   // === Ниво 1: +17 реченица од тачно 3 речи (укупно 21) ===
   { id: 's1-5', level: 1, sentence: 'ДЕТЕ ЧИТА КЊИГУ.', distractors: ['ЛОПТА', 'СНЕГ'], svgKey: 'book', icon: '📚', imageData: null },
@@ -8947,6 +9939,7 @@ const EXTRA_SENTENCES = [
   { id: 's3-19', level: 3, sentence: 'ДЕЦА РАДО ЧИТАЈУ ЗАНИМЉИВЕ СЛИКОВНИЦЕ У ШКОЛИ.', distractors: ['СЛОН', 'ЛЕД', 'БОР'], svgKey: 'scene_kids_school', icon: '📚', imageData: null },
   { id: 's3-20', level: 3, sentence: 'ТОПЛО СУНЦЕ БУДИ ШАРЕНО ПРОЛЕЋНО ЦВЕЋЕ.', distractors: ['КАМИОН', 'СИР', 'КИТ'], svgKey: 'sun', icon: '☀️', imageData: null }
 ];
+
 const EXTRA_MISLISA = [
   // =========================================================
   // ПРЕДШКОЛСКО (+13 задатака)
@@ -9316,11 +10309,14 @@ const EXTRA_MISLISA = [
 ];
 
 
-// === src/data/defaultData.js ===
+// ===== data/defaultData.js =====
 /**
  * Подразумевани подаци апликације (искључиво српска штампана ћирилица)
  * Свака реч има тачно онолико ћириличних слова колико захтева њен ниво.
  */
+
+
+
 const SERBIAN_CYRILLIC_ALPHABET = [
   'А', 'Б', 'В', 'Г', 'Д', 'Ђ', 'Е', 'Ж', 'З', 'И',
   'Ј', 'К', 'Л', 'Љ', 'М', 'Н', 'Њ', 'О', 'П', 'Р',
@@ -9336,13 +10332,16 @@ const CYRILLIC_LETTER_HINTS = {
   'С': 'СУНЦЕ', 'Т': 'ТОРТА', 'Ћ': 'ЋУП', 'У': 'УВО', 'Ф': 'ФЛАША',
   'Х': 'ХЛЕБ', 'Ц': 'ЦВЕТ', 'Ч': 'ЧАМАЦ', 'Џ': 'ЏЕМ', 'Ш': 'ШУМА'
 };
+
 const MISLISA_GRADES = [
   { id: 'predskolsko', label: 'Предшколско' },
   { id: 'razred1', label: '1. разред' },
   { id: 'razred2', label: '2. разред' },
   { id: 'razred3', label: '3. разред' }
 ];
+
 const MISLISA_LETTERS = ['А', 'Б', 'В', 'Г', 'Д'];
+
 function createDefaultData() {
   return {
     version: 1,
@@ -9584,7 +10583,7 @@ function createDefaultData() {
 }
 
 
-// === src/data/mazesData.js ===
+// ===== data/mazesData.js =====
 /**
  * 20 прича-лавирината распоређених у 4 нивоа тежине (по 5 лавирината у сваком нивоу):
  * - Ниво 1 (Лако): 5 лавирината (6×6 – 7×6)
@@ -9593,10 +10592,12 @@ function createDefaultData() {
  * - Ниво 4 (Мајстор): 5 лавирината (11×9 – 12×10)
  * Искључиво српска штампана ћирилица. Сваки лавиринт је 100% решив (проверено BFS-ом).
  */
+
 const WALL_TOP = 1;
 const WALL_RIGHT = 2;
 const WALL_BOTTOM = 4;
 const WALL_LEFT = 8;
+
 const MAZE_LEVELS = [
   { level: 1, title: 'Ниво 1', desc: 'Лако' },
   { level: 2, title: 'Ниво 2', desc: 'Средње' },
@@ -9614,6 +10615,7 @@ function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
 function buildMazeGrid(cols, rows, seed, extraOpenings = 0) {
   const rand = mulberry32(seed);
   const walls = Array.from({ length: rows }, () =>
@@ -9668,6 +10670,7 @@ function buildMazeGrid(cols, rows, seed, extraOpenings = 0) {
 
   return walls;
 }
+
 function findShortestPath(walls, sx, sy, gx, gy) {
   const rows = walls.length;
   const cols = walls[0].length;
@@ -9709,6 +10712,7 @@ function findShortestPath(walls, sx, sy, gx, gy) {
   }
   return [];
 }
+
 const MAZE_STORIES = [
   // =========================================================
   // НИВО 1 — ЛАКО (5 лавирината: 6×6 – 7×6)
@@ -9888,7 +10892,7 @@ const MAZE_STORIES = [
 ];
 
 
-// === src/data/funQuizData.js ===
+// ===== data/funQuizData.js =====
 /**
  * ЗАБАВА — Забавни квиз (ИЛИ — ИЛИ, 2 картице)
  * 45 занимљивих питања у 3 категорије (по 15 питања):
@@ -9897,12 +10901,14 @@ const MAZE_STORIES = [
  * - 🌍 Свет око нас
  * Искључиво српска штампана ћирилица. Свако питање има 2 опције и објашњење зашто је одговор тачан.
  */
+
 const FUN_QUIZ_CATEGORIES = [
   { id: 'all', label: 'Све теме', icon: '🎲' },
   { id: 'winter', label: 'Зимски квиз', icon: '❄️' },
   { id: 'nature', label: 'Животиње и природа', icon: '🐾' },
   { id: 'world', label: 'Свет око нас', icon: '🌍' }
 ];
+
 const FUN_QUIZ_QUESTIONS = [
   // =========================================================
   // ❄️ ЗИМСКИ КВИЗ (15 питања)
@@ -10413,7 +11419,7 @@ const FUN_QUIZ_QUESTIONS = [
 ];
 
 
-// === src/audio/soundEngine.js ===
+// ===== audio/soundEngine.js =====
 /**
  * Web Audio API звучни синтесајзер (без екстерних аудио фајлова)
  * Генерише топле, веселе звукове маримбе/ксилофона за децу.
@@ -10514,10 +11520,11 @@ class SoundEngine {
     });
   }
 }
+
 const soundEngine = new SoundEngine();
 
 
-// === src/effects/confetti3d.js ===
+// ===== effects/confetti3d.js =====
 /**
  * Лагани 3Д систем конфета и звезданих честица на Canvas-у
  * Симулира 3Д ротацију (rx, ry, rz), перспективу, гравитацију и сјај.
@@ -10679,21 +11686,27 @@ class Confetti3D {
     }
   }
 }
+
 const confetti3d = new Confetti3D();
 
 
-// === src/core/storage.js ===
+// ===== core/storage.js =====
 /**
  * Складиштење у localStorage, компресија слика на Canvas-у (макс. 400x400px)
  * и JSON експорт/импорт базе података и шаблона.
  */
+
+
+
 const STORAGE_KEY = 'pametnica_3d_data_v1';
 const USERS_REGISTRY_KEY = 'pametnica_3d_users_v1';
 const ACTIVE_USER_KEY = 'pametnica_3d_active_user_v1';
 const GUEST_DATA_KEY = 'pametnica_3d_guest_v1';
+
 function normalizeUsername(raw) {
   return String(raw || '').trim().toLowerCase().replace(/\s+/g, ' ');
 }
+
 function getUserDataKey(username) {
   const norm = normalizeUsername(username);
   return norm ? `pametnica_3d_user_data_${encodeURIComponent(norm)}` : GUEST_DATA_KEY;
@@ -10725,6 +11738,7 @@ async function hashPassword(password, salt = 'pametnica3d') {
   }
   return `fb_${(h1 >>> 0).toString(16).padStart(8, '0')}${(h2 >>> 0).toString(16).padStart(8, '0')}`;
 }
+
 function loadUsersRegistry() {
   try {
     const raw = localStorage.getItem(USERS_REGISTRY_KEY);
@@ -10735,6 +11749,7 @@ function loadUsersRegistry() {
     return {};
   }
 }
+
 function saveUsersRegistry(registry) {
   try {
     localStorage.setItem(USERS_REGISTRY_KEY, JSON.stringify(registry));
@@ -10744,6 +11759,7 @@ function saveUsersRegistry(registry) {
     return { ok: false, error: 'Меморија прегледача је пуна.' };
   }
 }
+
 function loadActiveUser() {
   try {
     const norm = normalizeUsername(localStorage.getItem(ACTIVE_USER_KEY) || '');
@@ -10756,6 +11772,7 @@ function loadActiveUser() {
     return null;
   }
 }
+
 function saveActiveUser(username) {
   try {
     const norm = normalizeUsername(username);
@@ -10812,6 +11829,7 @@ function loadStoredData(username = null) {
     return defaults;
   }
 }
+
 function normalizeDatabase(parsed, fallback = createDefaultData()) {
   if (!parsed || typeof parsed !== 'object') return fallback;
 
@@ -11083,10 +12101,15 @@ function generateId(prefix = 'item') {
 }
 
 
-// === src/core/state.js ===
+// ===== core/state.js =====
 /**
  * Централно реактивно стање апликације (поени, звезде, нивои, садржај)
  */
+
+
+
+
+
 const UNLOCK_THRESHOLDS = {
   words: 8,
   sentences: 8,
@@ -11488,14 +12511,16 @@ class AppState {
     return this.persist({ scoreChanged: true, starsChanged: true, contentChanged: true });
   }
 }
+
 const appState = new AppState();
 
 
-// === src/core/ui.js ===
+// ===== core/ui.js =====
 /**
  * UI помоћне функције: Toast поруке, кастом потврдни модали (без alert/confirm),
  * лебдећи беџеви поена, 3Д нагињање картица и анимација лета коцкице у слот.
  */
+
 function escapeHtml(str) {
   return String(str ?? '')
     .replaceAll('&', '&amp;')
@@ -11714,7 +12739,7 @@ function shuffleArray(arr) {
 }
 
 
-// === src/audio/speechEngine.js ===
+// ===== audio/speechEngine.js =====
 /**
  * Модул за природно српско гласовно читање:
  * 1. Прилагођени снимци родитеља/учитеља за појединачна слова (ако постоје у localStorage)
@@ -11724,6 +12749,8 @@ function shuffleArray(arr) {
  *
  * За „Слово по слово“ користи чист гласовни изговор (П, С, М — а НЕ Пе, Ес, Ем!).
  */
+
+
 
 
 const CYR_TO_LAT = {
@@ -11764,9 +12791,11 @@ const FALLBACK_PHONEME = {
   'П': 'p', 'Р': 'rr', 'С': 'ss', 'Т': 't', 'Ћ': 'ch', 'У': 'u',
   'Ф': 'ff', 'Х': 'hh', 'Ц': 'ts', 'Ч': 'ch', 'Џ': 'dj', 'Ш': 'sh'
 };
+
 function cyrillicToSerbianLatin(text) {
   return [...String(text || '')].map((ch) => CYR_TO_LAT[ch] ?? ch).join('');
 }
+
 function cyrillicToEnglishPhonetic(text) {
   const lat = cyrillicToSerbianLatin(text).toLowerCase();
   return lat
@@ -12280,15 +13309,18 @@ class SpeechEngine {
     }
   }
 }
+
 const speechEngine = new SpeechEngine();
 
 
-// === src/games/wordGame.js ===
+// ===== games/wordGame.js =====
 /**
  * ИГРА 1: Слагање речи (3Д коцкице + слика)
  * Глатка, природна ажурирања DOM-а без треперења,
  * прогресивна помоћ након пар промашаја и понуда за прелазак на тежи ниво.
  */
+
+
 
 
 
@@ -12302,6 +13334,7 @@ const LEVEL_META = [
   { level: 3, title: 'Ниво 3', desc: '5 слова' },
   { level: 4, title: 'Ниво 4', desc: '6 слова' }
 ];
+
 function mountWordGame(container, { onBackHome } = {}) {
   let currentLevel = Math.min(appState.data.progress.wordUnlockedLevel, 4);
   let deck = [];
@@ -12909,11 +13942,13 @@ function mountWordGame(container, { onBackHome } = {}) {
 }
 
 
-// === src/games/sentenceGame.js ===
+// ===== games/sentenceGame.js =====
 /**
  * ИГРА 2: Слагање реченица (3Д плочице са речима + сметње)
  * Глатка DOM ажурирања без треперења, помоћ након пар промашаја и понуда за тежи ниво.
  */
+
+
 
 
 
@@ -12926,6 +13961,7 @@ const SENTENCE_LEVELS = [
   { level: 2, title: 'Ниво 2', desc: '4 речи' },
   { level: 3, title: 'Ниво 3', desc: '5+ речи' }
 ];
+
 function mountSentenceGame(container, { onBackHome } = {}) {
   let currentLevel = Math.min(appState.data.progress.sentenceUnlockedLevel, 3);
   let deck = [];
@@ -13515,12 +14551,12 @@ function mountSentenceGame(container, { onBackHome } = {}) {
 }
 
 
-// === src/games/mathGame.js ===
+// ===== games/mathGame.js =====
 /**
- * ИГРА 3: Математички квиз
- * Ниво 1: Сабирање и одузимање до 10 (+ визуелне тачкице)
- * Ниво 2: Сабирање и одузимање до 20
- * Ниво 3: Множење, дељење и бројевни низови
+ * ИГРА 3: Математички квиз по разредима и областима
+ * - 1. разред: Скупови, Сабирање, Одузимање, Упоређивање и бројеви, Облици и линије, Десетице и јединице
+ * - 2. разред: До 100 (+ и −), Таблица множења, Дељење, Непознати број
+ * - 3. разред: До 1000 (+ и −), Множење/дељење/редослед, Мере и сат, Логички низови
  */
 
 
@@ -13528,187 +14564,899 @@ function mountSentenceGame(container, { onBackHome } = {}) {
 
 
 
-const MATH_LEVELS = [
-  { level: 1, title: 'Ниво 1', desc: 'До 10' },
-  { level: 2, title: 'Ниво 2', desc: 'До 20' },
-  { level: 3, title: 'Ниво 3', desc: '×, ÷ и логика' }
+
+
+
+const MATH_GRADES = [
+  {
+    grade: 1,
+    title: '1. разред',
+    desc: 'Скупови, + и −, облици',
+    topics: [
+      { id: 'all', label: 'Све области', icon: '✨' },
+      { id: 'sets', label: 'Скупови', icon: '⭕' },
+      { id: 'add', label: 'Сабирање', icon: '➕' },
+      { id: 'sub', label: 'Одузимање', icon: '➖' },
+      { id: 'compare', label: 'Упоређивање', icon: '⚖️' },
+      { id: 'shapes', label: 'Облици и линије', icon: '🔺' },
+      { id: 'tens', label: 'Десетице и јединице', icon: '🧱' }
+    ]
+  },
+  {
+    grade: 2,
+    title: '2. разред',
+    desc: 'До 100, × и ÷',
+    topics: [
+      { id: 'all', label: 'Све области', icon: '✨' },
+      { id: 'addsub100', label: 'До 100 (+ и −)', icon: '🔢' },
+      { id: 'mul', label: 'Таблица множења', icon: '✖️' },
+      { id: 'div', label: 'Дељење', icon: '➗' },
+      { id: 'equations', label: 'Непознати број', icon: '❓' }
+    ]
+  },
+  {
+    grade: 3,
+    title: '3. разред',
+    desc: 'До 1000, мере и сат',
+    topics: [
+      { id: 'all', label: 'Све области', icon: '✨' },
+      { id: 'addsub1000', label: 'До 1000 (+ и −)', icon: '💯' },
+      { id: 'muldiv', label: 'Множење и редослед', icon: '🧮' },
+      { id: 'measure', label: 'Мере и сат', icon: '🕒' },
+      { id: 'logic', label: 'Логички низови', icon: '🧠' }
+    ]
+  }
 ];
 
 function randInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function makeChoices(answer, minVal = 0, maxVal = 30) {
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function makeNumericChoices(answer, minVal = 0, maxVal = 30, stepPool = [1, 2, 3, 4]) {
   const set = new Set([answer]);
   let guard = 0;
-  while (set.size < 4 && guard < 60) {
+  while (set.size < 4 && guard < 80) {
     guard++;
-    const offset = randInt(1, 5) * (Math.random() < 0.5 ? -1 : 1);
-    const candidate = answer + offset;
+    const step = pickRandom(stepPool);
+    const candidate = answer + step * (Math.random() < 0.5 ? -1 : 1);
     if (candidate >= minVal && candidate <= maxVal && candidate !== answer) {
       set.add(candidate);
     }
   }
+  let fallback = 1;
   while (set.size < 4) {
-    set.add(answer + set.size);
+    if (answer + fallback <= maxVal && !set.has(answer + fallback)) {
+      set.add(answer + fallback);
+    } else if (answer - fallback >= minVal && !set.has(answer - fallback)) {
+      set.add(answer - fallback);
+    }
+    fallback++;
   }
-  return shuffleArray([...set]);
+  return shuffleArray([...set]).map((n) => ({ value: String(n), label: String(n) }));
 }
 
-function generateQuestion(level) {
-  if (level === 1) {
-    const isAdd = Math.random() < 0.58;
-    if (isAdd) {
-      const a = randInt(1, 7);
-      const b = randInt(1, 10 - a);
-      const answer = a + b;
-      return {
-        tag: 'САБИРАЊЕ ДО 10',
-        expression: `${a} + ${b} = ?`,
-        answer,
-        choices: makeChoices(answer, 1, 12),
-        visual: { op: '+', a, b }
-      };
-    } else {
-      const a = randInt(3, 10);
-      const b = randInt(1, a - 1);
-      const answer = a - b;
-      return {
-        tag: 'ОДУЗИМАЊЕ ДО 10',
-        expression: `${a} − ${b} = ?`,
-        answer,
-        choices: makeChoices(answer, 0, 10),
-        visual: { op: '−', a, b }
-      };
-    }
-  }
+// =========================================================================
+// 1. РАЗРЕД — ГЕНЕРАТОРИ ПО ОБЛАСТИМА
+// =========================================================================
 
-  if (level === 2) {
-    const isAdd = Math.random() < 0.55;
-    if (isAdd) {
-      const a = randInt(4, 14);
-      const b = randInt(2, 20 - a);
-      const answer = a + b;
-      return {
-        tag: 'САБИРАЊЕ ДО 20',
-        expression: `${a} + ${b} = ?`,
-        answer,
-        choices: makeChoices(answer, 4, 24),
-        visual: null
-      };
-    } else {
-      const a = randInt(10, 20);
-      const b = randInt(2, a - 1);
-      const answer = a - b;
-      return {
-        tag: 'ОДУЗИМАЊЕ ДО 20',
-        expression: `${a} − ${b} = ?`,
-        answer,
-        choices: makeChoices(answer, 0, 20),
-        visual: null
-      };
-    }
+const SET_ICON_GROUPS = [
+  {
+    name: 'воће',
+    items: [
+      { icon: '🍎', label: 'Јабука', plural: 'јабука' },
+      { icon: '🍌', label: 'Банана', plural: 'банана' },
+      { icon: '🍐', label: 'Крушка', plural: 'крушака' },
+      { icon: '🍓', label: 'Јагода', plural: 'јагода' },
+      { icon: '🍇', label: 'Грожђе', plural: 'гроздова' }
+    ]
+  },
+  {
+    name: 'животиње',
+    items: [
+      { icon: '🐶', label: 'Пас', plural: 'паса' },
+      { icon: '🐱', label: 'Мачка', plural: 'мачака' },
+      { icon: '🐰', label: 'Зец', plural: 'зечева' },
+      { icon: '🦆', label: 'Патка', plural: 'патака' },
+      { icon: '🐟', label: 'Риба', plural: 'риба' }
+    ]
+  },
+  {
+    name: 'возила',
+    items: [
+      { icon: '🚗', label: 'Ауто', plural: 'аутомобила' },
+      { icon: '🚂', label: 'Воз', plural: 'возова' },
+      { icon: '✈️', label: 'Авион', plural: 'авиона' },
+      { icon: '🚲', label: 'Бицикл', plural: 'бицикала' }
+    ]
+  },
+  {
+    name: 'природа',
+    items: [
+      { icon: '🌸', label: 'Цвет', plural: 'цветова' },
+      { icon: '🦋', label: 'Лептир', plural: 'лептира' },
+      { icon: '🐝', label: 'Пчела', plural: 'пчела' },
+      { icon: '🌳', label: 'Дрво', plural: 'дрвећа' },
+      { icon: '⭐', label: 'Звезда', plural: 'звезда' }
+    ]
   }
+];
 
-  // Ниво 3: множење, дељење, логички низ или непознати број
-  const mode = randInt(1, 4);
+function genGrade1Sets() {
+  const mode = randInt(1, 5);
+
   if (mode === 1) {
-    const a = randInt(2, 6);
-    const b = randInt(2, 6);
-    const answer = a * b;
+    // Пребројавање елемената скупа
+    const group = pickRandom(SET_ICON_GROUPS);
+    const chosen = pickRandom(group.items);
+    const count = randInt(3, 9);
+    const setName = pickRandom(['А', 'Б', 'В', 'С']);
     return {
-      tag: 'МНОЖЕЊЕ',
-      expression: `${a} × ${b} = ?`,
-      answer,
-      choices: makeChoices(answer, 2, 42),
-      visual: null
+      key: `g1-set-count-${setName}-${chosen.icon}-${count}`,
+      tag: '1. РАЗРЕД • СКУПОВИ',
+      prompt: `Колико елемената има скуп ${setName}?`,
+      expression: '',
+      visualHtml: renderSetVisual({ kind: 'single', name: setName, items: Array(count).fill(chosen.icon) }),
+      answer: String(count),
+      choices: makeNumericChoices(count, 1, 12),
+      spokenText: `Колико елемената има скуп ${setName}? Преброј сличице у кругу.`
     };
   }
+
   if (mode === 2) {
-    const b = randInt(2, 5);
-    const answer = randInt(2, 7);
-    const a = b * answer;
+    // Поређење два скупа
+    const group = pickRandom(SET_ICON_GROUPS);
+    const [itemA, itemB] = shuffleArray(group.items);
+    const a = randInt(2, 7);
+    const b = randInt(2, 7);
+    const askMore = Math.random() < 0.6;
+    let ans = 'Једнако';
+    if (a !== b) {
+      ans = askMore ? (a > b ? 'Скуп А' : 'Скуп Б') : (a < b ? 'Скуп А' : 'Скуп Б');
+    }
+    const qText = askMore
+      ? 'Који скуп има ВИШЕ елемената?'
+      : 'Који скуп има МАЊЕ елемената?';
     return {
-      tag: 'ДЕЉЕЊЕ',
-      expression: `${a} ÷ ${b} = ?`,
-      answer,
-      choices: makeChoices(answer, 1, 12),
-      visual: null
+      key: `g1-set-cmp-${askMore ? 'more' : 'less'}-${a}-${b}-${itemA.icon}`,
+      tag: '1. РАЗРЕД • СКУПОВИ',
+      prompt: qText,
+      expression: '',
+      visualHtml: renderSetVisual({
+        kind: 'compare',
+        itemsA: Array(a).fill(itemA.icon),
+        itemsB: Array(b).fill(itemB.icon)
+      }),
+      answer: ans,
+      choices: [
+        { value: 'Скуп А', label: 'Скуп А' },
+        { value: 'Скуп Б', label: 'Скуп Б' },
+        { value: 'Једнако', label: 'Имају једнако' }
+      ],
+      spokenText: `${qText} Упореди скуп А и скуп Б.`
     };
   }
+
   if (mode === 3) {
-    const start = randInt(1, 6);
-    const step = randInt(2, 4);
-    const seq = [start, start + step, start + step * 2, start + step * 3];
-    const answer = start + step * 4;
+    // Унија / спајање два скупа
+    const group = pickRandom(SET_ICON_GROUPS);
+    const [itemA, itemB] = shuffleArray(group.items);
+    const a = randInt(2, 5);
+    const b = randInt(2, 5);
+    const total = a + b;
     return {
-      tag: 'ЛОГИЧКИ НИЗ',
-      expression: `${seq.join(', ')}, ?`,
-      answer,
-      choices: makeChoices(answer, start, answer + 10),
-      visual: null
+      key: `g1-set-union-${a}-${b}-${itemA.icon}-${itemB.icon}`,
+      tag: '1. РАЗРЕД • СПАЈАЊЕ СКУПОВА',
+      prompt: 'Када спојимо скуп А и скуп Б, колико елемената има заједно?',
+      expression: '',
+      visualHtml: renderSetVisual({
+        kind: 'union',
+        itemsA: Array(a).fill(itemA.icon),
+        itemsB: Array(b).fill(itemB.icon)
+      }),
+      answer: String(total),
+      choices: makeNumericChoices(total, 2, 12),
+      spokenText: 'Када спојимо скуп А и скуп Б, колико елемената има нови скуп заједно?'
     };
   }
-  const x = randInt(3, 12);
-  const b = randInt(3, 9);
-  const sum = x + b;
+
+  if (mode === 4) {
+    // Пронађи уљеза (елемент који НЕ припада скупу)
+    const [mainGroup, otherGroup] = shuffleArray(SET_ICON_GROUPS);
+    const mainThree = shuffleArray(mainGroup.items).slice(0, 3);
+    const intruder = pickRandom(otherGroup.items);
+    const allFour = shuffleArray([...mainThree, intruder]);
+    return {
+      key: `g1-set-intruder-${mainGroup.name}-${intruder.label}`,
+      tag: '1. РАЗРЕД • ПРИПАДНОСТ СКУПУ',
+      prompt: 'Који елемент НЕ припада овом скупу?',
+      expression: '',
+      visualHtml: renderSetVisual({
+        kind: 'intruder',
+        title: `Скуп: ${mainGroup.name}?`,
+        items: allFour
+      }),
+      answer: intruder.label,
+      choices: allFour.map((it) => ({ value: it.label, label: it.label, icon: it.icon })),
+      spokenText: 'Погледај скуп на слици. Који елемент не припада овом скупу?'
+    };
+  }
+
+  // Подскуп / бројање по особини у мешовитом скупу
+  const [g1, g2] = shuffleArray(SET_ICON_GROUPS);
+  const targetItem = pickRandom(g1.items);
+  const otherItem = pickRandom(g2.items);
+  const targetCnt = randInt(2, 5);
+  const otherCnt = randInt(2, 4);
+  const mixed = shuffleArray([...Array(targetCnt).fill(targetItem.icon), ...Array(otherCnt).fill(otherItem.icon)]);
   return {
-    tag: 'ПРОНАЂИ БРОЈ',
-    expression: `? + ${b} = ${sum}`,
-    answer: x,
-    choices: makeChoices(x, 1, 20),
-    visual: null
+    key: `g1-set-sub-${targetItem.label}-${targetCnt}-${otherCnt}`,
+    tag: '1. РАЗРЕД • СКУПОВИ',
+    prompt: `Колико ${targetItem.plural} има у овом скупу?`,
+    expression: '',
+    visualHtml: renderSetVisual({ kind: 'single', name: 'А', items: mixed }),
+    answer: String(targetCnt),
+    choices: makeNumericChoices(targetCnt, 1, 10),
+    spokenText: `Пажљиво погледај скуп. Колико ${targetItem.plural} има у овом скупу?`
   };
 }
 
-function buildSpokenMathText(q) {
-  const expr = q.expression;
-  if (q.tag === 'ЛОГИЧКИ НИЗ') {
-    const nums = expr.replace(/,\s*\?$/, '');
-    return `Који број долази следећи у низу: ${nums}?`;
+function genGrade1Addition() {
+  const upTo20 = Math.random() < 0.35;
+  let a;
+  let b;
+  if (!upTo20) {
+    a = randInt(1, 8);
+    b = randInt(1, 10 - a);
+  } else {
+    a = randInt(6, 12);
+    b = randInt(2, Math.min(8, 20 - a));
   }
-  if (q.tag === 'ПРОНАЂИ БРОЈ') {
-    const m = expr.match(/\?\s*\+\s*(\d+)\s*=\s*(\d+)/);
-    if (m) return `Који број плус ${m[1]} даје ${m[2]}?`;
-  }
-  const spoken = expr
-    .replace('=', '')
-    .replace('?', '')
-    .replace('+', ' плус ')
-    .replace('−', ' минус ')
-    .replace('-', ' минус ')
-    .replace('×', ' пута ')
-    .replace('÷', ' подељено са ')
-    .trim();
-  return `Колико је ${spoken}?`;
+  const ans = a + b;
+  const style = pickRandom(['dots', 'apple', 'star', 'flower']);
+  return {
+    key: `g1-add-${a}-${b}-${style}`,
+    tag: upTo20 ? '1. РАЗРЕД • САБИРАЊЕ ДО 20' : '1. РАЗРЕД • САБИРАЊЕ ДО 10',
+    prompt: 'Спој две групе и израчунај:',
+    expression: `${a} + ${b} = ?`,
+    visualHtml: renderAdditionVisual(a, b, style),
+    answer: String(ans),
+    choices: makeNumericChoices(ans, 1, Math.max(12, ans + 5)),
+    spokenText: `Колико је ${a} плус ${b}?`
+  };
 }
-function mountMathGame(container, { onBackHome } = {}) {
-  let currentLevel = Math.min(appState.data.progress.mathUnlockedLevel, 3);
-  const seenByLevel = { 1: new Set(), 2: new Set(), 3: new Set() };
-  let lastExpression = '';
 
-  function generateUniqueQuestion(lvl) {
-    const seen = seenByLevel[lvl] || (seenByLevel[lvl] = new Set());
-    let candidate = generateQuestion(lvl);
-    for (let attempt = 0; attempt < 90; attempt++) {
-      if (!seen.has(candidate.expression) && candidate.expression !== lastExpression) {
-        break;
-      }
-      candidate = generateQuestion(lvl);
+function genGrade1Subtraction() {
+  const upTo20 = Math.random() < 0.3;
+  let a;
+  let b;
+  if (!upTo20) {
+    a = randInt(3, 10);
+    b = randInt(1, a - 1);
+  } else {
+    a = randInt(11, 15);
+    b = randInt(2, Math.min(9, a - 2));
+  }
+  const ans = a - b;
+  const style = pickRandom(['dots', 'apple', 'star', 'ladybug']);
+  return {
+    key: `g1-sub-${a}-${b}-${style}`,
+    tag: upTo20 ? '1. РАЗРЕД • ОДУЗИМАЊЕ ДО 20' : '1. РАЗРЕД • ОДУЗИМАЊЕ ДО 10',
+    prompt: 'Погледај шта се одузима и преброј колико остаје:',
+    expression: `${a} − ${b} = ?`,
+    visualHtml: renderSubtractionVisual(a, b, style),
+    answer: String(ans),
+    choices: makeNumericChoices(ans, 0, Math.max(10, a)),
+    spokenText: `Колико је ${a} минус ${b}?`
+  };
+}
+
+function genGrade1Compare() {
+  const mode = randInt(1, 3);
+  if (mode === 1) {
+    // Упоређивање <, >, =
+    const a = randInt(1, 10);
+    let b = randInt(1, 10);
+    if (Math.random() < 0.2) b = a;
+    const ans = a < b ? '<' : a > b ? '>' : '=';
+    const icon = pickRandom(['🍎', '⭐', '🌸', '🎈', '🍓']);
+    return {
+      key: `g1-cmp-${a}-${b}`,
+      tag: '1. РАЗРЕД • УПОРЕЂИВАЊЕ',
+      prompt: 'Који знак треба ставити између бројева?',
+      expression: '',
+      visualHtml: renderCompareVisual(a, b, icon, icon),
+      answer: ans,
+      choices: [
+        { value: '<', label: '<  (мање)' },
+        { value: '=', label: '=  (једнако)' },
+        { value: '>', label: '>  (веће)' }
+      ],
+      spokenText: `Који знак треба ставити између бројева ${a} и ${b}? Мање, једнако или веће?`
+    };
+  }
+
+  if (mode === 2) {
+    // Претходник или следбеник на бројевној правој
+    const askNext = Math.random() < 0.5;
+    const start = randInt(1, 12);
+    const count = 7;
+    const refIdx = randInt(1, count - 2);
+    const missingIdx = askNext ? refIdx + 1 : refIdx - 1;
+    const refNum = start + refIdx;
+    const ans = start + missingIdx;
+    const word = askNext ? 'следбеник (број одмах иза)' : 'претходник (број одмах испред)';
+    return {
+      key: `g1-nline-${askNext ? 'next' : 'prev'}-${refNum}`,
+      tag: '1. РАЗРЕД • БРОЈЕВНА ПРАВА',
+      prompt: `Који број је ${word} броја ${refNum}?`,
+      expression: '',
+      visualHtml: renderNumberLineVisual(start, count, missingIdx, refIdx, askNext ? '+1' : '−1'),
+      answer: String(ans),
+      choices: makeNumericChoices(ans, 0, 22),
+      spokenText: `Који број је ${askNext ? 'следбеник' : 'претходник'} броја ${refNum}?`
+    };
+  }
+
+  // Број између на бројевној правој
+  const start = randInt(2, 13);
+  const count = 7;
+  const missingIdx = randInt(1, count - 2);
+  const ans = start + missingIdx;
+  return {
+    key: `g1-nline-mid-${start}-${ans}`,
+    tag: '1. РАЗРЕД • БРОЈЕВНА ПРАВА',
+    prompt: 'Који број недостаје на месту упитника?',
+    expression: '',
+    visualHtml: renderNumberLineVisual(start, count, missingIdx),
+    answer: String(ans),
+    choices: makeNumericChoices(ans, 1, 22),
+    spokenText: `Погледај бројевну праву. Који број недостаје између ${ans - 1} и ${ans + 1}?`
+  };
+}
+
+const GRADE1_GEOMETRY_BANK = [
+  {
+    key: 'geo-krug',
+    tag: '1. РАЗРЕД • ОБЛИЦИ',
+    prompt: 'Који је ово геометријски облик?',
+    shapeId: 'krug',
+    answer: 'Круг',
+    choices: ['Круг', 'Квадрат', 'Троугао', 'Правоугаоник'],
+    spoken: 'Који је ово геометријски облик?'
+  },
+  {
+    key: 'geo-kvadrat',
+    tag: '1. РАЗРЕД • ОБЛИЦИ',
+    prompt: 'Који облик има 4 једнаке странице?',
+    shapeId: 'kvadrat',
+    answer: 'Квадрат',
+    choices: ['Квадрат', 'Троугао', 'Круг', 'Правоугаоник'],
+    spoken: 'Погледај слику. Који облик има четири једнаке странице?'
+  },
+  {
+    key: 'geo-pravougaonik',
+    tag: '1. РАЗРЕД • ОБЛИЦИ',
+    prompt: 'Који је ово геометријски облик?',
+    shapeId: 'pravougaonik',
+    answer: 'Правоугаоник',
+    choices: ['Правоугаоник', 'Квадрат', 'Троугао', 'Круг'],
+    spoken: 'Који је ово геометријски облик на слици?'
+  },
+  {
+    key: 'geo-trougao',
+    tag: '1. РАЗРЕД • ОБЛИЦИ',
+    prompt: 'Који је ово геометријски облик?',
+    shapeId: 'trougao',
+    answer: 'Троугао',
+    choices: ['Троугао', 'Квадрат', 'Круг', 'Правоугаоник'],
+    spoken: 'Који је ово геометријски облик?'
+  },
+  {
+    key: 'geo-trougao-sides',
+    tag: '1. РАЗРЕД • ОБЛИЦИ',
+    prompt: 'Колико страница (и углова) има троугао?',
+    shapeId: 'trougao',
+    answer: '3',
+    choices: ['3', '4', '5', '2'],
+    spoken: 'Колико страница има троугао?'
+  },
+  {
+    key: 'geo-kvadrat-sides',
+    tag: '1. РАЗРЕД • ОБЛИЦИ',
+    prompt: 'Колико темена (ћошкова) има квадрат?',
+    shapeId: 'kvadrat',
+    answer: '4',
+    choices: ['4', '3', '5', '6'],
+    spoken: 'Колико темена, односно ћошкова, има квадрат?'
+  },
+  {
+    key: 'geo-kocka',
+    tag: '1. РАЗРЕД • ГЕОМЕТРИЈСКА ТЕЛА',
+    prompt: 'Које је ово геометријско тело?',
+    shapeId: 'kocka',
+    answer: 'Коцка',
+    choices: ['Коцка', 'Лопта', 'Ваљак', 'Купа'],
+    spoken: 'Које геометријско тело је приказано на слици?'
+  },
+  {
+    key: 'geo-lopta',
+    tag: '1. РАЗРЕД • ГЕОМЕТРИЈСКА ТЕЛА',
+    prompt: 'Које је ово геометријско тело?',
+    shapeId: 'lopta',
+    answer: 'Лопта',
+    choices: ['Лопта', 'Коцка', 'Ваљак', 'Купа'],
+    spoken: 'Које геометријско тело је приказано на слици?'
+  },
+  {
+    key: 'geo-valjak',
+    tag: '1. РАЗРЕД • ГЕОМЕТРИЈСКА ТЕЛА',
+    prompt: 'Које је ово геометријско тело?',
+    shapeId: 'valjak',
+    answer: 'Ваљак',
+    choices: ['Ваљак', 'Коцка', 'Лопта', 'Купа'],
+    spoken: 'Које геометријско тело је на слици?'
+  },
+  {
+    key: 'geo-kupa',
+    tag: '1. РАЗРЕД • ГЕОМЕТРИЈСКА ТЕЛА',
+    prompt: 'Које је ово геометријско тело?',
+    shapeId: 'kupa',
+    answer: 'Купа',
+    choices: ['Купа', 'Ваљак', 'Коцка', 'Лопта'],
+    spoken: 'Које геометријско тело је на слици?'
+  },
+  {
+    key: 'geo-prava',
+    tag: '1. РАЗРЕД • ЛИНИЈЕ',
+    prompt: 'Каква је ово линија на слици?',
+    shapeId: 'prava_linija',
+    answer: 'Права линија',
+    choices: ['Права линија', 'Крива линија', 'Изломљена линија', 'Кружна линија'],
+    spoken: 'Каква је ово линија на слици?'
+  },
+  {
+    key: 'geo-kriva',
+    tag: '1. РАЗРЕД • ЛИНИЈЕ',
+    prompt: 'Каква је ово линија на слици?',
+    shapeId: 'kriva_linija',
+    answer: 'Крива линија',
+    choices: ['Крива линија', 'Права линија', 'Изломљена линија', 'Квадратна линија'],
+    spoken: 'Каква је ово линија на слици?'
+  },
+  {
+    key: 'geo-izlomljena',
+    tag: '1. РАЗРЕД • ЛИНИЈЕ',
+    prompt: 'Каква је ово линија на слици?',
+    shapeId: 'izlomljena_linija',
+    answer: 'Изломљена линија',
+    choices: ['Изломљена линија', 'Права линија', 'Крива линија', 'Кружна линија'],
+    spoken: 'Каква је ово линија на слици?'
+  },
+  {
+    key: 'geo-kucica-tri',
+    tag: '1. РАЗРЕД • ПРЕБРОЈ ОБЛИКЕ',
+    prompt: 'Колико ТРОУГЛОВА видиш на слици (кров и јелка)?',
+    shapeId: 'scena_kucica',
+    answer: '2',
+    choices: ['2', '1', '3', '4'],
+    spoken: 'Пажљиво погледај кућицу. Колико троуглова видиш на слици?'
+  },
+  {
+    key: 'geo-vozic-krugovi',
+    tag: '1. РАЗРЕД • ПРЕБРОЈ ОБЛИКЕ',
+    prompt: 'Колико КРУГОВА (точкова) има возић на слици?',
+    shapeId: 'scena_vozic',
+    answer: '3',
+    choices: ['3', '2', '4', '5'],
+    spoken: 'Погледај возић. Колико кругова, односно точкова, има возић?'
+  }
+];
+
+function genGrade1Shapes() {
+  const item = pickRandom(GRADE1_GEOMETRY_BANK);
+  return {
+    key: item.key,
+    tag: item.tag,
+    prompt: item.prompt,
+    expression: '',
+    visualHtml: renderGeometryVisual(item.shapeId),
+    answer: item.answer,
+    choices: shuffleArray(item.choices).map((c) => ({ value: c, label: c })),
+    spokenText: item.spoken
+  };
+}
+
+function desetica(n) {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return `${n} десетица`;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} десетице`;
+  return `${n} десетица`;
+}
+
+function genGrade1Tens() {
+  const mode = randInt(1, 3);
+  if (mode === 1) {
+    // Препознај број са штапића десетица и коцкица јединица
+    const tens = randInt(1, 6);
+    const ones = randInt(1, 9);
+    const ans = tens * 10 + ones;
+    return {
+      key: `g1-pv-read-${ans}`,
+      tag: '1. РАЗРЕД • ДЕСЕТИЦЕ И ЈЕДИНИЦЕ',
+      prompt: 'Који број је приказан на слици?',
+      expression: '',
+      visualHtml: renderPlaceValueVisual(tens, ones),
+      answer: String(ans),
+      choices: makeNumericChoices(ans, 10, 99, [1, 2, 10]),
+      spokenText: 'Преброј плаве штапиће по десет и наранџасте коцкице по један. Који је то број?'
+    };
+  }
+  if (mode === 2) {
+    // Сабирање пуних десетица до 100
+    const t1 = randInt(1, 5);
+    const t2 = randInt(1, 9 - t1);
+    const a = t1 * 10;
+    const b = t2 * 10;
+    const ans = a + b;
+    return {
+      key: `g1-tens-add-${a}-${b}`,
+      tag: '1. РАЗРЕД • ПУНЕ ДЕСЕТИЦЕ',
+      prompt: 'Сабери десетице:',
+      expression: `${a} + ${b} = ?`,
+      visualHtml: renderPlaceValueVisual(t1, 0, `Плаве: ${desetica(t1)} (${a}) + зелене: ${desetica(t2)} (${b})`, { addTens: t2 }),
+      answer: String(ans),
+      choices: makeNumericChoices(ans, 10, 100, [10, 20]),
+      spokenText: `Колико је ${a} плус ${b}?`
+    };
+  }
+  // Одузимање пуних десетица
+  const t1 = randInt(3, 9);
+  const t2 = randInt(1, t1 - 1);
+  const a = t1 * 10;
+  const b = t2 * 10;
+  const ans = a - b;
+  return {
+    key: `g1-tens-sub-${a}-${b}`,
+    tag: '1. РАЗРЕД • ПУНЕ ДЕСЕТИЦЕ',
+    prompt: 'Одузми десетице:',
+    expression: `${a} − ${b} = ?`,
+    visualHtml: renderPlaceValueVisual(t1, 0, `Од ${desetica(t1)} (${a}) прецртавамо ${desetica(t2)} (${b}) — колико остаје?`, { removeTens: t2 }),
+    answer: String(ans),
+    choices: makeNumericChoices(ans, 10, 90, [10, 20]),
+    spokenText: `Колико је ${a} минус ${b}?`
+  };
+}
+
+// =========================================================================
+// 2. РАЗРЕД — ГЕНЕРАТОРИ ПО ОБЛАСТИМА
+// =========================================================================
+
+function genGrade2AddSub100() {
+  const isAdd = Math.random() < 0.55;
+  if (isAdd) {
+    const a = randInt(15, 68);
+    const b = randInt(7, 99 - a);
+    const ans = a + b;
+    return {
+      key: `g2-add-${a}-${b}`,
+      tag: '2. РАЗРЕД • САБИРАЊЕ ДО 100',
+      prompt: 'Израчунај збир:',
+      expression: `${a} + ${b} = ?`,
+      visualHtml: '',
+      answer: String(ans),
+      choices: makeNumericChoices(ans, 10, 100, [1, 2, 10]),
+      spokenText: `Колико је ${a} плус ${b}?`
+    };
+  }
+  const a = randInt(32, 98);
+  const b = randInt(8, a - 5);
+  const ans = a - b;
+  return {
+    key: `g2-sub-${a}-${b}`,
+    tag: '2. РАЗРЕД • ОДУЗИМАЊЕ ДО 100',
+    prompt: 'Израчунај разлику:',
+    expression: `${a} − ${b} = ?`,
+    visualHtml: '',
+    answer: String(ans),
+    choices: makeNumericChoices(ans, 1, 95, [1, 2, 10]),
+    spokenText: `Колико је ${a} минус ${b}?`
+  };
+}
+
+function genGrade2Mul() {
+  const a = randInt(2, 9);
+  const b = randInt(2, 9);
+  const ans = a * b;
+  const showVisual = a <= 6 && b <= 6;
+  return {
+    key: `g2-mul-${a}-${b}`,
+    tag: '2. РАЗРЕД • ТАБЛИЦА МНОЖЕЊА',
+    prompt: showVisual ? 'Погледај једнаке групе и помножи:' : 'Израчунај производ:',
+    expression: `${a} × ${b} = ?`,
+    visualHtml: showVisual ? renderMultiplicationGroupsVisual(a, b) : '',
+    answer: String(ans),
+    choices: makeNumericChoices(ans, 4, 90, [1, 2, a, b]),
+    spokenText: `Колико је ${a} пута ${b}?`
+  };
+}
+
+function genGrade2Div() {
+  const b = randInt(2, 9);
+  const ans = randInt(2, 9);
+  const a = b * ans;
+  return {
+    key: `g2-div-${a}-${b}`,
+    tag: '2. РАЗРЕД • ДЕЉЕЊЕ',
+    prompt: 'Израчунај количник:',
+    expression: `${a} ÷ ${b} = ?`,
+    visualHtml: '',
+    answer: String(ans),
+    choices: makeNumericChoices(ans, 1, 12, [1, 2, 3]),
+    spokenText: `Колико је ${a} подељено са ${b}?`
+  };
+}
+
+function genGrade2Equations() {
+  const mode = randInt(1, 3);
+  if (mode === 1) {
+    const x = randInt(5, 35);
+    const b = randInt(6, 30);
+    const sum = x + b;
+    return {
+      key: `g2-eq-add-${x}-${b}`,
+      tag: '2. РАЗРЕД • НЕПОЗНАТИ БРОЈ',
+      prompt: 'Пронађи непознати сабирак:',
+      expression: `? + ${b} = ${sum}`,
+      visualHtml: '',
+      answer: String(x),
+      choices: makeNumericChoices(x, 1, 70, [1, 2, 5, 10]),
+      spokenText: `Који број плус ${b} даје ${sum}?`
+    };
+  }
+  if (mode === 2) {
+    const x = randInt(4, 28);
+    const a = randInt(x + 6, 75);
+    const diff = a - x;
+    return {
+      key: `g2-eq-sub-${a}-${x}`,
+      tag: '2. РАЗРЕД • НЕПОЗНАТИ БРОЈ',
+      prompt: 'Пронађи непознати умањилац:',
+      expression: `${a} − ? = ${diff}`,
+      visualHtml: '',
+      answer: String(x),
+      choices: makeNumericChoices(x, 1, 60, [1, 2, 5, 10]),
+      spokenText: `${a} минус који број даје ${diff}?`
+    };
+  }
+  const a = randInt(2, 8);
+  const x = randInt(2, 9);
+  const prod = a * x;
+  return {
+    key: `g2-eq-mul-${a}-${x}`,
+    tag: '2. РАЗРЕД • НЕПОЗНАТИ ЧИНИЛАЦ',
+    prompt: 'Који број недостаје?',
+    expression: `${a} × ? = ${prod}`,
+    visualHtml: '',
+    answer: String(x),
+    choices: makeNumericChoices(x, 1, 12, [1, 2, 3]),
+    spokenText: `${a} пута који број даје ${prod}?`
+  };
+}
+
+// =========================================================================
+// 3. РАЗРЕД — ГЕНЕРАТОРИ ПО ОБЛАСТИМА
+// =========================================================================
+
+function genGrade3AddSub1000() {
+  const isAdd = Math.random() < 0.55;
+  if (isAdd) {
+    const a = randInt(12, 65) * 10 + randInt(0, 9);
+    const b = randInt(10, 32) * 10 + randInt(0, 9);
+    const ans = a + b;
+    return {
+      key: `g3-add-${a}-${b}`,
+      tag: '3. РАЗРЕД • ДО 1000',
+      prompt: 'Израчунај збир:',
+      expression: `${a} + ${b} = ?`,
+      visualHtml: '',
+      answer: String(ans),
+      choices: makeNumericChoices(ans, 100, 1000, [1, 10, 20, 100]),
+      spokenText: `Колико је ${a} плус ${b}?`
+    };
+  }
+  const a = randInt(40, 95) * 10 + randInt(0, 9);
+  const b = randInt(12, 35) * 10 + randInt(0, 9);
+  const ans = a - b;
+  return {
+    key: `g3-sub-${a}-${b}`,
+    tag: '3. РАЗРЕД • ДО 1000',
+    prompt: 'Израчунај разлику:',
+    expression: `${a} − ${b} = ?`,
+    visualHtml: '',
+    answer: String(ans),
+    choices: makeNumericChoices(ans, 10, 950, [1, 10, 20, 100]),
+    spokenText: `Колико је ${a} минус ${b}?`
+  };
+}
+
+function genGrade3MulDiv() {
+  const mode = randInt(1, 3);
+  if (mode === 1) {
+    // Двоцифрени × једноцифрени
+    const a = randInt(11, 28);
+    const b = randInt(2, 5);
+    const ans = a * b;
+    return {
+      key: `g3-mul-${a}-${b}`,
+      tag: '3. РАЗРЕД • МНОЖЕЊЕ',
+      prompt: 'Израчунај производ:',
+      expression: `${a} × ${b} = ?`,
+      visualHtml: '',
+      answer: String(ans),
+      choices: makeNumericChoices(ans, 20, 160, [2, 4, 10, b]),
+      spokenText: `Колико је ${a} пута ${b}?`
+    };
+  }
+  if (mode === 2) {
+    // Редослед рачунских операција
+    const a = randInt(5, 25);
+    const b = randInt(2, 7);
+    const c = randInt(2, 6);
+    const ans = a + b * c;
+    return {
+      key: `g3-order-${a}-${b}-${c}`,
+      tag: '3. РАЗРЕД • РЕДОСЛЕД ОПЕРАЦИЈА',
+      prompt: 'Пази на редослед (прво множење!):',
+      expression: `${a} + ${b} × ${c} = ?`,
+      visualHtml: '',
+      answer: String(ans),
+      choices: makeNumericChoices(ans, 10, 120, [2, 5, (a + b) * c - ans || 10]),
+      spokenText: `Пази на редослед рачунских операција. Колико је ${a} плус ${b} пута ${c}?`
+    };
+  }
+  // Дељење двоцифреног броја
+  const b = randInt(2, 6);
+  const ans = randInt(11, 24);
+  const a = b * ans;
+  return {
+    key: `g3-div-${a}-${b}`,
+    tag: '3. РАЗРЕД • ДЕЉЕЊЕ',
+    prompt: 'Израчунај количник:',
+    expression: `${a} ÷ ${b} = ?`,
+    visualHtml: '',
+    answer: String(ans),
+    choices: makeNumericChoices(ans, 5, 40, [1, 2, 4, 5]),
+    spokenText: `Колико је ${a} подељено са ${b}?`
+  };
+}
+
+function genGrade3Measure() {
+  const mode = randInt(1, 2);
+  if (mode === 1) {
+    // Читање сата
+    const hours = randInt(1, 12);
+    const minutes = pickRandom([0, 15, 30, 45]);
+    const fmt = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
+    const ans = fmt(hours, minutes);
+    const wrongSet = new Set([ans]);
+    while (wrongSet.size < 4) {
+      const wh = pickRandom([hours, ((hours % 12) + 1), (hours === 1 ? 12 : hours - 1)]);
+      const wm = pickRandom([0, 15, 30, 45]);
+      wrongSet.add(fmt(wh, wm));
     }
-    if (seen.has(candidate.expression)) {
-      // Кад су сви могући задаци на нивоу искоришћени, ресетуј скуп али избегни последњи задатак
+    return {
+      key: `g3-clock-${hours}-${minutes}`,
+      tag: '3. РАЗРЕД • МЕРЕЊЕ ВРЕМЕНА',
+      prompt: 'Колико сати показује сат на слици?',
+      expression: '',
+      visualHtml: renderClockVisual(hours, minutes),
+      answer: ans,
+      choices: shuffleArray([...wrongSet]).map((v) => ({ value: v, label: v })),
+      spokenText: 'Погледај малу и велику казаљку. Колико сати показује сат на слици?'
+    };
+  }
+
+  const unitTasks = [
+    { expr: '2 м = ? цм', ans: '200 цм', choices: ['200 цм', '20 цм', '2000 цм', '120 цм'], spoken: 'Колико центиметара има у два метра?' },
+    { expr: '1 м 40 цм = ? цм', ans: '140 цм', choices: ['140 цм', '104 цм', '41 цм', '1400 цм'], spoken: 'Колико центиметара има један метар и четрдесет центиметара?' },
+    { expr: '3 дм = ? цм', ans: '30 цм', choices: ['30 цм', '300 цм', '13 цм', '3 цм'], spoken: 'Колико центиметара има у три дециметра?' },
+    { expr: '2 кг = ? г', ans: '2000 г', choices: ['2000 г', '200 г', '20 г', '1200 г'], spoken: 'Колико грама има у два килограма?' },
+    { expr: '1 сат 15 мин = ? мин', ans: '75 мин', choices: ['75 мин', '65 мин', '115 мин', '85 мин'], spoken: 'Колико минута има један сат и петнаест минута?' },
+    { expr: '2 сата = ? мин', ans: '120 мин', choices: ['120 мин', '60 мин', '100 мин', '180 мин'], spoken: 'Колико минута имају два сата?' }
+  ];
+  const pick = pickRandom(unitTasks);
+  return {
+    key: `g3-unit-${pick.expr}`,
+    tag: '3. РАЗРЕД • ЈЕДИНИЦЕ МЕРЕ',
+    prompt: 'Претвори мерну јединицу:',
+    expression: pick.expr,
+    visualHtml: '',
+    answer: pick.ans,
+    choices: shuffleArray(pick.choices).map((c) => ({ value: c, label: c })),
+    spokenText: pick.spoken
+  };
+}
+
+function genGrade3Logic() {
+  const start = randInt(2, 15);
+  const step = randInt(3, 9);
+  const seq = [start, start + step, start + step * 2, start + step * 3];
+  const ans = start + step * 4;
+  return {
+    key: `g3-seq-${start}-${step}`,
+    tag: '3. РАЗРЕД • ЛОГИЧКИ НИЗ',
+    prompt: 'Откриј правило и настави низ:',
+    expression: `${seq.join(', ')}, ?`,
+    visualHtml: '',
+    answer: String(ans),
+    choices: makeNumericChoices(ans, start, ans + 20, [1, 2, step, step + 1]),
+    spokenText: `Који број долази следећи у низу: ${seq.join(', ')}?`
+  };
+}
+
+function generateQuestion(grade, topicId) {
+  if (grade === 1) {
+    const t = topicId === 'all'
+      ? pickRandom(['sets', 'add', 'sub', 'compare', 'shapes', 'tens'])
+      : topicId;
+    if (t === 'sets') return genGrade1Sets();
+    if (t === 'add') return genGrade1Addition();
+    if (t === 'sub') return genGrade1Subtraction();
+    if (t === 'compare') return genGrade1Compare();
+    if (t === 'shapes') return genGrade1Shapes();
+    return genGrade1Tens();
+  }
+
+  if (grade === 2) {
+    const t = topicId === 'all'
+      ? pickRandom(['addsub100', 'mul', 'div', 'equations'])
+      : topicId;
+    if (t === 'addsub100') return genGrade2AddSub100();
+    if (t === 'mul') return genGrade2Mul();
+    if (t === 'div') return genGrade2Div();
+    return genGrade2Equations();
+  }
+
+  const t = topicId === 'all'
+    ? pickRandom(['addsub1000', 'muldiv', 'measure', 'logic'])
+    : topicId;
+  if (t === 'addsub1000') return genGrade3AddSub1000();
+  if (t === 'muldiv') return genGrade3MulDiv();
+  if (t === 'measure') return genGrade3Measure();
+  return genGrade3Logic();
+}
+
+function mountMathGame(container, { onBackHome } = {}) {
+  let currentGrade = 1;
+  let currentTopic = 'all';
+  const seenByBucket = {};
+  let lastKey = '';
+
+  function generateUniqueQuestion(grade, topic) {
+    const bucketKey = `${grade}:${topic}`;
+    const seen = seenByBucket[bucketKey] || (seenByBucket[bucketKey] = new Set());
+    let candidate = generateQuestion(grade, topic);
+    for (let attempt = 0; attempt < 70; attempt++) {
+      if (!seen.has(candidate.key) && candidate.key !== lastKey) break;
+      candidate = generateQuestion(grade, topic);
+    }
+    if (seen.has(candidate.key)) {
       seen.clear();
-      for (let attempt = 0; attempt < 30 && candidate.expression === lastExpression; attempt++) {
-        candidate = generateQuestion(lvl);
+      for (let attempt = 0; attempt < 25 && candidate.key === lastKey; attempt++) {
+        candidate = generateQuestion(grade, topic);
       }
     }
-    seen.add(candidate.expression);
-    lastExpression = candidate.expression;
+    seen.add(candidate.key);
+    lastKey = candidate.key;
     return candidate;
   }
 
-  let question = generateUniqueQuestion(currentLevel);
+  let question = generateUniqueQuestion(currentGrade, currentTopic);
   let streak = 0;
   let answered = false;
   let wrongChoices = new Set();
@@ -13725,7 +15473,7 @@ function mountMathGame(container, { onBackHome } = {}) {
 
   function nextQuestion() {
     clearTimer();
-    question = generateUniqueQuestion(currentLevel);
+    question = generateUniqueQuestion(currentGrade, currentTopic);
     answered = false;
     wrongChoices = new Set();
     render();
@@ -13761,33 +15509,13 @@ function mountMathGame(container, { onBackHome } = {}) {
         showToast(`Невероватна серија од ${streak} тачних одговора!`, { type: 'success', icon: '🔥' });
       }
 
-      const res = appState.recordMathSolved(currentLevel);
+      appState.recordMathSolved(currentGrade);
       container.querySelectorAll('.math-answer-btn').forEach((b) => { b.disabled = true; });
-      if (res.unlockedNew) {
-        const nextLvl = res.unlockedNew;
-        nextTimer = setTimeout(async () => {
-          if (destroyed) return;
-          soundEngine.levelUp();
-          confetti3d.celebrationRain();
-          const meta = MATH_LEVELS.find((m) => m.level === nextLvl);
-          const goNext = await showLevelUpOfferModal({
-            title: `Одлично! Откључан је Ниво ${nextLvl}!`,
-            message: `Имаш ${res.count} тачних одговора на Нивоу ${currentLevel}. Желиш ли да пређеш на тежи ниво (${meta?.desc || ''})?`,
-            nextLabel: `Пређи на Ниво ${nextLvl} →`,
-            stayLabel: `Остани на Нивоу ${currentLevel}`
-          });
-          if (destroyed) return;
-          if (goNext) {
-            currentLevel = nextLvl;
-            streak = 0;
-          }
-          nextQuestion();
-        }, 850);
-      } else {
-        nextTimer = setTimeout(() => {
-          if (!destroyed) nextQuestion();
-        }, 1050);
-      }
+      renderProgressAndPills();
+
+      nextTimer = setTimeout(() => {
+        if (!destroyed) nextQuestion();
+      }, 1050);
     } else {
       streak = 0;
       wrongChoices.add(val);
@@ -13802,29 +15530,65 @@ function mountMathGame(container, { onBackHome } = {}) {
 
   function renderStreakHeader() {
     const el = container.querySelector('#math-streak-badge');
-    if (el) {
-      el.textContent = `🔥 Серија: ${streak}`;
-    }
+    if (el) el.textContent = `🔥 Серија: ${streak}`;
   }
 
-  function renderVisualAid(visual) {
-    if (!visual) return '';
-    if (visual.op === '+') {
+  function renderTopicPills() {
+    const topicsRow = container.querySelector('#math-topic-pills');
+    if (!topicsRow) return;
+    const gradeMeta = MATH_GRADES.find((g) => g.grade === currentGrade) || MATH_GRADES[0];
+    topicsRow.innerHTML = gradeMeta.topics.map((t) => {
+      const isActive = t.id === currentTopic;
       return `
-        <div class="math-visual-dots" aria-hidden="true">
-          <div class="math-dot-group">${'🟡'.repeat(visual.a)}</div>
-          <span style="font-weight:900;color:var(--sky)">+</span>
-          <div class="math-dot-group">${'🔵'.repeat(visual.b)}</div>
-        </div>
+        <button
+          type="button"
+          class="math-topic-pill ${isActive ? 'active' : ''}"
+          data-topic="${t.id}"
+          aria-selected="${isActive}"
+        >
+          <span>${t.icon}</span>
+          <span>${escapeHtml(t.label)}</span>
+        </button>
       `;
-    }
-    return `
-      <div class="math-visual-dots" aria-hidden="true">
-        <div class="math-dot-group">
-          ${'🟢'.repeat(visual.a - visual.b)}${'⚪'.repeat(visual.b)}
-        </div>
-      </div>
-    `;
+    }).join('');
+
+    topicsRow.querySelectorAll('.math-topic-pill[data-topic]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextTopic = btn.dataset.topic;
+        if (nextTopic === currentTopic) return;
+        soundEngine.click();
+        currentTopic = nextTopic;
+        nextQuestion();
+      });
+    });
+  }
+
+  function renderProgressAndPills() {
+    const solvedCount = appState.data.progress.mathSolvedCountByLevel[currentGrade] || 0;
+    const milestone = Math.max(10, Math.ceil((solvedCount + 1) / 10) * 10);
+    const pct = Math.min(100, Math.round(((solvedCount % 10) / 10) * 100));
+    const gradeMeta = MATH_GRADES.find((g) => g.grade === currentGrade) || MATH_GRADES[0];
+    const topicMeta = gradeMeta.topics.find((t) => t.id === currentTopic) || gradeMeta.topics[0];
+
+    container.querySelectorAll('.level-pill[data-grade]').forEach((pill) => {
+      const g = Number(pill.dataset.grade);
+      const isActive = g === currentGrade;
+      pill.classList.toggle('active', isActive);
+      pill.setAttribute('aria-selected', String(isActive));
+    });
+
+    container.querySelectorAll('.math-topic-pill[data-topic]').forEach((pill) => {
+      const isActive = pill.dataset.topic === currentTopic;
+      pill.classList.toggle('active', isActive);
+      pill.setAttribute('aria-selected', String(isActive));
+    });
+
+    const lbl = container.querySelector('#math-progress-label');
+    const fill = container.querySelector('#math-progress-fill');
+    const streakEl = container.querySelector('#math-streak-badge');
+    if (lbl) lbl.textContent = `${gradeMeta.title} • ${topicMeta.label} • Тачних у разреду: ${solvedCount}`;
+    if (fill) fill.style.width = `${solvedCount > 0 && solvedCount % 10 === 0 ? 100 : pct}%`;
+    if (streakEl) streakEl.textContent = `🔥 Серија: ${streak}`;
   }
 
   let shellMounted = false;
@@ -13832,7 +15596,6 @@ function mountMathGame(container, { onBackHome } = {}) {
   function ensureShell() {
     if (shellMounted) return;
     shellMounted = true;
-    const unlocked = appState.data.progress.mathUnlockedLevel;
 
     container.innerHTML = `
       <section class="game-view game-view-enter">
@@ -13842,30 +15605,30 @@ function mountMathGame(container, { onBackHome } = {}) {
               <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #9ED0FA;" aria-hidden="true">${renderKidsIcon('ui_math', 'title-svg-icon')}</div>
               <div>
                 <h1>Математички квиз</h1>
-                <p class="game-subtitle">Изабери тачан одговор • Серија тачних одговора доноси бонус поене!</p>
+                <p class="game-subtitle">Изабери разред и област • Сликовити задаци и серија бонус поена!</p>
               </div>
             </div>
             <button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>
           </div>
 
-          <div class="level-pills" role="tablist" aria-label="Нивои математике">
-            ${MATH_LEVELS.map((m) => {
-              const isLocked = m.level > unlocked;
-              const isActive = m.level === currentLevel;
+          <div class="level-pills" role="tablist" aria-label="Разреди математике">
+            ${MATH_GRADES.map((g) => {
+              const isActive = g.grade === currentGrade;
               return `
                 <button
                   type="button"
-                  class="level-pill ${isActive ? 'active' : ''} ${isLocked ? 'locked' : ''}"
-                  data-level="${m.level}"
-                  ${isLocked ? 'disabled' : ''}
+                  class="level-pill ${isActive ? 'active' : ''}"
+                  data-grade="${g.grade}"
                   aria-selected="${isActive}"
                 >
-                  <span class="lvl-icon">${isLocked ? '🔒' : '⭐'}</span>
-                  <span>${m.title} (${m.desc})</span>
+                  <span class="lvl-icon">🎓</span>
+                  <span>${g.title} (${g.desc})</span>
                 </button>
               `;
             }).join('')}
           </div>
+
+          <div class="math-topic-pills" id="math-topic-pills" role="tablist" aria-label="Области за изабрани разред"></div>
         </div>
 
         <div class="progress-strip">
@@ -13883,70 +15646,55 @@ function mountMathGame(container, { onBackHome } = {}) {
     const backBtn = container.querySelector('#btn-game-back-menu');
     if (backBtn && onBackHome) backBtn.addEventListener('click', onBackHome);
 
-    container.querySelectorAll('.level-pill[data-level]').forEach((btn) => {
+    container.querySelectorAll('.level-pill[data-grade]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const lvl = Number(btn.dataset.level);
-        if (lvl === currentLevel) return;
+        const g = Number(btn.dataset.grade);
+        if (g === currentGrade) return;
         soundEngine.click();
-        currentLevel = lvl;
+        currentGrade = g;
+        currentTopic = 'all';
         streak = 0;
+        renderTopicPills();
         nextQuestion();
       });
     });
+
+    renderTopicPills();
   }
 
   function render() {
     ensureShell();
-    const unlocked = appState.data.progress.mathUnlockedLevel;
-    const solvedCount = appState.data.progress.mathSolvedCountByLevel[currentLevel] || 0;
-    const req = UNLOCK_THRESHOLDS.math;
-    const pct = Math.min(100, Math.round((solvedCount / req) * 100));
-
-    container.querySelectorAll('.level-pill[data-level]').forEach((pill) => {
-      const lvl = Number(pill.dataset.level);
-      const isLocked = lvl > unlocked;
-      const isActive = lvl === currentLevel;
-      pill.disabled = isLocked;
-      pill.classList.toggle('locked', isLocked);
-      pill.classList.toggle('active', isActive);
-      pill.setAttribute('aria-selected', String(isActive));
-      const iconSpan = pill.querySelector('.lvl-icon');
-      if (iconSpan) iconSpan.textContent = isLocked ? '🔒' : '⭐';
-    });
-
-    const lbl = container.querySelector('#math-progress-label');
-    const fill = container.querySelector('#math-progress-fill');
-    const streakEl = container.querySelector('#math-streak-badge');
-    if (lbl) lbl.textContent = currentLevel < 3 && unlocked <= currentLevel
-      ? `Ниво ${currentLevel}: тачних ${solvedCount} / ${req} за Ниво ${currentLevel + 1}`
-      : `Ниво ${currentLevel}: тачних одговора ${solvedCount}`;
-    if (fill) fill.style.width = `${pct}%`;
-    if (streakEl) streakEl.textContent = `🔥 Серија: ${streak}`;
+    renderProgressAndPills();
 
     const stageEl = container.querySelector('#math-game-stage');
     if (!stageEl) return;
 
+    const isThreeCols = question.choices.length === 3;
+    const hasLongLabels = question.choices.some((c) => String(c.label).length > 5);
+
     stageEl.innerHTML = `
-      <div class="math-card-3d">
+      <div class="math-card-3d math-card-rich">
         <div class="math-kind-tag">${escapeHtml(question.tag)}</div>
-        <div class="math-expression">${escapeHtml(question.expression)}</div>
-        ${renderVisualAid(question.visual)}
+        ${question.prompt ? `<p class="math-prompt-text">${escapeHtml(question.prompt)}</p>` : ''}
+        ${question.expression ? `<div class="math-expression">${escapeHtml(question.expression)}</div>` : ''}
+        ${question.visualHtml || ''}
         <div class="audio-controls-bar" style="margin-top:14px;">
           <button type="button" class="btn-audio-3d" id="btn-math-read-task">🔊 Прочитај задатак</button>
         </div>
       </div>
 
-      <div class="math-answers-grid" aria-label="Понуђени одговори">
+      <div class="math-answers-grid ${isThreeCols ? 'math-answers-3' : ''}" aria-label="Понуђени одговори">
         ${question.choices.map((choice, idx) => {
-          const isWrong = wrongChoices.has(choice);
+          const isWrong = wrongChoices.has(choice.value);
           return `
             <button
               type="button"
-              class="math-answer-btn cube-color-${idx % 4} ${isWrong ? 'wrong-flash' : ''}"
-              data-choice="${choice}"
+              class="math-answer-btn cube-color-${idx % 4} ${hasLongLabels ? 'math-answer-text' : ''} ${isWrong ? 'wrong-flash' : ''}"
+              data-choice="${escapeHtml(choice.value)}"
               ${isWrong || answered ? 'disabled' : ''}
             >
-              ${choice}
+              ${choice.icon ? `<span class="math-choice-icon">${renderKidsIcon(choice.icon, 'math-choice-svg')}</span>` : ''}
+              <span>${escapeHtml(choice.label)}</span>
             </button>
           `;
         }).join('')}
@@ -13959,7 +15707,7 @@ function mountMathGame(container, { onBackHome } = {}) {
 
     stageEl.querySelectorAll('.math-answer-btn[data-choice]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        handleAnswer(Number(btn.dataset.choice), btn);
+        handleAnswer(btn.dataset.choice, btn);
       });
     });
 
@@ -13970,7 +15718,7 @@ function mountMathGame(container, { onBackHome } = {}) {
           speechEngine.stop();
           return;
         }
-        speechEngine.speakText(buildSpokenMathText(question), {
+        speechEngine.speakText(question.spokenText || question.prompt || question.expression, {
           onStateChange: (active) => {
             readBtn.classList.toggle('is-speaking', active);
             readBtn.textContent = active ? '⏹️ Заустави' : '🔊 Прочитај задатак';
@@ -14002,12 +15750,22 @@ function mountMathGame(container, { onBackHome } = {}) {
 }
 
 
-// === src/games/mislisaGame.js ===
+// ===== games/mislisaGame.js =====
 /**
  * ИГРА 4: Мислиша (Такмичарски задаци из математике)
  * Категорије: Предшколско, 1. разред, 2. разред, 3. разред
  * 5 понуђених одговора (А, Б, В, Г, Д) + опциона слика/цртеж + објашњење решења.
  */
+
+
+
+
+
+
+
+
+
+
 function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
   let activeGrade = 'all';
   let deck = [];
@@ -14391,13 +16149,22 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
 }
 
 
-// === src/games/funMazeGame.js ===
+// ===== games/funMazeGame.js =====
 /**
  * ЗАБАВА — Лавиринти: 4 нивоа × 5 лавирината (укупно 20 прича)
  * - Ниво 1 (Лако), Ниво 2 (Средње), Ниво 3 (Теже), Ниво 4 (Мајстор)
  * - Прича изнад табле + иконица на улазу и излазу + гласовно читање приче
  * - Управљање прстом, мишем, 3Д стрелицама и тастатуром без треперења
  */
+
+
+
+
+
+
+
+
+
 function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = {}) {
   const solvedStart = appState.data.progress.mazeSolvedIds || [];
   const firstUnsolved = MAZE_STORIES.find((m) => !solvedStart.includes(m.id)) || MAZE_STORIES[0];
@@ -15256,7 +17023,7 @@ function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = 
 }
 
 
-// === src/games/funMemoryGame.js ===
+// ===== games/funMemoryGame.js =====
 /**
  * ЗАБАВА — Игра меморије (3Д картице, 4 нивоа тежине)
  * - Ниво 1 (Лако): 4×4 (16 картица — 8 парова)
@@ -15265,12 +17032,21 @@ function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = 
  * - Ниво 4 (Мајстор): 6×5 (30 картица — 15 парова)
  * Глатка 3Д окретања без треперења (циљано ажурирање DOM-а), насумичан избор картица сваку партију.
  */
+
+
+
+
+
+
+
+
 const MEMORY_LEVELS = [
   { level: 1, title: 'Ниво 1', desc: '4×4', cols: 4, rows: 4, pairs: 8, rewardPts: 30, rewardStars: 1 },
   { level: 2, title: 'Ниво 2', desc: '5×4', cols: 5, rows: 4, pairs: 10, rewardPts: 45, rewardStars: 2 },
   { level: 3, title: 'Ниво 3', desc: '6×4', cols: 6, rows: 4, pairs: 12, rewardPts: 60, rewardStars: 2 },
   { level: 4, title: 'Ниво 4', desc: '6×5', cols: 6, rows: 5, pairs: 15, rewardPts: 80, rewardStars: 3 }
 ];
+
 const MEMORY_CARD_POOL = [
   { key: 'dog', icon: '🐶', label: 'КУЦА', tint: '#FFF2E6' },
   { key: 'cat', icon: '🐱', label: 'МАЦА', tint: '#FFF5EB' },
@@ -15301,6 +17077,7 @@ const MEMORY_CARD_POOL = [
   { key: 'icecream', icon: '🍦', label: 'СЛАДОЛЕД', tint: '#FFF3F8' },
   { key: 'cake', icon: '🎂', label: 'ТОРТА', tint: '#FFF4EC' }
 ];
+
 function mountMemoryGame(container, { onBackHome, embeddedInFunHub = false } = {}) {
   const solvedStart = appState.data.progress.memorySolvedLevels || [];
   const firstUnsolved = MEMORY_LEVELS.find((l) => !solvedStart.includes(l.level)) || MEMORY_LEVELS[0];
@@ -15819,7 +17596,7 @@ function mountMemoryGame(container, { onBackHome, embeddedInFunHub = false } = {
 }
 
 
-// === src/games/funQuizGame.js ===
+// ===== games/funQuizGame.js =====
 /**
  * ЗАБАВА — Забавни квиз (ИЛИ — ИЛИ, 2 картице са неонским позадинским светлом)
  * - Питање + 2 визуелне картице (лева и десна страна се насумично мешају)
@@ -15828,6 +17605,15 @@ function mountMemoryGame(container, { onBackHome, embeddedInFunHub = false } = {
  *   а нетачна неонско ЦРВЕНО позадинско светло
  * - Исписује се јасно објашњење зашто је тај одговор тачан (+ гласовно читање)
  */
+
+
+
+
+
+
+
+
+
 function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = {}) {
   let activeCategory = 'all';
   let deck = [];
@@ -16287,13 +18073,25 @@ function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = 
 }
 
 
-// === src/games/funHub.js ===
+// ===== games/funHub.js =====
 /**
  * ЗАБАВА — Почетни избор забавних игара кроз 3Д картице
  * - На уласку у Забаву приказују се 3 велике 3Д картице: Лавиринти, Меморија и Забавни квиз.
  * - Када се уђе у изабрану игру, игра се приказује самостално без пребацивача на друге игре
  *   све док се корисник не врати на главни мени (🏠 МЕНИ).
  */
+
+
+
+
+
+
+
+
+
+
+
+
 function mountFunHub(container, { onBackHome } = {}) {
   let activeGame = null; // null = Забава мени са картицама; 'mazes' | 'memory' | 'quiz'
   let subController = null;
@@ -16410,7 +18208,7 @@ function mountFunHub(container, { onBackHome } = {}) {
 }
 
 
-// === src/games/duelGame.js ===
+// ===== games/duelGame.js =====
 /**
  * ДУЕЛ МОД (2 играча на истом уређају)
  * 1. Упис два имена и избор игре:
@@ -16419,6 +18217,8 @@ function mountFunHub(container, { onBackHome } = {}) {
  *    - ❓ Питања: наизменично по 5 питања (укупно 10 без понављања), броји се и сабира број покушаја —
  *      мање покушаја побеђује!
  */
+
+
 
 
 
@@ -16573,6 +18373,7 @@ function buildDuelQuestionDeck(topic) {
   }
   return combined.slice(0, totalNeeded);
 }
+
 function mountDuelGame(container, { onBackHome } = {}) {
   let destroyed = false;
   let players = [rememberedNames[0] || '', rememberedNames[1] || ''];
@@ -17938,13 +19739,18 @@ function mountDuelGame(container, { onBackHome } = {}) {
 }
 
 
-// === src/auth/authModal.js ===
+// ===== auth/authModal.js =====
 /**
  * Једноставна пријава и регистрација корисника (само корисничко име + лозинка, без мејла)
  * - Непријављени корисници користе Дефолтни профил (Гост) са подразумеваним питањима.
  * - Пријављени корисник има своју потпуно изоловану базу питања и измене у Админ панелу
  *   важе искључиво за његовог корисника.
  */
+
+
+
+
+
 function openAuthModal({
   initialMode = null, // 'login' | 'register' | 'profile'
   reasonText = '',
@@ -18199,7 +20005,7 @@ function openAuthModal({
 }
 
 
-// === src/admin/adminPanel.js ===
+// ===== admin/adminPanel.js =====
 /**
  * Админ панел и ПИН прозор — потпуно без блинкања и поновног исцртавања модала.
  * - Поновно употребљив ПИН прозор (за Админ панел и за ресет поена из заглавља)
@@ -18207,6 +20013,8 @@ function openAuthModal({
  * - Аутоматска подршка за латиницу -> штампану ћирилицу са прегледом уживо
  * - Експлицитно чување преко дугмета „💾 Сачувај“
  */
+
+
 
 
 
@@ -19905,10 +21713,12 @@ function mountAdminPanel({ onContentUpdated, closeModal }) {
 }
 
 
-// === src/app.js ===
+// ===== app.js =====
 /**
  * ПАМЕТНИЦА 3Д — Главни модул, рутер и почетни 3Д екран
  */
+
+
 
 
 
@@ -20061,10 +21871,10 @@ function renderHome() {
         <button type="button" class="menu-card-3d menu-card-math" data-route="math" id="card-math">
           <div class="menu-card-top">
             <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_math', 'menu-svg-icon')}</div>
-            <span class="menu-badge-pill">Тачних: ${totalMath} • Ниво ${progress.mathUnlockedLevel}</span>
+            <span class="menu-badge-pill">Тачних: ${totalMath} • 1–3. разред</span>
           </div>
           <h2 class="menu-card-title">Математички квиз</h2>
-          <p class="menu-card-desc">Сабирање, одузимање, множење и бројевни низови уз серију бонус поена!</p>
+          <p class="menu-card-desc">Подељено по разредима: скупови, сабирање, одузимање, облици, множење и сат!</p>
           <span class="menu-card-cta">Играј сада →</span>
         </button>
 
@@ -20213,8 +22023,8 @@ function bootstrap() {
 
 bootstrap();
 
-})();
 
-</script>
+})();
+  </script>
 </body>
 </html>

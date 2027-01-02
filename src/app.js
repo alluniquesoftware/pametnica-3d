@@ -9,7 +9,7 @@ import { confetti3d } from './effects/confetti3d.js';
 import { attach3DTilt } from './core/ui.js';
 import { mountWordGame } from './games/wordGame.js?v=19';
 import { mountSentenceGame } from './games/sentenceGame.js?v=19';
-import { mountMathGame } from './games/mathGame.js?v=19';
+import { mountMathGame } from './games/mathGame.js?v=22';
 import { mountMislisaGame } from './games/mislisaGame.js?v=19';
 import { mountFunHub } from './games/funHub.js?v=19';
 import { mountDuelGame } from './games/duelGame.js?v=19';
@@ -155,10 +155,10 @@ function renderHome() {
         <button type="button" class="menu-card-3d menu-card-math" data-route="math" id="card-math">
           <div class="menu-card-top">
             <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_math', 'menu-svg-icon')}</div>
-            <span class="menu-badge-pill">Тачних: ${totalMath} • Ниво ${progress.mathUnlockedLevel}</span>
+            <span class="menu-badge-pill">Тачних: ${totalMath} • 1–3. разред</span>
           </div>
           <h2 class="menu-card-title">Математички квиз</h2>
-          <p class="menu-card-desc">Сабирање, одузимање, множење и бројевни низови уз серију бонус поена!</p>
+          <p class="menu-card-desc">Подељено по разредима: скупови, сабирање, одузимање, облици, множење и сат!</p>
           <span class="menu-card-cta">Играј сада →</span>
         </button>
 
