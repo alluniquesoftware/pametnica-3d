@@ -3,7 +3,7 @@
  * за свих 32 речи, 12 сцена реченица и Мислиша такмичарске задатке.
  */
 
-import { getMislisaVisual } from './mislisaVisuals.js?v=27';
+import { getMislisaVisual } from './mislisaVisuals.js?v=28';
 
 export const SVG_ILLUSTRATIONS = {
   // =========================================================

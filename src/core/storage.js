@@ -3,7 +3,7 @@
  * и JSON експорт/импорт базе података и шаблона.
  */
 
-import { createDefaultData } from '../data/defaultData.js?v=27';
+import { createDefaultData } from '../data/defaultData.js?v=28';
 
 export const STORAGE_KEY = 'pametnica_3d_data_v1';
 export const USERS_REGISTRY_KEY = 'pametnica_3d_users_v1';

@@ -8,8 +8,8 @@
  * За „Слово по слово“ користи чист гласовни изговор (П, С, М — а НЕ Пе, Ес, Ем!).
  */
 
-import { appState } from '../core/state.js?v=27';
-import { showToast } from '../core/ui.js?v=27';
+import { appState } from '../core/state.js?v=28';
+import { showToast } from '../core/ui.js?v=28';
 
 const CYR_TO_LAT = {
   'А': 'A', 'Б': 'B', 'В': 'V', 'Г': 'G', 'Д': 'D', 'Ђ': 'Đ', 'Е': 'E', 'Ж': 'Ž', 'З': 'Z', 'И': 'I',

@@ -14,13 +14,13 @@ import {
   WALL_LEFT,
   buildMazeGrid,
   findShortestPath
-} from '../data/mazesData.js?v=27';
-import { renderKidsIcon, getKidsIconCanvasImage } from '../data/iconPack.js?v=27';
-import { appState } from '../core/state.js?v=27';
-import { soundEngine } from '../audio/soundEngine.js?v=27';
-import { speechEngine } from '../audio/speechEngine.js?v=27';
-import { confetti3d } from '../effects/confetti3d.js?v=27';
-import { escapeHtml, showToast, showLevelUpOfferModal, spawnFloatingScore } from '../core/ui.js?v=27';
+} from '../data/mazesData.js?v=28';
+import { renderKidsIcon, getKidsIconCanvasImage } from '../data/iconPack.js?v=28';
+import { appState } from '../core/state.js?v=28';
+import { soundEngine } from '../audio/soundEngine.js?v=28';
+import { speechEngine } from '../audio/speechEngine.js?v=28';
+import { confetti3d } from '../effects/confetti3d.js?v=28';
+import { escapeHtml, showToast, showLevelUpOfferModal, spawnFloatingScore } from '../core/ui.js?v=28';
 
 export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = {}) {
   const solvedStart = appState.data.progress.mazeSolvedIds || [];

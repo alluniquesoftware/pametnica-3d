@@ -5,7 +5,7 @@
  * - Аутоматски спаја већ постојеће SVG_ILLUSTRATIONS и мапира емоџије у чисте SVG цртеже
  */
 
-import { SVG_ILLUSTRATIONS } from './illustrations.js?v=27';
+import { SVG_ILLUSTRATIONS } from './illustrations.js?v=28';
 
 export const KIDS_ICON_SVGS = {
   // =========================================================

@@ -7,15 +7,15 @@
  *      мање покушаја побеђује!
  */
 
-import { appState } from '../core/state.js?v=27';
-import { latinToSerbianCyrillic } from '../core/storage.js?v=27';
-import { soundEngine } from '../audio/soundEngine.js?v=27';
-import { speechEngine } from '../audio/speechEngine.js?v=27';
-import { confetti3d } from '../effects/confetti3d.js?v=27';
-import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js?v=27';
-import { MISLISA_LETTERS, SERBIAN_CYRILLIC_ALPHABET } from '../data/defaultData.js?v=27';
-import { renderMediaHtml } from '../data/illustrations.js?v=27';
-import { renderSentenceSceneHtml } from '../data/sentenceScenes.js?v=27';
+import { appState } from '../core/state.js?v=28';
+import { latinToSerbianCyrillic } from '../core/storage.js?v=28';
+import { soundEngine } from '../audio/soundEngine.js?v=28';
+import { speechEngine } from '../audio/speechEngine.js?v=28';
+import { confetti3d } from '../effects/confetti3d.js?v=28';
+import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js?v=28';
+import { MISLISA_LETTERS, SERBIAN_CYRILLIC_ALPHABET } from '../data/defaultData.js?v=28';
+import { renderMediaHtml } from '../data/illustrations.js?v=28';
+import { renderSentenceSceneHtml } from '../data/sentenceScenes.js?v=28';
 import {
   MAZE_LEVELS,
   MAZE_STORIES,
@@ -24,15 +24,15 @@ import {
   WALL_BOTTOM,
   WALL_LEFT,
   buildMazeGrid
-} from '../data/mazesData.js?v=27';
-import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=27';
-import { renderKidsIcon, renderEnhancedMediaHtml, getKidsIconCanvasImage } from '../data/iconPack.js?v=27';
+} from '../data/mazesData.js?v=28';
+import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=28';
+import { renderKidsIcon, renderEnhancedMediaHtml, getKidsIconCanvasImage } from '../data/iconPack.js?v=28';
 import {
   MEMORY_LEVELS,
   MEMORY_CARD_POOL,
   showMatchedCardPopup,
   dismissMatchedCardPopup
-} from './funMemoryGame.js?v=27';
+} from './funMemoryGame.js?v=28';
 
 let rememberedNames = ['', ''];
 
@@ -1548,14 +1548,14 @@ export function mountDuelGame(container, { onBackHome } = {}) {
                       ${renderEnhancedMediaHtml(q.wordItem)}
                     </div>
                   </div>
-                  <div class="duel-builder-slots duel-word-slots" id="duel-builder-slots" aria-label="Места за слова">
+                  <div class="slots-tray duel-builder-slots" id="duel-builder-slots" aria-label="Места за слова">
                     ${q.targetTokens.map((_, idx) => `
-                      <button type="button" class="letter-slot-3d duel-slot-btn" data-slot-idx="${idx}" aria-label="Слово ${idx + 1}"></button>
+                      <button type="button" class="letter-slot duel-slot-btn" data-slot-idx="${idx}" aria-label="Слово ${idx + 1}"></button>
                     `).join('')}
                   </div>
-                  <div class="duel-builder-tray" id="duel-builder-tray" aria-label="Понуђена слова">
+                  <div class="cubes-rack duel-builder-tray" id="duel-builder-tray" aria-label="Понуђена слова">
                     ${q.tiles.map((tile) => `
-                      <button type="button" class="letter-cube-3d cube-color-${tile.colorIdx} duel-tile-btn" data-tile-id="${tile.id}">
+                      <button type="button" class="cube-3d cube-color-${tile.colorIdx} duel-tile-btn" data-tile-id="${tile.id}">
                         ${escapeHtml(tile.text)}
                       </button>
                     `).join('')}
@@ -1566,14 +1566,16 @@ export function mountDuelGame(container, { onBackHome } = {}) {
                   </div>
                 ` : isSentences ? `
                   <div class="duel-builder-media duel-sentence-media">
-                    ${renderSentenceSceneHtml(q.sentenceItem, renderEnhancedMediaHtml)}
+                    <div class="picture-card-3d picture-card-wide picture-card-scene" style="margin:0 auto;">
+                      ${renderSentenceSceneHtml(q.sentenceItem, renderEnhancedMediaHtml)}
+                    </div>
                   </div>
                   <div class="sentence-slots-tray duel-builder-slots" id="duel-builder-slots" aria-label="Места за речи у реченици">
                     ${q.targetTokens.map((_, idx) => `
-                      <button type="button" class="sentence-slot-3d duel-slot-btn" data-slot-idx="${idx}" aria-label="Реч ${idx + 1}"></button>
+                      <button type="button" class="sentence-slot duel-slot-btn" data-slot-idx="${idx}" aria-label="Реч ${idx + 1}">${idx + 1}.</button>
                     `).join('')}
                   </div>
-                  <div class="word-tiles-tray duel-builder-tray" id="duel-builder-tray" aria-label="Понуђене речи">
+                  <div class="sentence-tiles-rack duel-builder-tray" id="duel-builder-tray" aria-label="Понуђене речи">
                     ${q.tiles.map((tile) => `
                       <button type="button" class="word-tile-3d cube-color-${tile.colorIdx} duel-tile-btn" data-tile-id="${tile.id}">
                         ${escapeHtml(tile.text)}
@@ -1700,11 +1702,13 @@ export function mountDuelGame(container, { onBackHome } = {}) {
 
         const syncBuilderDom = () => {
           const usedIds = new Set(placed.filter(Boolean).map((p) => p.id));
+          const nextEmpty = placed.findIndex((p) => p === null);
           container.querySelectorAll('.duel-slot-btn[data-slot-idx]').forEach((slotEl) => {
             const i = Number(slotEl.dataset.slotIdx);
             const item = placed[i];
-            slotEl.textContent = item ? item.text : '';
+            slotEl.textContent = item ? item.text : (isSentences ? `${i + 1}.` : '');
             slotEl.classList.toggle('filled', Boolean(item));
+            slotEl.classList.toggle('next-target', !answered && i === nextEmpty);
             slotEl.disabled = answered || !item;
           });
           container.querySelectorAll('.duel-tile-btn[data-tile-id]').forEach((tileEl) => {
