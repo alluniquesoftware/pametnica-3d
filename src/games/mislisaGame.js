@@ -6,7 +6,7 @@
 
 import { MISLISA_GRADES, MISLISA_LETTERS } from '../data/defaultData.js';
 import { renderMediaHtml } from '../data/illustrations.js';
-import { appState } from '../core/state.js';
+import { appState } from '../core/state.js?v=11';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';

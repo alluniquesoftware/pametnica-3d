@@ -6,16 +6,130 @@
 import { createDefaultData } from '../data/defaultData.js';
 
 export const STORAGE_KEY = 'pametnica_3d_data_v1';
+export const USERS_REGISTRY_KEY = 'pametnica_3d_users_v1';
+export const ACTIVE_USER_KEY = 'pametnica_3d_active_user_v1';
+export const GUEST_DATA_KEY = 'pametnica_3d_guest_v1';
+
+export function normalizeUsername(raw) {
+  return String(raw || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+export function getUserDataKey(username) {
+  const norm = normalizeUsername(username);
+  return norm ? `pametnica_3d_user_data_${encodeURIComponent(norm)}` : GUEST_DATA_KEY;
+}
 
 /**
- * Учитава и спаја сачуване податке са подразумеваном структуром.
+ * Хешира лозинку (SHA-256 преко Web Crypto API са чистим JS fallback-ом за офлајн file://).
  */
-export function loadStoredData() {
-  const defaults = createDefaultData();
+export async function hashPassword(password, salt = 'pametnica3d') {
+  const text = `${salt}::${String(password || '')}`;
+  if (typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined') {
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+    } catch {
+      // fallback испод
+    }
+  }
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= ch + i;
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+  return `fb_${(h1 >>> 0).toString(16).padStart(8, '0')}${(h2 >>> 0).toString(16).padStart(8, '0')}`;
+}
+
+export function loadUsersRegistry() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(USERS_REGISTRY_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveUsersRegistry(registry) {
+  try {
+    localStorage.setItem(USERS_REGISTRY_KEY, JSON.stringify(registry));
+    return { ok: true };
+  } catch (err) {
+    console.error('Грешка при чувању регистра корисника:', err);
+    return { ok: false, error: 'Меморија прегледача је пуна.' };
+  }
+}
+
+export function loadActiveUser() {
+  try {
+    const norm = normalizeUsername(localStorage.getItem(ACTIVE_USER_KEY) || '');
+    if (!norm) return null;
+    const reg = loadUsersRegistry();
+    const rec = reg[norm];
+    if (!rec) return null;
+    return { username: rec.username, displayName: rec.displayName || rec.username };
+  } catch {
+    return null;
+  }
+}
+
+export function saveActiveUser(username) {
+  try {
+    const norm = normalizeUsername(username);
+    if (!norm) {
+      localStorage.removeItem(ACTIVE_USER_KEY);
+    } else {
+      localStorage.setItem(ACTIVE_USER_KEY, norm);
+    }
+  } catch {}
+}
+
+/**
+ * Учитава податке за конкретног корисника (или дефолтни профил за непријављеног госта).
+ * За госта питања су УВЕК оригинална подразумевана (непромењена изменама других корисника).
+ */
+export function loadStoredData(username = null) {
+  const defaults = createDefaultData();
+  const norm = normalizeUsername(username);
+  const key = getUserDataKey(norm);
+
+  try {
+    let raw = localStorage.getItem(key);
+    // Једнократна миграција напретка госта са старог кључа (само напредак и подешавања)
+    if (!raw && !norm) {
+      const legacy = localStorage.getItem(STORAGE_KEY);
+      if (legacy) {
+        const parsedLegacy = JSON.parse(legacy);
+        const normalized = normalizeDatabase(
+          { settings: parsedLegacy?.settings, progress: parsedLegacy?.progress },
+          defaults
+        );
+        return normalized;
+      }
+      return defaults;
+    }
     if (!raw) return defaults;
     const parsed = JSON.parse(raw);
+
+    if (!norm) {
+      // Гост увек има чиста дефолтна питања; чувају се само његов напредак и подешавања звука
+      return normalizeDatabase(
+        {
+          seedVersion: defaults.seedVersion,
+          settings: parsed?.settings,
+          progress: parsed?.progress
+        },
+        defaults
+      );
+    }
+
     return normalizeDatabase(parsed, defaults);
   } catch (err) {
     console.warn('Грешка при читању localStorage, користе се почетни подаци:', err);
@@ -110,12 +224,17 @@ export function normalizeDatabase(parsed, fallback = createDefaultData()) {
 }
 
 /**
- * Чува стање у localStorage. Враћа { ok, error }.
+ * Чува стање у localStorage за датог корисника (или госта). Враћа { ok, error }.
  */
-export function saveStoredData(data) {
+export function saveStoredData(data, username = null) {
+  const norm = normalizeUsername(username);
+  const key = getUserDataKey(norm);
   try {
-    const serialized = JSON.stringify(data);
-    localStorage.setItem(STORAGE_KEY, serialized);
+    const payload = norm
+      ? data
+      : { version: 1, seedVersion: data.seedVersion || 2, settings: data.settings, progress: data.progress };
+    const serialized = JSON.stringify(payload);
+    localStorage.setItem(key, serialized);
     return { ok: true, bytes: serialized.length * 2 };
   } catch (err) {
     console.error('Неуспешно чување у localStorage:', err);
@@ -127,11 +246,12 @@ export function saveStoredData(data) {
 }
 
 /**
- * Враћа процену заузећа localStorage-а у KB (приближан лимит 5 MB).
+ * Враћа процену заузећа localStorage-а у KB за активног корисника (приближан лимит 5 MB).
  */
-export function getStorageUsage() {
+export function getStorageUsage(username = null) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || '';
+    const key = getUserDataKey(username);
+    const raw = localStorage.getItem(key) || '';
     const bytes = raw.length * 2;
     const kb = Math.round((bytes / 1024) * 10) / 10;
     const maxKb = 5120;

@@ -2,21 +2,22 @@
  * ПАМЕТНИЦА 3Д — Главни модул, рутер и почетни 3Д екран
  */
 
-import { appState } from './core/state.js';
+import { appState } from './core/state.js?v=11';
 import { soundEngine } from './audio/soundEngine.js';
 import { speechEngine } from './audio/speechEngine.js';
 import { confetti3d } from './effects/confetti3d.js';
 import { attach3DTilt } from './core/ui.js';
-import { mountWordGame } from './games/wordGame.js?v=6';
-import { mountSentenceGame } from './games/sentenceGame.js?v=6';
-import { mountMathGame } from './games/mathGame.js?v=6';
-import { mountMislisaGame } from './games/mislisaGame.js?v=6';
-import { mountFunHub } from './games/funHub.js?v=10';
-import { mountDuelGame } from './games/duelGame.js?v=10';
-import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=10';
+import { mountWordGame } from './games/wordGame.js?v=11';
+import { mountSentenceGame } from './games/sentenceGame.js?v=11';
+import { mountMathGame } from './games/mathGame.js?v=11';
+import { mountMislisaGame } from './games/mislisaGame.js?v=11';
+import { mountFunHub } from './games/funHub.js?v=11';
+import { mountDuelGame } from './games/duelGame.js?v=11';
+import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=11';
 import { MAZE_STORIES } from './data/mazesData.js?v=6';
 import { FUN_QUIZ_QUESTIONS } from './data/funQuizData.js?v=9';
-import { openAdminFlow, openPinPromptModal } from './admin/adminPanel.js';
+import { openAdminFlow, openPinPromptModal } from './admin/adminPanel.js?v=11';
+import { openAuthModal } from './auth/authModal.js?v=11';
 import { showToast } from './core/ui.js';
 
 let currentRoute = 'home';
@@ -27,6 +28,8 @@ const scoreEl = document.getElementById('header-score');
 const starsEl = document.getElementById('header-stars');
 const scorePillEl = document.getElementById('stat-points-pill');
 const starsPillEl = document.getElementById('stat-stars-pill');
+const authProfileBtn = document.getElementById('btn-auth-profile');
+const headerUserNameEl = document.getElementById('header-user-name');
 const resetScoreBtn = document.getElementById('btn-reset-score-pin');
 const soundBtn = document.getElementById('btn-sound');
 const soundIcon = document.getElementById('sound-icon');
@@ -46,6 +49,15 @@ function syncHeader(data, meta = {}) {
     starsPillEl.classList.remove('bump');
     void starsPillEl.offsetWidth;
     starsPillEl.classList.add('bump');
+  }
+
+  const user = appState.getCurrentUser();
+  if (authProfileBtn && headerUserNameEl) {
+    authProfileBtn.classList.toggle('logged-in', Boolean(user));
+    headerUserNameEl.textContent = user ? user.displayName : 'Пријава';
+    authProfileBtn.title = user
+      ? `Пријављен: ${user.displayName} (кликни за профил или одјаву)`
+      : 'Дефолтни профил (Гост) — кликни за пријаву';
   }
 
   const enabled = data.settings.soundEnabled;
@@ -188,8 +200,34 @@ function refreshCurrentView() {
   }
 }
 
+function openProfileModal(options = {}) {
+  speechEngine.stop();
+  openAuthModal({
+    ...options,
+    onAuthChanged: () => {
+      syncHeader(appState.data);
+      refreshCurrentView();
+      if (options.onAfterAuth) options.onAfterAuth();
+    },
+    onOpenAdmin: () => openAdmin()
+  });
+}
+
 function openAdmin() {
   speechEngine.stop();
+  if (!appState.isLoggedIn()) {
+    openProfileModal({
+      initialMode: 'login',
+      reasonText: 'Дефолтни профил (Гост) користи основна питања. Пријавите се или направите налог да бисте мењали питања само за свог корисника.',
+      onAfterAuth: () => {
+        if (appState.isLoggedIn()) {
+          openAdminFlow({ onContentUpdated: refreshCurrentView });
+        }
+      }
+    });
+    return;
+  }
+
   openAdminFlow({
     onContentUpdated: refreshCurrentView
   });
@@ -220,6 +258,13 @@ function bootstrap() {
   });
 
   homeBtn.addEventListener('click', goHome);
+
+  if (authProfileBtn) {
+    authProfileBtn.addEventListener('click', () => {
+      soundEngine.click();
+      openProfileModal();
+    });
+  }
 
   if (resetScoreBtn) {
     resetScoreBtn.addEventListener('click', () => {

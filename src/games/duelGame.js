@@ -7,8 +7,8 @@
  *      мање покушаја побеђује!
  */
 
-import { appState } from '../core/state.js';
-import { latinToSerbianCyrillic } from '../core/storage.js';
+import { appState } from '../core/state.js?v=11';
+import { latinToSerbianCyrillic } from '../core/storage.js?v=11';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';
@@ -25,7 +25,7 @@ import {
   buildMazeGrid
 } from '../data/mazesData.js?v=6';
 import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=9';
-import { MEMORY_LEVELS, MEMORY_CARD_POOL } from './funMemoryGame.js?v=10';
+import { MEMORY_LEVELS, MEMORY_CARD_POOL } from './funMemoryGame.js?v=11';
 
 let rememberedNames = ['', ''];
 

@@ -3,14 +3,115 @@
  */
 
 import { createDefaultData } from '../data/defaultData.js';
-import { loadStoredData, saveStoredData, generateId } from './storage.js';
+import {
+  loadStoredData,
+  saveStoredData,
+  generateId,
+  normalizeUsername,
+  hashPassword,
+  loadUsersRegistry,
+  saveUsersRegistry,
+  loadActiveUser,
+  saveActiveUser
+} from './storage.js?v=11';
 import { soundEngine } from '../audio/soundEngine.js';
 
 class AppState {
   constructor() {
-    this.data = loadStoredData();
+    this.currentUser = loadActiveUser();
+    this.data = loadStoredData(this.currentUser?.username || null);
     this.listeners = new Set();
     soundEngine.setEnabled(this.data.settings.soundEnabled);
+  }
+
+  isLoggedIn() {
+    return Boolean(this.currentUser);
+  }
+
+  getCurrentUser() {
+    return this.currentUser;
+  }
+
+  getRegisteredUserCount() {
+    return Object.keys(loadUsersRegistry()).length;
+  }
+
+  async registerUser(rawUsername, password) {
+    const displayName = String(rawUsername || '').trim();
+    const norm = normalizeUsername(displayName);
+    const pass = String(password || '');
+
+    if (norm.length < 2) {
+      return { ok: false, error: 'Корисничко име мора имати најмање 2 слова.' };
+    }
+    if (norm.length > 24) {
+      return { ok: false, error: 'Корисничко име може имати највише 24 карактера.' };
+    }
+    if (pass.length < 3) {
+      return { ok: false, error: 'Лозинка мора имати најмање 3 карактера.' };
+    }
+
+    const reg = loadUsersRegistry();
+    if (reg[norm]) {
+      return { ok: false, error: 'Ово корисничко име већ постоји. Изаберите друго или се пријавите.' };
+    }
+
+    const passHash = await hashPassword(pass, norm);
+    reg[norm] = {
+      username: norm,
+      displayName,
+      passHash,
+      createdAt: Date.now()
+    };
+    const saveRegRes = saveUsersRegistry(reg);
+    if (!saveRegRes.ok) return saveRegRes;
+
+    const freshUserData = createDefaultData();
+    const saveDataRes = saveStoredData(freshUserData, norm);
+    if (!saveDataRes.ok) return saveDataRes;
+
+    this.currentUser = { username: norm, displayName };
+    saveActiveUser(norm);
+    this.data = freshUserData;
+    soundEngine.setEnabled(this.data.settings.soundEnabled);
+    this.notify({ userChanged: true, contentChanged: true, scoreChanged: true, starsChanged: true });
+    return { ok: true, user: this.currentUser };
+  }
+
+  async loginUser(rawUsername, password) {
+    const norm = normalizeUsername(rawUsername);
+    const pass = String(password || '');
+
+    if (!norm || !pass) {
+      return { ok: false, error: 'Унесите корисничко име и лозинку.' };
+    }
+
+    const reg = loadUsersRegistry();
+    const rec = reg[norm];
+    if (!rec) {
+      return { ok: false, error: 'Корисник не постоји. Проверите име или направите нови налог.' };
+    }
+
+    const passHash = await hashPassword(pass, norm);
+    if (passHash !== rec.passHash) {
+      return { ok: false, error: 'Погрешна лозинка. Покушајте поново.' };
+    }
+
+    this.currentUser = { username: rec.username, displayName: rec.displayName || rec.username };
+    saveActiveUser(rec.username);
+    this.data = loadStoredData(rec.username);
+    soundEngine.setEnabled(this.data.settings.soundEnabled);
+    this.notify({ userChanged: true, contentChanged: true, scoreChanged: true, starsChanged: true });
+    return { ok: true, user: this.currentUser };
+  }
+
+  logoutUser() {
+    this.currentUser = null;
+    saveActiveUser('');
+    this.data = loadStoredData(null);
+    soundEngine.setEnabled(this.data.settings.soundEnabled);
+    this.notify({ userChanged: true, contentChanged: true, scoreChanged: true, starsChanged: true });
+    return { ok: true };
   }
 
   subscribe(fn) {
@@ -23,7 +124,7 @@ class AppState {
   }
 
   persist(meta = {}) {
-    const res = saveStoredData(this.data);
+    const res = saveStoredData(this.data, this.currentUser?.username || null);
     this.notify({ ...meta, saveResult: res });
     return res;
   }

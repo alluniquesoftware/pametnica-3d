@@ -7,7 +7,7 @@
  * Глатка 3Д окретања без треперења (циљано ажурирање DOM-а), насумичан избор картица сваку партију.
  */
 
-import { appState } from '../core/state.js';
+import { appState } from '../core/state.js?v=11';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';

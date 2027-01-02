@@ -413,6 +413,53 @@ button {
   margin-top: 2px;
 }
 
+.user-profile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 15px;
+  background: #F3F7FE;
+  border: 2px solid #D7E4F5;
+  box-shadow: 0 4px 0 #C7D7EE;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-primary);
+  transition: transform 0.15s var(--ease-bounce), box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.user-profile-pill:hover {
+  transform: translateY(-2px);
+  background: #EAF3FF;
+  box-shadow: 0 6px 0 #BBD0EB;
+}
+
+.user-profile-pill:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #BBD0EB;
+}
+
+.user-profile-pill.logged-in {
+  background: var(--mint-soft);
+  border-color: #8CE0B8;
+  box-shadow: 0 4px 0 #6FD2A7;
+  color: #0E5E3E;
+}
+
+.user-profile-pill.logged-in:hover {
+  background: #D2F7E7;
+  box-shadow: 0 6px 0 #5CC89B;
+}
+
+.user-pill-name {
+  max-width: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .icon-btn-3d {
   width: 46px;
   height: 46px;
@@ -4256,6 +4303,217 @@ button {
   }
 }
 
+/* =========================================================
+   Кориснички налог (Пријава / Нови корисник — без мејла)
+   ========================================================= */
+.admin-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--mint-soft);
+  border: 2px solid #8CE0B8;
+  color: #0E5E3E;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.auth-modal-card {
+  width: min(460px, 94vw);
+  padding: 22px 24px 24px;
+}
+
+.auth-modal-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.auth-modal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-modal-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: var(--sky-soft);
+  box-shadow: 0 4px 0 #B5D9FF;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.auth-modal-title-row h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 21px;
+  color: var(--ink-primary);
+}
+
+.auth-modal-sub {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.auth-reason-banner {
+  margin-bottom: 14px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--sun-soft);
+  border: 2px solid #FFE08A;
+  color: #7D4A00;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.auth-tab-btn {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #F1F5FB;
+  border: 2px solid #DFE8F5;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.auth-tab-btn.active {
+  background: linear-gradient(180deg, #4BA8FF 0%, var(--sky) 100%);
+  border-color: var(--sky);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 var(--sky-dark);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.auth-field label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+
+.auth-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid #D5E2F2;
+  background: #FFFFFF;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.auth-input:focus {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 4px rgba(59, 158, 255, 0.18);
+}
+
+.auth-error-msg {
+  min-height: 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+.auth-submit-btn {
+  width: 100%;
+  padding: 13px 18px;
+  font-size: 16px;
+}
+
+.auth-info-note {
+  margin-top: 14px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: #F4F8FE;
+  border: 1px solid #DDE7F5;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.auth-profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-profile-badge {
+  align-self: flex-start;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--mint-soft);
+  color: #0E5E3E;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.auth-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.auth-stat-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: #F5F9FF;
+  border: 2px solid #E2ECF8;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.auth-stat-box strong {
+  font-size: 17px;
+  color: var(--ink-primary);
+}
+
+.auth-profile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 </style>
 </head>
 <body>
@@ -4306,6 +4564,11 @@ button {
             <span class="stat-value" id="header-stars">0</span>
           </div>
         </div>
+
+        <button id="btn-auth-profile" class="user-profile-pill" type="button" aria-label="Кориснички налог" title="Пријава или промена корисника">
+          <span class="user-pill-icon" aria-hidden="true">👤</span>
+          <span class="user-pill-name" id="header-user-name">Пријава</span>
+        </button>
 
         <button id="btn-reset-score-pin" class="icon-btn-3d icon-btn-reset" type="button" aria-label="Ресетуј поене (ПИН)" title="Ресетуј поене на 0 (ПИН)">
           <span aria-hidden="true">↺</span>
@@ -6954,16 +7217,124 @@ const confetti3d = new Confetti3D();
  * и JSON експорт/импорт базе података и шаблона.
  */
 const STORAGE_KEY = 'pametnica_3d_data_v1';
+const USERS_REGISTRY_KEY = 'pametnica_3d_users_v1';
+const ACTIVE_USER_KEY = 'pametnica_3d_active_user_v1';
+const GUEST_DATA_KEY = 'pametnica_3d_guest_v1';
+function normalizeUsername(raw) {
+  return String(raw || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+function getUserDataKey(username) {
+  const norm = normalizeUsername(username);
+  return norm ? `pametnica_3d_user_data_${encodeURIComponent(norm)}` : GUEST_DATA_KEY;
+}
 
 /**
- * Учитава и спаја сачуване податке са подразумеваном структуром.
+ * Хешира лозинку (SHA-256 преко Web Crypto API са чистим JS fallback-ом за офлајн file://).
  */
-function loadStoredData() {
-  const defaults = createDefaultData();
+async function hashPassword(password, salt = 'pametnica3d') {
+  const text = `${salt}::${String(password || '')}`;
+  if (typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined') {
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+    } catch {
+      // fallback испод
+    }
+  }
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= ch + i;
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+  return `fb_${(h1 >>> 0).toString(16).padStart(8, '0')}${(h2 >>> 0).toString(16).padStart(8, '0')}`;
+}
+function loadUsersRegistry() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(USERS_REGISTRY_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+function saveUsersRegistry(registry) {
+  try {
+    localStorage.setItem(USERS_REGISTRY_KEY, JSON.stringify(registry));
+    return { ok: true };
+  } catch (err) {
+    console.error('Грешка при чувању регистра корисника:', err);
+    return { ok: false, error: 'Меморија прегледача је пуна.' };
+  }
+}
+function loadActiveUser() {
+  try {
+    const norm = normalizeUsername(localStorage.getItem(ACTIVE_USER_KEY) || '');
+    if (!norm) return null;
+    const reg = loadUsersRegistry();
+    const rec = reg[norm];
+    if (!rec) return null;
+    return { username: rec.username, displayName: rec.displayName || rec.username };
+  } catch {
+    return null;
+  }
+}
+function saveActiveUser(username) {
+  try {
+    const norm = normalizeUsername(username);
+    if (!norm) {
+      localStorage.removeItem(ACTIVE_USER_KEY);
+    } else {
+      localStorage.setItem(ACTIVE_USER_KEY, norm);
+    }
+  } catch {}
+}
+
+/**
+ * Учитава податке за конкретног корисника (или дефолтни профил за непријављеног госта).
+ * За госта питања су УВЕК оригинална подразумевана (непромењена изменама других корисника).
+ */
+function loadStoredData(username = null) {
+  const defaults = createDefaultData();
+  const norm = normalizeUsername(username);
+  const key = getUserDataKey(norm);
+
+  try {
+    let raw = localStorage.getItem(key);
+    // Једнократна миграција напретка госта са старог кључа (само напредак и подешавања)
+    if (!raw && !norm) {
+      const legacy = localStorage.getItem(STORAGE_KEY);
+      if (legacy) {
+        const parsedLegacy = JSON.parse(legacy);
+        const normalized = normalizeDatabase(
+          { settings: parsedLegacy?.settings, progress: parsedLegacy?.progress },
+          defaults
+        );
+        return normalized;
+      }
+      return defaults;
+    }
     if (!raw) return defaults;
     const parsed = JSON.parse(raw);
+
+    if (!norm) {
+      // Гост увек има чиста дефолтна питања; чувају се само његов напредак и подешавања звука
+      return normalizeDatabase(
+        {
+          seedVersion: defaults.seedVersion,
+          settings: parsed?.settings,
+          progress: parsed?.progress
+        },
+        defaults
+      );
+    }
+
     return normalizeDatabase(parsed, defaults);
   } catch (err) {
     console.warn('Грешка при читању localStorage, користе се почетни подаци:', err);
@@ -7057,12 +7428,17 @@ function normalizeDatabase(parsed, fallback = createDefaultData()) {
 }
 
 /**
- * Чува стање у localStorage. Враћа { ok, error }.
+ * Чува стање у localStorage за датог корисника (или госта). Враћа { ok, error }.
  */
-function saveStoredData(data) {
+function saveStoredData(data, username = null) {
+  const norm = normalizeUsername(username);
+  const key = getUserDataKey(norm);
   try {
-    const serialized = JSON.stringify(data);
-    localStorage.setItem(STORAGE_KEY, serialized);
+    const payload = norm
+      ? data
+      : { version: 1, seedVersion: data.seedVersion || 2, settings: data.settings, progress: data.progress };
+    const serialized = JSON.stringify(payload);
+    localStorage.setItem(key, serialized);
     return { ok: true, bytes: serialized.length * 2 };
   } catch (err) {
     console.error('Неуспешно чување у localStorage:', err);
@@ -7074,11 +7450,12 @@ function saveStoredData(data) {
 }
 
 /**
- * Враћа процену заузећа localStorage-а у KB (приближан лимит 5 MB).
+ * Враћа процену заузећа localStorage-а у KB за активног корисника (приближан лимит 5 MB).
  */
-function getStorageUsage() {
+function getStorageUsage(username = null) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || '';
+    const key = getUserDataKey(username);
+    const raw = localStorage.getItem(key) || '';
     const bytes = raw.length * 2;
     const kb = Math.round((bytes / 1024) * 10) / 10;
     const maxKb = 5120;
@@ -7244,9 +7621,100 @@ function generateId(prefix = 'item') {
 
 class AppState {
   constructor() {
-    this.data = loadStoredData();
+    this.currentUser = loadActiveUser();
+    this.data = loadStoredData(this.currentUser?.username || null);
     this.listeners = new Set();
     soundEngine.setEnabled(this.data.settings.soundEnabled);
+  }
+
+  isLoggedIn() {
+    return Boolean(this.currentUser);
+  }
+
+  getCurrentUser() {
+    return this.currentUser;
+  }
+
+  getRegisteredUserCount() {
+    return Object.keys(loadUsersRegistry()).length;
+  }
+
+  async registerUser(rawUsername, password) {
+    const displayName = String(rawUsername || '').trim();
+    const norm = normalizeUsername(displayName);
+    const pass = String(password || '');
+
+    if (norm.length < 2) {
+      return { ok: false, error: 'Корисничко име мора имати најмање 2 слова.' };
+    }
+    if (norm.length > 24) {
+      return { ok: false, error: 'Корисничко име може имати највише 24 карактера.' };
+    }
+    if (pass.length < 3) {
+      return { ok: false, error: 'Лозинка мора имати најмање 3 карактера.' };
+    }
+
+    const reg = loadUsersRegistry();
+    if (reg[norm]) {
+      return { ok: false, error: 'Ово корисничко име већ постоји. Изаберите друго или се пријавите.' };
+    }
+
+    const passHash = await hashPassword(pass, norm);
+    reg[norm] = {
+      username: norm,
+      displayName,
+      passHash,
+      createdAt: Date.now()
+    };
+    const saveRegRes = saveUsersRegistry(reg);
+    if (!saveRegRes.ok) return saveRegRes;
+
+    const freshUserData = createDefaultData();
+    const saveDataRes = saveStoredData(freshUserData, norm);
+    if (!saveDataRes.ok) return saveDataRes;
+
+    this.currentUser = { username: norm, displayName };
+    saveActiveUser(norm);
+    this.data = freshUserData;
+    soundEngine.setEnabled(this.data.settings.soundEnabled);
+    this.notify({ userChanged: true, contentChanged: true, scoreChanged: true, starsChanged: true });
+    return { ok: true, user: this.currentUser };
+  }
+
+  async loginUser(rawUsername, password) {
+    const norm = normalizeUsername(rawUsername);
+    const pass = String(password || '');
+
+    if (!norm || !pass) {
+      return { ok: false, error: 'Унесите корисничко име и лозинку.' };
+    }
+
+    const reg = loadUsersRegistry();
+    const rec = reg[norm];
+    if (!rec) {
+      return { ok: false, error: 'Корисник не постоји. Проверите име или направите нови налог.' };
+    }
+
+    const passHash = await hashPassword(pass, norm);
+    if (passHash !== rec.passHash) {
+      return { ok: false, error: 'Погрешна лозинка. Покушајте поново.' };
+    }
+
+    this.currentUser = { username: rec.username, displayName: rec.displayName || rec.username };
+    saveActiveUser(rec.username);
+    this.data = loadStoredData(rec.username);
+    soundEngine.setEnabled(this.data.settings.soundEnabled);
+    this.notify({ userChanged: true, contentChanged: true, scoreChanged: true, starsChanged: true });
+    return { ok: true, user: this.currentUser };
+  }
+
+  logoutUser() {
+    this.currentUser = null;
+    saveActiveUser('');
+    this.data = loadStoredData(null);
+    soundEngine.setEnabled(this.data.settings.soundEnabled);
+    this.notify({ userChanged: true, contentChanged: true, scoreChanged: true, starsChanged: true });
+    return { ok: true };
   }
 
   subscribe(fn) {
@@ -7259,7 +7727,7 @@ class AppState {
   }
 
   persist(meta = {}) {
-    const res = saveStoredData(this.data);
+    const res = saveStoredData(this.data, this.currentUser?.username || null);
     this.notify({ ...meta, saveResult: res });
     return res;
   }
@@ -13633,6 +14101,267 @@ function mountDuelGame(container, { onBackHome } = {}) {
 }
 
 
+// === src/auth/authModal.js ===
+/**
+ * Једноставна пријава и регистрација корисника (само корисничко име + лозинка, без мејла)
+ * - Непријављени корисници користе Дефолтни профил (Гост) са подразумеваним питањима.
+ * - Пријављени корисник има своју потпуно изоловану базу питања и измене у Админ панелу
+ *   важе искључиво за његовог корисника.
+ */
+function openAuthModal({
+  initialMode = null, // 'login' | 'register' | 'profile'
+  reasonText = '',
+  onAuthChanged = null,
+  onOpenAdmin = null
+} = {}) {
+  const modalRoot = document.getElementById('modal-root');
+  if (!modalRoot) return;
+
+  let mode = initialMode || (appState.isLoggedIn() ? 'profile' : 'login');
+  let escHandler = null;
+
+  function closeModal() {
+    if (escHandler) {
+      window.removeEventListener('keydown', escHandler);
+      escHandler = null;
+    }
+    modalRoot.classList.add('hidden');
+    modalRoot.classList.remove('modal-fade-in');
+    modalRoot.innerHTML = '';
+    modalRoot.onclick = null;
+  }
+
+  // Монтирај оквир модала ЈЕДНОМ — без блинкања при пребацивању табова
+  modalRoot.classList.remove('hidden');
+  modalRoot.classList.add('modal-fade-in');
+  modalRoot.innerHTML = `
+    <div class="modal-card modal-card-enter auth-modal-card" role="dialog" aria-label="Кориснички налог">
+      <div class="auth-modal-top">
+        <div class="auth-modal-title-row">
+          <span class="auth-modal-icon" aria-hidden="true">👤</span>
+          <div>
+            <h2 id="auth-modal-heading">Кориснички налог</h2>
+            <p class="auth-modal-sub" id="auth-modal-sub">Само корисничко име и лозинка — без мејла!</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="auth-close-btn" aria-label="Затвори">✕</button>
+      </div>
+      <div class="auth-modal-body" id="auth-modal-body"></div>
+    </div>
+  `;
+
+  modalRoot.querySelector('#auth-close-btn').addEventListener('click', () => {
+    soundEngine.click();
+    closeModal();
+  });
+
+  modalRoot.onclick = (e) => {
+    if (e.target === modalRoot) closeModal();
+  };
+
+  escHandler = (e) => {
+    if (e.key === 'Escape') closeModal();
+  };
+  window.addEventListener('keydown', escHandler);
+
+  const bodyEl = modalRoot.querySelector('#auth-modal-body');
+  const headingEl = modalRoot.querySelector('#auth-modal-heading');
+  const subEl = modalRoot.querySelector('#auth-modal-sub');
+
+  function renderBody() {
+    const user = appState.getCurrentUser();
+
+    if (mode === 'profile' && user) {
+      const { words, sentences, mislisa, progress } = appState.data;
+      headingEl.textContent = `Пријављен: ${user.displayName}`;
+      subEl.textContent = 'Све измене у Админ панелу чувају се искључиво за овог корисника.';
+
+      bodyEl.innerHTML = `
+        <div class="auth-profile-card">
+          <div class="auth-profile-badge">✅ Активан лични профил</div>
+          <div class="auth-profile-stats">
+            <div class="auth-stat-box"><span>📝 Речи</span><strong>${words.length}</strong></div>
+            <div class="auth-stat-box"><span>📖 Реченице</span><strong>${sentences.length}</strong></div>
+            <div class="auth-stat-box"><span>🧠 Мислиша</span><strong>${mislisa.length}</strong></div>
+            <div class="auth-stat-box"><span>🏆 Поени</span><strong>${progress.score}</strong></div>
+          </div>
+
+          <div class="auth-profile-actions">
+            ${onOpenAdmin ? `
+              <button type="button" class="btn-3d btn-3d-mint" id="auth-btn-open-admin">⚙️ Отвори мој Админ панел</button>
+            ` : ''}
+            <button type="button" class="btn-3d btn-3d-neutral" id="auth-btn-switch-user">🔄 Промени корисника</button>
+            <button type="button" class="btn-3d btn-3d-coral" id="auth-btn-logout">🚪 Одјави се (Дефолтни профил)</button>
+          </div>
+        </div>
+      `;
+
+      const adminBtn = bodyEl.querySelector('#auth-btn-open-admin');
+      if (adminBtn && onOpenAdmin) {
+        adminBtn.addEventListener('click', () => {
+          soundEngine.click();
+          closeModal();
+          onOpenAdmin();
+        });
+      }
+
+      bodyEl.querySelector('#auth-btn-switch-user').addEventListener('click', () => {
+        soundEngine.click();
+        mode = 'login';
+        renderBody();
+      });
+
+      bodyEl.querySelector('#auth-btn-logout').addEventListener('click', () => {
+        soundEngine.click();
+        appState.logoutUser();
+        showToast('Одјављени сте. Активан је Дефолтни профил (Гост).', { type: 'info', icon: '👤' });
+        closeModal();
+        if (onAuthChanged) onAuthChanged();
+      });
+      return;
+    }
+
+    const isRegister = mode === 'register';
+    headingEl.textContent = isRegister ? 'Нови корисник' : 'Пријава корисника';
+    subEl.textContent = 'Само корисничко име и лозинка — без мејла и регистрације преко других сервиса.';
+
+    bodyEl.innerHTML = `
+      ${reasonText ? `<div class="auth-reason-banner">🔒 ${escapeHtml(reasonText)}</div>` : ''}
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab-btn ${!isRegister ? 'active' : ''}" id="auth-tab-login" role="tab" aria-selected="${!isRegister}">
+          🔑 Пријава
+        </button>
+        <button type="button" class="auth-tab-btn ${isRegister ? 'active' : ''}" id="auth-tab-register" role="tab" aria-selected="${isRegister}">
+          ✨ Нови корисник
+        </button>
+      </div>
+
+      <form id="auth-form" class="auth-form" autocomplete="off">
+        <div class="auth-field">
+          <label for="auth-username">Корисничко име</label>
+          <input
+            type="text"
+            id="auth-username"
+            class="auth-input"
+            maxlength="24"
+            placeholder="нпр. мила, марко, учитељица"
+            required
+          />
+        </div>
+
+        <div class="auth-field">
+          <label for="auth-password">Лозинка</label>
+          <input
+            type="password"
+            id="auth-password"
+            class="auth-input"
+            maxlength="40"
+            placeholder="Унесите лозинку (мин. 3 знака)"
+            required
+          />
+        </div>
+
+        ${isRegister ? `
+          <div class="auth-field">
+            <label for="auth-password-confirm">Потврдите лозинку</label>
+            <input
+              type="password"
+              id="auth-password-confirm"
+              class="auth-input"
+              maxlength="40"
+              placeholder="Поновите лозинку"
+              required
+            />
+          </div>
+        ` : ''}
+
+        <div class="auth-error-msg" id="auth-error-msg" role="alert"></div>
+
+        <button type="submit" class="btn-3d btn-3d-mint auth-submit-btn" id="auth-submit-btn">
+          ${isRegister ? '✨ Направи налог и пријави се' : '🔑 Пријави се'}
+        </button>
+      </form>
+
+      <div class="auth-info-note">
+        ℹ️ Непријављени корисници увек користе <strong>Дефолтни профил</strong>. Измене питања кроз Админ панел везују се <strong>искључиво</strong> за пријављеног корисника.
+      </div>
+    `;
+
+    bodyEl.querySelector('#auth-tab-login').addEventListener('click', () => {
+      if (mode === 'login') return;
+      soundEngine.click();
+      mode = 'login';
+      renderBody();
+    });
+
+    bodyEl.querySelector('#auth-tab-register').addEventListener('click', () => {
+      if (mode === 'register') return;
+      soundEngine.click();
+      mode = 'register';
+      renderBody();
+    });
+
+    const userInput = bodyEl.querySelector('#auth-username');
+    const passInput = bodyEl.querySelector('#auth-password');
+    const confirmInput = bodyEl.querySelector('#auth-password-confirm');
+    const errEl = bodyEl.querySelector('#auth-error-msg');
+    const formEl = bodyEl.querySelector('#auth-form');
+
+    setTimeout(() => {
+      if (userInput) userInput.focus();
+    }, 40);
+
+    formEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errEl.textContent = '';
+
+      const uname = userInput.value.trim();
+      const pwd = passInput.value;
+
+      if (isRegister) {
+        if (pwd !== (confirmInput?.value || '')) {
+          soundEngine.wrong();
+          errEl.textContent = 'Лозинке се не поклапају.';
+          return;
+        }
+        const res = await appState.registerUser(uname, pwd);
+        if (!res.ok) {
+          soundEngine.wrong();
+          errEl.textContent = res.error || 'Грешка при креирању налога.';
+          return;
+        }
+        soundEngine.correct();
+        showToast(`Добродошли, ${res.user.displayName}! Сада имате своју базу питања.`, {
+          type: 'success',
+          icon: '✨',
+          duration: 3200
+        });
+        closeModal();
+        if (onAuthChanged) onAuthChanged(res.user);
+      } else {
+        const res = await appState.loginUser(uname, pwd);
+        if (!res.ok) {
+          soundEngine.wrong();
+          errEl.textContent = res.error || 'Погрешно корисничко име или лозинка.';
+          return;
+        }
+        soundEngine.correct();
+        showToast(`Успешна пријава: ${res.user.displayName}! Учитана су ваша питања.`, {
+          type: 'success',
+          icon: '👤',
+          duration: 3000
+        });
+        closeModal();
+        if (onAuthChanged) onAuthChanged(res.user);
+      }
+    });
+  }
+
+  renderBody();
+}
+
+
 // === src/admin/adminPanel.js ===
 /**
  * Админ панел и ПИН прозор — потпуно без блинкања и поновног исцртавања модала.
@@ -13899,10 +14628,18 @@ function mountAdminPanel({ onContentUpdated, closeModal }) {
     if (e.target === modalRoot) handleClose();
   };
 
+  const activeUser = appState.getCurrentUser();
+  const userBadgeHtml = activeUser
+    ? `<span class="admin-user-pill" title="Све измене важе само за овог корисника">👤 ${escapeHtml(activeUser.displayName)}</span>`
+    : '';
+
   modalRoot.innerHTML = `
     <div class="modal-card modal-card-wide" role="dialog" aria-label="Админ панел">
       <div class="modal-header">
-        <h2>⚙️ Админ панел — Уређивање садржаја</h2>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2>⚙️ Админ панел — Уређивање садржаја</h2>
+          ${userBadgeHtml}
+        </div>
         <button type="button" class="modal-close-btn" id="admin-close-btn" aria-label="Затвори">✕</button>
       </div>
 
@@ -14955,7 +15692,7 @@ function mountAdminPanel({ onContentUpdated, closeModal }) {
   // ТАБ 4: ПОДЕШАВАЊА И РЕСЕТ (све се чува кликом на Save дугме!)
   // =======================================================
   function buildSettingsTabHtml() {
-    const usage = getStorageUsage();
+    const usage = getStorageUsage(appState.getCurrentUser()?.username || null);
     const recCount = Object.keys(settingsDraft.customLetterAudio || {}).length;
     return `
       <div class="admin-split">
@@ -15243,7 +15980,7 @@ function mountAdminPanel({ onContentUpdated, closeModal }) {
       confirmPinEl.value = '';
       markDirty(false);
 
-      const usage = getStorageUsage();
+      const usage = getStorageUsage(appState.getCurrentUser()?.username || null);
       const usageTxt = tabContentEl.querySelector('#storage-usage-text');
       const usageBar = tabContentEl.querySelector('#storage-usage-bar');
       if (usageTxt) usageTxt.innerHTML = `Искоришћено: <strong>${usage.kb} KB</strong> од ~${usage.maxKb} KB (${usage.percent}%)`;
@@ -15351,6 +16088,7 @@ function mountAdminPanel({ onContentUpdated, closeModal }) {
 
 
 
+
 let currentRoute = 'home';
 let activeController = null;
 
@@ -15359,6 +16097,8 @@ const scoreEl = document.getElementById('header-score');
 const starsEl = document.getElementById('header-stars');
 const scorePillEl = document.getElementById('stat-points-pill');
 const starsPillEl = document.getElementById('stat-stars-pill');
+const authProfileBtn = document.getElementById('btn-auth-profile');
+const headerUserNameEl = document.getElementById('header-user-name');
 const resetScoreBtn = document.getElementById('btn-reset-score-pin');
 const soundBtn = document.getElementById('btn-sound');
 const soundIcon = document.getElementById('sound-icon');
@@ -15378,6 +16118,15 @@ function syncHeader(data, meta = {}) {
     starsPillEl.classList.remove('bump');
     void starsPillEl.offsetWidth;
     starsPillEl.classList.add('bump');
+  }
+
+  const user = appState.getCurrentUser();
+  if (authProfileBtn && headerUserNameEl) {
+    authProfileBtn.classList.toggle('logged-in', Boolean(user));
+    headerUserNameEl.textContent = user ? user.displayName : 'Пријава';
+    authProfileBtn.title = user
+      ? `Пријављен: ${user.displayName} (кликни за профил или одјаву)`
+      : 'Дефолтни профил (Гост) — кликни за пријаву';
   }
 
   const enabled = data.settings.soundEnabled;
@@ -15520,8 +16269,34 @@ function refreshCurrentView() {
   }
 }
 
+function openProfileModal(options = {}) {
+  speechEngine.stop();
+  openAuthModal({
+    ...options,
+    onAuthChanged: () => {
+      syncHeader(appState.data);
+      refreshCurrentView();
+      if (options.onAfterAuth) options.onAfterAuth();
+    },
+    onOpenAdmin: () => openAdmin()
+  });
+}
+
 function openAdmin() {
   speechEngine.stop();
+  if (!appState.isLoggedIn()) {
+    openProfileModal({
+      initialMode: 'login',
+      reasonText: 'Дефолтни профил (Гост) користи основна питања. Пријавите се или направите налог да бисте мењали питања само за свог корисника.',
+      onAfterAuth: () => {
+        if (appState.isLoggedIn()) {
+          openAdminFlow({ onContentUpdated: refreshCurrentView });
+        }
+      }
+    });
+    return;
+  }
+
   openAdminFlow({
     onContentUpdated: refreshCurrentView
   });
@@ -15552,6 +16327,13 @@ function bootstrap() {
   });
 
   homeBtn.addEventListener('click', goHome);
+
+  if (authProfileBtn) {
+    authProfileBtn.addEventListener('click', () => {
+      soundEngine.click();
+      openProfileModal();
+    });
+  }
 
   if (resetScoreBtn) {
     resetScoreBtn.addEventListener('click', () => {

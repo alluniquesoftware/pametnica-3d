@@ -15,8 +15,8 @@ import {
   getStorageUsage,
   isSerbianCyrillicWord,
   latinToSerbianCyrillic
-} from '../core/storage.js';
-import { appState } from '../core/state.js';
+} from '../core/storage.js?v=11';
+import { appState } from '../core/state.js?v=11';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { escapeHtml, showToast, showConfirmModal } from '../core/ui.js';
@@ -272,10 +272,18 @@ function mountAdminPanel({ onContentUpdated, closeModal }) {
     if (e.target === modalRoot) handleClose();
   };
 
+  const activeUser = appState.getCurrentUser();
+  const userBadgeHtml = activeUser
+    ? `<span class="admin-user-pill" title="Све измене важе само за овог корисника">👤 ${escapeHtml(activeUser.displayName)}</span>`
+    : '';
+
   modalRoot.innerHTML = `
     <div class="modal-card modal-card-wide" role="dialog" aria-label="Админ панел">
       <div class="modal-header">
-        <h2>⚙️ Админ панел — Уређивање садржаја</h2>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2>⚙️ Админ панел — Уређивање садржаја</h2>
+          ${userBadgeHtml}
+        </div>
         <button type="button" class="modal-close-btn" id="admin-close-btn" aria-label="Затвори">✕</button>
       </div>
 
@@ -1328,7 +1336,7 @@ function mountAdminPanel({ onContentUpdated, closeModal }) {
   // ТАБ 4: ПОДЕШАВАЊА И РЕСЕТ (све се чува кликом на Save дугме!)
   // =======================================================
   function buildSettingsTabHtml() {
-    const usage = getStorageUsage();
+    const usage = getStorageUsage(appState.getCurrentUser()?.username || null);
     const recCount = Object.keys(settingsDraft.customLetterAudio || {}).length;
     return `
       <div class="admin-split">
@@ -1616,7 +1624,7 @@ function mountAdminPanel({ onContentUpdated, closeModal }) {
       confirmPinEl.value = '';
       markDirty(false);
 
-      const usage = getStorageUsage();
+      const usage = getStorageUsage(appState.getCurrentUser()?.username || null);
       const usageTxt = tabContentEl.querySelector('#storage-usage-text');
       const usageBar = tabContentEl.querySelector('#storage-usage-bar');
       if (usageTxt) usageTxt.innerHTML = `Искоришћено: <strong>${usage.kb} KB</strong> од ~${usage.maxKb} KB (${usage.percent}%)`;

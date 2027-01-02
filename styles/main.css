@@ -399,6 +399,53 @@ button {
   margin-top: 2px;
 }
 
+.user-profile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 15px;
+  background: #F3F7FE;
+  border: 2px solid #D7E4F5;
+  box-shadow: 0 4px 0 #C7D7EE;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-primary);
+  transition: transform 0.15s var(--ease-bounce), box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.user-profile-pill:hover {
+  transform: translateY(-2px);
+  background: #EAF3FF;
+  box-shadow: 0 6px 0 #BBD0EB;
+}
+
+.user-profile-pill:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #BBD0EB;
+}
+
+.user-profile-pill.logged-in {
+  background: var(--mint-soft);
+  border-color: #8CE0B8;
+  box-shadow: 0 4px 0 #6FD2A7;
+  color: #0E5E3E;
+}
+
+.user-profile-pill.logged-in:hover {
+  background: #D2F7E7;
+  box-shadow: 0 6px 0 #5CC89B;
+}
+
+.user-pill-name {
+  max-width: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .icon-btn-3d {
   width: 46px;
   height: 46px;
