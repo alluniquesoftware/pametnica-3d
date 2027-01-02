@@ -2,7 +2,7 @@
  * Централно реактивно стање апликације (поени, звезде, нивои, садржај)
  */
 
-import { createDefaultData } from '../data/defaultData.js?v=28';
+import { createDefaultData } from '../data/defaultData.js?v=30';
 import {
   loadStoredData,
   saveStoredData,
@@ -13,8 +13,8 @@ import {
   saveUsersRegistry,
   loadActiveUser,
   saveActiveUser
-} from './storage.js?v=28';
-import { soundEngine } from '../audio/soundEngine.js?v=28';
+} from './storage.js?v=30';
+import { soundEngine } from '../audio/soundEngine.js?v=30';
 
 export const UNLOCK_THRESHOLDS = {
   words: 8,
@@ -260,6 +260,39 @@ class AppState {
     const solved = this.data.progress.funQuizSolvedIds;
     const isNew = !solved.includes(questionId);
     if (isNew) solved.push(questionId);
+    this.persist();
+    return isNew;
+  }
+
+  markConnectDotsSolved(pictureId) {
+    if (!Array.isArray(this.data.progress.connectDotsSolvedIds)) {
+      this.data.progress.connectDotsSolvedIds = [];
+    }
+    const solved = this.data.progress.connectDotsSolvedIds;
+    const isNew = !solved.includes(pictureId);
+    if (isNew) solved.push(pictureId);
+    this.persist();
+    return isNew;
+  }
+
+  markPuzzleSolved(puzzleKey) {
+    if (!Array.isArray(this.data.progress.puzzleSolvedIds)) {
+      this.data.progress.puzzleSolvedIds = [];
+    }
+    const solved = this.data.progress.puzzleSolvedIds;
+    const isNew = !solved.includes(puzzleKey);
+    if (isNew) solved.push(puzzleKey);
+    this.persist();
+    return isNew;
+  }
+
+  markSpotDiffSolved(sceneId) {
+    if (!Array.isArray(this.data.progress.spotDiffSolvedIds)) {
+      this.data.progress.spotDiffSolvedIds = [];
+    }
+    const solved = this.data.progress.spotDiffSolvedIds;
+    const isNew = !solved.includes(sceneId);
+    if (isNew) solved.push(sceneId);
     this.persist();
     return isNew;
   }

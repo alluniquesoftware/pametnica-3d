@@ -3,7 +3,7 @@
  * и JSON експорт/импорт базе података и шаблона.
  */
 
-import { createDefaultData } from '../data/defaultData.js?v=28';
+import { createDefaultData } from '../data/defaultData.js?v=30';
 
 export const STORAGE_KEY = 'pametnica_3d_data_v1';
 export const USERS_REGISTRY_KEY = 'pametnica_3d_users_v1';
@@ -229,7 +229,10 @@ export function normalizeDatabase(parsed, fallback = createDefaultData()) {
       memoryBestMoves: parsed.progress?.memoryBestMoves && typeof parsed.progress.memoryBestMoves === 'object'
         ? { ...parsed.progress.memoryBestMoves }
         : {},
-      funQuizSolvedIds: Array.isArray(parsed.progress?.funQuizSolvedIds) ? parsed.progress.funQuizSolvedIds : []
+      funQuizSolvedIds: Array.isArray(parsed.progress?.funQuizSolvedIds) ? parsed.progress.funQuizSolvedIds : [],
+      connectDotsSolvedIds: Array.isArray(parsed.progress?.connectDotsSolvedIds) ? parsed.progress.connectDotsSolvedIds : [],
+      puzzleSolvedIds: Array.isArray(parsed.progress?.puzzleSolvedIds) ? parsed.progress.puzzleSolvedIds : [],
+      spotDiffSolvedIds: Array.isArray(parsed.progress?.spotDiffSolvedIds) ? parsed.progress.spotDiffSolvedIds : []
     },
     words,
     sentences,

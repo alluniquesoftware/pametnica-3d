@@ -2,24 +2,24 @@
  * ПАМЕТНИЦА 3Д — Главни модул, рутер и почетни 3Д екран
  */
 
-import { appState } from './core/state.js?v=28';
-import { soundEngine } from './audio/soundEngine.js?v=28';
-import { speechEngine } from './audio/speechEngine.js?v=28';
-import { confetti3d } from './effects/confetti3d.js?v=28';
-import { attach3DTilt } from './core/ui.js?v=28';
-import { mountWordGame } from './games/wordGame.js?v=28';
-import { mountSentenceGame } from './games/sentenceGame.js?v=28';
-import { mountMathGame } from './games/mathGame.js?v=28';
-import { mountMislisaGame } from './games/mislisaGame.js?v=28';
-import { mountFunHub } from './games/funHub.js?v=28';
-import { mountDuelGame } from './games/duelGame.js?v=28';
-import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=28';
-import { MAZE_STORIES } from './data/mazesData.js?v=28';
-import { FUN_QUIZ_QUESTIONS } from './data/funQuizData.js?v=28';
-import { renderKidsIcon } from './data/iconPack.js?v=28';
-import { openAdminFlow } from './admin/adminPanel.js?v=28';
-import { openAuthModal } from './auth/authModal.js?v=28';
-import { showToast, showConfirmModal } from './core/ui.js?v=28';
+import { appState } from './core/state.js?v=30';
+import { soundEngine } from './audio/soundEngine.js?v=30';
+import { speechEngine } from './audio/speechEngine.js?v=30';
+import { confetti3d } from './effects/confetti3d.js?v=30';
+import { attach3DTilt } from './core/ui.js?v=30';
+import { mountWordGame } from './games/wordGame.js?v=30';
+import { mountSentenceGame } from './games/sentenceGame.js?v=30';
+import { mountMathGame } from './games/mathGame.js?v=30';
+import { mountMislisaGame } from './games/mislisaGame.js?v=30';
+import { mountFunHub } from './games/funHub.js?v=30';
+import { mountDuelGame } from './games/duelGame.js?v=30';
+import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=30';
+import { MAZE_STORIES } from './data/mazesData.js?v=30';
+import { FUN_QUIZ_QUESTIONS } from './data/funQuizData.js?v=30';
+import { renderKidsIcon } from './data/iconPack.js?v=30';
+import { openAdminFlow } from './admin/adminPanel.js?v=30';
+import { openAuthModal } from './auth/authModal.js?v=30';
+import { showToast, showConfirmModal } from './core/ui.js?v=30';
 
 let currentRoute = 'home';
 let activeController = null;
@@ -177,8 +177,8 @@ function renderHome() {
             <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_fun', 'menu-svg-icon')}</div>
             <span class="menu-badge-pill">Лавиринти ${solvedMazes}/${MAZE_STORIES.length} • Меморија ${solvedMem}/${MEMORY_LEVELS.length} • Квиз ${solvedFunQuiz}/${FUN_QUIZ_QUESTIONS.length}</span>
           </div>
-          <h2 class="menu-card-title">Забава (Лавиринти, Меморија и Квиз)</h2>
-          <p class="menu-card-desc">Изабери 20 лавирината, 3Д меморију или 45 забавних ИЛИ-ИЛИ питања!</p>
+          <h2 class="menu-card-title">Забава (6 игара)</h2>
+          <p class="menu-card-desc">Лавиринти, Меморија, Квиз, Споји тачке, Пузле и Пронађи разлике!</p>
           <span class="menu-card-cta">Отвори забаву →</span>
         </button>
 

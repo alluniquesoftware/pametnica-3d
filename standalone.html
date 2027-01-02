@@ -4952,6 +4952,402 @@ button {
 }
 
 /* =========================================================
+   Забава — Нове 3Д картице за Споји тачке, Пузле и Разлике
+   ========================================================= */
+.menu-card-fun-dots {
+  background: linear-gradient(155deg, #FFF5F7 0%, #FFFFFF 100%);
+  border-color: #FECDD3;
+}
+.menu-card-fun-puzzle {
+  background: linear-gradient(155deg, #EEF2FF 0%, #FFFFFF 100%);
+  border-color: #C7D2FE;
+}
+.menu-card-fun-diff {
+  background: linear-gradient(155deg, #ECFDF5 0%, #FFFFFF 100%);
+  border-color: #A7F3D0;
+}
+
+/* =========================================================
+   Игра: Споји тачке (1 -> 2 -> 3 -> 4)
+   ========================================================= */
+.cd-picture-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px dashed #E2E8F0;
+}
+
+.cd-pic-pill.solved {
+  background: #ECFDF5;
+  border-color: #86EFAC;
+  color: #166534;
+}
+
+.cd-pic-pill.active.solved {
+  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  border-color: #047857;
+}
+
+.cd-canvas-card {
+  width: min(680px, 100%);
+  background: #FFFFFF;
+  border-radius: 28px;
+  padding: 14px;
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 12px 0 #E2E8F0, 0 22px 42px rgba(15, 23, 42, 0.1);
+}
+
+.cd-board-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.cd-dot-done {
+  fill: #94A3B8;
+  opacity: 0.65;
+}
+
+.cd-dot-future {
+  fill: #CBD5E1;
+  stroke: #64748B;
+  stroke-width: 1.8;
+}
+
+.cd-dot-group {
+  cursor: pointer;
+}
+
+.cd-dot-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  fill: #FFFFFF;
+  pointer-events: none;
+}
+
+.cd-dot-1 .cd-dot-circle {
+  fill: #10B981;
+  stroke: #047857;
+  stroke-width: 3.5;
+}
+
+.cd-dot-2 .cd-dot-circle {
+  fill: #EF4444;
+  stroke: #991B1B;
+  stroke-width: 3.5;
+}
+
+.cd-dot-3 .cd-dot-circle {
+  fill: #3B82F6;
+  stroke: #1D4ED8;
+  stroke-width: 2.5;
+}
+
+.cd-dot-4 .cd-dot-circle {
+  fill: #A855F7;
+  stroke: #6B21A8;
+  stroke-width: 2.2;
+}
+
+.cd-dot-pulse-ring {
+  fill: none;
+  stroke: #EF4444;
+  stroke-width: 3;
+  opacity: 0.55;
+  animation: cdPulseRing 1.3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cd-dot-hint .cd-dot-circle {
+  stroke: #FACC15;
+  stroke-width: 5;
+}
+
+.cd-reveal-group {
+  animation: fadeSlideUp 0.45s ease;
+}
+
+@keyframes cdPulseRing {
+  0%, 100% { transform: scale(0.92); opacity: 0.7; }
+  50% { transform: scale(1.18); opacity: 0.15; }
+}
+
+/* =========================================================
+   Игра: Пузле (4, 8 и 12 делова)
+   ========================================================= */
+.puzzle-workspace-layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 18px;
+  align-items: start;
+}
+
+.puzzle-arena {
+  position: relative;
+  width: 100%;
+  min-height: 760px;
+  padding: 18px 16px 390px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+  border: 3px solid #DBEAFE;
+  box-shadow: inset 0 4px 16px rgba(59, 130, 246, 0.08);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.puzzle-board-target {
+  position: relative;
+  width: min(440px, 88%);
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 3px solid #93C5FD;
+  box-shadow: 0 8px 24px rgba(30, 64, 175, 0.12);
+  overflow: hidden;
+}
+
+.puzzle-board-target.puzzle-solved-glow {
+  border-color: #22C55E;
+  box-shadow: 0 0 0 4px #BBF7D0, 0 12px 32px rgba(16, 185, 129, 0.3);
+}
+
+.puzzle-board-bg-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.puzzle-piece {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  z-index: 15;
+  filter: drop-shadow(0 5px 8px rgba(15, 23, 42, 0.24));
+  transition: filter 0.15s ease;
+}
+
+.puzzle-piece.is-dragging {
+  cursor: grabbing;
+  filter: drop-shadow(0 14px 20px rgba(15, 23, 42, 0.34));
+}
+
+.puzzle-piece.is-locked {
+  cursor: default;
+  pointer-events: none;
+  filter: none;
+}
+
+.puzzle-piece-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.puzzle-piece-stroke {
+  stroke: rgba(15, 23, 42, 0.48);
+  stroke-width: 2.5;
+}
+
+.puzzle-piece.is-locked .puzzle-piece-stroke {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.2;
+}
+
+.puzzle-ref-sidebar {
+  background: #FFFFFF;
+  border: 3px solid #E2E8F0;
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  top: 86px;
+}
+
+.puzzle-ref-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.puzzle-ref-header h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.puzzle-ref-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #DBEAFE;
+  color: #1D4ED8;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.puzzle-ref-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2.5px solid #CBD5E1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.puzzle-ref-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.puzzle-ref-title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--ink-primary);
+}
+
+.puzzle-ref-hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .puzzle-workspace-layout {
+    grid-template-columns: 1fr;
+  }
+  .puzzle-ref-sidebar {
+    position: static;
+    order: -1;
+  }
+  .puzzle-ref-frame {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  .puzzle-arena {
+    min-height: 500px;
+    padding: 14px 10px 210px;
+  }
+}
+
+/* =========================================================
+   Игра: Пронађи разлике (5, 10 и 15 разлика)
+   ========================================================= */
+.sd-compare-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sd-image-panel {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 12px;
+  border: 3px solid #E2E8F0;
+  box-shadow: 0 8px 0 #CBD5E1, 0 14px 28px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sd-panel-label {
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  letter-spacing: 0.03em;
+}
+
+.sd-scene-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sd-found-ring {
+  fill: rgba(16, 185, 129, 0.14);
+  stroke: #10B981;
+  stroke-width: 5.5;
+  animation: sdCirclePop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sd-hint-ring {
+  fill: rgba(250, 204, 21, 0.18);
+  stroke: #F59E0B;
+  stroke-width: 5;
+  stroke-dasharray: 8 5;
+  animation: cdPulseRing 1s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sd-found-list {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 2px solid #E2E8F0;
+}
+
+.sd-found-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #DCFCE7;
+  color: #166534;
+  font-weight: 800;
+  font-size: 13px;
+  border: 1.5px solid #86EFAC;
+}
+
+.sd-found-empty {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+@keyframes sdCirclePop {
+  0% { transform: scale(0.4); opacity: 0; }
+  75% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 860px) {
+  .sd-compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
    ПАМЕТНИЦА 3Д — Модали, ПИН брава и Админ панел
    ========================================================= */
 
@@ -8111,6 +8507,34 @@ const KIDS_ICON_SVGS = {
     <circle cx="60" cy="60" r="48" fill="#FFD147" stroke="#D68A00" stroke-width="5"/>
     <path d="M44 44 C44 32 76 32 76 46 C76 56 60 58 60 69" fill="none" stroke="#182238" stroke-width="10" stroke-linecap="round"/>
     <circle cx="60" cy="86" r="6.5" fill="#182238"/>
+  </svg>`,
+
+  ui_connect_dots: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M26 84 L48 32 L92 48 L74 92" fill="none" stroke="#F43F5E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7"/>
+    <circle cx="26" cy="84" r="14" fill="#10B981" stroke="#047857" stroke-width="4"/>
+    <text x="26" y="89" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="14" fill="#FFFFFF">1</text>
+    <circle cx="48" cy="32" r="14" fill="#3B82F6" stroke="#1D4ED8" stroke-width="4"/>
+    <text x="48" y="37" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="14" fill="#FFFFFF">2</text>
+    <circle cx="92" cy="48" r="12" fill="#F59E0B" stroke="#B45309" stroke-width="3.5"/>
+    <text x="92" y="53" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="13" fill="#FFFFFF">3</text>
+    <circle cx="74" cy="92" r="11" fill="#A855F7" stroke="#6B21A8" stroke-width="3.5"/>
+    <text x="74" y="96" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="12" fill="#FFFFFF">4</text>
+  </svg>`,
+
+  ui_puzzle: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M22 24 H56 V36 C65 36 65 50 56 50 V62 H44 C44 53 30 53 30 62 H22 Z" fill="#3B82F6" stroke="#1D4ED8" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M56 24 H96 V62 H84 C84 71 70 71 70 62 H56 V50 C65 50 65 36 56 36 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M22 62 H30 C30 53 44 53 44 62 H56 V74 C47 74 47 88 56 88 V98 H22 Z" fill="#10B981" stroke="#047857" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M56 62 H70 C70 71 84 71 84 62 H96 V98 H56 V88 C47 88 47 74 56 74 Z" fill="#F43F5E" stroke="#BE123C" stroke-width="4" stroke-linejoin="round"/>
+  </svg>`,
+
+  ui_spot_diff: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <rect x="14" y="24" width="46" height="58" rx="10" fill="#BAE6FD" stroke="#0284C7" stroke-width="4"/>
+    <rect x="56" y="34" width="46" height="58" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="4"/>
+    <circle cx="37" cy="48" r="10" fill="#FACC15"/>
+    <circle cx="79" cy="58" r="10" fill="#EF4444"/>
+    <circle cx="76" cy="60" r="22" fill="#FFFFFF" fill-opacity="0.35" stroke="#10B981" stroke-width="6"/>
+    <line x1="92" y1="76" x2="108" y2="96" stroke="#047857" stroke-width="9" stroke-linecap="round"/>
   </svg>`,
 
   arrow_up: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
@@ -13178,7 +13602,10 @@ function createDefaultData() {
       mazeSolvedIds: [],
       memorySolvedLevels: [],
       memoryBestMoves: {},
-      funQuizSolvedIds: []
+      funQuizSolvedIds: [],
+      connectDotsSolvedIds: [],
+      puzzleSolvedIds: [],
+      spotDiffSolvedIds: []
     },
     words: [
       // === Ниво 1: 3 слова ===
@@ -14179,6 +14606,934 @@ const FUN_QUIZ_QUESTIONS = [
 ];
 
 
+// ===== data/connectDotsData.js =====
+/**
+ * ПОДАЦИ ЗА ИГРУ: СПОЈИ ТАЧКЕ (3 нивоа тежине, 12 слика)
+ * Све координате су у viewBox="0 0 560 400", без укрштања линија,
+ * са богатом илустрацијом у боји која се појављује када се све тачке споје.
+ */
+
+const CONNECT_DOTS_LEVELS = [
+  { level: 1, title: 'Ниво 1', desc: 'Лако (10–12 тачака)', rewardPts: 25, rewardStars: 1 },
+  { level: 2, title: 'Ниво 2', desc: 'Средње (16–20 тачака)', rewardPts: 40, rewardStars: 2 },
+  { level: 3, title: 'Ниво 3', desc: 'Теже (24–30 тачака)', rewardPts: 60, rewardStars: 3 }
+];
+
+const CONNECT_DOTS_PICTURES = [
+  // ================= НИВО 1 (10–12 тачака) =================
+  {
+    id: 'cd-1-house',
+    level: 1,
+    title: 'Кућица',
+    spokenName: 'кућицу',
+    strokeColor: '#E11D48',
+    fillColor: '#FFF1F2',
+    points: [
+      [150, 330], [150, 195], [115, 195], [280, 75], [345, 122],
+      [345, 82], [385, 82], [385, 152], [445, 195], [410, 195], [410, 330]
+    ],
+    revealSvg: `
+      <rect x="150" y="195" width="260" height="135" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+      <polygon points="115,195 280,75 445,195" fill="#EF4444" stroke="#991B1B" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="345" y="82" width="40" height="60" fill="#B45309" stroke="#78350F" stroke-width="2.5"/>
+      <rect x="250" y="245" width="60" height="85" rx="8" fill="#92400E" stroke="#451A03" stroke-width="2.5"/>
+      <circle cx="298" cy="290" r="4.5" fill="#FACC15"/>
+      <rect x="176" y="225" width="52" height="50" rx="6" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+      <line x1="202" y1="225" x2="202" y2="275" stroke="#0284C7" stroke-width="2"/>
+      <line x1="176" y1="250" x2="228" y2="250" stroke="#0284C7" stroke-width="2"/>
+      <rect x="332" y="225" width="52" height="50" rx="6" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+      <line x1="358" y1="225" x2="358" y2="275" stroke="#0284C7" stroke-width="2"/>
+      <line x1="332" y1="250" x2="384" y2="250" stroke="#0284C7" stroke-width="2"/>
+      <circle cx="280" cy="148" r="18" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+    `
+  },
+  {
+    id: 'cd-1-star',
+    level: 1,
+    title: 'Звезда',
+    spokenName: 'звезду',
+    strokeColor: '#D97706',
+    fillColor: '#FEF9C3',
+    points: [
+      [280, 52], [322, 152], [430, 162], [348, 232], [374, 338],
+      [280, 282], [186, 338], [212, 232], [130, 162], [238, 152]
+    ],
+    revealSvg: `
+      <polygon points="280,52 322,152 430,162 348,232 374,338 280,282 186,338 212,232 130,162 238,152"
+        fill="#FDE047" stroke="#CA8A04" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="252" cy="196" r="8" fill="#1E293B"/>
+      <circle cx="308" cy="196" r="8" fill="#1E293B"/>
+      <circle cx="249" cy="193" r="2.8" fill="#FFFFFF"/>
+      <circle cx="305" cy="193" r="2.8" fill="#FFFFFF"/>
+      <ellipse cx="234" cy="216" rx="11" ry="6" fill="#FB7185" opacity="0.5"/>
+      <ellipse cx="326" cy="216" rx="11" ry="6" fill="#FB7185" opacity="0.5"/>
+      <path d="M258,224 Q280,244 302,224" fill="none" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/>
+    `
+  },
+  {
+    id: 'cd-1-tree',
+    level: 1,
+    title: 'Јелкица',
+    spokenName: 'јелкицу',
+    strokeColor: '#15803D',
+    fillColor: '#DCFCE7',
+    points: [
+      [280, 48], [358, 138], [318, 138], [392, 218], [344, 218],
+      [424, 300], [312, 300], [312, 355], [248, 355], [248, 300],
+      [136, 300], [216, 218], [168, 218], [242, 138], [202, 138]
+    ].slice(0, 11).length === 11 ? [
+      [280, 52], [362, 146], [318, 146], [408, 240], [346, 240],
+      [428, 312], [312, 312], [312, 358], [248, 358], [248, 312], [132, 312], [214, 240], [152, 240], [242, 146], [198, 146]
+    ] : [],
+    revealSvg: `
+      <rect x="248" y="312" width="64" height="46" rx="4" fill="#92400E" stroke="#451A03" stroke-width="3"/>
+      <polygon points="280,52 362,146 318,146 408,240 346,240 428,312 132,312 214,240 152,240 242,146 198,146"
+        fill="#22C55E" stroke="#15803D" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="280" cy="128" r="10" fill="#EF4444"/><circle cx="242" cy="196" r="10" fill="#FACC15"/>
+      <circle cx="322" cy="204" r="10" fill="#3B82F6"/><circle cx="212" cy="276" r="10" fill="#EC4899"/>
+      <circle cx="288" cy="268" r="10" fill="#FACC15"/><circle cx="356" cy="284" r="10" fill="#EF4444"/>
+    `
+  },
+  {
+    id: 'cd-1-boat',
+    level: 1,
+    title: 'Бродић',
+    spokenName: 'бродић',
+    strokeColor: '#0284C7',
+    fillColor: '#E0F2FE',
+    points: [
+      [110, 265], [155, 336], [405, 336], [450, 265], [300, 265],
+      [300, 240], [412, 240], [296, 68], [272, 68], [272, 118],
+      [158, 240], [272, 240], [272, 265]
+    ],
+    revealSvg: `
+      <polygon points="110,265 155,336 405,336 450,265" fill="#EF4444" stroke="#991B1B" stroke-width="3.5" stroke-linejoin="round"/>
+      <rect x="272" y="68" width="24" height="197" fill="#92400E" stroke="#451A03" stroke-width="2.5"/>
+      <polygon points="296,74 412,240 296,240" fill="#FFFFFF" stroke="#0284C7" stroke-width="3"/>
+      <polygon points="272,118 158,240 272,240" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/>
+      <circle cx="215" cy="300" r="12" fill="#BAE6FD" stroke="#FFFFFF" stroke-width="3"/>
+      <circle cx="280" cy="300" r="12" fill="#BAE6FD" stroke="#FFFFFF" stroke-width="3"/>
+      <circle cx="345" cy="300" r="12" fill="#BAE6FD" stroke="#FFFFFF" stroke-width="3"/>
+      <path d="M70,348 Q130,334 190,348 T310,348 T430,348 T500,348" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+    `
+  },
+
+  // ================= НИВО 2 (16–20 тачака) =================
+  {
+    id: 'cd-2-rocket',
+    level: 2,
+    title: 'Ракета',
+    spokenName: 'ракету',
+    strokeColor: '#7C3AED',
+    fillColor: '#F3E8FF',
+    points: [
+      [280, 42], [326, 98], [344, 175], [344, 248], [402, 296],
+      [392, 340], [336, 304], [322, 326], [306, 362], [280, 336],
+      [254, 362], [238, 326], [224, 304], [168, 340], [158, 296],
+      [216, 248], [216, 175], [234, 98]
+    ],
+    revealSvg: `
+      <path d="M280,42 Q344,100 344,248 L322,310 L238,310 L216,248 Q216,100 280,42 Z" fill="#F8FAFC" stroke="#475569" stroke-width="3.5"/>
+      <path d="M280,42 Q316,74 330,118 L230,118 Q244,74 280,42 Z" fill="#EF4444" stroke="#991B1B" stroke-width="2.5"/>
+      <polygon points="344,248 402,296 392,340 336,304" fill="#EF4444" stroke="#991B1B" stroke-width="2.5"/>
+      <polygon points="216,248 158,296 168,340 224,304" fill="#EF4444" stroke="#991B1B" stroke-width="2.5"/>
+      <polygon points="238,310 322,310 306,362 280,336 254,362" fill="#F97316" stroke="#C2410C" stroke-width="2.5"/>
+      <circle cx="280" cy="182" r="34" fill="#38BDF8" stroke="#0369A1" stroke-width="6"/>
+      <circle cx="268" cy="170" r="8" fill="#FFFFFF" opacity="0.65"/>
+      <circle cx="280" cy="256" r="14" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>
+    `
+  },
+  {
+    id: 'cd-2-fish',
+    level: 2,
+    title: 'Рибица',
+    spokenName: 'рибицу',
+    strokeColor: '#0EA5E9',
+    fillColor: '#E0F2FE',
+    points: [
+      [446, 200], [412, 146], [344, 108], [286, 68], [250, 108],
+      [182, 134], [126, 174], [68, 120], [88, 200], [68, 280],
+      [126, 226], [182, 266], [244, 294], [286, 332], [322, 296],
+      [388, 268], [428, 234], [408, 210]
+    ],
+    revealSvg: `
+      <polygon points="126,174 68,120 88,200 68,280 126,226" fill="#F97316" stroke="#C2410C" stroke-width="3"/>
+      <polygon points="250,108 286,68 344,108" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>
+      <polygon points="244,294 286,332 322,296" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>
+      <ellipse cx="286" cy="200" rx="158" ry="96" fill="#38BDF8" stroke="#0369A1" stroke-width="3.5"/>
+      <path d="M232,114 Q256,200 232,286" fill="none" stroke="#FACC15" stroke-width="14" opacity="0.8"/>
+      <path d="M294,106 Q318,200 294,294" fill="none" stroke="#FACC15" stroke-width="14" opacity="0.8"/>
+      <circle cx="384" cy="176" r="14" fill="#FFFFFF" stroke="#0369A1" stroke-width="2.5"/>
+      <circle cx="388" cy="176" r="7" fill="#0F172A"/>
+      <path d="M402,226 Q424,226 436,214" fill="none" stroke="#0369A1" stroke-width="4" stroke-linecap="round"/>
+    `
+  },
+  {
+    id: 'cd-2-butterfly',
+    level: 2,
+    title: 'Лептир',
+    spokenName: 'лептира',
+    strokeColor: '#EC4899',
+    fillColor: '#FCE7F3',
+    points: [
+      [280, 118], [326, 72], [412, 72], [462, 128], [446, 200],
+      [380, 224], [434, 264], [418, 330], [344, 344], [296, 286],
+      [280, 320], [264, 286], [216, 344], [142, 330], [126, 264],
+      [180, 224], [114, 200], [98, 128], [148, 72], [234, 72]
+    ],
+    revealSvg: `
+      <ellipse cx="184" cy="146" rx="84" ry="70" fill="#F472B6" stroke="#BE185D" stroke-width="3.5"/>
+      <ellipse cx="376" cy="146" rx="84" ry="70" fill="#F472B6" stroke="#BE185D" stroke-width="3.5"/>
+      <ellipse cx="198" cy="282" rx="64" ry="56" fill="#FACC15" stroke="#CA8A04" stroke-width="3.5"/>
+      <ellipse cx="362" cy="282" rx="64" ry="56" fill="#FACC15" stroke="#CA8A04" stroke-width="3.5"/>
+      <circle cx="176" cy="142" r="24" fill="#FEF08A"/><circle cx="384" cy="142" r="24" fill="#FEF08A"/>
+      <circle cx="196" cy="284" r="18" fill="#38BDF8"/><circle cx="364" cy="284" r="18" fill="#38BDF8"/>
+      <rect x="262" y="106" width="36" height="210" rx="18" fill="#334155" stroke="#0F172A" stroke-width="3"/>
+      <path d="M270,108 Q248,66 232,68 M290,108 Q312,66 328,68" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="232" cy="68" r="6" fill="#EC4899"/><circle cx="328" cy="68" r="6" fill="#EC4899"/>
+    `
+  },
+  {
+    id: 'cd-2-car',
+    level: 2,
+    title: 'Аутић',
+    spokenName: 'аутић',
+    strokeColor: '#2563EB',
+    fillColor: '#DBEAFE',
+    points: [
+      [82, 286], [82, 214], [148, 200], [198, 128], [344, 128],
+      [402, 198], [474, 214], [474, 286], [428, 286], [412, 326],
+      [364, 326], [348, 286], [212, 286], [196, 326], [148, 326],
+      [132, 286]
+    ],
+    revealSvg: `
+      <path d="M82,286 L82,214 L148,200 L198,128 L344,128 L402,198 L474,214 L474,286 Z" fill="#3B82F6" stroke="#1D4ED8" stroke-width="3.5" stroke-linejoin="round"/>
+      <polygon points="208,144 272,144 272,198 172,198" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+      <polygon points="286,144 338,144 382,198 286,198" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+      <circle cx="172" cy="292" r="38" fill="#334155" stroke="#0F172A" stroke-width="3.5"/>
+      <circle cx="172" cy="292" r="16" fill="#E2E8F0"/>
+      <circle cx="388" cy="292" r="38" fill="#334155" stroke="#0F172A" stroke-width="3.5"/>
+      <circle cx="388" cy="292" r="16" fill="#E2E8F0"/>
+      <rect x="454" y="226" width="20" height="22" rx="5" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+    `
+  },
+
+  // ================= НИВО 3 (24–30 тачака) =================
+  {
+    id: 'cd-3-cat',
+    level: 3,
+    title: 'Маца',
+    spokenName: 'мацу',
+    strokeColor: '#EA580C',
+    fillColor: '#FFEDD5',
+    points: [
+      [212, 134], [204, 66], [254, 102], [306, 102], [356, 66],
+      [348, 134], [364, 174], [344, 212], [368, 250], [374, 304],
+      [414, 286], [446, 232], [472, 240], [450, 308], [398, 344],
+      [338, 348], [312, 348], [296, 326], [280, 348], [244, 348],
+      [204, 348], [186, 296], [200, 244], [216, 212], [196, 174]
+    ],
+    revealSvg: `
+      <path d="M362,316 Q442,312 456,238" fill="none" stroke="#F97316" stroke-width="22" stroke-linecap="round"/>
+      <ellipse cx="280" cy="284" rx="88" ry="68" fill="#FB923C" stroke="#C2410C" stroke-width="3.5"/>
+      <polygon points="210,136 204,66 260,108" fill="#FB923C" stroke="#C2410C" stroke-width="3"/>
+      <polygon points="350,136 356,66 300,108" fill="#FB923C" stroke="#C2410C" stroke-width="3"/>
+      <polygon points="218,128 214,84 248,112" fill="#FDA4AF"/>
+      <polygon points="342,128 346,84 312,112" fill="#FDA4AF"/>
+      <circle cx="280" cy="164" r="68" fill="#FB923C" stroke="#C2410C" stroke-width="3.5"/>
+      <ellipse cx="280" cy="296" rx="46" ry="44" fill="#FEF3C7"/>
+      <circle cx="254" cy="154" r="9" fill="#1E293B"/><circle cx="306" cy="154" r="9" fill="#1E293B"/>
+      <circle cx="251" cy="151" r="3" fill="#FFFFFF"/><circle cx="303" cy="151" r="3" fill="#FFFFFF"/>
+      <polygon points="272,172 288,172 280,182" fill="#FB7185"/>
+      <path d="M266,188 Q280,200 294,188" fill="none" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M226,174 L182,166 M226,186 L180,190 M334,174 L378,166 M334,186 L380,190" stroke="#78350F" stroke-width="2.6" stroke-linecap="round"/>
+    `
+  },
+  {
+    id: 'cd-3-dino',
+    level: 3,
+    title: 'Диносаурус',
+    spokenName: 'диносауруса',
+    strokeColor: '#16A34A',
+    fillColor: '#DCFCE7',
+    points: [
+      [112, 316], [164, 286], [206, 232], [250, 206], [298, 200],
+      [334, 152], [354, 96], [380, 62], [428, 62], [462, 86],
+      [462, 118], [414, 126], [394, 166], [384, 224], [382, 282],
+      [388, 344], [344, 344], [338, 294], [284, 294], [278, 344],
+      [232, 344], [228, 294], [180, 306], [134, 336], [96, 338], [86, 322]
+    ],
+    revealSvg: `
+      <path d="M96,330 Q180,284 220,224 Q264,196 312,196 Q344,142 362,76 Q384,56 432,62 Q466,74 462,114 Q432,126 408,124 Q388,186 384,274 L388,344 L344,344 L338,292 L284,292 L278,344 L232,344 L228,292 Q158,318 96,330 Z"
+        fill="#4ADE80" stroke="#15803D" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="424" cy="84" r="7" fill="#1E293B"/><circle cx="422" cy="82" r="2.2" fill="#FFFFFF"/>
+      <path d="M430,108 Q448,110 458,100" fill="none" stroke="#14532D" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="272" cy="236" r="14" fill="#16A34A" opacity="0.5"/>
+      <circle cx="318" cy="248" r="18" fill="#16A34A" opacity="0.5"/>
+      <circle cx="236" cy="264" r="11" fill="#16A34A" opacity="0.5"/>
+    `
+  },
+  {
+    id: 'cd-3-castle',
+    level: 3,
+    title: 'Замак',
+    spokenName: 'замак',
+    strokeColor: '#4F46E5',
+    fillColor: '#EEF2FF',
+    points: [
+      [104, 344], [104, 152], [86, 152], [134, 76], [182, 152],
+      [164, 152], [164, 206], [204, 206], [204, 180], [234, 180],
+      [234, 128], [218, 128], [280, 50], [342, 128], [326, 128],
+      [326, 180], [356, 180], [356, 206], [396, 206], [396, 152],
+      [378, 152], [426, 76], [474, 152], [456, 152], [456, 344],
+      [320, 344], [280, 272], [240, 344]
+    ],
+    revealSvg: `
+      <rect x="104" y="152" width="60" height="192" fill="#E0E7FF" stroke="#4338CA" stroke-width="3"/>
+      <rect x="396" y="152" width="60" height="192" fill="#E0E7FF" stroke="#4338CA" stroke-width="3"/>
+      <rect x="164" y="206" width="232" height="138" fill="#EEF2FF" stroke="#4338CA" stroke-width="3"/>
+      <rect x="234" y="128" width="92" height="216" fill="#E0E7FF" stroke="#4338CA" stroke-width="3"/>
+      <polygon points="86,152 134,76 182,152" fill="#EC4899" stroke="#9D174D" stroke-width="3"/>
+      <polygon points="378,152 426,76 474,152" fill="#EC4899" stroke="#9D174D" stroke-width="3"/>
+      <polygon points="218,128 280,50 342,128" fill="#6366F1" stroke="#3730A3" stroke-width="3"/>
+      <path d="M242,344 L242,292 A38,38 0 0,1 318,292 L318,344 Z" fill="#92400E" stroke="#451A03" stroke-width="3"/>
+      <rect x="122" y="196" width="24" height="36" rx="12" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+      <rect x="414" y="196" width="24" height="36" rx="12" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+      <rect x="266" y="164" width="28" height="42" rx="14" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+    `
+  },
+  {
+    id: 'cd-3-elephant',
+    level: 3,
+    title: 'Слонче',
+    spokenName: 'слонче',
+    strokeColor: '#0284C7',
+    fillColor: '#E0F2FE',
+    points: [
+      [114, 240], [116, 178], [150, 128], [216, 108], [278, 114],
+      [316, 86], [364, 86], [404, 116], [420, 162], [452, 206],
+      [476, 232], [472, 260], [446, 260], [426, 236], [408, 206],
+      [396, 242], [388, 286], [392, 344], [344, 344], [340, 294],
+      [286, 294], [282, 344], [234, 344], [230, 294], [190, 294],
+      [184, 344], [136, 344], [134, 280], [98, 276], [88, 256]
+    ],
+    revealSvg: `
+      <ellipse cx="242" cy="212" rx="128" ry="96" fill="#93C5FD" stroke="#1D4ED8" stroke-width="3.5"/>
+      <rect x="136" y="268" width="48" height="76" rx="14" fill="#60A5FA" stroke="#1D4ED8" stroke-width="3"/>
+      <rect x="234" y="268" width="48" height="76" rx="14" fill="#60A5FA" stroke="#1D4ED8" stroke-width="3"/>
+      <rect x="342" y="268" width="48" height="76" rx="14" fill="#60A5FA" stroke="#1D4ED8" stroke-width="3"/>
+      <circle cx="358" cy="156" r="68" fill="#93C5FD" stroke="#1D4ED8" stroke-width="3.5"/>
+      <path d="M408,166 Q442,206 462,238 Q466,256 446,256 Q424,234 398,196" fill="#93C5FD" stroke="#1D4ED8" stroke-width="3.5"/>
+      <ellipse cx="304" cy="166" rx="46" ry="56" fill="#60A5FA" stroke="#1D4ED8" stroke-width="3"/>
+      <ellipse cx="308" cy="170" rx="28" ry="36" fill="#FBCFE8"/>
+      <circle cx="384" cy="142" r="8" fill="#1E293B"/><circle cx="382" cy="139" r="2.6" fill="#FFFFFF"/>
+    `
+  }
+];
+
+
+// ===== data/puzzleScenesData.js =====
+/**
+ * ПОДАЦИ ЗА ИГРУ: ПУЗЛЕ (3 нивоа: 4, 8 и 12 делова • 6 богатих сцена)
+ * Све сцене су у пуном формату 640×480 тако да сваки део пузле има јасне боје и детаље.
+ */
+
+const PUZZLE_LEVELS = [
+  { level: 1, title: 'Ниво 1', desc: '4 дела (2×2)', cols: 2, rows: 2, pieces: 4, rewardPts: 25, rewardStars: 1 },
+  { level: 2, title: 'Ниво 2', desc: '8 делова (4×2)', cols: 4, rows: 2, pieces: 8, rewardPts: 45, rewardStars: 2 },
+  { level: 3, title: 'Ниво 3', desc: '12 делова (4×3)', cols: 4, rows: 3, pieces: 12, rewardPts: 70, rewardStars: 3 }
+];
+
+const PUZZLE_SCENES = [
+  {
+    id: 'pz-meadow',
+    title: 'Сунчана ливада',
+    svgContent: `
+      <rect width="640" height="480" fill="#BAE6FD"/>
+      <!-- Дуга -->
+      <path d="M90,310 A230,230 0 0,1 550,310" fill="none" stroke="#EF4444" stroke-width="18"/>
+      <path d="M108,310 A212,212 0 0,1 532,310" fill="none" stroke="#F97316" stroke-width="18"/>
+      <path d="M126,310 A194,194 0 0,1 514,310" fill="none" stroke="#FACC15" stroke-width="18"/>
+      <path d="M144,310 A176,176 0 0,1 496,310" fill="none" stroke="#22C55E" stroke-width="18"/>
+      <path d="M162,310 A158,158 0 0,1 478,310" fill="none" stroke="#3B82F6" stroke-width="18"/>
+      <!-- Сунце -->
+      <circle cx="96" cy="86" r="46" fill="#FDE047" stroke="#F59E0B" stroke-width="4"/>
+      <circle cx="82" cy="78" r="5" fill="#78350F"/><circle cx="110" cy="78" r="5" fill="#78350F"/>
+      <path d="M84,96 Q96,108 108,96" fill="none" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Облаци -->
+      <g fill="#FFFFFF"><circle cx="480" cy="78" r="28"/><circle cx="516" cy="72" r="34"/><circle cx="554" cy="80" r="26"/></g>
+      <!-- Брда и ливада -->
+      <ellipse cx="180" cy="365" rx="280" ry="120" fill="#86EFAC"/>
+      <ellipse cx="480" cy="375" rx="260" ry="115" fill="#4ADE80"/>
+      <rect x="0" y="340" width="640" height="140" fill="#22C55E"/>
+      <!-- Језерце -->
+      <ellipse cx="496" cy="410" rx="108" ry="42" fill="#38BDF8" stroke="#0284C7" stroke-width="3"/>
+      <!-- Кућица -->
+      <rect x="190" y="246" width="166" height="128" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="4"/>
+      <polygon points="164,252 273,162 382,252" fill="#EF4444" stroke="#991B1B" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="316" y="170" width="28" height="44" fill="#92400E"/>
+      <rect x="248" y="294" width="50" height="80" rx="6" fill="#92400E" stroke="#451A03" stroke-width="3"/>
+      <circle cx="288" cy="336" r="4" fill="#FACC15"/>
+      <rect x="204" y="274" width="34" height="34" rx="5" fill="#BAE6FD" stroke="#0284C7" stroke-width="3"/>
+      <rect x="308" y="274" width="34" height="34" rx="5" fill="#BAE6FD" stroke="#0284C7" stroke-width="3"/>
+      <!-- Дрво лево -->
+      <rect x="74" y="270" width="28" height="106" rx="6" fill="#92400E"/>
+      <circle cx="88" cy="236" r="54" fill="#16A34A" stroke="#14532D" stroke-width="3"/>
+      <circle cx="66" cy="222" r="9" fill="#EF4444"/><circle cx="106" cy="244" r="9" fill="#EF4444"/><circle cx="92" cy="206" r="9" fill="#EF4444"/>
+      <!-- Цветићи и лептир -->
+      <g transform="translate(150,418)"><circle cx="0" cy="0" r="14" fill="#F472B6"/><circle cx="0" cy="0" r="6" fill="#FDE047"/></g>
+      <g transform="translate(230,434)"><circle cx="0" cy="0" r="14" fill="#A855F7"/><circle cx="0" cy="0" r="6" fill="#FDE047"/></g>
+      <g transform="translate(330,420)"><circle cx="0" cy="0" r="14" fill="#FACC15"/><circle cx="0" cy="0" r="6" fill="#F97316"/></g>
+      <g transform="translate(460,260)">
+        <ellipse cx="-20" cy="-6" rx="18" ry="14" fill="#EC4899" stroke="#9D174D" stroke-width="2.5"/>
+        <ellipse cx="20" cy="-6" rx="18" ry="14" fill="#EC4899" stroke="#9D174D" stroke-width="2.5"/>
+        <ellipse cx="-14" cy="12" rx="12" ry="10" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
+        <ellipse cx="14" cy="12" rx="12" ry="10" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
+        <rect x="-4" y="-18" width="8" height="36" rx="4" fill="#1E293B"/>
+      </g>
+    `
+  },
+  {
+    id: 'pz-ocean',
+    title: 'Подводни свет',
+    svgContent: `
+      <defs>
+        <linearGradient id="pz-sea-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#1D4ED8"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="480" fill="url(#pz-sea-g)"/>
+      <!-- Песковито дно -->
+      <path d="M0,390 Q180,356 360,392 T640,382 L640,480 L0,480 Z" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+      <!-- Корали и алге -->
+      <path d="M74,420 Q60,340 86,280 M74,360 Q40,330 34,290 M74,340 Q106,320 116,285" fill="none" stroke="#F43F5E" stroke-width="18" stroke-linecap="round"/>
+      <path d="M554,424 Q536,340 562,276 M554,360 Q590,332 600,294" fill="none" stroke="#10B981" stroke-width="18" stroke-linecap="round"/>
+      <!-- Срећни кит -->
+      <g transform="translate(260,180)">
+        <path d="M-120,0 Q-166,-44 -186,-16 Q-166,12 -144,18 Q-168,46 -140,56 Q-116,32 -98,18 Z" fill="#2563EB" stroke="#1E3A8A" stroke-width="3.5"/>
+        <ellipse cx="14" cy="10" rx="126" ry="74" fill="#3B82F6" stroke="#1E3A8A" stroke-width="4"/>
+        <path d="M-84,48 Q16,96 122,42 Q66,68 -84,48 Z" fill="#DBEAFE"/>
+        <circle cx="88" cy="-8" r="10" fill="#FFFFFF"/><circle cx="91" cy="-8" r="5" fill="#0F172A"/>
+        <path d="M76,26 Q106,38 128,16" fill="none" stroke="#1E3A8A" stroke-width="4" stroke-linecap="round"/>
+        <!-- Водоскок -->
+        <path d="M18,-64 Q0,-116 -24,-104 M18,-64 Q36,-116 60,-104" fill="none" stroke="#E0F2FE" stroke-width="8" stroke-linecap="round"/>
+      </g>
+      <!-- Љубичаста хоботница -->
+      <g transform="translate(476,296)">
+        <circle cx="0" cy="-16" r="46" fill="#A855F7" stroke="#6B21A8" stroke-width="3.5"/>
+        <path d="M-38,20 Q-60,64 -34,82 M-18,26 Q-26,74 -6,86 M18,26 Q26,74 6,86 M38,20 Q60,64 34,82" fill="none" stroke="#A855F7" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="-16" cy="-18" r="9" fill="#FFFFFF"/><circle cx="-15" cy="-18" r="4.5" fill="#0F172A"/>
+        <circle cx="16" cy="-18" r="9" fill="#FFFFFF"/><circle cx="17" cy="-18" r="4.5" fill="#0F172A"/>
+        <path d="M-12,4 Q0,16 12,4" fill="none" stroke="#581C87" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <!-- Наранџаста рибица -->
+      <g transform="translate(176,338)">
+        <polygon points="-38,0 -66,-24 -66,24" fill="#F97316" stroke="#9A3412" stroke-width="3"/>
+        <ellipse cx="0" cy="0" rx="44" ry="28" fill="#FB923C" stroke="#9A3412" stroke-width="3"/>
+        <rect x="-12" y="-26" width="12" height="52" fill="#FFFFFF" opacity="0.85"/>
+        <circle cx="22" cy="-6" r="5" fill="#0F172A"/>
+      </g>
+      <!-- Мехурићи и морска звезда -->
+      <g fill="none" stroke="#E0F2FE" stroke-width="3">
+        <circle cx="408" cy="112" r="14"/><circle cx="432" cy="76" r="10"/><circle cx="144" cy="108" r="12"/><circle cx="290" cy="316" r="11"/>
+      </g>
+      <polygon points="326,392 336,416 362,418 342,434 348,458 326,444 304,458 310,434 290,418 316,416" fill="#F43F5E" stroke="#9F1239" stroke-width="3"/>
+    `
+  },
+  {
+    id: 'pz-space',
+    title: 'Свемирска авантура',
+    svgContent: `
+      <rect width="640" height="480" fill="#1E1B4B"/>
+      <!-- Звезде -->
+      <g fill="#FEF08A">
+        <circle cx="64" cy="74" r="5"/><circle cx="164" cy="48" r="4"/><circle cx="280" cy="86" r="6"/>
+        <circle cx="446" cy="54" r="5"/><circle cx="576" cy="96" r="6"/><circle cx="94" cy="364" r="5"/>
+        <circle cx="546" cy="392" r="5"/><circle cx="380" cy="420" r="4"/><circle cx="220" cy="436" r="6"/>
+      </g>
+      <!-- Сатурн са прстеном -->
+      <g transform="translate(496,154)">
+        <ellipse cx="0" cy="0" rx="92" ry="26" transform="rotate(-18)" fill="none" stroke="#FDE047" stroke-width="14"/>
+        <circle cx="0" cy="0" r="52" fill="#F97316" stroke="#C2410C" stroke-width="4"/>
+        <path d="M-86,28 A92,26 -18 0,0 86,-28" fill="none" stroke="#FACC15" stroke-width="14"/>
+      </g>
+      <!-- Плава планета Земља -->
+      <g transform="translate(126,356)">
+        <circle cx="0" cy="0" r="76" fill="#3B82F6" stroke="#93C5FD" stroke-width="4"/>
+        <path d="M-44,-34 Q-10,-52 24,-22 Q44,0 10,26 Q-30,44 -54,10 Z" fill="#22C55E"/>
+        <circle cx="36" cy="30" r="22" fill="#22C55E"/>
+      </g>
+      <!-- Насмејани Месец -->
+      <g transform="translate(124,116)">
+        <circle cx="0" cy="0" r="54" fill="#FEF08A" stroke="#EAB308" stroke-width="4"/>
+        <circle cx="-18" cy="-14" r="10" fill="#FDE047"/><circle cx="22" cy="18" r="12" fill="#FDE047"/>
+        <circle cx="-14" cy="-4" r="5" fill="#78350F"/><circle cx="14" cy="-4" r="5" fill="#78350F"/>
+        <path d="M-12,16 Q0,28 12,16" fill="none" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <!-- Велика ракета -->
+      <g transform="translate(320,256) rotate(24)">
+        <path d="M0,-128 Q56,-64 56,64 L36,104 L-36,104 L-56,64 Q-56,-64 0,-128 Z" fill="#F8FAFC" stroke="#475569" stroke-width="4"/>
+        <path d="M0,-128 Q32,-92 44,-52 L-44,-52 Q-32,-92 0,-128 Z" fill="#EF4444"/>
+        <polygon points="56,42 98,94 86,126 42,96" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+        <polygon points="-56,42 -98,94 -86,126 -42,96" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+        <polygon points="-32,104 32,104 18,166 0,142 -18,166" fill="#F97316"/>
+        <polygon points="-16,104 16,104 0,146" fill="#FDE047"/>
+        <circle cx="0" cy="-6" r="28" fill="#38BDF8" stroke="#0369A1" stroke-width="6"/>
+      </g>
+    `
+  },
+  {
+    id: 'pz-farm',
+    title: 'Весела фарма',
+    svgContent: `
+      <rect width="640" height="480" fill="#DBEAFE"/>
+      <circle cx="546" cy="76" r="42" fill="#FACC15" stroke="#F59E0B" stroke-width="4"/>
+      <g fill="#FFFFFF"><circle cx="120" cy="74" r="26"/><circle cx="154" cy="68" r="32"/><circle cx="188" cy="78" r="24"/></g>
+      <ellipse cx="200" cy="360" rx="290" ry="130" fill="#86EFAC"/>
+      <ellipse cx="500" cy="370" rx="250" ry="120" fill="#4ADE80"/>
+      <rect x="0" y="330" width="640" height="150" fill="#22C55E"/>
+      <!-- Црвена штала -->
+      <polygon points="74,230 184,132 294,230 294,358 74,358" fill="#EF4444" stroke="#991B1B" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="136" y="256" width="96" height="102" fill="#7F1D1D" stroke="#FFFFFF" stroke-width="5"/>
+      <line x1="136" y1="256" x2="232" y2="358" stroke="#FFFFFF" stroke-width="5"/>
+      <line x1="232" y1="256" x2="136" y2="358" stroke="#FFFFFF" stroke-width="5"/>
+      <rect x="162" y="180" width="44" height="42" fill="#FEF08A" stroke="#FFFFFF" stroke-width="4"/>
+      <!-- Дрвена ограда -->
+      <rect x="304" y="314" width="320" height="12" fill="#D97706"/><rect x="304" y="344" width="320" height="12" fill="#D97706"/>
+      ${[326, 396, 466, 536, 606].map((x) => `<rect x="${x}" y="294" width="14" height="74" rx="3" fill="#B45309"/>`).join('')}
+      <!-- Зелени трактор -->
+      <g transform="translate(432,374)">
+        <rect x="-76" y="-44" width="118" height="54" rx="10" fill="#16A34A" stroke="#14532D" stroke-width="3.5"/>
+        <rect x="-12" y="-92" width="56" height="54" rx="8" fill="#BAE6FD" stroke="#14532D" stroke-width="4"/>
+        <rect x="-66" y="-76" width="12" height="34" rx="4" fill="#334155"/>
+        <circle cx="24" cy="14" r="38" fill="#1E293B" stroke="#0F172A" stroke-width="4"/><circle cx="24" cy="14" r="16" fill="#FACC15"/>
+        <circle cx="-54" cy="24" r="24" fill="#1E293B" stroke="#0F172A" stroke-width="4"/><circle cx="-54" cy="24" r="10" fill="#FACC15"/>
+      </g>
+      <!-- Розе прасе лево доле -->
+      <g transform="translate(154,414)">
+        <ellipse cx="0" cy="0" rx="42" ry="28" fill="#FBCFE8" stroke="#DB2777" stroke-width="3"/>
+        <circle cx="34" cy="-8" r="22" fill="#FBCFE8" stroke="#DB2777" stroke-width="3"/>
+        <ellipse cx="48" cy="-4" rx="9" ry="7" fill="#F472B6" stroke="#BE185D" stroke-width="2"/>
+        <circle cx="36" cy="-14" r="3.5" fill="#1E293B"/>
+      </g>
+    `
+  },
+  {
+    id: 'pz-forest',
+    title: 'Шумска дружина',
+    svgContent: `
+      <rect width="640" height="480" fill="#E0F2FE"/>
+      <!-- Планине у позадини -->
+      <polygon points="0,330 160,120 330,330" fill="#94A3B8"/><polygon points="220,330 430,96 640,330" fill="#64748B"/>
+      <polygon points="122,170 160,120 198,170" fill="#FFFFFF"/><polygon points="384,148 430,96 476,148" fill="#FFFFFF"/>
+      <!-- Шума и ливада -->
+      <rect x="0" y="300" width="640" height="180" fill="#4ADE80"/>
+      <!-- Поток -->
+      <path d="M290,300 Q340,380 250,480 L356,480 Q426,380 352,300 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="3"/>
+      <!-- Јелке -->
+      ${[[88,210],[176,228],[548,206]].map(([x,y]) => `
+        <rect x="${x-12}" y="${y+70}" width="24" height="42" fill="#78350F"/>
+        <polygon points="${x},${y-60} ${x-52},${y+22} ${x+52},${y+22}" fill="#15803D"/>
+        <polygon points="${x},${y-18} ${x-62},${y+74} ${x+62},${y+74}" fill="#16A34A"/>
+      `).join('')}
+      <!-- Меда лево -->
+      <g transform="translate(154,370)">
+        <circle cx="-26" cy="-58" r="14" fill="#92400E"/><circle cx="26" cy="-58" r="14" fill="#92400E"/>
+        <ellipse cx="0" cy="18" rx="44" ry="48" fill="#B45309" stroke="#451A03" stroke-width="3.5"/>
+        <ellipse cx="0" cy="24" rx="26" ry="30" fill="#FDE68A"/>
+        <circle cx="0" cy="-32" r="36" fill="#B45309" stroke="#451A03" stroke-width="3.5"/>
+        <ellipse cx="0" cy="-22" rx="16" ry="12" fill="#FDE68A"/>
+        <circle cx="-12" cy="-38" r="4.5" fill="#1E293B"/><circle cx="12" cy="-38" r="4.5" fill="#1E293B"/>
+        <ellipse cx="0" cy="-26" rx="6" ry="4" fill="#1E293B"/>
+      </g>
+      <!-- Зека десно -->
+      <g transform="translate(476,374)">
+        <ellipse cx="-14" cy="-64" rx="10" ry="30" fill="#FFFFFF" stroke="#64748B" stroke-width="3"/>
+        <ellipse cx="14" cy="-64" rx="10" ry="30" fill="#FFFFFF" stroke="#64748B" stroke-width="3"/>
+        <ellipse cx="0" cy="16" rx="34" ry="40" fill="#FFFFFF" stroke="#64748B" stroke-width="3"/>
+        <circle cx="0" cy="-24" r="28" fill="#FFFFFF" stroke="#64748B" stroke-width="3"/>
+        <circle cx="-10" cy="-28" r="4" fill="#1E293B"/><circle cx="10" cy="-28" r="4" fill="#1E293B"/>
+        <polygon points="-4,-18 4,-18 0,-12" fill="#F472B6"/>
+      </g>
+      <!-- Печурке -->
+      <g transform="translate(566,420)">
+        <rect x="-10" y="0" width="20" height="28" rx="6" fill="#FEF3C7" stroke="#92400E" stroke-width="2.5"/>
+        <path d="M-32,4 Q0,-36 32,4 Z" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+        <circle cx="-10" cy="-8" r="5" fill="#FFFFFF"/><circle cx="10" cy="-12" r="4" fill="#FFFFFF"/>
+      </g>
+    `
+  },
+  {
+    id: 'pz-train',
+    title: 'Шарени возић',
+    svgContent: `
+      <rect width="640" height="480" fill="#BAE6FD"/>
+      <!-- Балон на врућ ваздух -->
+      <g transform="translate(520,108)">
+        <ellipse cx="0" cy="-10" rx="46" ry="54" fill="#EC4899" stroke="#9D174D" stroke-width="3.5"/>
+        <path d="M0,-64 Q-22,-10 0,44 M0,-64 Q22,-10 0,44" fill="none" stroke="#FDE047" stroke-width="10"/>
+        <rect x="-14" y="54" width="28" height="20" rx="4" fill="#B45309" stroke="#451A03" stroke-width="2.5"/>
+        <line x1="-12" y1="42" x2="-10" y2="54" stroke="#451A03" stroke-width="2"/>
+        <line x1="12" y1="42" x2="10" y2="54" stroke="#451A03" stroke-width="2"/>
+      </g>
+      <!-- Сунце и облаци -->
+      <circle cx="86" cy="78" r="38" fill="#FDE047" stroke="#F59E0B" stroke-width="4"/>
+      <g fill="#FFFFFF"><circle cx="240" cy="78" r="24"/><circle cx="272" cy="72" r="30"/><circle cx="304" cy="80" r="22"/></g>
+      <!-- Зелена брда и река -->
+      <rect x="0" y="310" width="640" height="170" fill="#4ADE80"/>
+      <rect x="0" y="388" width="640" height="92" fill="#38BDF8"/>
+      <!-- Камени мост -->
+      <path d="M0,336 L640,336 L640,418 L556,418 A66,66 0 0,0 424,418 L364,418 A66,66 0 0,0 232,418 L172,418 A66,66 0 0,0 40,418 L0,418 Z"
+        fill="#CBD5E1" stroke="#475569" stroke-width="4"/>
+      <!-- Пруга -->
+      <rect x="0" y="324" width="640" height="12" fill="#64748B"/>
+      <!-- Локомотива + 2 вагона -->
+      <g transform="translate(88,214)">
+        <!-- Дим -->
+        <circle cx="36" cy="-26" r="18" fill="#FFFFFF" opacity="0.9"/><circle cx="64" cy="-48" r="24" fill="#FFFFFF" opacity="0.85"/>
+        <!-- Локомотива -->
+        <rect x="14" y="18" width="136" height="72" rx="12" fill="#EF4444" stroke="#991B1B" stroke-width="3.5"/>
+        <rect x="78" y="-18" width="72" height="58" rx="10" fill="#FACC15" stroke="#CA8A04" stroke-width="3.5"/>
+        <rect x="92" y="-4" width="42" height="28" rx="5" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+        <rect x="26" y="-12" width="24" height="32" rx="4" fill="#334155"/>
+        <circle cx="48" cy="94" r="22" fill="#1E293B"/><circle cx="48" cy="94" r="9" fill="#FDE047"/>
+        <circle cx="118" cy="94" r="22" fill="#1E293B"/><circle cx="118" cy="94" r="9" fill="#FDE047"/>
+        <!-- Вагон 1 -->
+        <rect x="174" y="12" width="132" height="78" rx="12" fill="#3B82F6" stroke="#1D4ED8" stroke-width="3.5"/>
+        <rect x="192" y="28" width="40" height="30" rx="6" fill="#E0F2FE"/><rect x="248" y="28" width="40" height="30" rx="6" fill="#E0F2FE"/>
+        <circle cx="206" cy="94" r="20" fill="#1E293B"/><circle cx="276" cy="94" r="20" fill="#1E293B"/>
+        <!-- Вагон 2 -->
+        <rect x="330" y="12" width="132" height="78" rx="12" fill="#10B981" stroke="#047857" stroke-width="3.5"/>
+        <rect x="348" y="28" width="40" height="30" rx="6" fill="#FEF9C3"/><rect x="404" y="28" width="40" height="30" rx="6" fill="#FEF9C3"/>
+        <circle cx="362" cy="94" r="20" fill="#1E293B"/><circle cx="432" cy="94" r="20" fill="#1E293B"/>
+        <!-- Спојнице -->
+        <rect x="150" y="64" width="24" height="10" fill="#334155"/><rect x="306" y="64" width="24" height="10" fill="#334155"/>
+      </g>
+    `
+  }
+];
+
+
+// ===== data/spotDiffData.js =====
+/**
+ * ПОДАЦИ ЗА ИГРУ: ПРОНАЂИ РАЗЛИКЕ (3 нивоа: 5, 10 и 15 разлика)
+ * Свака сцена има заједничку основу (560×400) и тачно 5, 10 или 15 добро размакнутих разлика
+ * са својим (cx, cy, r), описом на ћирилици, и leftSvg / rightSvg слојем.
+ */
+
+const SPOT_DIFF_LEVELS = [
+  { level: 1, title: 'Ниво 1', desc: '5 разлика', count: 5, rewardPts: 30, rewardStars: 1 },
+  { level: 2, title: 'Ниво 2', desc: '10 разлика', count: 10, rewardPts: 55, rewardStars: 2 },
+  { level: 3, title: 'Ниво 3', desc: '15 разлика', count: 15, rewardPts: 85, rewardStars: 3 }
+];
+
+const SPOT_DIFF_SCENES = [
+  // ================= НИВО 1: 5 РАЗЛИКА =================
+  {
+    id: 'sd-1-park',
+    level: 1,
+    title: 'Сунчани парк',
+    baseSvg: `
+      <rect width="560" height="400" fill="#BAE6FD"/>
+      <ellipse cx="140" cy="325" rx="220" ry="90" fill="#86EFAC"/>
+      <ellipse cx="430" cy="335" rx="230" ry="95" fill="#4ADE80"/>
+      <rect x="0" y="295" width="560" height="105" fill="#22C55E"/>
+      <!-- Кућица у парку -->
+      <rect x="176" y="200" width="136" height="104" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+      <rect x="224" y="242" width="40" height="62" rx="5" fill="#92400E" stroke="#451A03" stroke-width="2.5"/>
+      <circle cx="256" cy="274" r="3.5" fill="#FACC15"/>
+      <rect x="188" y="220" width="28" height="28" rx="4" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+      <rect x="272" y="220" width="28" height="28" rx="4" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+      <!-- Дрво лево -->
+      <rect x="64" y="220" width="24" height="90" rx="5" fill="#92400E"/>
+      <circle cx="76" cy="188" r="48" fill="#16A34A" stroke="#14532D" stroke-width="3"/>
+      <!-- Клупа десно -->
+      <rect x="372" y="264" width="102" height="14" rx="4" fill="#B45309" stroke="#78350F" stroke-width="2"/>
+      <rect x="372" y="284" width="102" height="10" rx="3" fill="#B45309" stroke="#78350F" stroke-width="2"/>
+      <line x1="386" y1="294" x2="386" y2="314" stroke="#334155" stroke-width="4"/>
+      <line x1="460" y1="294" x2="460" y2="314" stroke="#334155" stroke-width="4"/>
+      <!-- Паткица на барици -->
+      <ellipse cx="448" cy="360" rx="76" ry="26" fill="#38BDF8" stroke="#0284C7" stroke-width="2.5"/>
+      <g transform="translate(432,350)">
+        <ellipse cx="0" cy="4" rx="18" ry="12" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+        <circle cx="14" cy="-8" r="10" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+        <polygon points="22,-9 30,-6 22,-3" fill="#F97316"/>
+        <circle cx="16" cy="-10" r="2" fill="#0F172A"/>
+      </g>
+    `,
+    differences: [
+      {
+        id: 'd1', cx: 82, cy: 66, r: 44, label: 'Сунце има наочаре',
+        leftSvg: `<circle cx="82" cy="66" r="34" fill="#FDE047" stroke="#F59E0B" stroke-width="3.5"/><circle cx="71" cy="60" r="3.5" fill="#78350F"/><circle cx="93" cy="60" r="3.5" fill="#78350F"/><path d="M72,74 Q82,82 92,74" fill="none" stroke="#78350F" stroke-width="2.8" stroke-linecap="round"/>`,
+        rightSvg: `<circle cx="82" cy="66" r="34" fill="#FDE047" stroke="#F59E0B" stroke-width="3.5"/><rect x="61" y="54" width="18" height="12" rx="4" fill="#1E293B"/><rect x="85" y="54" width="18" height="12" rx="4" fill="#1E293B"/><line x1="79" y1="60" x2="85" y2="60" stroke="#1E293B" stroke-width="3"/><path d="M72,74 Q82,82 92,74" fill="none" stroke="#78350F" stroke-width="2.8" stroke-linecap="round"/>`
+      },
+      {
+        id: 'd2', cx: 244, cy: 162, r: 52, label: 'Боја крова кућице',
+        leftSvg: `<polygon points="158,204 244,126 330,204" fill="#EF4444" stroke="#991B1B" stroke-width="3.5" stroke-linejoin="round"/>`,
+        rightSvg: `<polygon points="158,204 244,126 330,204" fill="#7C3AED" stroke="#4C1D95" stroke-width="3.5" stroke-linejoin="round"/>`
+      },
+      {
+        id: 'd3', cx: 454, cy: 74, r: 44, label: 'Недостаје облак на небу',
+        leftSvg: `<g fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"><circle cx="432" cy="76" r="20"/><circle cx="456" cy="68" r="25"/><circle cx="482" cy="78" r="19"/></g>`,
+        rightSvg: ``
+      },
+      {
+        id: 'd4', cx: 146, cy: 356, r: 34, label: 'Црвена лопта на трави',
+        leftSvg: `<circle cx="146" cy="356" r="22" fill="#EF4444" stroke="#991B1B" stroke-width="2.5"/><path d="M128,348 Q146,356 164,348 M128,364 Q146,356 164,364" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>`,
+        rightSvg: `<circle cx="146" cy="356" r="22" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2.5"/><path d="M128,348 Q146,356 164,348 M128,364 Q146,356 164,364" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>`
+      },
+      {
+        id: 'd5', cx: 422, cy: 236, r: 34, label: 'Птичица на клупи',
+        leftSvg: ``,
+        rightSvg: `<g transform="translate(422,246)"><ellipse cx="0" cy="0" rx="16" ry="11" fill="#F97316" stroke="#9A3412" stroke-width="2"/><circle cx="12" cy="-9" r="9" fill="#F97316" stroke="#9A3412" stroke-width="2"/><polygon points="20,-10 28,-7 20,-4" fill="#FACC15"/><circle cx="14" cy="-11" r="2" fill="#0F172A"/></g>`
+      }
+    ]
+  },
+  {
+    id: 'sd-1-sea',
+    level: 1,
+    title: 'Весело море',
+    baseSvg: `
+      <rect width="560" height="230" fill="#BAE6FD"/>
+      <rect x="0" y="230" width="560" height="170" fill="#38BDF8"/>
+      <path d="M0,230 Q70,218 140,230 T280,230 T420,230 T560,230" fill="none" stroke="#0284C7" stroke-width="4"/>
+      <circle cx="486" cy="64" r="36" fill="#FDE047" stroke="#F59E0B" stroke-width="3.5"/>
+      <!-- Острво -->
+      <path d="M360,260 Q450,204 544,260 Z" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+      <rect x="448" y="160" width="14" height="66" rx="4" fill="#92400E"/>
+      <path d="M455,164 Q414,132 396,162 M455,164 Q496,132 514,162 M455,164 Q455,120 486,132" fill="none" stroke="#16A34A" stroke-width="14" stroke-linecap="round"/>
+      <!-- Бродић -->
+      <polygon points="86,216 116,258 264,258 294,216" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+      <rect x="184" y="102" width="12" height="114" fill="#78350F"/>
+      <polygon points="196,108 276,204 196,204" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+      <circle cx="152" cy="236" r="9" fill="#BAE6FD" stroke="#FFFFFF" stroke-width="2.5"/>
+      <circle cx="228" cy="236" r="9" fill="#BAE6FD" stroke="#FFFFFF" stroke-width="2.5"/>
+    `,
+    differences: [
+      {
+        id: 's1', cx: 148, cy: 170, r: 38, label: 'Боја малог једра',
+        leftSvg: `<polygon points="184,126 114,204 184,204" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5"/>`,
+        rightSvg: `<polygon points="184,126 114,204 184,204" fill="#EC4899" stroke="#9D174D" stroke-width="2.5"/>`
+      },
+      {
+        id: 's2', cx: 214, cy: 96, r: 28, label: 'Заставица на врху јарбола',
+        leftSvg: `<polygon points="196,102 232,90 196,78" fill="#22C55E" stroke="#15803D" stroke-width="2"/>`,
+        rightSvg: ``
+      },
+      {
+        id: 's3', cx: 120, cy: 76, r: 36, label: 'Галеб на небу',
+        leftSvg: `<path d="M92,76 Q106,58 120,76 Q134,58 148,76" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>`,
+        rightSvg: ``
+      },
+      {
+        id: 's4', cx: 158, cy: 332, r: 42, label: 'Рибица у води',
+        leftSvg: `<g transform="translate(158,332)"><polygon points="-24,0 -40,-14 -40,14" fill="#F97316"/><ellipse cx="0" cy="0" rx="26" ry="16" fill="#FB923C" stroke="#9A3412" stroke-width="2.5"/><circle cx="12" cy="-4" r="3" fill="#0F172A"/></g>`,
+        rightSvg: `<g transform="translate(158,332) scale(-1,1)"><polygon points="-24,0 -40,-14 -40,14" fill="#F97316"/><ellipse cx="0" cy="0" rx="26" ry="16" fill="#FB923C" stroke="#9A3412" stroke-width="2.5"/><circle cx="12" cy="-4" r="3" fill="#0F172A"/></g>`
+      },
+      {
+        id: 's5', cx: 432, cy: 340, r: 38, label: 'Морска звезда',
+        leftSvg: ``,
+        rightSvg: `<polygon points="432,312 440,330 460,332 445,345 450,364 432,354 414,364 419,345 404,332 424,330" fill="#F43F5E" stroke="#9F1239" stroke-width="2.5"/>`
+      }
+    ]
+  },
+
+  // ================= НИВО 2: 10 РАЗЛИКА =================
+  {
+    id: 'sd-2-room',
+    level: 2,
+    title: 'Дечја соба',
+    baseSvg: `
+      <rect width="560" height="290" fill="#FEF9C3"/>
+      <rect x="0" y="290" width="560" height="110" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+      <!-- Прозор -->
+      <rect x="210" y="42" width="140" height="112" rx="8" fill="#BAE6FD" stroke="#78350F" stroke-width="5"/>
+      <line x1="280" y1="42" x2="280" y2="154" stroke="#78350F" stroke-width="4"/>
+      <line x1="210" y1="98" x2="350" y2="98" stroke="#78350F" stroke-width="4"/>
+      <!-- Полица лево -->
+      <rect x="34" y="128" width="132" height="12" rx="4" fill="#B45309"/>
+      <rect x="46" y="88" width="18" height="40" rx="2" fill="#EF4444"/><rect x="68" y="94" width="18" height="34" rx="2" fill="#3B82F6"/>
+      <rect x="90" y="84" width="18" height="44" rx="2" fill="#22C55E"/>
+      <!-- Кревет лево -->
+      <rect x="32" y="226" width="180" height="72" rx="10" fill="#93C5FD" stroke="#1D4ED8" stroke-width="3"/>
+      <rect x="32" y="196" width="18" height="114" rx="4" fill="#92400E"/>
+      <rect x="198" y="240" width="16" height="70" rx="4" fill="#92400E"/>
+      <!-- Сто десно -->
+      <rect x="356" y="228" width="168" height="14" rx="4" fill="#B45309"/>
+      <rect x="368" y="242" width="12" height="66" fill="#92400E"/>
+      <rect x="500" y="242" width="12" height="66" fill="#92400E"/>
+      <!-- Тепих -->
+      <ellipse cx="280" cy="350" rx="110" ry="34" fill="#FCA5A5" stroke="#EF4444" stroke-width="3"/>
+    `,
+    differences: [
+      {
+        id: 'r1', cx: 136, cy: 106, r: 28, label: 'Трофеј на полици',
+        leftSvg: `<path d="M126,92 L146,92 L142,114 L130,114 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/><rect x="128" y="114" width="16" height="12" fill="#CA8A04"/>`,
+        rightSvg: ``
+      },
+      {
+        id: 'r2', cx: 245, cy: 70, r: 26, label: 'Сунце кроз прозор',
+        leftSvg: `<circle cx="245" cy="70" r="16" fill="#FACC15"/>`,
+        rightSvg: `<path d="M250,56 A15,15 0 1,0 250,84 Q240,70 250,56 Z" fill="#FDE047" stroke="#CA8A04" stroke-width="1.5"/>`
+      },
+      {
+        id: 'r3', cx: 454, cy: 84, r: 34, label: 'Боја зидног сата',
+        leftSvg: `<circle cx="454" cy="84" r="28" fill="#FFFFFF" stroke="#3B82F6" stroke-width="4"/><line x1="454" y1="84" x2="454" y2="66" stroke="#1E293B" stroke-width="3"/><line x1="454" y1="84" x2="470" y2="84" stroke="#EF4444" stroke-width="3"/>`,
+        rightSvg: `<circle cx="454" cy="84" r="28" fill="#FFFFFF" stroke="#EC4899" stroke-width="4"/><line x1="454" y1="84" x2="454" y2="66" stroke="#1E293B" stroke-width="3"/><line x1="454" y1="84" x2="438" y2="84" stroke="#EF4444" stroke-width="3"/>`
+      },
+      {
+        id: 'r4', cx: 76, cy: 214, r: 30, label: 'Боја јастука на кревету',
+        leftSvg: `<rect x="52" y="200" width="48" height="26" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>`,
+        rightSvg: `<rect x="52" y="200" width="48" height="26" rx="10" fill="#F472B6" stroke="#BE185D" stroke-width="2.5"/>`
+      },
+      {
+        id: 'r5', cx: 148, cy: 262, r: 28, label: 'Звезда на покривачу',
+        leftSvg: `<polygon points="148,242 153,254 166,255 156,263 159,276 148,269 137,276 140,263 130,255 143,254" fill="#FACC15" stroke="#CA8A04" stroke-width="1.8"/>`,
+        rightSvg: `<circle cx="148" cy="260" r="16" fill="#FACC15" stroke="#CA8A04" stroke-width="1.8"/>`
+      },
+      {
+        id: 'r6', cx: 398, cy: 196, r: 30, label: 'Стона лампа',
+        leftSvg: `<rect x="392" y="208" width="12" height="20" fill="#475569"/><polygon points="376,208 420,208 410,180 386,180" fill="#22C55E" stroke="#15803D" stroke-width="2.5"/>`,
+        rightSvg: `<rect x="392" y="208" width="12" height="20" fill="#475569"/><polygon points="376,208 420,208 410,180 386,180" fill="#F97316" stroke="#C2410C" stroke-width="2.5"/>`
+      },
+      {
+        id: 'r7', cx: 478, cy: 204, r: 28, label: 'Шоља на столу',
+        leftSvg: `<rect x="466" y="196" width="24" height="30" rx="5" fill="#38BDF8" stroke="#0284C7" stroke-width="2.5"/><path d="M490,204 Q500,210 490,218" fill="none" stroke="#0284C7" stroke-width="3"/>`,
+        rightSvg: ``
+      },
+      {
+        id: 'r8', cx: 280, cy: 350, r: 34, label: 'Срце на тепиху',
+        leftSvg: ``,
+        rightSvg: `<path d="M280,364 C264,352 260,338 272,336 C278,335 280,342 280,342 C280,342 282,335 288,336 C300,338 296,352 280,364 Z" fill="#FFFFFF" stroke="#BE185D" stroke-width="2"/>`
+      },
+      {
+        id: 'r9', cx: 92, cy: 350, r: 30, label: 'Фудбалска лопта на поду',
+        leftSvg: `<circle cx="92" cy="350" r="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/><polygon points="92,340 100,347 97,357 87,357 84,347" fill="#1E293B"/>`,
+        rightSvg: ``
+      },
+      {
+        id: 'r10', cx: 454, cy: 348, r: 30, label: 'Меда играчка на поду',
+        leftSvg: `<g transform="translate(454,354)"><circle cx="-12" cy="-22" r="6" fill="#92400E"/><circle cx="12" cy="-22" r="6" fill="#92400E"/><ellipse cx="0" cy="4" rx="18" ry="18" fill="#B45309"/><circle cx="0" cy="-12" r="14" fill="#B45309"/><circle cx="-5" cy="-14" r="2.2" fill="#0F172A"/><circle cx="5" cy="-14" r="2.2" fill="#0F172A"/></g>`,
+        rightSvg: `<g transform="translate(454,354)"><circle cx="-12" cy="-22" r="6" fill="#92400E"/><circle cx="12" cy="-22" r="6" fill="#92400E"/><ellipse cx="0" cy="4" rx="18" ry="18" fill="#B45309"/><circle cx="0" cy="-12" r="14" fill="#B45309"/><circle cx="-5" cy="-14" r="2.2" fill="#0F172A"/><circle cx="5" cy="-14" r="2.2" fill="#0F172A"/><polygon points="-10,2 0,7 -10,12" fill="#EF4444"/><polygon points="10,2 0,7 10,12" fill="#EF4444"/></g>`
+      }
+    ]
+  },
+  {
+    id: 'sd-2-picnic',
+    level: 2,
+    title: 'Шумски пикник',
+    baseSvg: `
+      <rect width="560" height="230" fill="#DBEAFE"/>
+      <rect x="0" y="220" width="560" height="180" fill="#4ADE80"/>
+      <!-- Ћебе за пикник -->
+      <polygon points="150,276 410,276 456,374 104,374" fill="#FEF2F2" stroke="#EF4444" stroke-width="3.5"/>
+      <line x1="220" y1="276" x2="194" y2="374" stroke="#FCA5A5" stroke-width="6"/>
+      <line x1="340" y1="276" x2="366" y2="374" stroke="#FCA5A5" stroke-width="6"/>
+      <!-- Два дрвета -->
+      <rect x="54" y="186" width="22" height="72" fill="#92400E"/><circle cx="65" cy="154" r="46" fill="#16A34A"/>
+      <rect x="484" y="186" width="22" height="72" fill="#92400E"/><circle cx="495" cy="154" r="46" fill="#16A34A"/>
+      <!-- Корпа -->
+      <path d="M242,270 L318,270 L308,314 L252,314 Z" fill="#D97706" stroke="#78350F" stroke-width="3"/>
+      <path d="M254,270 Q280,234 306,270" fill="none" stroke="#78350F" stroke-width="5"/>
+    `,
+    differences: [
+      { id: 'p1', cx: 88, cy: 58, r: 34, label: 'Сунце на небу', leftSvg: `<circle cx="88" cy="58" r="28" fill="#FDE047" stroke="#F59E0B" stroke-width="3"/>`, rightSvg: `<circle cx="88" cy="58" r="28" fill="#FB923C" stroke="#EA580C" stroke-width="3"/>` },
+      { id: 'p2', cx: 280, cy: 64, r: 38, label: 'Облак у средини', leftSvg: `<g fill="#FFFFFF"><circle cx="258" cy="66" r="18"/><circle cx="280" cy="58" r="24"/><circle cx="304" cy="68" r="17"/></g>`, rightSvg: `` },
+      { id: 'p3', cx: 432, cy: 68, r: 30, label: 'Птица у лету', leftSvg: ``, rightSvg: `<path d="M406,68 Q418,52 432,68 Q446,52 458,68" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>` },
+      { id: 'p4', cx: 65, cy: 148, r: 28, label: 'Јабука на левом дрвету', leftSvg: `<circle cx="52" cy="146" r="9" fill="#EF4444"/><circle cx="80" cy="160" r="9" fill="#EF4444"/>`, rightSvg: `<circle cx="52" cy="146" r="9" fill="#FACC15"/><circle cx="80" cy="160" r="9" fill="#FACC15"/>` },
+      { id: 'p5', cx: 495, cy: 148, r: 28, label: 'Гнездо на десном дрвету', leftSvg: ``, rightSvg: `<path d="M474,154 Q495,172 516,154 Z" fill="#92400E" stroke="#451A03" stroke-width="2"/>` },
+      { id: 'p6', cx: 196, cy: 326, r: 28, label: 'Кришка лубенице', leftSvg: `<path d="M172,332 Q196,304 220,332 Z" fill="#EF4444" stroke="#16A34A" stroke-width="5"/>`, rightSvg: `<path d="M172,332 Q196,304 220,332 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="5"/>` },
+      { id: 'p7', cx: 364, cy: 326, r: 28, label: 'Торта на ћебету', leftSvg: `<rect x="346" y="314" width="36" height="24" rx="5" fill="#FBCFE8" stroke="#DB2777" stroke-width="2.5"/><line x1="364" y1="302" x2="364" y2="314" stroke="#F97316" stroke-width="4"/>`, rightSvg: `` },
+      { id: 'p8', cx: 280, cy: 348, r: 28, label: 'Чаша сока', leftSvg: `<rect x="268" y="332" width="24" height="30" rx="4" fill="#FB923C" stroke="#C2410C" stroke-width="2.5"/>`, rightSvg: `<rect x="268" y="332" width="24" height="30" rx="4" fill="#A855F7" stroke="#6B21A8" stroke-width="2.5"/>` },
+      { id: 'p9', cx: 64, cy: 336, r: 28, label: 'Печурка лево', leftSvg: `<rect x="58" y="340" width="12" height="16" fill="#FEF3C7"/><path d="M44,342 Q64,316 84,342 Z" fill="#EF4444"/>`, rightSvg: `` },
+      { id: 'p10', cx: 500, cy: 336, r: 28, label: 'Лептир десно', leftSvg: `<ellipse cx="490" cy="332" rx="10" ry="8" fill="#EC4899"/><ellipse cx="510" cy="332" rx="10" ry="8" fill="#EC4899"/><rect x="498" y="324" width="4" height="20" fill="#1E293B"/>`, rightSvg: `<ellipse cx="490" cy="332" rx="10" ry="8" fill="#3B82F6"/><ellipse cx="510" cy="332" rx="10" ry="8" fill="#3B82F6"/><rect x="498" y="324" width="4" height="20" fill="#1E293B"/>` }
+    ]
+  },
+
+  // ================= НИВО 3: 15 РАЗЛИКА =================
+  {
+    id: 'sd-3-circus',
+    level: 3,
+    title: 'Весели циркус',
+    baseSvg: `
+      <rect width="560" height="260" fill="#BAE6FD"/>
+      <rect x="0" y="256" width="560" height="144" fill="#4ADE80"/>
+      <!-- Циркуски шатор -->
+      <rect x="130" y="168" width="300" height="128" fill="#FFFFFF" stroke="#B91C1C" stroke-width="3"/>
+      <rect x="170" y="168" width="40" height="128" fill="#EF4444"/>
+      <rect x="260" y="168" width="40" height="128" fill="#EF4444"/>
+      <rect x="350" y="168" width="40" height="128" fill="#EF4444"/>
+      <polygon points="110,172 280,68 450,172" fill="#EF4444" stroke="#991B1B" stroke-width="3.5" stroke-linejoin="round"/>
+      <polygon points="210,172 280,68 350,172" fill="#FEF08A"/>
+      <!-- Улаз шатора -->
+      <path d="M242,296 L242,232 Q280,206 318,232 L318,296 Z" fill="#1E1B4B"/>
+      <!-- Стаза -->
+      <polygon points="242,296 318,296 360,400 200,400" fill="#FDE68A"/>
+    `,
+    differences: [
+      { id: 'c1', cx: 66, cy: 58, r: 30, label: 'Сунце лево горе', leftSvg: `<circle cx="66" cy="58" r="24" fill="#FDE047" stroke="#F59E0B" stroke-width="3"/>`, rightSvg: `<circle cx="66" cy="58" r="24" fill="#F97316" stroke="#C2410C" stroke-width="3"/>` },
+      { id: 'c2', cx: 162, cy: 62, r: 28, label: 'Облачић лево', leftSvg: `<g fill="#FFFFFF"><circle cx="148" cy="64" r="14"/><circle cx="164" cy="58" r="18"/><circle cx="180" cy="64" r="13"/></g>`, rightSvg: `` },
+      { id: 'c3', cx: 280, cy: 48, r: 28, label: 'Заставица на врху шатора', leftSvg: `<line x1="280" y1="68" x2="280" y2="30" stroke="#78350F" stroke-width="4"/><polygon points="280,30 314,42 280,54" fill="#3B82F6"/>`, rightSvg: `<line x1="280" y1="68" x2="280" y2="30" stroke="#78350F" stroke-width="4"/><polygon points="280,30 314,42 280,54" fill="#22C55E"/>` },
+      { id: 'c4', cx: 404, cy: 62, r: 28, label: 'Птица десно горе', leftSvg: ``, rightSvg: `<path d="M384,62 Q394,48 404,62 Q414,48 424,62" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>` },
+      { id: 'c5', cx: 496, cy: 68, r: 30, label: 'Црвени балон десно', leftSvg: `<ellipse cx="496" cy="64" rx="18" ry="22" fill="#EC4899" stroke="#9D174D" stroke-width="2.5"/><line x1="496" y1="86" x2="496" y2="112" stroke="#64748B" stroke-width="2"/>`, rightSvg: `<ellipse cx="496" cy="64" rx="18" ry="22" fill="#38BDF8" stroke="#0284C7" stroke-width="2.5"/><line x1="496" y1="86" x2="496" y2="112" stroke="#64748B" stroke-width="2"/>` },
+      { id: 'c6', cx: 64, cy: 174, r: 28, label: 'Жути балон лево', leftSvg: `<ellipse cx="64" cy="170" rx="18" ry="22" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5"/><line x1="64" y1="192" x2="64" y2="236" stroke="#64748B" stroke-width="2"/>`, rightSvg: `` },
+      { id: 'c7', cx: 280, cy: 136, r: 28, label: 'Звезда на крову шатора', leftSvg: `<polygon points="280,114 286,128 302,130 290,140 293,156 280,148 267,156 270,140 258,130 274,128" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>`, rightSvg: `<circle cx="280" cy="136" r="18" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2"/>` },
+      { id: 'c8', cx: 150, cy: 230, r: 26, label: 'Круг на левом зиду', leftSvg: `<circle cx="150" cy="230" r="14" fill="#3B82F6"/>`, rightSvg: `<rect x="138" y="218" width="24" height="24" rx="4" fill="#22C55E"/>` },
+      { id: 'c9', cx: 410, cy: 230, r: 26, label: 'Круг на десном зиду', leftSvg: `<circle cx="410" cy="230" r="14" fill="#FACC15"/>`, rightSvg: `` },
+      { id: 'c10', cx: 502, cy: 214, r: 30, label: 'Дрво поред шатора', leftSvg: `<rect x="496" y="220" width="12" height="44" fill="#92400E"/><circle cx="502" cy="204" r="26" fill="#16A34A"/>`, rightSvg: `<rect x="496" y="220" width="12" height="44" fill="#92400E"/><polygon points="502,172 476,226 528,226" fill="#15803D"/>` },
+      { id: 'c11', cx: 74, cy: 332, r: 32, label: 'Шарена лопта лево доле', leftSvg: `<circle cx="74" cy="332" r="22" fill="#A855F7" stroke="#6B21A8" stroke-width="2.5"/><circle cx="74" cy="332" r="9" fill="#FDE047"/>`, rightSvg: `<circle cx="74" cy="332" r="22" fill="#EF4444" stroke="#991B1B" stroke-width="2.5"/><circle cx="74" cy="332" r="9" fill="#FFFFFF"/>` },
+      { id: 'c12', cx: 164, cy: 356, r: 26, label: 'Цвет поред стазе лево', leftSvg: `<circle cx="164" cy="356" r="13" fill="#EC4899"/><circle cx="164" cy="356" r="5" fill="#FDE047"/>`, rightSvg: `` },
+      { id: 'c13', cx: 280, cy: 344, r: 30, label: 'Шешир на стази', leftSvg: ``, rightSvg: `<rect x="262" y="324" width="36" height="24" rx="4" fill="#1E293B"/><rect x="252" y="346" width="56" height="8" rx="4" fill="#1E293B"/><rect x="262" y="340" width="36" height="6" fill="#EF4444"/>` },
+      { id: 'c14', cx: 398, cy: 356, r: 26, label: 'Поклон кутија десно', leftSvg: `<rect x="382" y="340" width="32" height="30" rx="5" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2"/><rect x="395" y="340" width="6" height="30" fill="#FDE047"/>`, rightSvg: `<rect x="382" y="340" width="32" height="30" rx="5" fill="#F97316" stroke="#C2410C" stroke-width="2"/><rect x="395" y="340" width="6" height="30" fill="#FFFFFF"/>` },
+      { id: 'c15', cx: 492, cy: 334, r: 30, label: 'Зека десно доле', leftSvg: `<g transform="translate(492,340)"><ellipse cx="-7" cy="-22" rx="5" ry="14" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/><ellipse cx="7" cy="-22" rx="5" ry="14" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/><circle cx="0" cy="-2" r="13" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/><circle cx="-4" cy="-4" r="2" fill="#0F172A"/><circle cx="4" cy="-4" r="2" fill="#0F172A"/></g>`, rightSvg: `` }
+    ]
+  },
+  {
+    id: 'sd-3-city',
+    level: 3,
+    title: 'Шарена улица',
+    baseSvg: `
+      <rect width="560" height="260" fill="#E0F2FE"/>
+      <rect x="0" y="258" width="560" height="44" fill="#CBD5E1"/>
+      <rect x="0" y="302" width="560" height="98" fill="#475569"/>
+      <line x1="20" y1="352" x2="540" y2="352" stroke="#FDE047" stroke-width="6" stroke-dasharray="28 22"/>
+      <!-- Зграда 1 -->
+      <rect x="36" y="102" width="120" height="156" rx="6" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+      <rect x="56" y="124" width="28" height="28" rx="4" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+      <rect x="108" y="124" width="28" height="28" rx="4" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+      <rect x="56" y="172" width="28" height="28" rx="4" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+      <rect x="108" y="172" width="28" height="28" rx="4" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+      <!-- Зграда 2 -->
+      <rect x="210" y="76" width="136" height="182" rx="6" fill="#FBCFE8" stroke="#DB2777" stroke-width="3"/>
+      <rect x="234" y="104" width="32" height="32" rx="4" fill="#FFFFFF" stroke="#BE185D" stroke-width="2"/>
+      <rect x="290" y="104" width="32" height="32" rx="4" fill="#FFFFFF" stroke="#BE185D" stroke-width="2"/>
+      <rect x="260" y="210" width="36" height="48" rx="5" fill="#9D174D"/>
+      <!-- Зграда 3 -->
+      <rect x="404" y="114" width="120" height="144" rx="6" fill="#BBF7D0" stroke="#16A34A" stroke-width="3"/>
+      <rect x="424" y="138" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/>
+      <rect x="476" y="138" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/>
+    `,
+    differences: [
+      { id: 'u1', cx: 88, cy: 52, r: 28, label: 'Облак лево', leftSvg: `<g fill="#FFFFFF"><circle cx="72" cy="54" r="14"/><circle cx="88" cy="48" r="18"/><circle cx="104" cy="54" r="13"/></g>`, rightSvg: `` },
+      { id: 'u2', cx: 184, cy: 54, r: 26, label: 'Авион на небу', leftSvg: ``, rightSvg: `<path d="M164,54 L204,54 M180,40 L190,68" stroke="#3B82F6" stroke-width="6" stroke-linecap="round"/>` },
+      { id: 'u3', cx: 472, cy: 52, r: 30, label: 'Сунце десно горе', leftSvg: `<circle cx="472" cy="52" r="24" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>`, rightSvg: `<circle cx="472" cy="52" r="16" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>` },
+      { id: 'u4', cx: 96, cy: 234, r: 26, label: 'Врата прве зграде', leftSvg: `<rect x="80" y="214" width="32" height="44" rx="4" fill="#92400E"/>`, rightSvg: `<rect x="80" y="214" width="32" height="44" rx="4" fill="#3B82F6"/>` },
+      { id: 'u5', cx: 278, cy: 56, r: 26, label: 'Антена на средњој згради', leftSvg: `<line x1="278" y1="76" x2="278" y2="40" stroke="#334155" stroke-width="4"/><circle cx="278" cy="38" r="6" fill="#EF4444"/>`, rightSvg: `` },
+      { id: 'u6', cx: 250, cy: 174, r: 26, label: 'Леви прозор средње зграде', leftSvg: `<rect x="234" y="158" width="32" height="32" rx="4" fill="#FFFFFF" stroke="#BE185D" stroke-width="2"/>`, rightSvg: `<rect x="234" y="158" width="32" height="32" rx="4" fill="#FDE047" stroke="#BE185D" stroke-width="2"/>` },
+      { id: 'u7', cx: 306, cy: 174, r: 26, label: 'Десни прозор средње зграде', leftSvg: `<rect x="290" y="158" width="32" height="32" rx="4" fill="#FFFFFF" stroke="#BE185D" stroke-width="2"/>`, rightSvg: `<circle cx="306" cy="174" r="16" fill="#38BDF8" stroke="#BE185D" stroke-width="2"/>` },
+      { id: 'u8', cx: 184, cy: 232, r: 26, label: 'Семафор на тротоару', leftSvg: `<rect x="176" y="206" width="16" height="42" rx="4" fill="#1E293B"/><circle cx="184" cy="216" r="4.5" fill="#EF4444"/><circle cx="184" cy="228" r="4.5" fill="#FACC15"/><circle cx="184" cy="240" r="4.5" fill="#22C55E"/>`, rightSvg: `<rect x="176" y="206" width="16" height="42" rx="4" fill="#1E293B"/><circle cx="184" cy="216" r="4.5" fill="#22C55E"/><circle cx="184" cy="228" r="4.5" fill="#FACC15"/><circle cx="184" cy="240" r="4.5" fill="#EF4444"/>` },
+      { id: 'u9', cx: 376, cy: 232, r: 28, label: 'Дрво између зграда', leftSvg: `<rect x="372" y="242" width="8" height="24" fill="#92400E"/><circle cx="376" cy="226" r="20" fill="#22C55E"/>`, rightSvg: `` },
+      { id: 'u10', cx: 464, cy: 222, r: 26, label: 'Тенда на трећој згради', leftSvg: `<polygon points="418,214 510,214 504,234 424,234" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>`, rightSvg: `<polygon points="418,214 510,214 504,234 424,234" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2"/>` },
+      { id: 'u11', cx: 112, cy: 332, r: 38, label: 'Боја аутомобила лево', leftSvg: `<g transform="translate(112,334)"><rect x="-38" y="-12" width="76" height="24" rx="6" fill="#EF4444"/><rect x="-22" y="-26" width="44" height="18" rx="6" fill="#EF4444"/><circle cx="-22" cy="14" r="10" fill="#0F172A"/><circle cx="22" cy="14" r="10" fill="#0F172A"/></g>`, rightSvg: `<g transform="translate(112,334)"><rect x="-38" y="-12" width="76" height="24" rx="6" fill="#FACC15"/><rect x="-22" y="-26" width="44" height="18" rx="6" fill="#FACC15"/><circle cx="-22" cy="14" r="10" fill="#0F172A"/><circle cx="22" cy="14" r="10" fill="#0F172A"/></g>` },
+      { id: 'u12', cx: 280, cy: 336, r: 32, label: 'Бицикл на путу', leftSvg: ``, rightSvg: `<g transform="translate(280,338)"><circle cx="-18" cy="10" r="12" fill="none" stroke="#FFFFFF" stroke-width="3.5"/><circle cx="18" cy="10" r="12" fill="none" stroke="#FFFFFF" stroke-width="3.5"/><path d="M-18,10 L0,10 L10,-6 L-8,-6 Z" fill="none" stroke="#38BDF8" stroke-width="3"/></g>` },
+      { id: 'u13', cx: 446, cy: 332, r: 40, label: 'Аутобус десно', leftSvg: `<g transform="translate(446,334)"><rect x="-46" y="-24" width="92" height="38" rx="8" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2.5"/><rect x="-36" y="-16" width="20" height="16" rx="3" fill="#BAE6FD"/><rect x="-10" y="-16" width="20" height="16" rx="3" fill="#BAE6FD"/><rect x="16" y="-16" width="20" height="16" rx="3" fill="#BAE6FD"/><circle cx="-26" cy="16" r="10" fill="#0F172A"/><circle cx="26" cy="16" r="10" fill="#0F172A"/></g>`, rightSvg: `<g transform="translate(446,334)"><rect x="-46" y="-24" width="92" height="38" rx="8" fill="#10B981" stroke="#047857" stroke-width="2.5"/><rect x="-36" y="-16" width="20" height="16" rx="3" fill="#BAE6FD"/><rect x="-10" y="-16" width="20" height="16" rx="3" fill="#BAE6FD"/><rect x="16" y="-16" width="20" height="16" rx="3" fill="#BAE6FD"/><circle cx="-26" cy="16" r="10" fill="#0F172A"/><circle cx="26" cy="16" r="10" fill="#0F172A"/></g>` },
+      { id: 'u14', cx: 34, cy: 280, r: 24, label: 'Поштанско сандуче лево', leftSvg: `<rect x="24" y="264" width="20" height="28" rx="5" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>`, rightSvg: `` },
+      { id: 'u15', cx: 532, cy: 280, r: 24, label: 'Хидрант десно', leftSvg: ``, rightSvg: `<rect x="524" y="266" width="16" height="26" rx="6" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>` }
+    ]
+  }
+];
+
+
 // ===== audio/soundEngine.js =====
 /**
  * Web Audio API звучни синтесајзер (без екстерних аудио фајлова)
@@ -14682,7 +16037,10 @@ function normalizeDatabase(parsed, fallback = createDefaultData()) {
       memoryBestMoves: parsed.progress?.memoryBestMoves && typeof parsed.progress.memoryBestMoves === 'object'
         ? { ...parsed.progress.memoryBestMoves }
         : {},
-      funQuizSolvedIds: Array.isArray(parsed.progress?.funQuizSolvedIds) ? parsed.progress.funQuizSolvedIds : []
+      funQuizSolvedIds: Array.isArray(parsed.progress?.funQuizSolvedIds) ? parsed.progress.funQuizSolvedIds : [],
+      connectDotsSolvedIds: Array.isArray(parsed.progress?.connectDotsSolvedIds) ? parsed.progress.connectDotsSolvedIds : [],
+      puzzleSolvedIds: Array.isArray(parsed.progress?.puzzleSolvedIds) ? parsed.progress.puzzleSolvedIds : [],
+      spotDiffSolvedIds: Array.isArray(parsed.progress?.spotDiffSolvedIds) ? parsed.progress.spotDiffSolvedIds : []
     },
     words,
     sentences,
@@ -15132,6 +16490,39 @@ class AppState {
     const solved = this.data.progress.funQuizSolvedIds;
     const isNew = !solved.includes(questionId);
     if (isNew) solved.push(questionId);
+    this.persist();
+    return isNew;
+  }
+
+  markConnectDotsSolved(pictureId) {
+    if (!Array.isArray(this.data.progress.connectDotsSolvedIds)) {
+      this.data.progress.connectDotsSolvedIds = [];
+    }
+    const solved = this.data.progress.connectDotsSolvedIds;
+    const isNew = !solved.includes(pictureId);
+    if (isNew) solved.push(pictureId);
+    this.persist();
+    return isNew;
+  }
+
+  markPuzzleSolved(puzzleKey) {
+    if (!Array.isArray(this.data.progress.puzzleSolvedIds)) {
+      this.data.progress.puzzleSolvedIds = [];
+    }
+    const solved = this.data.progress.puzzleSolvedIds;
+    const isNew = !solved.includes(puzzleKey);
+    if (isNew) solved.push(puzzleKey);
+    this.persist();
+    return isNew;
+  }
+
+  markSpotDiffSolved(sceneId) {
+    if (!Array.isArray(this.data.progress.spotDiffSolvedIds)) {
+      this.data.progress.spotDiffSolvedIds = [];
+    }
+    const solved = this.data.progress.spotDiffSolvedIds;
+    const isNew = !solved.includes(sceneId);
+    if (isNew) solved.push(sceneId);
     this.persist();
     return isNew;
   }
@@ -21087,12 +22478,1339 @@ function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = 
 }
 
 
+// ===== games/funConnectDotsGame.js =====
+/**
+ * ЗАБАВА — Игра: СПОЈИ ТАЧКЕ (3 нивоа тежине)
+ * - Клизеће нумерисање: почетна тачка је увек 1, а наредне 3 су редом 2, 3, 4.
+ * - Када се споји 1 са 2, стара 2 постаје 1, 3 постаје 2, 4 постаје 3, а следећа тачка добија број 4!
+ * - Подржава и превлачење прстом/мишем од 1 ка 2 И директан клик на тачку 2.
+ */
+
+
+
+
+
+
+
+
+
+function mountConnectDotsGame(container, { onBackHome } = {}) {
+  let currentLevel = 1;
+  let currentIdxInLevel = 0;
+  let step = 0; // колико сегмената је већ спојено (0 .. N)
+  let completed = false;
+  let destroyed = false;
+  let dragging = false;
+  let dragPoint = null;
+  let hintPulse = false;
+
+  function getLevelPictures(lvl = currentLevel) {
+    return CONNECT_DOTS_PICTURES.filter((p) => p.level === lvl);
+  }
+
+  function getCurrentPicture() {
+    const list = getLevelPictures();
+    return list[currentIdxInLevel] || list[0];
+  }
+
+  function loadPicture(lvl, idx = 0) {
+    speechEngine.stop();
+    currentLevel = Math.min(3, Math.max(1, lvl));
+    const list = getLevelPictures(currentLevel);
+    currentIdxInLevel = ((idx % list.length) + list.length) % list.length;
+    step = 0;
+    completed = false;
+    dragging = false;
+    dragPoint = null;
+    hintPulse = false;
+    render();
+  }
+
+  function advanceSegment(anchorEl) {
+    if (completed || destroyed) return;
+    const pic = getCurrentPicture();
+    const total = pic.points.length;
+    step += 1;
+    dragging = false;
+    dragPoint = null;
+    hintPulse = false;
+
+    if (step >= total) {
+      completed = true;
+      const lvlCfg = CONNECT_DOTS_LEVELS.find((l) => l.level === currentLevel) || CONNECT_DOTS_LEVELS[0];
+      const isNew = typeof appState.markConnectDotsSolved === 'function'
+        ? appState.markConnectDotsSolved(pic.id)
+        : false;
+      appState.addScore(isNew ? lvlCfg.rewardPts : 10);
+      if (isNew) appState.addStars(lvlCfg.rewardStars);
+      soundEngine.win();
+      confetti3d.celebrationRain();
+      if (anchorEl) spawnFloatingScore(`+${isNew ? lvlCfg.rewardPts : 10} 🏆`, anchorEl, 'bonus');
+      showToast(`Браво! Спојио/ла си: ${pic.title}!`, { type: 'success', icon: '🎨', duration: 3000 });
+      if (appState.data.settings.soundEnabled) {
+        speechEngine.speakText(`Браво! Спојио си ${pic.spokenName || pic.title}!`);
+      }
+    } else {
+      soundEngine.correct();
+    }
+    renderBoardSvg();
+    updateProgressDom();
+  }
+
+  function getSlideLabelForIndex(idx, total) {
+    if (completed) return null;
+    // Почетна тачка step -> 1, затим следеће 3 -> 2, 3, 4
+    // На самом крају (затварање контуре), почетна тачка 0 добија ознаку следећег корака!
+    for (let offset = 0; offset < 4; offset++) {
+      const targetStep = step + offset;
+      if (targetStep > total) break;
+      const ptIdx = targetStep % total;
+      if (ptIdx === idx) {
+        // Не стављај број 3/4 на тачку 0 ако је тачка 0 већ имала 1 на истом кораку
+        if (offset > 0 && targetStep === total && step === 0) continue;
+        return offset + 1;
+      }
+    }
+    return null;
+  }
+
+  function renderBoardSvg() {
+    const svg = container.querySelector('#cd-board-svg');
+    if (!svg) return;
+    const pic = getCurrentPicture();
+    const pts = pic.points;
+    const total = pts.length;
+
+    // 1. Позадина и обојена слика кад се заврши
+    const revealLayer = completed
+      ? `<g class="cd-reveal-group">${pic.revealSvg}</g>`
+      : '';
+
+    // 2. Бледа траг-контура или ништа? Остаје мистерија тачака, са веома благим воденим тачкицама
+    let connectedLines = '';
+    for (let i = 0; i < step; i++) {
+      const a = pts[i];
+      const b = pts[(i + 1) % total];
+      connectedLines += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"
+        stroke="${pic.strokeColor}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+
+    // Линија уживо током превлачења од 1 ка показивачу
+    let dragLine = '';
+    if (dragging && dragPoint && !completed) {
+      const a = pts[step];
+      dragLine = `<line x1="${a[0]}" y1="${a[1]}" x2="${dragPoint.x.toFixed(1)}" y2="${dragPoint.y.toFixed(1)}"
+        stroke="#3B82F6" stroke-width="4.5" stroke-dasharray="9 6" stroke-linecap="round"/>`;
+    }
+
+    // Водиља за помоћ (ако је кликнуто Помоћ)
+    let hintLine = '';
+    if (hintPulse && !completed) {
+      const a = pts[step];
+      const b = pts[(step + 1) % total];
+      hintLine = `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"
+        stroke="#F59E0B" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round" class="cd-hint-line"/>`;
+    }
+
+    // 3. Тачке (већ спојене, ненумерисане будуће, и клизећих 1, 2, 3, 4!)
+    const dotNodes = [];
+    const labeledNodes = [];
+
+    for (let i = 0; i < total; i++) {
+      const [x, y] = pts[i];
+      const num = getSlideLabelForIndex(i, total);
+      if (num !== null) {
+        const cls = num === 1 ? 'cd-dot-1' : num === 2 ? 'cd-dot-2' : num === 3 ? 'cd-dot-3' : 'cd-dot-4';
+        const r = num === 1 ? 18 : num === 2 ? 19 : num === 3 ? 14 : 12.5;
+        labeledNodes.push(`
+          <g class="cd-dot-group ${cls} ${num === 2 && hintPulse ? 'cd-dot-hint' : ''}" data-dot-idx="${i}" data-dot-num="${num}">
+            ${num === 2 ? `<circle cx="${x}" cy="${y}" r="26" class="cd-dot-pulse-ring"/>` : ''}
+            <circle cx="${x}" cy="${y}" r="${r}" class="cd-dot-circle"/>
+            <text x="${x}" y="${y + (num <= 2 ? 6 : 4.5)}" text-anchor="middle" class="cd-dot-num" font-size="${num <= 2 ? 17 : 13}">${num}</text>
+          </g>
+        `);
+      } else if (!completed) {
+        const isDone = i < step;
+        dotNodes.push(`
+          <circle cx="${x}" cy="${y}" r="${isDone ? 5.5 : 6.5}"
+            class="${isDone ? 'cd-dot-done' : 'cd-dot-future'}"
+            data-dot-idx="${i}"/>
+        `);
+      }
+    }
+
+    svg.innerHTML = `
+      <rect x="4" y="4" width="552" height="392" rx="22" fill="${completed ? pic.fillColor : '#FFFFFF'}" stroke="#E2E8F0" stroke-width="2.5"/>
+      ${revealLayer}
+      ${hintLine}
+      ${connectedLines}
+      ${dragLine}
+      ${dotNodes.join('')}
+      ${labeledNodes.join('')}
+    `;
+  }
+
+  function updateProgressDom() {
+    const pic = getCurrentPicture();
+    const total = pic.points.length;
+    const pct = Math.round((step / total) * 100);
+    const lbl = container.querySelector('#cd-progress-label');
+    const fill = container.querySelector('#cd-progress-fill');
+    const counter = container.querySelector('#cd-step-chip');
+    const banner = container.querySelector('#cd-win-slot');
+
+    if (lbl) lbl.textContent = `Спојено тачака: ${step} / ${total}`;
+    if (fill) fill.style.width = `${pct}%`;
+    if (counter) counter.textContent = completed ? `🎨 ${pic.title}!` : `✏️ Спој 1 → 2`;
+
+    if (banner) {
+      if (completed) {
+        const list = getLevelPictures();
+        const isLastInLvl = currentIdxInLevel + 1 >= list.length;
+        banner.innerHTML = `
+          <div class="maze-win-banner">
+            <span>🎉 Браво! Открио/ла си слику: <strong>${escapeHtml(pic.title)}</strong>!</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-3d btn-3d-sun" id="btn-cd-win-replay" style="padding:8px 14px;font-size:14px;">↻ Опет</button>
+              <button type="button" class="btn-3d btn-3d-mint" id="btn-cd-win-next" style="padding:8px 14px;font-size:14px;">
+                ${isLastInLvl && currentLevel < 3 ? `Ниво ${currentLevel + 1} →` : 'Следећа слика →'}
+              </button>
+            </div>
+          </div>
+        `;
+        banner.querySelector('#btn-cd-win-replay')?.addEventListener('click', () => {
+          soundEngine.click();
+          loadPicture(currentLevel, currentIdxInLevel);
+        });
+        banner.querySelector('#btn-cd-win-next')?.addEventListener('click', () => {
+          soundEngine.click();
+          if (isLastInLvl && currentLevel < 3) loadPicture(currentLevel + 1, 0);
+          else loadPicture(currentLevel, currentIdxInLevel + 1);
+        });
+      } else {
+        banner.innerHTML = '';
+      }
+    }
+
+    const solved = appState.data.progress.connectDotsSolvedIds || [];
+    container.querySelectorAll('.cd-pic-pill[data-pic-idx]').forEach((btn) => {
+      const i = Number(btn.dataset.picIdx);
+      const list = getLevelPictures();
+      const item = list[i];
+      if (!item) return;
+      btn.classList.toggle('solved', solved.includes(item.id));
+      btn.classList.toggle('active', i === currentIdxInLevel);
+    });
+  }
+
+  function svgPointFromEvent(svg, ev) {
+    const rect = svg.getBoundingClientRect();
+    const x = ((ev.clientX - rect.left) / rect.width) * 560;
+    const y = ((ev.clientY - rect.top) / rect.height) * 400;
+    return { x, y };
+  }
+
+  function dist(a, b) {
+    return Math.hypot(a.x - b[0], a.y - b[1]);
+  }
+
+  function render() {
+    const list = getLevelPictures();
+    const pic = getCurrentPicture();
+    const solved = appState.data.progress.connectDotsSolvedIds || [];
+    const total = pic.points.length;
+
+    container.innerHTML = `
+      <section class="game-view game-view-enter">
+        <div class="game-header-bar">
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:#FFF1F2;box-shadow:0 4px 0 #FECDD3;" aria-hidden="true">${renderKidsIcon('ui_connect_dots', 'title-svg-icon')}</div>
+              <div>
+                <h1>Споји тачке</h1>
+                <p class="game-subtitle">Повежи број 1 са бројем 2 (кликом на 2 или превлачењем од 1 ка 2) и откриј скривену слику!</p>
+              </div>
+            </div>
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>
+          </div>
+
+          <div class="level-pills" role="tablist" aria-label="Нивои тежине">
+            ${CONNECT_DOTS_LEVELS.map((l) => {
+              const lvlPics = getLevelPictures(l.level);
+              const doneCnt = lvlPics.filter((p) => solved.includes(p.id)).length;
+              return `
+                <button type="button" class="level-pill ${l.level === currentLevel ? 'active' : ''}" data-cd-level="${l.level}">
+                  ${doneCnt >= lvlPics.length ? '🏆' : '✏️'} ${l.title}: ${l.desc}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="cd-picture-pills" aria-label="Слике у нивоу">
+            ${list.map((p, idx) => `
+              <button type="button" class="math-topic-pill cd-pic-pill ${idx === currentIdxInLevel ? 'active' : ''} ${solved.includes(p.id) ? 'solved' : ''}" data-pic-idx="${idx}">
+                ${solved.includes(p.id) ? `✓ ${escapeHtml(p.title)}` : `❓ Слика ${idx + 1} (${p.points.length} тачака)`}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="progress-strip">
+          <span class="progress-label" id="cd-progress-label">Спојено тачака: ${step} / ${total}</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="cd-progress-fill" style="width:${Math.round((step / total) * 100)}%"></div>
+          </div>
+          <span class="streak-badge" id="cd-step-chip">✏️ Спој 1 → 2</span>
+        </div>
+
+        <div class="game-stage">
+          <div id="cd-win-slot" style="width:100%;display:flex;justify-content:center;"></div>
+
+          <div class="cd-canvas-card">
+            <svg id="cd-board-svg" class="cd-board-svg" viewBox="0 0 560 400" role="application" aria-label="Табла за спајање тачака"></svg>
+          </div>
+
+          <div class="game-tools-row">
+            <button type="button" class="btn-3d btn-3d-sun" id="btn-cd-hint">💡 Покажи следећу тачку</button>
+            <button type="button" class="btn-3d btn-3d-neutral" id="btn-cd-reset">↻ Почни поново</button>
+          </div>
+
+          <nav class="game-nav-dock" aria-label="Претходна и следећа слика">
+            <button type="button" class="nav-dock-btn nav-dock-prev" id="btn-cd-prev">
+              ${renderKidsIcon('arrow_left', 'nav-dock-arrow')}
+              <span>Претходна</span>
+            </button>
+            <span class="nav-dock-counter">Слика ${currentIdxInLevel + 1} / ${list.length}</span>
+            <button type="button" class="nav-dock-btn nav-dock-next" id="btn-cd-next">
+              <span>Следећа слика</span>
+              ${renderKidsIcon('arrow_right', 'nav-dock-arrow')}
+            </button>
+          </nav>
+        </div>
+      </section>
+    `;
+
+    renderBoardSvg();
+    updateProgressDom();
+
+    container.querySelector('#btn-game-back-menu')?.addEventListener('click', () => {
+      if (onBackHome) onBackHome();
+    });
+
+    container.querySelectorAll('.level-pill[data-cd-level]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lvl = Number(btn.dataset.cdLevel);
+        if (lvl === currentLevel) return;
+        soundEngine.click();
+        loadPicture(lvl, 0);
+      });
+    });
+
+    container.querySelectorAll('.cd-pic-pill[data-pic-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        soundEngine.click();
+        loadPicture(currentLevel, Number(btn.dataset.picIdx));
+      });
+    });
+
+    container.querySelector('#btn-cd-hint')?.addEventListener('click', () => {
+      if (completed) return;
+      soundEngine.click();
+      hintPulse = true;
+      renderBoardSvg();
+    });
+
+    container.querySelector('#btn-cd-reset')?.addEventListener('click', () => {
+      soundEngine.click();
+      loadPicture(currentLevel, currentIdxInLevel);
+    });
+
+    container.querySelector('#btn-cd-prev')?.addEventListener('click', () => {
+      soundEngine.click();
+      loadPicture(currentLevel, currentIdxInLevel - 1);
+    });
+
+    container.querySelector('#btn-cd-next')?.addEventListener('click', () => {
+      soundEngine.click();
+      loadPicture(currentLevel, currentIdxInLevel + 1);
+    });
+
+    const svg = container.querySelector('#cd-board-svg');
+    if (svg) {
+      svg.addEventListener('pointerdown', (ev) => {
+        if (completed || destroyed) return;
+        ev.preventDefault();
+        const pt = svgPointFromEvent(svg, ev);
+        const curPic = getCurrentPicture();
+        const pts = curPic.points;
+        const p1 = pts[step];
+        const p2 = pts[(step + 1) % pts.length];
+
+        // Директан клик на тачку 2 — одмах спој!
+        if (dist(pt, p2) <= 32) {
+          advanceSegment(svg);
+          return;
+        }
+        // Притисак на тачку 1 — започни превлачење ка 2!
+        if (dist(pt, p1) <= 34) {
+          dragging = true;
+          dragPoint = pt;
+          if (svg.setPointerCapture) {
+            try { svg.setPointerCapture(ev.pointerId); } catch {}
+          }
+          renderBoardSvg();
+          return;
+        }
+        // Клик на погрешну тачку
+        const hitWrong = pts.some((p, i) => i !== step && i !== ((step + 1) % pts.length) && dist(pt, p) <= 24);
+        if (hitWrong) {
+          soundEngine.wrong();
+          showToast('Повежи број 1 са бројем 2!', { type: 'warning', icon: '✏️', duration: 1500 });
+        }
+      });
+
+      svg.addEventListener('pointermove', (ev) => {
+        if (!dragging || completed || destroyed) return;
+        ev.preventDefault();
+        const pt = svgPointFromEvent(svg, ev);
+        dragPoint = pt;
+        const curPic = getCurrentPicture();
+        const p2 = curPic.points[(step + 1) % curPic.points.length];
+        if (dist(pt, p2) <= 28) {
+          advanceSegment(svg);
+          return;
+        }
+        renderBoardSvg();
+      });
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        dragPoint = null;
+        renderBoardSvg();
+      };
+      svg.addEventListener('pointerup', endDrag);
+      svg.addEventListener('pointercancel', endDrag);
+    }
+  }
+
+  render();
+
+  return {
+    refresh() {
+      if (!destroyed) render();
+    },
+    destroy() {
+      destroyed = true;
+      speechEngine.stop();
+    }
+  };
+}
+
+
+// ===== games/funPuzzleGame.js =====
+/**
+ * ЗАБАВА — Игра: ПУЗЛЕ (4, 8 и 12 делова)
+ * - 3 нивоа тежине: 4 дела (2×2), 8 делова (4×2) и 12 делова (4×3)
+ * - Прави уклапајући облици слагалице (заобљени зупци и удубљења)
+ * - Са стране је умањена слика како склопљена слагалица треба да изгледа
+ * - Превлачење мишем или прстом преко целог радног простора; кад део дође на право место,
+ *   магнетски се уклапа и остаје састављен!
+ */
+
+
+
+
+
+
+
+
+
+const SCENE_W = 640;
+const SCENE_H = 480;
+
+/**
+ * Генерише SVG путању једног дела пузле са глатким зупцима (tabs: +1 споља, -1 унутра, 0 равно).
+ */
+function buildJigsawPiecePath(x, y, w, h, { top = 0, right = 0, bottom = 0, left = 0 }) {
+  const tabH = Math.min(w, h) * 0.22;
+  const tabW = Math.min(w, h) * 0.2;
+  const neck = tabW * 0.55;
+
+  let d = `M ${x} ${y}`;
+
+  // Горња ивица (лево -> десно)
+  if (top === 0) {
+    d += ` L ${x + w} ${y}`;
+  } else {
+    const dir = -top; // +1 значи напоље (горе = -y)
+    const mx = x + w / 2;
+    d += ` L ${mx - neck} ${y}`;
+    d += ` C ${mx - neck} ${y + dir * tabH * 0.45}, ${mx - tabW} ${y + dir * tabH}, ${mx} ${y + dir * tabH}`;
+    d += ` C ${mx + tabW} ${y + dir * tabH}, ${mx + neck} ${y + dir * tabH * 0.45}, ${mx + neck} ${y}`;
+    d += ` L ${x + w} ${y}`;
+  }
+
+  // Десна ивица (горе -> доле)
+  if (right === 0) {
+    d += ` L ${x + w} ${y + h}`;
+  } else {
+    const dir = right; // +1 напоље (десно = +x)
+    const my = y + h / 2;
+    d += ` L ${x + w} ${my - neck}`;
+    d += ` C ${x + w + dir * tabH * 0.45} ${my - neck}, ${x + w + dir * tabH} ${my - tabW}, ${x + w + dir * tabH} ${my}`;
+    d += ` C ${x + w + dir * tabH} ${my + tabW}, ${x + w + dir * tabH * 0.45} ${my + neck}, ${x + w} ${my + neck}`;
+    d += ` L ${x + w} ${y + h}`;
+  }
+
+  // Доња ивица (десно -> лево)
+  if (bottom === 0) {
+    d += ` L ${x} ${y + h}`;
+  } else {
+    const dir = bottom; // +1 напоље (доле = +y)
+    const mx = x + w / 2;
+    d += ` L ${mx + neck} ${y + h}`;
+    d += ` C ${mx + neck} ${y + h + dir * tabH * 0.45}, ${mx + tabW} ${y + h + dir * tabH}, ${mx} ${y + h + dir * tabH}`;
+    d += ` C ${mx - tabW} ${y + h + dir * tabH}, ${mx - neck} ${y + h + dir * tabH * 0.45}, ${mx - neck} ${y + h}`;
+    d += ` L ${x} ${y + h}`;
+  }
+
+  // Лева ивица (доле -> горе)
+  if (left === 0) {
+    d += ` L ${x} ${y}`;
+  } else {
+    const dir = -left; // +1 напоље (лево = -x)
+    const my = y + h / 2;
+    d += ` L ${x} ${my + neck}`;
+    d += ` C ${x + dir * tabH * 0.45} ${my + neck}, ${x + dir * tabH} ${my + tabW}, ${x + dir * tabH} ${my}`;
+    d += ` C ${x + dir * tabH} ${my - tabW}, ${x + dir * tabH * 0.45} ${my - neck}, ${x} ${my - neck}`;
+    d += ` L ${x} ${y}`;
+  }
+
+  return d + ' Z';
+}
+
+function mountPuzzleGame(container, { onBackHome } = {}) {
+  let currentLevel = 1; // 1 (4 дела) | 2 (8 делова) | 3 (12 делова)
+  let sceneIdx = 0;
+  let showGhostGuide = true;
+  let pieces = [];
+  let snappedCount = 0;
+  let completed = false;
+  let destroyed = false;
+  let topZ = 20;
+  let activeResize = null;
+
+  function getLevelCfg(lvl = currentLevel) {
+    return PUZZLE_LEVELS.find((l) => l.level === lvl) || PUZZLE_LEVELS[0];
+  }
+
+  function getScene() {
+    return PUZZLE_SCENES[sceneIdx] || PUZZLE_SCENES[0];
+  }
+
+  function getSolveKey(lvl = currentLevel, sIdx = sceneIdx) {
+    const sc = PUZZLE_SCENES[sIdx] || PUZZLE_SCENES[0];
+    return `${sc.id}-l${lvl}`;
+  }
+
+  function buildPiecesForCurrent() {
+    const cfg = getLevelCfg();
+    const { cols, rows } = cfg;
+    const cw = SCENE_W / cols;
+    const ch = SCENE_H / rows;
+    const pad = Math.ceil(Math.min(cw, ch) * 0.25) + 4;
+
+    // Детерминистички уклапајући шавови
+    const hSeams = Array.from({ length: rows - 1 }, (_, r) =>
+      Array.from({ length: cols }, (_, c) => ((r + c) % 2 === 0 ? 1 : -1))
+    );
+    const vSeams = Array.from({ length: rows }, (_, r) =>
+      Array.from({ length: cols - 1 }, (_, c) => ((r + c) % 2 === 0 ? -1 : 1))
+    );
+
+    const list = [];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const tabs = {
+          top: r === 0 ? 0 : -hSeams[r - 1][c],
+          bottom: r === rows - 1 ? 0 : hSeams[r][c],
+          left: c === 0 ? 0 : -vSeams[r][c - 1],
+          right: c === cols - 1 ? 0 : vSeams[r][c]
+        };
+        const x0 = c * cw;
+        const y0 = r * ch;
+        const pathD = buildJigsawPiecePath(x0, y0, cw, ch, tabs);
+        list.push({
+          id: `p-${r}-${c}`,
+          row: r,
+          col: c,
+          x0,
+          y0,
+          cw,
+          ch,
+          pad,
+          vbX: x0 - pad,
+          vbY: y0 - pad,
+          vbW: cw + pad * 2,
+          vbH: ch + pad * 2,
+          pathD,
+          locked: false,
+          // релативне координате унутар арене (0..1) за респонзивност
+          nx: 0,
+          ny: 0
+        });
+      }
+    }
+    return list;
+  }
+
+  function startPuzzle(lvl = currentLevel, nextSceneIdx = sceneIdx) {
+    speechEngine.stop();
+    currentLevel = Math.min(3, Math.max(1, lvl));
+    sceneIdx = ((nextSceneIdx % PUZZLE_SCENES.length) + PUZZLE_SCENES.length) % PUZZLE_SCENES.length;
+    pieces = buildPiecesForCurrent();
+    snappedCount = 0;
+    completed = false;
+    topZ = 20;
+    render();
+  }
+
+  function getLayoutMetrics() {
+    const arena = container.querySelector('#puzzle-arena');
+    const board = container.querySelector('#puzzle-board-target');
+    if (!arena || !board) return null;
+    const aRect = arena.getBoundingClientRect();
+    const bRect = board.getBoundingClientRect();
+    const scale = bRect.width / SCENE_W;
+    return {
+      arenaW: aRect.width,
+      arenaH: aRect.height,
+      boardLeft: bRect.left - aRect.left,
+      boardTop: bRect.top - aRect.top,
+      boardW: bRect.width,
+      boardH: bRect.height,
+      scale
+    };
+  }
+
+  function positionPieceElement(p, metrics) {
+    const el = container.querySelector(`.puzzle-piece[data-piece-id="${p.id}"]`);
+    if (!el || !metrics) return;
+    const pw = p.vbW * metrics.scale;
+    const ph = p.vbH * metrics.scale;
+    el.style.width = `${pw}px`;
+    el.style.height = `${ph}px`;
+
+    if (p.locked) {
+      const tx = metrics.boardLeft + p.vbX * metrics.scale;
+      const ty = metrics.boardTop + p.vbY * metrics.scale;
+      el.style.left = `${tx}px`;
+      el.style.top = `${ty}px`;
+    } else {
+      const maxX = Math.max(8, metrics.arenaW - pw - 8);
+      const maxY = Math.max(8, metrics.arenaH - ph - 8);
+      const px = Math.min(maxX, Math.max(8, p.nx * maxX));
+      const py = Math.min(maxY, Math.max(8, p.ny * maxY));
+      el.style.left = `${px}px`;
+      el.style.top = `${py}px`;
+    }
+  }
+
+  function scatterLoosePieces() {
+    const metrics = getLayoutMetrics();
+    if (!metrics) return;
+    const loose = shuffleArray(pieces.filter((p) => !p.locked));
+    const trayTop = metrics.boardTop + metrics.boardH + 18;
+    const trayH = Math.max(220, metrics.arenaH - trayTop - 12);
+    const colsTray = currentLevel === 1 ? 2 : 4;
+    const rowsTray = Math.ceil(loose.length / colsTray);
+
+    loose.forEach((p, idx) => {
+      const pw = p.vbW * metrics.scale;
+      const ph = p.vbH * metrics.scale;
+      const maxX = Math.max(10, metrics.arenaW - pw - 10);
+      const maxY = Math.max(10, metrics.arenaH - ph - 10);
+      const tc = idx % colsTray;
+      const tr = Math.floor(idx / colsTray);
+      const cellW = (metrics.arenaW - 24) / colsTray;
+      const cellH = trayH / Math.max(1, rowsTray);
+      const jitterX = (Math.random() - 0.5) * Math.min(18, cellW * 0.18);
+      const jitterY = (Math.random() - 0.5) * Math.min(14, cellH * 0.18);
+      const px = Math.min(maxX, Math.max(8, 12 + tc * cellW + (cellW - pw) / 2 + jitterX));
+      const py = Math.min(maxY, Math.max(trayTop - 6, trayTop + tr * cellH + (cellH - ph) / 2 + jitterY));
+      p.nx = maxX > 0 ? px / maxX : 0;
+      p.ny = maxY > 0 ? py / maxY : 0;
+      positionPieceElement(p, metrics);
+    });
+  }
+
+  function relayoutAllPieces() {
+    const metrics = getLayoutMetrics();
+    if (!metrics) return;
+    pieces.forEach((p) => positionPieceElement(p, metrics));
+  }
+
+  function updateHudDom() {
+    const cfg = getLevelCfg();
+    const pct = Math.round((snappedCount / cfg.pieces) * 100);
+    const lbl = container.querySelector('#pz-progress-label');
+    const fill = container.querySelector('#pz-progress-fill');
+    const chip = container.querySelector('#pz-count-chip');
+    const refBadge = container.querySelector('#pz-ref-count');
+    if (lbl) lbl.textContent = `Спојени делови: ${snappedCount} / ${cfg.pieces}`;
+    if (fill) fill.style.width = `${pct}%`;
+    if (chip) chip.textContent = completed ? '🏆 Сложено!' : `🧩 ${cfg.pieces} делова`;
+    if (refBadge) refBadge.textContent = `${snappedCount} / ${cfg.pieces}`;
+  }
+
+  function handlePuzzleWin() {
+    completed = true;
+    const cfg = getLevelCfg();
+    const sc = getScene();
+    const key = getSolveKey();
+    const isNew = typeof appState.markPuzzleSolved === 'function'
+      ? appState.markPuzzleSolved(key)
+      : false;
+    appState.addScore(isNew ? cfg.rewardPts : 15);
+    if (isNew) appState.addStars(cfg.rewardStars);
+
+    soundEngine.win();
+    confetti3d.celebrationRain();
+    const board = container.querySelector('#puzzle-board-target');
+    if (board) {
+      board.classList.add('puzzle-solved-glow');
+      spawnFloatingScore(`+${isNew ? cfg.rewardPts : 15} 🏆`, board, 'bonus');
+    }
+    showToast(`Браво! Сложио/ла си пузлу „${sc.title}“ (${cfg.pieces} делова)!`, {
+      type: 'success',
+      icon: '🧩',
+      duration: 3400
+    });
+    if (appState.data.settings.soundEnabled) {
+      speechEngine.speakText(`Браво! Сложио си пузлу ${sc.title}!`);
+    }
+
+    const winSlot = container.querySelector('#pz-win-slot');
+    if (winSlot) {
+      winSlot.innerHTML = `
+        <div class="maze-win-banner">
+          <span>🎉 Одлично! Пузла <strong>${escapeHtml(sc.title)}</strong> (${cfg.pieces} делова) је сложена!</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-3d btn-3d-sun" id="btn-pz-win-next-img" style="padding:8px 14px;font-size:14px;">🖼️ Следећа слика →</button>
+            ${currentLevel < 3
+              ? `<button type="button" class="btn-3d btn-3d-mint" id="btn-pz-win-next-lvl" style="padding:8px 14px;font-size:14px;">Ниво ${currentLevel + 1} (${getLevelCfg(currentLevel + 1).pieces} делова) →</button>`
+              : ''
+            }
+          </div>
+        </div>
+      `;
+      winSlot.querySelector('#btn-pz-win-next-img')?.addEventListener('click', () => {
+        soundEngine.click();
+        startPuzzle(currentLevel, sceneIdx + 1);
+      });
+      winSlot.querySelector('#btn-pz-win-next-lvl')?.addEventListener('click', () => {
+        soundEngine.click();
+        startPuzzle(currentLevel + 1, sceneIdx);
+      });
+    }
+    updateHudDom();
+  }
+
+  function render() {
+    if (activeResize) {
+      window.removeEventListener('resize', activeResize);
+      activeResize = null;
+    }
+
+    const cfg = getLevelCfg();
+    const sc = getScene();
+    const solved = appState.data.progress.puzzleSolvedIds || [];
+
+    // Скелет пузла-мреже на табли да се лепо виде контуре делова
+    const guidePaths = pieces.map((p) => `<path d="${p.pathD}" fill="none" stroke="rgba(100,116,139,0.45)" stroke-width="2" stroke-dasharray="6 4"/>`).join('');
+
+    container.innerHTML = `
+      <section class="game-view game-view-enter">
+        <div class="game-header-bar">
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:#EEF2FF;box-shadow:0 4px 0 #C7D2FE;" aria-hidden="true">${renderKidsIcon('ui_puzzle', 'title-svg-icon')}</div>
+              <div>
+                <h1>Пузле</h1>
+                <p class="game-subtitle">Превуци делове пузле на право место — када се уклопе, остају састављени!</p>
+              </div>
+            </div>
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>
+          </div>
+
+          <div class="level-pills" role="tablist" aria-label="Број делова пузле">
+            ${PUZZLE_LEVELS.map((l) => `
+              <button type="button" class="level-pill ${l.level === currentLevel ? 'active' : ''}" data-pz-level="${l.level}">
+                🧩 ${l.title}: ${l.desc}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="cd-picture-pills" aria-label="Избор слике за пузлу">
+            ${PUZZLE_SCENES.map((s, idx) => {
+              const isDone = solved.includes(`${s.id}-l${currentLevel}`);
+              return `
+                <button type="button" class="math-topic-pill cd-pic-pill ${idx === sceneIdx ? 'active' : ''} ${isDone ? 'solved' : ''}" data-pz-scene="${idx}">
+                  ${isDone ? '✓ ' : ''}${escapeHtml(s.title)}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="progress-strip">
+          <span class="progress-label" id="pz-progress-label">Спојени делови: 0 / ${cfg.pieces}</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="pz-progress-fill" style="width:0%"></div>
+          </div>
+          <span class="streak-badge" id="pz-count-chip">🧩 ${cfg.pieces} делова</span>
+        </div>
+
+        <div class="game-stage">
+          <div id="pz-win-slot" style="width:100%;display:flex;justify-content:center;"></div>
+
+          <div class="puzzle-workspace-layout">
+            <div class="puzzle-arena" id="puzzle-arena" aria-label="Радна површина за слагање пузли">
+              <div class="puzzle-board-target" id="puzzle-board-target">
+                <svg viewBox="0 0 ${SCENE_W} ${SCENE_H}" class="puzzle-board-bg-svg" aria-hidden="true">
+                  <g class="puzzle-ghost-layer ${showGhostGuide ? '' : 'hidden'}" id="pz-ghost-layer" opacity="0.24">${sc.svgContent}</g>
+                  <g class="puzzle-guide-lines">${guidePaths}</g>
+                </svg>
+              </div>
+
+              ${pieces.map((p) => {
+                const clipId = `pz-clip-${sc.id}-${currentLevel}-${p.id}`;
+                return `
+                  <div class="puzzle-piece" data-piece-id="${p.id}" role="button" tabindex="0" aria-label="Део пузле ${p.row + 1}-${p.col + 1}">
+                    <svg viewBox="${p.vbX} ${p.vbY} ${p.vbW} ${p.vbH}" class="puzzle-piece-svg">
+                      <defs>
+                        <clipPath id="${clipId}">
+                          <path d="${p.pathD}"/>
+                        </clipPath>
+                      </defs>
+                      <g clip-path="url(#${clipId})">${sc.svgContent}</g>
+                      <path d="${p.pathD}" class="puzzle-piece-stroke" fill="none"/>
+                    </svg>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <aside class="puzzle-ref-sidebar" aria-label="Узор склопљене слике">
+              <div class="puzzle-ref-header">
+                <h3>🖼️ Готова слика</h3>
+                <span class="puzzle-ref-badge" id="pz-ref-count">0 / ${cfg.pieces}</span>
+              </div>
+              <div class="puzzle-ref-frame">
+                <svg viewBox="0 0 ${SCENE_W} ${SCENE_H}" class="puzzle-ref-svg" role="img" aria-label="${escapeHtml(sc.title)}">
+                  ${sc.svgContent}
+                </svg>
+              </div>
+              <div class="puzzle-ref-title">${escapeHtml(sc.title)}</div>
+              <p class="puzzle-ref-hint">Превуци сваки део на право место на табли. Када га приближиш, сам ће се уклопити!</p>
+              <button type="button" class="btn-3d btn-3d-neutral" id="btn-pz-ghost" style="width:100%;padding:9px 12px;font-size:13.5px;">
+                ${showGhostGuide ? '🙈 Сакриј бледу помоћ' : '👁️ Прикажи бледу помоћ'}
+              </button>
+              <button type="button" class="btn-3d btn-3d-sun" id="btn-pz-shuffle" style="width:100%;padding:9px 12px;font-size:13.5px;">
+                ↻ Промешај делове
+              </button>
+            </aside>
+          </div>
+        </div>
+      </section>
+    `;
+
+    container.querySelector('#btn-game-back-menu')?.addEventListener('click', () => {
+      if (onBackHome) onBackHome();
+    });
+
+    container.querySelectorAll('.level-pill[data-pz-level]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lvl = Number(btn.dataset.pzLevel);
+        if (lvl === currentLevel) return;
+        soundEngine.click();
+        startPuzzle(lvl, sceneIdx);
+      });
+    });
+
+    container.querySelectorAll('.cd-pic-pill[data-pz-scene]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        soundEngine.click();
+        startPuzzle(currentLevel, Number(btn.dataset.pzScene));
+      });
+    });
+
+    container.querySelector('#btn-pz-ghost')?.addEventListener('click', (e) => {
+      soundEngine.click();
+      showGhostGuide = !showGhostGuide;
+      container.querySelector('#pz-ghost-layer')?.classList.toggle('hidden', !showGhostGuide);
+      e.currentTarget.textContent = showGhostGuide ? '🙈 Сакриј бледу помоћ' : '👁️ Прикажи бледу помоћ';
+    });
+
+    container.querySelector('#btn-pz-shuffle')?.addEventListener('click', () => {
+      soundEngine.click();
+      scatterLoosePieces();
+    });
+
+    // Повежи превлачење за сваки део пузле
+    const arena = container.querySelector('#puzzle-arena');
+    pieces.forEach((p) => {
+      const el = container.querySelector(`.puzzle-piece[data-piece-id="${p.id}"]`);
+      if (!el || !arena) return;
+
+      let dragging = false;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      el.addEventListener('pointerdown', (ev) => {
+        if (p.locked || completed || destroyed) return;
+        ev.preventDefault();
+        dragging = true;
+        topZ += 1;
+        el.style.zIndex = String(topZ);
+        el.classList.add('is-dragging');
+        if (el.setPointerCapture) {
+          try { el.setPointerCapture(ev.pointerId); } catch {}
+        }
+        const aRect = arena.getBoundingClientRect();
+        const curLeft = parseFloat(el.style.left) || 0;
+        const curTop = parseFloat(el.style.top) || 0;
+        offsetX = ev.clientX - aRect.left - curLeft;
+        offsetY = ev.clientY - aRect.top - curTop;
+        soundEngine.click();
+      });
+
+      el.addEventListener('pointermove', (ev) => {
+        if (!dragging || p.locked || destroyed) return;
+        ev.preventDefault();
+        const metrics = getLayoutMetrics();
+        if (!metrics) return;
+        const aRect = arena.getBoundingClientRect();
+        const pw = p.vbW * metrics.scale;
+        const ph = p.vbH * metrics.scale;
+        const maxX = Math.max(4, metrics.arenaW - pw - 4);
+        const maxY = Math.max(4, metrics.arenaH - ph - 4);
+        const nextX = Math.min(maxX, Math.max(4, ev.clientX - aRect.left - offsetX));
+        const nextY = Math.min(maxY, Math.max(4, ev.clientY - aRect.top - offsetY));
+        el.style.left = `${nextX}px`;
+        el.style.top = `${nextY}px`;
+      });
+
+      const finishDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove('is-dragging');
+        const metrics = getLayoutMetrics();
+        if (!metrics) return;
+
+        const curLeft = parseFloat(el.style.left) || 0;
+        const curTop = parseFloat(el.style.top) || 0;
+        const targetX = metrics.boardLeft + p.vbX * metrics.scale;
+        const targetY = metrics.boardTop + p.vbY * metrics.scale;
+        const snapRadius = Math.max(36, Math.min(p.cw, p.ch) * metrics.scale * 0.42);
+
+        if (Math.hypot(curLeft - targetX, curTop - targetY) <= snapRadius) {
+          p.locked = true;
+          snappedCount += 1;
+          el.classList.add('is-locked');
+          el.style.zIndex = '5';
+          el.style.left = `${targetX}px`;
+          el.style.top = `${targetY}px`;
+          soundEngine.correct();
+          updateHudDom();
+          if (snappedCount >= pieces.length) {
+            handlePuzzleWin();
+          }
+        } else {
+          const pw = p.vbW * metrics.scale;
+          const ph = p.vbH * metrics.scale;
+          const maxX = Math.max(8, metrics.arenaW - pw - 8);
+          const maxY = Math.max(8, metrics.arenaH - ph - 8);
+          p.nx = maxX > 0 ? curLeft / maxX : 0;
+          p.ny = maxY > 0 ? curTop / maxY : 0;
+        }
+      };
+
+      el.addEventListener('pointerup', finishDrag);
+      el.addEventListener('pointercancel', finishDrag);
+    });
+
+    requestAnimationFrame(() => {
+      if (!destroyed) scatterLoosePieces();
+    });
+
+    activeResize = () => {
+      if (!destroyed) relayoutAllPieces();
+    };
+    window.addEventListener('resize', activeResize);
+  }
+
+  startPuzzle(1, 0);
+
+  return {
+    refresh() {
+      if (!destroyed) relayoutAllPieces();
+    },
+    destroy() {
+      destroyed = true;
+      speechEngine.stop();
+      if (activeResize) {
+        window.removeEventListener('resize', activeResize);
+        activeResize = null;
+      }
+    }
+  };
+}
+
+
+// ===== games/funSpotDiffGame.js =====
+/**
+ * ЗАБАВА — Игра: ПРОНАЂИ РАЗЛИКЕ (5, 10 и 15 разлика)
+ * - 3 нивоа тежине: 5 разлика (Лако), 10 разлика (Средње) и 15 разлика (Теже)
+ * - Клик на пронађену разлику на било којој од две слике заокружује то место на ОБЕ слике!
+ */
+
+
+
+
+
+
+
+
+
+function mountSpotDiffGame(container, { onBackHome } = {}) {
+  let currentLevel = 1;
+  let sceneIdxInLevel = 0;
+  let foundIds = new Set();
+  let hintDiffId = null;
+  let completed = false;
+  let destroyed = false;
+
+  function getLevelScenes(lvl = currentLevel) {
+    return SPOT_DIFF_SCENES.filter((s) => s.level === lvl);
+  }
+
+  function getScene() {
+    const list = getLevelScenes();
+    return list[sceneIdxInLevel] || list[0];
+  }
+
+  function loadScene(lvl, idx = 0) {
+    speechEngine.stop();
+    currentLevel = Math.min(3, Math.max(1, lvl));
+    const list = getLevelScenes(currentLevel);
+    sceneIdxInLevel = ((idx % list.length) + list.length) % list.length;
+    foundIds = new Set();
+    hintDiffId = null;
+    completed = false;
+    render();
+  }
+
+  function buildSceneSvgHtml(side) {
+    const sc = getScene();
+    const diffLayer = sc.differences
+      .map((d) => (side === 'left' ? d.leftSvg : d.rightSvg))
+      .join('');
+
+    const rings = sc.differences
+      .filter((d) => foundIds.has(d.id))
+      .map((d) => `
+        <g class="sd-found-ring-group" data-found-id="${d.id}">
+          <circle cx="${d.cx}" cy="${d.cy}" r="${Math.max(24, d.r)}" class="sd-found-ring"/>
+          <circle cx="${d.cx + Math.max(18, d.r * 0.72)}" cy="${d.cy - Math.max(18, d.r * 0.72)}" r="11" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="${d.cx + Math.max(18, d.r * 0.72)}" y="${d.cy - Math.max(18, d.r * 0.72) + 4}" text-anchor="middle" font-size="12" font-weight="900" fill="#FFFFFF">✓</text>
+        </g>
+      `)
+      .join('');
+
+    let hintRing = '';
+    if (hintDiffId && !foundIds.has(hintDiffId)) {
+      const hd = sc.differences.find((d) => d.id === hintDiffId);
+      if (hd) {
+        hintRing = `<circle cx="${hd.cx}" cy="${hd.cy}" r="${Math.max(28, hd.r + 4)}" class="sd-hint-ring"/>`;
+      }
+    }
+
+    return `
+      ${sc.baseSvg}
+      ${diffLayer}
+      ${hintRing}
+      ${rings}
+      <g class="sd-miss-layer"></g>
+    `;
+  }
+
+  function syncBothSvgs() {
+    const leftSvg = container.querySelector('#sd-svg-left');
+    const rightSvg = container.querySelector('#sd-svg-right');
+    if (leftSvg) leftSvg.innerHTML = buildSceneSvgHtml('left');
+    if (rightSvg) rightSvg.innerHTML = buildSceneSvgHtml('right');
+  }
+
+  function showMissRipple(svgEl, x, y) {
+    const layer = svgEl?.querySelector('.sd-miss-layer');
+    if (!layer) return;
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'sd-miss-mark');
+    g.innerHTML = `
+      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="rgba(239,68,68,0.18)" stroke="#EF4444" stroke-width="3"/>
+      <line x1="${(x - 6).toFixed(1)}" y1="${(y - 6).toFixed(1)}" x2="${(x + 6).toFixed(1)}" y2="${(y + 6).toFixed(1)}" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+      <line x1="${(x + 6).toFixed(1)}" y1="${(y - 6).toFixed(1)}" x2="${(x - 6).toFixed(1)}" y2="${(y + 6).toFixed(1)}" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+    `;
+    layer.appendChild(g);
+    setTimeout(() => g.remove(), 550);
+  }
+
+  function updateHudDom() {
+    const sc = getScene();
+    const total = sc.differences.length;
+    const found = foundIds.size;
+    const pct = Math.round((found / total) * 100);
+    const lbl = container.querySelector('#sd-progress-label');
+    const fill = container.querySelector('#sd-progress-fill');
+    const chip = container.querySelector('#sd-found-chip');
+    const listWrap = container.querySelector('#sd-found-list');
+
+    if (lbl) lbl.textContent = `Пронађене разлике: ${found} / ${total}`;
+    if (fill) fill.style.width = `${pct}%`;
+    if (chip) chip.textContent = completed ? '🏆 Све пронађено!' : `🔎 Остало још: ${total - found}`;
+
+    if (listWrap) {
+      const foundItems = sc.differences.filter((d) => foundIds.has(d.id));
+      listWrap.innerHTML = foundItems.length
+        ? foundItems.map((d) => `<span class="sd-found-chip">✓ ${escapeHtml(d.label)}</span>`).join('')
+        : '<span class="sd-found-empty">Кликни на део где видиш разлику између леве и десне слике!</span>';
+    }
+  }
+
+  function handleSceneWin(anchorEl) {
+    completed = true;
+    const sc = getScene();
+    const lvlCfg = SPOT_DIFF_LEVELS.find((l) => l.level === currentLevel) || SPOT_DIFF_LEVELS[0];
+    const isNew = typeof appState.markSpotDiffSolved === 'function'
+      ? appState.markSpotDiffSolved(sc.id)
+      : false;
+
+    appState.addScore(isNew ? lvlCfg.rewardPts : 15);
+    if (isNew) appState.addStars(lvlCfg.rewardStars);
+    soundEngine.win();
+    confetti3d.celebrationRain();
+    if (anchorEl) spawnFloatingScore(`+${isNew ? lvlCfg.rewardPts : 15} 🏆`, anchorEl, 'bonus');
+    showToast(`Око соколово! Пронашао/ла си свих ${sc.differences.length} разлика!`, {
+      type: 'success',
+      icon: '🔎',
+      duration: 3400
+    });
+    if (appState.data.settings.soundEnabled) {
+      speechEngine.speakText(`Браво! Пронашао си свих ${sc.differences.length} разлика!`);
+    }
+
+    const winSlot = container.querySelector('#sd-win-slot');
+    if (winSlot) {
+      const list = getLevelScenes();
+      const isLastInLvl = sceneIdxInLevel + 1 >= list.length;
+      winSlot.innerHTML = `
+        <div class="maze-win-banner">
+          <span>🎉 Браво! Свих <strong>${sc.differences.length}</strong> разлика на слици „${escapeHtml(sc.title)}“ је пронађено!</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-3d btn-3d-sun" id="btn-sd-win-replay" style="padding:8px 14px;font-size:14px;">↻ Опет</button>
+            <button type="button" class="btn-3d btn-3d-mint" id="btn-sd-win-next" style="padding:8px 14px;font-size:14px;">
+              ${isLastInLvl && currentLevel < 3 ? `Ниво ${currentLevel + 1} (${SPOT_DIFF_LEVELS[currentLevel].count} разлика) →` : 'Следећа слика →'}
+            </button>
+          </div>
+        </div>
+      `;
+      winSlot.querySelector('#btn-sd-win-replay')?.addEventListener('click', () => {
+        soundEngine.click();
+        loadScene(currentLevel, sceneIdxInLevel);
+      });
+      winSlot.querySelector('#btn-sd-win-next')?.addEventListener('click', () => {
+        soundEngine.click();
+        if (isLastInLvl && currentLevel < 3) loadScene(currentLevel + 1, 0);
+        else loadScene(currentLevel, sceneIdxInLevel + 1);
+      });
+    }
+    updateHudDom();
+  }
+
+  function handleBoardClick(svgEl, ev) {
+    if (completed || destroyed) return;
+    const rect = svgEl.getBoundingClientRect();
+    const x = ((ev.clientX - rect.left) / rect.width) * 560;
+    const y = ((ev.clientY - rect.top) / rect.height) * 400;
+    const sc = getScene();
+
+    // Пронађи најближу непронађену разлику у домету клика
+    let best = null;
+    let bestDist = Infinity;
+    for (const d of sc.differences) {
+      if (foundIds.has(d.id)) continue;
+      const dist = Math.hypot(x - d.cx, y - d.cy);
+      const hitRadius = Math.max(30, d.r + 6);
+      if (dist <= hitRadius && dist < bestDist) {
+        best = d;
+        bestDist = dist;
+      }
+    }
+
+    if (best) {
+      foundIds.add(best.id);
+      if (hintDiffId === best.id) hintDiffId = null;
+      soundEngine.correct();
+      appState.addScore(5);
+      syncBothSvgs();
+      updateHudDom();
+      showToast(`✓ Пронађено: ${best.label}!`, { type: 'success', icon: '🔎', duration: 1900 });
+      if (foundIds.size >= sc.differences.length) {
+        handleSceneWin(svgEl);
+      }
+    } else {
+      // Провери да ли је кликнуо на већ пронађену разлику (немој кажњавати)
+      const alreadyHit = sc.differences.some((d) => foundIds.has(d.id) && Math.hypot(x - d.cx, y - d.cy) <= Math.max(28, d.r));
+      if (alreadyHit) return;
+      soundEngine.wrong();
+      showMissRipple(svgEl, x, y);
+    }
+  }
+
+  function render() {
+    const list = getLevelScenes();
+    const sc = getScene();
+    const total = sc.differences.length;
+    const solved = appState.data.progress.spotDiffSolvedIds || [];
+
+    container.innerHTML = `
+      <section class="game-view game-view-enter">
+        <div class="game-header-bar">
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:#ECFDF5;box-shadow:0 4px 0 #A7F3D0;" aria-hidden="true">${renderKidsIcon('ui_spot_diff', 'title-svg-icon')}</div>
+              <div>
+                <h1>Пронађи разлике</h1>
+                <p class="game-subtitle">Пажљиво упореди две слике и кликни на сваку разлику да је заокружиш!</p>
+              </div>
+            </div>
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>
+          </div>
+
+          <div class="level-pills" role="tablist" aria-label="Број разлика">
+            ${SPOT_DIFF_LEVELS.map((l) => `
+              <button type="button" class="level-pill ${l.level === currentLevel ? 'active' : ''}" data-sd-level="${l.level}">
+                🔎 ${l.title}: ${l.desc}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="cd-picture-pills" aria-label="Слике у нивоу">
+            ${list.map((s, idx) => `
+              <button type="button" class="math-topic-pill cd-pic-pill ${idx === sceneIdxInLevel ? 'active' : ''} ${solved.includes(s.id) ? 'solved' : ''}" data-sd-scene="${idx}">
+                ${solved.includes(s.id) ? '✓ ' : ''}${escapeHtml(s.title)} (${s.differences.length})
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="progress-strip">
+          <span class="progress-label" id="sd-progress-label">Пронађене разлике: 0 / ${total}</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="sd-progress-fill" style="width:0%"></div>
+          </div>
+          <span class="streak-badge" id="sd-found-chip">🔎 Остало још: ${total}</span>
+        </div>
+
+        <div class="game-stage">
+          <div id="sd-win-slot" style="width:100%;display:flex;justify-content:center;"></div>
+
+          <div class="sd-compare-grid">
+            <div class="sd-image-panel">
+              <div class="sd-panel-label">Слика 1</div>
+              <svg id="sd-svg-left" class="sd-scene-svg" viewBox="0 0 560 400" role="img" aria-label="Лева слика: ${escapeHtml(sc.title)}"></svg>
+            </div>
+            <div class="sd-image-panel">
+              <div class="sd-panel-label">Слика 2</div>
+              <svg id="sd-svg-right" class="sd-scene-svg" viewBox="0 0 560 400" role="img" aria-label="Десна слика: ${escapeHtml(sc.title)}"></svg>
+            </div>
+          </div>
+
+          <div class="sd-found-list" id="sd-found-list"></div>
+
+          <div class="game-tools-row">
+            <button type="button" class="btn-3d btn-3d-sun" id="btn-sd-hint">💡 Помоћ (покажи једну)</button>
+            <button type="button" class="btn-3d btn-3d-neutral" id="btn-sd-reset">↻ Почни поново</button>
+          </div>
+        </div>
+      </section>
+    `;
+
+    syncBothSvgs();
+    updateHudDom();
+
+    container.querySelector('#btn-game-back-menu')?.addEventListener('click', () => {
+      if (onBackHome) onBackHome();
+    });
+
+    container.querySelectorAll('.level-pill[data-sd-level]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lvl = Number(btn.dataset.sdLevel);
+        if (lvl === currentLevel) return;
+        soundEngine.click();
+        loadScene(lvl, 0);
+      });
+    });
+
+    container.querySelectorAll('.cd-pic-pill[data-sd-scene]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        soundEngine.click();
+        loadScene(currentLevel, Number(btn.dataset.sdScene));
+      });
+    });
+
+    container.querySelector('#btn-sd-hint')?.addEventListener('click', () => {
+      if (completed) return;
+      const scNow = getScene();
+      const unfound = scNow.differences.find((d) => !foundIds.has(d.id));
+      if (!unfound) return;
+      soundEngine.click();
+      hintDiffId = unfound.id;
+      syncBothSvgs();
+      showToast(`Погледај где трепери жути круг: ${unfound.label}!`, { type: 'info', icon: '💡', duration: 2200 });
+    });
+
+    container.querySelector('#btn-sd-reset')?.addEventListener('click', () => {
+      soundEngine.click();
+      loadScene(currentLevel, sceneIdxInLevel);
+    });
+
+    const leftSvg = container.querySelector('#sd-svg-left');
+    const rightSvg = container.querySelector('#sd-svg-right');
+    if (leftSvg) leftSvg.addEventListener('click', (ev) => handleBoardClick(leftSvg, ev));
+    if (rightSvg) rightSvg.addEventListener('click', (ev) => handleBoardClick(rightSvg, ev));
+  }
+
+  render();
+
+  return {
+    refresh() {
+      if (!destroyed) render();
+    },
+    destroy() {
+      destroyed = true;
+      speechEngine.stop();
+    }
+  };
+}
+
+
 // ===== games/funHub.js =====
 /**
- * ЗАБАВА — Почетни избор забавних игара кроз 3Д картице
- * - На уласку у Забаву приказују се 3 велике 3Д картице: Лавиринти, Меморија и Забавни квиз.
- * - Када се уђе у изабрану игру, игра се приказује самостално без пребацивача на друге игре
- *   све док се корисник не врати на главни мени (🏠 МЕНИ).
+ * ЗАБАВА — Почетни избор забавних соло игара кроз 3Д картице (6 игара)
+ * - Лавиринти, Игра меморије, Забавни квиз, Споји тачке, Пузле, Пронађи разлике
  */
 
 
@@ -21106,8 +23824,14 @@ function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = 
 
 
 
+
+
+
+
+
+
 function mountFunHub(container, { onBackHome } = {}) {
-  let activeGame = null; // null = Забава мени са картицама; 'mazes' | 'memory' | 'quiz'
+  let activeGame = null;
   let subController = null;
   let destroyed = false;
 
@@ -21127,13 +23851,16 @@ function mountFunHub(container, { onBackHome } = {}) {
     const solvedMazes = (progress.mazeSolvedIds || []).length;
     const solvedMem = (progress.memorySolvedLevels || []).length;
     const solvedQuiz = (progress.funQuizSolvedIds || []).length;
+    const solvedDots = (progress.connectDotsSolvedIds || []).length;
+    const solvedPuzzles = (progress.puzzleSolvedIds || []).length;
+    const solvedDiffs = (progress.spotDiffSolvedIds || []).length;
 
     container.innerHTML = `
       <section class="home-view fun-menu-view">
         <div class="fun-menu-header">
           <div>
             <h1>Забава — Изабери игру!</h1>
-            <p>Кликни на једну од 3Д картица и започни забавну авантуру!</p>
+            <p>Изабери једну од 6 забавних игара и крени у авантуру!</p>
           </div>
           <button type="button" class="btn-game-menu" id="btn-fun-back-menu">← Врати се на мени</button>
         </div>
@@ -21168,6 +23895,36 @@ function mountFunHub(container, { onBackHome } = {}) {
             <p class="menu-card-desc">Изабери једну од две картице, откриј неонски одговор и сазнај занимљиво објашњење!</p>
             <span class="menu-card-cta">Покрени квиз →</span>
           </button>
+
+          <button type="button" class="menu-card-3d menu-card-fun-dots" data-fun-game="connectdots" id="fun-card-dots">
+            <div class="menu-card-top">
+              <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_connect_dots', 'menu-svg-icon')}</div>
+              <span class="menu-badge-pill">Слике: ${solvedDots} / ${CONNECT_DOTS_PICTURES.length}</span>
+            </div>
+            <h2 class="menu-card-title">Споји тачке</h2>
+            <p class="menu-card-desc">Повезуј тачке 1 → 2 → 3 → 4 кроз 3 нивоа тежине и откриј сакривене слике!</p>
+            <span class="menu-card-cta">Споји тачке →</span>
+          </button>
+
+          <button type="button" class="menu-card-3d menu-card-fun-puzzle" data-fun-game="puzzle" id="fun-card-puzzle">
+            <div class="menu-card-top">
+              <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_puzzle', 'menu-svg-icon')}</div>
+              <span class="menu-badge-pill">Сложено: ${solvedPuzzles} • ${PUZZLE_SCENES.length} слика</span>
+            </div>
+            <h2 class="menu-card-title">Пузле</h2>
+            <p class="menu-card-desc">Сложи шарене слагалице од 4, 8 или 12 делова превлачењем уз помоћ слике са стране!</p>
+            <span class="menu-card-cta">Сложи пузле →</span>
+          </button>
+
+          <button type="button" class="menu-card-3d menu-card-fun-diff" data-fun-game="spotdiff" id="fun-card-diff">
+            <div class="menu-card-top">
+              <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_spot_diff', 'menu-svg-icon')}</div>
+              <span class="menu-badge-pill">Сцене: ${solvedDiffs} / ${SPOT_DIFF_SCENES.length}</span>
+            </div>
+            <h2 class="menu-card-title">Пронађи разлике</h2>
+            <p class="menu-card-desc">Упореди две слике и заокружи 5, 10 или 15 скривених разлика!</p>
+            <span class="menu-card-cta">Тражи разлике →</span>
+          </button>
         </div>
       </section>
     `;
@@ -21192,11 +23949,16 @@ function mountFunHub(container, { onBackHome } = {}) {
     destroySubGame();
     activeGame = gameId;
 
-    // Унутар изабране игре НЕМА табова ни избора других игара — само дугме 🏠 МЕНИ!
     if (gameId === 'memory') {
       subController = mountMemoryGame(container, { onBackHome, embeddedInFunHub: false });
     } else if (gameId === 'quiz') {
       subController = mountFunQuizGame(container, { onBackHome, embeddedInFunHub: false });
+    } else if (gameId === 'connectdots') {
+      subController = mountConnectDotsGame(container, { onBackHome });
+    } else if (gameId === 'puzzle') {
+      subController = mountPuzzleGame(container, { onBackHome });
+    } else if (gameId === 'spotdiff') {
+      subController = mountSpotDiffGame(container, { onBackHome });
     } else {
       subController = mountFunMazeGame(container, { onBackHome, embeddedInFunHub: false });
     }
@@ -25291,8 +28053,8 @@ function renderHome() {
             <div class="menu-icon-3d" aria-hidden="true">${renderKidsIcon('ui_fun', 'menu-svg-icon')}</div>
             <span class="menu-badge-pill">Лавиринти ${solvedMazes}/${MAZE_STORIES.length} • Меморија ${solvedMem}/${MEMORY_LEVELS.length} • Квиз ${solvedFunQuiz}/${FUN_QUIZ_QUESTIONS.length}</span>
           </div>
-          <h2 class="menu-card-title">Забава (Лавиринти, Меморија и Квиз)</h2>
-          <p class="menu-card-desc">Изабери 20 лавирината, 3Д меморију или 45 забавних ИЛИ-ИЛИ питања!</p>
+          <h2 class="menu-card-title">Забава (6 игара)</h2>
+          <p class="menu-card-desc">Лавиринти, Меморија, Квиз, Споји тачке, Пузле и Пронађи разлике!</p>
           <span class="menu-card-cta">Отвори забаву →</span>
         </button>
 

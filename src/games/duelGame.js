@@ -7,15 +7,15 @@
  *      мање покушаја побеђује!
  */
 
-import { appState } from '../core/state.js?v=28';
-import { latinToSerbianCyrillic } from '../core/storage.js?v=28';
-import { soundEngine } from '../audio/soundEngine.js?v=28';
-import { speechEngine } from '../audio/speechEngine.js?v=28';
-import { confetti3d } from '../effects/confetti3d.js?v=28';
-import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js?v=28';
-import { MISLISA_LETTERS, SERBIAN_CYRILLIC_ALPHABET } from '../data/defaultData.js?v=28';
-import { renderMediaHtml } from '../data/illustrations.js?v=28';
-import { renderSentenceSceneHtml } from '../data/sentenceScenes.js?v=28';
+import { appState } from '../core/state.js?v=30';
+import { latinToSerbianCyrillic } from '../core/storage.js?v=30';
+import { soundEngine } from '../audio/soundEngine.js?v=30';
+import { speechEngine } from '../audio/speechEngine.js?v=30';
+import { confetti3d } from '../effects/confetti3d.js?v=30';
+import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js?v=30';
+import { MISLISA_LETTERS, SERBIAN_CYRILLIC_ALPHABET } from '../data/defaultData.js?v=30';
+import { renderMediaHtml } from '../data/illustrations.js?v=30';
+import { renderSentenceSceneHtml } from '../data/sentenceScenes.js?v=30';
 import {
   MAZE_LEVELS,
   MAZE_STORIES,
@@ -24,15 +24,15 @@ import {
   WALL_BOTTOM,
   WALL_LEFT,
   buildMazeGrid
-} from '../data/mazesData.js?v=28';
-import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=28';
-import { renderKidsIcon, renderEnhancedMediaHtml, getKidsIconCanvasImage } from '../data/iconPack.js?v=28';
+} from '../data/mazesData.js?v=30';
+import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=30';
+import { renderKidsIcon, renderEnhancedMediaHtml, getKidsIconCanvasImage } from '../data/iconPack.js?v=30';
 import {
   MEMORY_LEVELS,
   MEMORY_CARD_POOL,
   showMatchedCardPopup,
   dismissMatchedCardPopup
-} from './funMemoryGame.js?v=28';
+} from './funMemoryGame.js?v=30';
 
 let rememberedNames = ['', ''];
 

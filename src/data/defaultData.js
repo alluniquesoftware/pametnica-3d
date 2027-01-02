@@ -3,8 +3,8 @@
  * Свака реч има тачно онолико ћириличних слова колико захтева њен ниво.
  */
 
-import { EXTRA_WORDS, EXTRA_SENTENCES } from './extraTasks.js?v=28';
-import { MISLISA_1_TASKS } from './mislisaData.js?v=28';
+import { EXTRA_WORDS, EXTRA_SENTENCES } from './extraTasks.js?v=30';
+import { MISLISA_1_TASKS } from './mislisaData.js?v=30';
 
 export const SERBIAN_CYRILLIC_ALPHABET = [
   'А', 'Б', 'В', 'Г', 'Д', 'Ђ', 'Е', 'Ж', 'З', 'И',
@@ -55,7 +55,10 @@ export function createDefaultData() {
       mazeSolvedIds: [],
       memorySolvedLevels: [],
       memoryBestMoves: {},
-      funQuizSolvedIds: []
+      funQuizSolvedIds: [],
+      connectDotsSolvedIds: [],
+      puzzleSolvedIds: [],
+      spotDiffSolvedIds: []
     },
     words: [
       // === Ниво 1: 3 слова ===

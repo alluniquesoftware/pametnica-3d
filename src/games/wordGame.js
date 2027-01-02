@@ -4,12 +4,12 @@
  * прогресивна помоћ након пар промашаја и понуда за прелазак на тежи ниво.
  */
 
-import { SERBIAN_CYRILLIC_ALPHABET, CYRILLIC_LETTER_HINTS } from '../data/defaultData.js?v=28';
-import { renderEnhancedMediaHtml, renderKidsIcon } from '../data/iconPack.js?v=28';
-import { appState, UNLOCK_THRESHOLDS } from '../core/state.js?v=28';
-import { soundEngine } from '../audio/soundEngine.js?v=28';
-import { speechEngine } from '../audio/speechEngine.js?v=28';
-import { confetti3d } from '../effects/confetti3d.js?v=28';
+import { SERBIAN_CYRILLIC_ALPHABET, CYRILLIC_LETTER_HINTS } from '../data/defaultData.js?v=30';
+import { renderEnhancedMediaHtml, renderKidsIcon } from '../data/iconPack.js?v=30';
+import { appState, UNLOCK_THRESHOLDS } from '../core/state.js?v=30';
+import { soundEngine } from '../audio/soundEngine.js?v=30';
+import { speechEngine } from '../audio/speechEngine.js?v=30';
+import { confetti3d } from '../effects/confetti3d.js?v=30';
 import {
   escapeHtml,
   showToast,
@@ -17,7 +17,7 @@ import {
   spawnFloatingScore,
   animateTileFly,
   shuffleArray
-} from '../core/ui.js?v=28';
+} from '../core/ui.js?v=30';
 
 const LEVEL_META = [
   { level: 1, title: 'Ниво 1', desc: '3 слова' },

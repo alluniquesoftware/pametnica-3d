@@ -5,7 +5,7 @@
  * - Аутоматски спаја већ постојеће SVG_ILLUSTRATIONS и мапира емоџије у чисте SVG цртеже
  */
 
-import { SVG_ILLUSTRATIONS } from './illustrations.js?v=28';
+import { SVG_ILLUSTRATIONS } from './illustrations.js?v=30';
 
 export const KIDS_ICON_SVGS = {
   // =========================================================
@@ -133,6 +133,34 @@ export const KIDS_ICON_SVGS = {
     <circle cx="60" cy="60" r="48" fill="#FFD147" stroke="#D68A00" stroke-width="5"/>
     <path d="M44 44 C44 32 76 32 76 46 C76 56 60 58 60 69" fill="none" stroke="#182238" stroke-width="10" stroke-linecap="round"/>
     <circle cx="60" cy="86" r="6.5" fill="#182238"/>
+  </svg>`,
+
+  ui_connect_dots: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M26 84 L48 32 L92 48 L74 92" fill="none" stroke="#F43F5E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7"/>
+    <circle cx="26" cy="84" r="14" fill="#10B981" stroke="#047857" stroke-width="4"/>
+    <text x="26" y="89" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="14" fill="#FFFFFF">1</text>
+    <circle cx="48" cy="32" r="14" fill="#3B82F6" stroke="#1D4ED8" stroke-width="4"/>
+    <text x="48" y="37" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="14" fill="#FFFFFF">2</text>
+    <circle cx="92" cy="48" r="12" fill="#F59E0B" stroke="#B45309" stroke-width="3.5"/>
+    <text x="92" y="53" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="13" fill="#FFFFFF">3</text>
+    <circle cx="74" cy="92" r="11" fill="#A855F7" stroke="#6B21A8" stroke-width="3.5"/>
+    <text x="74" y="96" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="12" fill="#FFFFFF">4</text>
+  </svg>`,
+
+  ui_puzzle: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M22 24 H56 V36 C65 36 65 50 56 50 V62 H44 C44 53 30 53 30 62 H22 Z" fill="#3B82F6" stroke="#1D4ED8" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M56 24 H96 V62 H84 C84 71 70 71 70 62 H56 V50 C65 50 65 36 56 36 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M22 62 H30 C30 53 44 53 44 62 H56 V74 C47 74 47 88 56 88 V98 H22 Z" fill="#10B981" stroke="#047857" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M56 62 H70 C70 71 84 71 84 62 H96 V98 H56 V88 C47 88 47 74 56 74 Z" fill="#F43F5E" stroke="#BE123C" stroke-width="4" stroke-linejoin="round"/>
+  </svg>`,
+
+  ui_spot_diff: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <rect x="14" y="24" width="46" height="58" rx="10" fill="#BAE6FD" stroke="#0284C7" stroke-width="4"/>
+    <rect x="56" y="34" width="46" height="58" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="4"/>
+    <circle cx="37" cy="48" r="10" fill="#FACC15"/>
+    <circle cx="79" cy="58" r="10" fill="#EF4444"/>
+    <circle cx="76" cy="60" r="22" fill="#FFFFFF" fill-opacity="0.35" stroke="#10B981" stroke-width="6"/>
+    <line x1="92" y1="76" x2="108" y2="96" stroke="#047857" stroke-width="9" stroke-linecap="round"/>
   </svg>`,
 
   arrow_up: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">

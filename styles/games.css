@@ -3770,3 +3770,399 @@
   font-weight: 800;
   color: var(--ink-secondary);
 }
+
+/* =========================================================
+   Забава — Нове 3Д картице за Споји тачке, Пузле и Разлике
+   ========================================================= */
+.menu-card-fun-dots {
+  background: linear-gradient(155deg, #FFF5F7 0%, #FFFFFF 100%);
+  border-color: #FECDD3;
+}
+.menu-card-fun-puzzle {
+  background: linear-gradient(155deg, #EEF2FF 0%, #FFFFFF 100%);
+  border-color: #C7D2FE;
+}
+.menu-card-fun-diff {
+  background: linear-gradient(155deg, #ECFDF5 0%, #FFFFFF 100%);
+  border-color: #A7F3D0;
+}
+
+/* =========================================================
+   Игра: Споји тачке (1 -> 2 -> 3 -> 4)
+   ========================================================= */
+.cd-picture-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px dashed #E2E8F0;
+}
+
+.cd-pic-pill.solved {
+  background: #ECFDF5;
+  border-color: #86EFAC;
+  color: #166534;
+}
+
+.cd-pic-pill.active.solved {
+  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  border-color: #047857;
+}
+
+.cd-canvas-card {
+  width: min(680px, 100%);
+  background: #FFFFFF;
+  border-radius: 28px;
+  padding: 14px;
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 12px 0 #E2E8F0, 0 22px 42px rgba(15, 23, 42, 0.1);
+}
+
+.cd-board-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.cd-dot-done {
+  fill: #94A3B8;
+  opacity: 0.65;
+}
+
+.cd-dot-future {
+  fill: #CBD5E1;
+  stroke: #64748B;
+  stroke-width: 1.8;
+}
+
+.cd-dot-group {
+  cursor: pointer;
+}
+
+.cd-dot-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  fill: #FFFFFF;
+  pointer-events: none;
+}
+
+.cd-dot-1 .cd-dot-circle {
+  fill: #10B981;
+  stroke: #047857;
+  stroke-width: 3.5;
+}
+
+.cd-dot-2 .cd-dot-circle {
+  fill: #EF4444;
+  stroke: #991B1B;
+  stroke-width: 3.5;
+}
+
+.cd-dot-3 .cd-dot-circle {
+  fill: #3B82F6;
+  stroke: #1D4ED8;
+  stroke-width: 2.5;
+}
+
+.cd-dot-4 .cd-dot-circle {
+  fill: #A855F7;
+  stroke: #6B21A8;
+  stroke-width: 2.2;
+}
+
+.cd-dot-pulse-ring {
+  fill: none;
+  stroke: #EF4444;
+  stroke-width: 3;
+  opacity: 0.55;
+  animation: cdPulseRing 1.3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cd-dot-hint .cd-dot-circle {
+  stroke: #FACC15;
+  stroke-width: 5;
+}
+
+.cd-reveal-group {
+  animation: fadeSlideUp 0.45s ease;
+}
+
+@keyframes cdPulseRing {
+  0%, 100% { transform: scale(0.92); opacity: 0.7; }
+  50% { transform: scale(1.18); opacity: 0.15; }
+}
+
+/* =========================================================
+   Игра: Пузле (4, 8 и 12 делова)
+   ========================================================= */
+.puzzle-workspace-layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 18px;
+  align-items: start;
+}
+
+.puzzle-arena {
+  position: relative;
+  width: 100%;
+  min-height: 760px;
+  padding: 18px 16px 390px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+  border: 3px solid #DBEAFE;
+  box-shadow: inset 0 4px 16px rgba(59, 130, 246, 0.08);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.puzzle-board-target {
+  position: relative;
+  width: min(440px, 88%);
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 3px solid #93C5FD;
+  box-shadow: 0 8px 24px rgba(30, 64, 175, 0.12);
+  overflow: hidden;
+}
+
+.puzzle-board-target.puzzle-solved-glow {
+  border-color: #22C55E;
+  box-shadow: 0 0 0 4px #BBF7D0, 0 12px 32px rgba(16, 185, 129, 0.3);
+}
+
+.puzzle-board-bg-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.puzzle-piece {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  z-index: 15;
+  filter: drop-shadow(0 5px 8px rgba(15, 23, 42, 0.24));
+  transition: filter 0.15s ease;
+}
+
+.puzzle-piece.is-dragging {
+  cursor: grabbing;
+  filter: drop-shadow(0 14px 20px rgba(15, 23, 42, 0.34));
+}
+
+.puzzle-piece.is-locked {
+  cursor: default;
+  pointer-events: none;
+  filter: none;
+}
+
+.puzzle-piece-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.puzzle-piece-stroke {
+  stroke: rgba(15, 23, 42, 0.48);
+  stroke-width: 2.5;
+}
+
+.puzzle-piece.is-locked .puzzle-piece-stroke {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.2;
+}
+
+.puzzle-ref-sidebar {
+  background: #FFFFFF;
+  border: 3px solid #E2E8F0;
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  top: 86px;
+}
+
+.puzzle-ref-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.puzzle-ref-header h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.puzzle-ref-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #DBEAFE;
+  color: #1D4ED8;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.puzzle-ref-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2.5px solid #CBD5E1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.puzzle-ref-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.puzzle-ref-title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--ink-primary);
+}
+
+.puzzle-ref-hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .puzzle-workspace-layout {
+    grid-template-columns: 1fr;
+  }
+  .puzzle-ref-sidebar {
+    position: static;
+    order: -1;
+  }
+  .puzzle-ref-frame {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  .puzzle-arena {
+    min-height: 500px;
+    padding: 14px 10px 210px;
+  }
+}
+
+/* =========================================================
+   Игра: Пронађи разлике (5, 10 и 15 разлика)
+   ========================================================= */
+.sd-compare-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sd-image-panel {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 12px;
+  border: 3px solid #E2E8F0;
+  box-shadow: 0 8px 0 #CBD5E1, 0 14px 28px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sd-panel-label {
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  letter-spacing: 0.03em;
+}
+
+.sd-scene-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sd-found-ring {
+  fill: rgba(16, 185, 129, 0.14);
+  stroke: #10B981;
+  stroke-width: 5.5;
+  animation: sdCirclePop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sd-hint-ring {
+  fill: rgba(250, 204, 21, 0.18);
+  stroke: #F59E0B;
+  stroke-width: 5;
+  stroke-dasharray: 8 5;
+  animation: cdPulseRing 1s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sd-found-list {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 2px solid #E2E8F0;
+}
+
+.sd-found-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #DCFCE7;
+  color: #166534;
+  font-weight: 800;
+  font-size: 13px;
+  border: 1.5px solid #86EFAC;
+}
+
+.sd-found-empty {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+@keyframes sdCirclePop {
+  0% { transform: scale(0.4); opacity: 0; }
+  75% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 860px) {
+  .sd-compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
