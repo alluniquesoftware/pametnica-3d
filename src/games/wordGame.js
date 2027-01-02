@@ -4,7 +4,7 @@
  * прогресивна помоћ након пар промашаја и понуда за прелазак на тежи ниво.
  */
 
-import { SERBIAN_CYRILLIC_ALPHABET, CYRILLIC_LETTER_HINTS } from '../data/defaultData.js?v=23';
+import { SERBIAN_CYRILLIC_ALPHABET, CYRILLIC_LETTER_HINTS } from '../data/defaultData.js?v=24';
 import { renderEnhancedMediaHtml, renderKidsIcon } from '../data/iconPack.js?v=18';
 import { appState, UNLOCK_THRESHOLDS } from '../core/state.js?v=18';
 import { soundEngine } from '../audio/soundEngine.js';

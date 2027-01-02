@@ -8,13 +8,13 @@
  */
 
 import { appState } from '../core/state.js?v=18';
-import { latinToSerbianCyrillic } from '../core/storage.js?v=23';
+import { latinToSerbianCyrillic } from '../core/storage.js?v=24';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';
 import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js';
-import { MISLISA_LETTERS } from '../data/defaultData.js?v=23';
-import { renderMediaHtml } from '../data/illustrations.js?v=23';
+import { MISLISA_LETTERS } from '../data/defaultData.js?v=24';
+import { renderMediaHtml } from '../data/illustrations.js?v=24';
 import {
   MAZE_LEVELS,
   MAZE_STORIES,
@@ -106,7 +106,7 @@ function normalizeMislisaToDuel(task) {
     source: 'mislisa',
     badge: '🧠 Мислиша',
     question: task.question,
-    mediaItem: (task.imageData || task.svgKey) ? task : null,
+    mediaItem: (task.imageData || task.imageUrl || task.svgKey) ? task : null,
     options: opts,
     explanation: task.explanation || ''
   };

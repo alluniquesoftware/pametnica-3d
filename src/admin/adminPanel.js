@@ -6,8 +6,8 @@
  * - Експлицитно чување преко дугмета „💾 Сачувај“
  */
 
-import { MISLISA_GRADES, MISLISA_LETTERS, SERBIAN_CYRILLIC_ALPHABET } from '../data/defaultData.js?v=23';
-import { ICON_GALLERY, renderMediaHtml } from '../data/illustrations.js?v=23';
+import { MISLISA_GRADES, MISLISA_LETTERS, SERBIAN_CYRILLIC_ALPHABET } from '../data/defaultData.js?v=24';
+import { ICON_GALLERY, renderMediaHtml } from '../data/illustrations.js?v=24';
 import {
   compressImageFile,
   downloadJsonFile,
@@ -15,7 +15,7 @@ import {
   getStorageUsage,
   isSerbianCyrillicWord,
   latinToSerbianCyrillic
-} from '../core/storage.js?v=23';
+} from '../core/storage.js?v=24';
 import { appState } from '../core/state.js?v=18';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
@@ -1035,7 +1035,7 @@ function mountAdminPanel({ onContentUpdated, closeModal }) {
       return `
         <div class="admin-list-item">
           <div class="admin-item-left">
-            <div class="admin-item-thumb">${(t.imageData || t.svgKey) ? renderMediaHtml(t) : '🧠'}</div>
+            <div class="admin-item-thumb">${(t.imageData || t.imageUrl || t.svgKey) ? renderMediaHtml(t) : '🧠'}</div>
             <div class="admin-item-text">
               <div class="admin-item-title">${escapeHtml(t.question.slice(0, 74))}${t.question.length > 74 ? '…' : ''}</div>
               <div class="admin-item-sub">${escapeHtml(gradeLabel)} • Тачан: ${MISLISA_LETTERS[t.correctIndex]} (${escapeHtml(t.options?.[t.correctIndex] || '')})</div>

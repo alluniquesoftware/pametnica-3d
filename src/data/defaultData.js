@@ -4,7 +4,7 @@
  */
 
 import { EXTRA_WORDS, EXTRA_SENTENCES } from './extraTasks.js';
-import { MISLISA_1_TASKS } from './mislisaData.js?v=23';
+import { MISLISA_1_TASKS } from './mislisaData.js?v=24';
 
 export const SERBIAN_CYRILLIC_ALPHABET = [
   'А', 'Б', 'В', 'Г', 'Д', 'Ђ', 'Е', 'Ж', 'З', 'И',
@@ -34,7 +34,7 @@ export const MISLISA_LETTERS = ['А', 'Б', 'В', 'Г', 'Д'];
 export function createDefaultData() {
   return {
     version: 1,
-    seedVersion: 3,
+    seedVersion: 4,
     settings: {
       adminPin: '1234',
       soundEnabled: true,

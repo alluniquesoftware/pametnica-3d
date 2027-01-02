@@ -6,8 +6,8 @@
  * - Филтери по броју бодова (Сви / 3 бода / 4 бода / 5 бодова) и објашњење решења.
  */
 
-import { MISLISA_LETTERS } from '../data/defaultData.js?v=23';
-import { renderMediaHtml } from '../data/illustrations.js?v=23';
+import { MISLISA_LETTERS } from '../data/defaultData.js?v=24';
+import { renderMediaHtml } from '../data/illustrations.js?v=24';
 import { renderKidsIcon } from '../data/iconPack.js?v=18';
 import { appState } from '../core/state.js?v=18';
 import { soundEngine } from '../audio/soundEngine.js';
@@ -99,7 +99,60 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
   }
 
   function hasVisual(task) {
-    return Boolean(task && (task.imageData || task.svgKey));
+    return Boolean(task && (task.imageData || task.imageUrl || task.svgKey));
+  }
+
+  function hasPhotoVisual(task) {
+    return Boolean(task && (task.imageData || task.imageUrl));
+  }
+
+  function openImageLightbox(src) {
+    if (!src || destroyed) return;
+    const existing = document.querySelector('.mislisa-lightbox');
+    if (existing) existing.remove();
+    const overlay = document.createElement('div');
+    overlay.className = 'mislisa-lightbox';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Увећана слика задатка');
+    overlay.innerHTML = `
+      <button type="button" class="mislisa-lightbox-close" aria-label="Затвори">✕ Затвори</button>
+      <img src="${src}" alt="Помоћна слика задатка" class="mislisa-lightbox-img" />
+    `;
+    const close = () => {
+      document.removeEventListener('keydown', onKey);
+      overlay.remove();
+    };
+    const onKey = (ev) => {
+      if (ev.key === 'Escape') close();
+    };
+    overlay.addEventListener('click', (ev) => {
+      if (ev.target === overlay || ev.target.closest('.mislisa-lightbox-close')) close();
+    });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(overlay);
+  }
+
+  function bindVisualZoom(slot) {
+    const img = slot?.querySelector('img');
+    if (!img) return;
+    img.title = 'Кликни за увећање';
+    img.addEventListener('click', () => {
+      soundEngine.click();
+      openImageLightbox(img.src);
+    });
+  }
+
+  function buildVisualBoxHtml(task) {
+    const caption = hasPhotoVisual(task)
+      ? '💡 Слика за размишљање • Кликни на слику да је увећаш'
+      : '💡 Слика за размишљање (помаже ти да замислиш задатак)';
+    return `
+      <div class="mislisa-image-box mislisa-image-reveal ${hasPhotoVisual(task) ? 'mislisa-image-photo' : ''}">
+        <div class="mislisa-image-caption">${caption}</div>
+        <div class="mislisa-image-canvas">${renderMediaHtml(task)}</div>
+      </div>
+    `;
   }
 
   function toggleVisualDom(task) {
@@ -116,12 +169,8 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     }
     if (slot) {
       if (showVisual) {
-        slot.innerHTML = `
-          <div class="mislisa-image-box mislisa-image-reveal">
-            <div class="mislisa-image-caption">💡 Слика за размишљање (помаже ти да замислиш задатак)</div>
-            <div class="mislisa-image-canvas">${renderMediaHtml(task)}</div>
-          </div>
-        `;
+        slot.innerHTML = buildVisualBoxHtml(task);
+        bindVisualZoom(slot);
       } else {
         slot.innerHTML = '';
       }
@@ -348,12 +397,7 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
         </div>
 
         <div id="mis-image-slot">
-          ${(showVisual && hasVisual(task)) ? `
-            <div class="mislisa-image-box mislisa-image-reveal">
-              <div class="mislisa-image-caption">💡 Слика за размишљање (помаже ти да замислиш задатак)</div>
-              <div class="mislisa-image-canvas">${renderMediaHtml(task)}</div>
-            </div>
-          ` : ''}
+          ${(showVisual && hasVisual(task)) ? buildVisualBoxHtml(task) : ''}
         </div>
 
         <div class="mislisa-options-list ${isLongOpts ? 'mislisa-options-wide' : ''}" role="group" aria-label="Понуђени одговори А до Д">
@@ -438,6 +482,10 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
       });
     }
 
+    if (showVisual) {
+      bindVisualZoom(stageEl.querySelector('#mis-image-slot'));
+    }
+
     const orderBtn = stageEl.querySelector('#btn-mis-order');
     if (orderBtn) {
       orderBtn.addEventListener('click', () => {
@@ -480,6 +528,7 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     destroy() {
       destroyed = true;
       speechEngine.stop();
+      document.querySelector('.mislisa-lightbox')?.remove();
     }
   };
 }

@@ -10,7 +10,7 @@ import { attach3DTilt } from './core/ui.js';
 import { mountWordGame } from './games/wordGame.js?v=19';
 import { mountSentenceGame } from './games/sentenceGame.js?v=19';
 import { mountMathGame } from './games/mathGame.js?v=22';
-import { mountMislisaGame } from './games/mislisaGame.js?v=23';
+import { mountMislisaGame } from './games/mislisaGame.js?v=24';
 import { mountFunHub } from './games/funHub.js?v=19';
 import { mountDuelGame } from './games/duelGame.js?v=19';
 import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=19';

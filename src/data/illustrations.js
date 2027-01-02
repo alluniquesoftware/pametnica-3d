@@ -744,6 +744,10 @@ export function renderMediaHtml(item) {
     return `<img src="${item.imageData}" alt="" loading="lazy" />`;
   }
 
+  if (item.imageUrl && typeof item.imageUrl === 'string') {
+    return `<img src="${item.imageUrl}" alt="" loading="lazy" />`;
+  }
+
   if (item.svgKey) {
     const misVisual = getMislisaVisual(item.svgKey);
     if (misVisual) return misVisual;

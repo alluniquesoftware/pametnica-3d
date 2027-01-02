@@ -3,7 +3,7 @@
  * и JSON експорт/импорт базе података и шаблона.
  */
 
-import { createDefaultData } from '../data/defaultData.js?v=23';
+import { createDefaultData } from '../data/defaultData.js?v=24';
 
 export const STORAGE_KEY = 'pametnica_3d_data_v1';
 export const USERS_REGISTRY_KEY = 'pametnica_3d_users_v1';
@@ -180,6 +180,13 @@ export function normalizeDatabase(parsed, fallback = createDefaultData()) {
     );
     mislisa = [...fallback.mislisa, ...customOnly];
   } else {
+    mislisa = mislisa.map((m) => {
+      const def = fallback.mislisa.find((dm) => dm.id === m.id);
+      if (def && !m.imageData && def.imageUrl && m.imageUrl !== def.imageUrl) {
+        return { ...m, imageUrl: def.imageUrl };
+      }
+      return m;
+    });
     mislisa = mergeMissingSeedItems(mislisa, fallback.mislisa);
   }
   const validMislisaIds = new Set(mislisa.map((m) => m.id));

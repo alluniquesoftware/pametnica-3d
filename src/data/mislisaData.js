@@ -42,7 +42,8 @@ export const MISLISA_1_TASKS = [
       "немогуће је израчунати"
     ],
     "correctIndex": 3,
-    "explanation": "Сабирамо редом: 2 + 3 = 5, затим 5 + 5 = 10, и на крају 10 − 10 = 0."
+    "explanation": "Сабирамо редом: 2 + 3 = 5, затим 5 + 5 = 10, и на крају 10 − 10 = 0.",
+    "imageUrl": "./assets/mislisa/m1-02.jpg"
   },
   {
     "id": "m1-03",
@@ -61,7 +62,8 @@ export const MISLISA_1_TASKS = [
       "12"
     ],
     "correctIndex": 2,
-    "explanation": "Клупе су само офарбане у црвено, ниједна није однета из парка, па их је и даље 10."
+    "explanation": "Клупе су само офарбане у црвено, ниједна није однета из парка, па их је и даље 10.",
+    "imageUrl": "./assets/mislisa/m1-03.jpg"
   },
   {
     "id": "m1-04",
@@ -80,7 +82,8 @@ export const MISLISA_1_TASKS = [
       "6"
     ],
     "correctIndex": 3,
-    "explanation": "Број сабран сам са собом даје 6, а то је број 3 (3 + 3 = 6)."
+    "explanation": "Број сабран сам са собом даје 6, а то је број 3 (3 + 3 = 6).",
+    "imageUrl": "./assets/mislisa/m1-04.jpg"
   },
   {
     "id": "m1-05",
@@ -99,7 +102,8 @@ export const MISLISA_1_TASKS = [
       "8"
     ],
     "correctIndex": 4,
-    "explanation": "Коњ има 4 ноге и мачак има 4 ноге. Укупно: 4 + 4 = 8 ногу."
+    "explanation": "Коњ има 4 ноге и мачак има 4 ноге. Укупно: 4 + 4 = 8 ногу.",
+    "imageUrl": "./assets/mislisa/m1-05.jpg"
   },
   {
     "id": "m1-06",
@@ -118,7 +122,8 @@ export const MISLISA_1_TASKS = [
       "немогуће је израчунати"
     ],
     "correctIndex": 2,
-    "explanation": "Рачунамо с лева на десно: 5 − 3 = 2, а затим 2 + 2 = 4."
+    "explanation": "Рачунамо с лева на десно: 5 − 3 = 2, а затим 2 + 2 = 4.",
+    "imageUrl": "./assets/mislisa/m1-06.jpg"
   },
   {
     "id": "m1-07",
@@ -137,7 +142,8 @@ export const MISLISA_1_TASKS = [
       "12"
     ],
     "correctIndex": 0,
-    "explanation": "Одузимање и додавање истог броја се поништава (−6 + 6 = 0 и +8 − 8 = 0), па остаје 20."
+    "explanation": "Одузимање и додавање истог броја се поништава (−6 + 6 = 0 и +8 − 8 = 0), па остаје 20.",
+    "imageUrl": "./assets/mislisa/m1-07.jpg"
   },
   {
     "id": "m1-08",
