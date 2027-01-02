@@ -4014,6 +4014,152 @@ button {
 .anim-grow { animation: scGrow 2.8s ease-in-out infinite; }
 .anim-draw { animation: scDraw 1.5s ease-in-out infinite; }
 
+/* =========================================================
+   Separated Helper Tools Row & Bottom Prev/Next Navigation Dock
+   ========================================================= */
+.game-tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.game-tools-row:empty {
+  display: none;
+}
+
+.game-tools-row .btn-3d {
+  padding: 10px 18px;
+  font-size: 14.5px;
+  border-radius: 14px;
+}
+
+.game-nav-dock {
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #F7FBFF 0%, #EEF5FF 100%);
+  border: 2px solid #DCE8F8;
+  box-shadow: inset 0 2px 6px rgba(36, 48, 74, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.nav-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 158px;
+  padding: 12px 20px;
+  border-radius: 18px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15.5px;
+  letter-spacing: 0.01em;
+  transition: transform 0.15s var(--ease-bounce), box-shadow 0.15s ease, background 0.15s ease, filter 0.15s ease;
+  cursor: pointer;
+}
+
+.nav-dock-prev {
+  color: var(--ink-primary);
+  background: #FFFFFF;
+  border: 2px solid #D5E3F5;
+  box-shadow: 0 5px 0 #C4D6EE, 0 8px 16px rgba(36, 48, 74, 0.08);
+}
+
+.nav-dock-prev:hover {
+  background: #F4F9FF;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #B6CCE8, 0 12px 20px rgba(36, 48, 74, 0.12);
+}
+
+.nav-dock-prev:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #B6CCE8;
+}
+
+.nav-dock-next {
+  color: #FFFFFF;
+  background: linear-gradient(180deg, #32D49D 0%, var(--mint) 100%);
+  border: 2px solid #20B884;
+  box-shadow: 0 5px 0 var(--mint-dark), 0 10px 18px rgba(19, 150, 106, 0.22);
+}
+
+.nav-dock-next:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+  box-shadow: 0 7px 0 var(--mint-dark), 0 14px 22px rgba(19, 150, 106, 0.28);
+}
+
+.nav-dock-next:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--mint-dark);
+}
+
+.nav-dock-arrow {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-dock-arrow svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.nav-dock-next .nav-dock-arrow svg {
+  filter: brightness(0) invert(1);
+}
+
+.nav-dock-counter {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 2px solid #DCE8F8;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(36, 48, 74, 0.05);
+}
+
+@media (max-width: 640px) {
+  .game-nav-dock {
+    padding: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .nav-dock-counter {
+    order: -1;
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    padding: 5px 12px;
+  }
+
+  .nav-dock-btn {
+    min-width: 0;
+    flex: 1 1 44%;
+    padding: 11px 12px;
+    font-size: 14px;
+    gap: 6px;
+  }
+}
+
+
 
 
 
@@ -12427,11 +12573,21 @@ function mountWordGame(container, { onBackHome } = {}) {
         `).join('')}
       </div>
 
-      <div class="game-actions-row">
-        <button type="button" class="btn-3d btn-3d-neutral" id="btn-word-prev">← Претходна</button>
-        <button type="button" class="btn-3d btn-3d-sun" id="btn-word-reset">↻ Поново</button>
-        <button type="button" class="btn-3d btn-3d-mint" id="btn-word-next">Следећа реч →</button>
+      <div class="game-tools-row">
+        <button type="button" class="btn-3d btn-3d-sun" id="btn-word-reset">↻ Поново ова реч</button>
       </div>
+
+      <nav class="game-nav-dock" aria-label="Претходна и следећа реч">
+        <button type="button" class="nav-dock-btn nav-dock-prev" id="btn-word-prev">
+          ${renderKidsIcon('arrow_left', 'nav-dock-arrow')}
+          <span>Претходна</span>
+        </button>
+        <span class="nav-dock-counter">Реч ${currentIndex + 1} / ${deck.length}</span>
+        <button type="button" class="nav-dock-btn nav-dock-next" id="btn-word-next">
+          <span>Следећа реч</span>
+          ${renderKidsIcon('arrow_right', 'nav-dock-arrow')}
+        </button>
+      </nav>
     `;
 
     stageEl.querySelectorAll('.cube-3d[data-cube-id]').forEach((btn) => {
@@ -13025,11 +13181,21 @@ function mountSentenceGame(container, { onBackHome } = {}) {
         `).join('')}
       </div>
 
-      <div class="game-actions-row">
-        <button type="button" class="btn-3d btn-3d-neutral" id="btn-sent-prev">← Претходна</button>
-        <button type="button" class="btn-3d btn-3d-sun" id="btn-sent-reset">↻ Поново</button>
-        <button type="button" class="btn-3d btn-3d-mint" id="btn-sent-next">Следећа →</button>
+      <div class="game-tools-row">
+        <button type="button" class="btn-3d btn-3d-sun" id="btn-sent-reset">↻ Поново ова реченица</button>
       </div>
+
+      <nav class="game-nav-dock" aria-label="Претходна и следећа реченица">
+        <button type="button" class="nav-dock-btn nav-dock-prev" id="btn-sent-prev">
+          ${renderKidsIcon('arrow_left', 'nav-dock-arrow')}
+          <span>Претходна</span>
+        </button>
+        <span class="nav-dock-counter">Реченица ${currentIndex + 1} / ${deck.length}</span>
+        <button type="button" class="nav-dock-btn nav-dock-next" id="btn-sent-next">
+          <span>Следећа</span>
+          ${renderKidsIcon('arrow_right', 'nav-dock-arrow')}
+        </button>
+      </nav>
     `;
 
     stageEl.querySelectorAll('.word-tile-3d[data-tile-id]').forEach((btn) => {
@@ -13697,9 +13863,8 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
       btnEl.disabled = true;
 
       if (task.explanation && !showExplanation && !container.querySelector('#btn-mis-hint')) {
-        const actionsRow = container.querySelector('.game-actions-row');
-        const nextBtn = container.querySelector('#btn-mis-next');
-        if (actionsRow && nextBtn) {
+        const toolsRow = container.querySelector('#mis-tools-row');
+        if (toolsRow) {
           const hintBtn = document.createElement('button');
           hintBtn.type = 'button';
           hintBtn.id = 'btn-mis-hint';
@@ -13711,7 +13876,7 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
             revealExplanationDom(task);
             hintBtn.remove();
           });
-          actionsRow.insertBefore(hintBtn, nextBtn);
+          toolsRow.appendChild(hintBtn);
         }
       }
     }
@@ -13896,13 +14061,23 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
         ` : ''}
       </article>
 
-      <div class="game-actions-row">
-        <button type="button" class="btn-3d btn-3d-neutral" id="btn-mis-prev">← Претходни</button>
+      <div class="game-tools-row" id="mis-tools-row">
         ${(!showExplanation && wrongIndices.size > 0 && task.explanation) ? `
           <button type="button" class="btn-3d btn-3d-sun" id="btn-mis-hint">💡 Прикажи објашњење</button>
         ` : ''}
-        <button type="button" class="btn-3d btn-3d-mint" id="btn-mis-next">Следећи задатак →</button>
       </div>
+
+      <nav class="game-nav-dock" aria-label="Претходни и следећи задатак">
+        <button type="button" class="nav-dock-btn nav-dock-prev" id="btn-mis-prev">
+          ${renderKidsIcon('arrow_left', 'nav-dock-arrow')}
+          <span>Претходни</span>
+        </button>
+        <span class="nav-dock-counter">Задатак ${currentIndex + 1} / ${deck.length}</span>
+        <button type="button" class="nav-dock-btn nav-dock-next" id="btn-mis-next">
+          <span>Следећи задатак</span>
+          ${renderKidsIcon('arrow_right', 'nav-dock-arrow')}
+        </button>
+      </nav>
     `;
 
     stageEl.querySelectorAll('.mislisa-opt-btn[data-opt-idx]').forEach((btn) => {
@@ -14608,12 +14783,22 @@ function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = 
             </div>
           </div>
 
-          <div class="game-actions-row">
-            <button type="button" class="btn-3d btn-3d-neutral" id="btn-maze-prev">← Претходни</button>
+          <div class="game-tools-row">
             <button type="button" class="btn-3d btn-3d-sun" id="btn-maze-reset">↻ Од почетка</button>
             <button type="button" class="btn-3d" id="btn-maze-shuffle" title="Иста прича, потпуно нов распоред путања!">🔀 Нови облик</button>
-            <button type="button" class="btn-3d btn-3d-mint" id="btn-maze-next">Следећи лавиринт →</button>
           </div>
+
+          <nav class="game-nav-dock" aria-label="Претходни и следећи лавиринт">
+            <button type="button" class="nav-dock-btn nav-dock-prev" id="btn-maze-prev">
+              ${renderKidsIcon('arrow_left', 'nav-dock-arrow')}
+              <span>Претходни</span>
+            </button>
+            <span class="nav-dock-counter" id="maze-nav-counter"></span>
+            <button type="button" class="nav-dock-btn nav-dock-next" id="btn-maze-next">
+              <span>Следећи лавиринт</span>
+              ${renderKidsIcon('arrow_right', 'nav-dock-arrow')}
+            </button>
+          </nav>
         </div>
       </section>
     `;
@@ -14741,9 +14926,11 @@ function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = 
     const lbl = container.querySelector('#maze-progress-label');
     const fill = container.querySelector('#maze-progress-fill');
     const tot = container.querySelector('#maze-total-chip');
+    const navCnt = container.querySelector('#maze-nav-counter');
     if (lbl) lbl.textContent = `Ниво ${currentLevel}: решено ${solvedInLevel} / ${levelList.length}`;
     if (fill) fill.style.width = `${pct}%`;
     if (tot) tot.textContent = `🧭 Укупно: ${totalSolved} / ${MAZE_STORIES.length}`;
+    if (navCnt) navCnt.textContent = `Лавиринт ${indexInLevel + 1} / ${levelList.length}`;
 
     const selectorRow = container.querySelector('#maze-selector-row');
     if (selectorRow) {
@@ -15806,10 +15993,17 @@ function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = 
 
       <div id="fq-fact-slot" class="fq-fact-slot"></div>
 
-      <div class="game-actions-row">
-        <button type="button" class="btn-3d btn-3d-neutral" id="btn-fq-prev">← Претходно</button>
-        <button type="button" class="btn-3d btn-3d-mint" id="btn-fq-next">Следеће питање →</button>
-      </div>
+      <nav class="game-nav-dock" aria-label="Претходно и следеће питање">
+        <button type="button" class="nav-dock-btn nav-dock-prev" id="btn-fq-prev">
+          ${renderKidsIcon('arrow_left', 'nav-dock-arrow')}
+          <span>Претходно</span>
+        </button>
+        <span class="nav-dock-counter">Питање ${currentIndex + 1} / ${deck.length}</span>
+        <button type="button" class="nav-dock-btn nav-dock-next" id="btn-fq-next">
+          <span>Следеће питање</span>
+          ${renderKidsIcon('arrow_right', 'nav-dock-arrow')}
+        </button>
+      </nav>
     `;
 
     stageEl.querySelectorAll('.fq-choice-card[data-slot-idx]').forEach((btn) => {

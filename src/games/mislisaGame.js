@@ -114,9 +114,8 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
       btnEl.disabled = true;
 
       if (task.explanation && !showExplanation && !container.querySelector('#btn-mis-hint')) {
-        const actionsRow = container.querySelector('.game-actions-row');
-        const nextBtn = container.querySelector('#btn-mis-next');
-        if (actionsRow && nextBtn) {
+        const toolsRow = container.querySelector('#mis-tools-row');
+        if (toolsRow) {
           const hintBtn = document.createElement('button');
           hintBtn.type = 'button';
           hintBtn.id = 'btn-mis-hint';
@@ -128,7 +127,7 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
             revealExplanationDom(task);
             hintBtn.remove();
           });
-          actionsRow.insertBefore(hintBtn, nextBtn);
+          toolsRow.appendChild(hintBtn);
         }
       }
     }
@@ -313,13 +312,23 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
         ` : ''}
       </article>
 
-      <div class="game-actions-row">
-        <button type="button" class="btn-3d btn-3d-neutral" id="btn-mis-prev">← Претходни</button>
+      <div class="game-tools-row" id="mis-tools-row">
         ${(!showExplanation && wrongIndices.size > 0 && task.explanation) ? `
           <button type="button" class="btn-3d btn-3d-sun" id="btn-mis-hint">💡 Прикажи објашњење</button>
         ` : ''}
-        <button type="button" class="btn-3d btn-3d-mint" id="btn-mis-next">Следећи задатак →</button>
       </div>
+
+      <nav class="game-nav-dock" aria-label="Претходни и следећи задатак">
+        <button type="button" class="nav-dock-btn nav-dock-prev" id="btn-mis-prev">
+          ${renderKidsIcon('arrow_left', 'nav-dock-arrow')}
+          <span>Претходни</span>
+        </button>
+        <span class="nav-dock-counter">Задатак ${currentIndex + 1} / ${deck.length}</span>
+        <button type="button" class="nav-dock-btn nav-dock-next" id="btn-mis-next">
+          <span>Следећи задатак</span>
+          ${renderKidsIcon('arrow_right', 'nav-dock-arrow')}
+        </button>
+      </nav>
     `;
 
     stageEl.querySelectorAll('.mislisa-opt-btn[data-opt-idx]').forEach((btn) => {

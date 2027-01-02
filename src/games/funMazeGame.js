@@ -647,12 +647,22 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
             </div>
           </div>
 
-          <div class="game-actions-row">
-            <button type="button" class="btn-3d btn-3d-neutral" id="btn-maze-prev">← Претходни</button>
+          <div class="game-tools-row">
             <button type="button" class="btn-3d btn-3d-sun" id="btn-maze-reset">↻ Од почетка</button>
             <button type="button" class="btn-3d" id="btn-maze-shuffle" title="Иста прича, потпуно нов распоред путања!">🔀 Нови облик</button>
-            <button type="button" class="btn-3d btn-3d-mint" id="btn-maze-next">Следећи лавиринт →</button>
           </div>
+
+          <nav class="game-nav-dock" aria-label="Претходни и следећи лавиринт">
+            <button type="button" class="nav-dock-btn nav-dock-prev" id="btn-maze-prev">
+              ${renderKidsIcon('arrow_left', 'nav-dock-arrow')}
+              <span>Претходни</span>
+            </button>
+            <span class="nav-dock-counter" id="maze-nav-counter"></span>
+            <button type="button" class="nav-dock-btn nav-dock-next" id="btn-maze-next">
+              <span>Следећи лавиринт</span>
+              ${renderKidsIcon('arrow_right', 'nav-dock-arrow')}
+            </button>
+          </nav>
         </div>
       </section>
     `;
@@ -780,9 +790,11 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
     const lbl = container.querySelector('#maze-progress-label');
     const fill = container.querySelector('#maze-progress-fill');
     const tot = container.querySelector('#maze-total-chip');
+    const navCnt = container.querySelector('#maze-nav-counter');
     if (lbl) lbl.textContent = `Ниво ${currentLevel}: решено ${solvedInLevel} / ${levelList.length}`;
     if (fill) fill.style.width = `${pct}%`;
     if (tot) tot.textContent = `🧭 Укупно: ${totalSolved} / ${MAZE_STORIES.length}`;
+    if (navCnt) navCnt.textContent = `Лавиринт ${indexInLevel + 1} / ${levelList.length}`;
 
     const selectorRow = container.querySelector('#maze-selector-row');
     if (selectorRow) {

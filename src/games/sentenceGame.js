@@ -529,11 +529,21 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
         `).join('')}
       </div>
 
-      <div class="game-actions-row">
-        <button type="button" class="btn-3d btn-3d-neutral" id="btn-sent-prev">← Претходна</button>
-        <button type="button" class="btn-3d btn-3d-sun" id="btn-sent-reset">↻ Поново</button>
-        <button type="button" class="btn-3d btn-3d-mint" id="btn-sent-next">Следећа →</button>
+      <div class="game-tools-row">
+        <button type="button" class="btn-3d btn-3d-sun" id="btn-sent-reset">↻ Поново ова реченица</button>
       </div>
+
+      <nav class="game-nav-dock" aria-label="Претходна и следећа реченица">
+        <button type="button" class="nav-dock-btn nav-dock-prev" id="btn-sent-prev">
+          ${renderKidsIcon('arrow_left', 'nav-dock-arrow')}
+          <span>Претходна</span>
+        </button>
+        <span class="nav-dock-counter">Реченица ${currentIndex + 1} / ${deck.length}</span>
+        <button type="button" class="nav-dock-btn nav-dock-next" id="btn-sent-next">
+          <span>Следећа</span>
+          ${renderKidsIcon('arrow_right', 'nav-dock-arrow')}
+        </button>
+      </nav>
     `;
 
     stageEl.querySelectorAll('.word-tile-3d[data-tile-id]').forEach((btn) => {

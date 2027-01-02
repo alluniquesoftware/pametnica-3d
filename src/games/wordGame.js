@@ -547,11 +547,21 @@ export function mountWordGame(container, { onBackHome } = {}) {
         `).join('')}
       </div>
 
-      <div class="game-actions-row">
-        <button type="button" class="btn-3d btn-3d-neutral" id="btn-word-prev">← Претходна</button>
-        <button type="button" class="btn-3d btn-3d-sun" id="btn-word-reset">↻ Поново</button>
-        <button type="button" class="btn-3d btn-3d-mint" id="btn-word-next">Следећа реч →</button>
+      <div class="game-tools-row">
+        <button type="button" class="btn-3d btn-3d-sun" id="btn-word-reset">↻ Поново ова реч</button>
       </div>
+
+      <nav class="game-nav-dock" aria-label="Претходна и следећа реч">
+        <button type="button" class="nav-dock-btn nav-dock-prev" id="btn-word-prev">
+          ${renderKidsIcon('arrow_left', 'nav-dock-arrow')}
+          <span>Претходна</span>
+        </button>
+        <span class="nav-dock-counter">Реч ${currentIndex + 1} / ${deck.length}</span>
+        <button type="button" class="nav-dock-btn nav-dock-next" id="btn-word-next">
+          <span>Следећа реч</span>
+          ${renderKidsIcon('arrow_right', 'nav-dock-arrow')}
+        </button>
+      </nav>
     `;
 
     stageEl.querySelectorAll('.cube-3d[data-cube-id]').forEach((btn) => {

@@ -392,10 +392,17 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
 
       <div id="fq-fact-slot" class="fq-fact-slot"></div>
 
-      <div class="game-actions-row">
-        <button type="button" class="btn-3d btn-3d-neutral" id="btn-fq-prev">← Претходно</button>
-        <button type="button" class="btn-3d btn-3d-mint" id="btn-fq-next">Следеће питање →</button>
-      </div>
+      <nav class="game-nav-dock" aria-label="Претходно и следеће питање">
+        <button type="button" class="nav-dock-btn nav-dock-prev" id="btn-fq-prev">
+          ${renderKidsIcon('arrow_left', 'nav-dock-arrow')}
+          <span>Претходно</span>
+        </button>
+        <span class="nav-dock-counter">Питање ${currentIndex + 1} / ${deck.length}</span>
+        <button type="button" class="nav-dock-btn nav-dock-next" id="btn-fq-next">
+          <span>Следеће питање</span>
+          ${renderKidsIcon('arrow_right', 'nav-dock-arrow')}
+        </button>
+      </nav>
     `;
 
     stageEl.querySelectorAll('.fq-choice-card[data-slot-idx]').forEach((btn) => {
