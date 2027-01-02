@@ -7,14 +7,14 @@
  *      мање покушаја побеђује!
  */
 
-import { appState } from '../core/state.js?v=25';
-import { latinToSerbianCyrillic } from '../core/storage.js?v=25';
-import { soundEngine } from '../audio/soundEngine.js?v=25';
-import { speechEngine } from '../audio/speechEngine.js?v=25';
-import { confetti3d } from '../effects/confetti3d.js?v=25';
-import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js?v=25';
-import { MISLISA_LETTERS } from '../data/defaultData.js?v=25';
-import { renderMediaHtml } from '../data/illustrations.js?v=25';
+import { appState } from '../core/state.js?v=26';
+import { latinToSerbianCyrillic } from '../core/storage.js?v=26';
+import { soundEngine } from '../audio/soundEngine.js?v=26';
+import { speechEngine } from '../audio/speechEngine.js?v=26';
+import { confetti3d } from '../effects/confetti3d.js?v=26';
+import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js?v=26';
+import { MISLISA_LETTERS } from '../data/defaultData.js?v=26';
+import { renderMediaHtml } from '../data/illustrations.js?v=26';
 import {
   MAZE_LEVELS,
   MAZE_STORIES,
@@ -23,10 +23,15 @@ import {
   WALL_BOTTOM,
   WALL_LEFT,
   buildMazeGrid
-} from '../data/mazesData.js?v=25';
-import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=25';
-import { renderKidsIcon, getKidsIconCanvasImage } from '../data/iconPack.js?v=25';
-import { MEMORY_LEVELS, MEMORY_CARD_POOL } from './funMemoryGame.js?v=25';
+} from '../data/mazesData.js?v=26';
+import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=26';
+import { renderKidsIcon, getKidsIconCanvasImage } from '../data/iconPack.js?v=26';
+import {
+  MEMORY_LEVELS,
+  MEMORY_CARD_POOL,
+  showMatchedCardPopup,
+  dismissMatchedCardPopup
+} from './funMemoryGame.js?v=26';
 
 let rememberedNames = ['', ''];
 
@@ -202,6 +207,7 @@ export function mountDuelGame(container, { onBackHome } = {}) {
   }
 
   function clearRuntime() {
+    dismissMatchedCardPopup();
     speechEngine.stop();
     activeTimers.forEach((id) => clearTimeout(id));
     activeTimers.clear();
@@ -294,7 +300,7 @@ export function mountDuelGame(container, { onBackHome } = {}) {
               <button type="button" class="duel-mode-card ${selectedMode === 'memory' ? 'active' : ''}" data-duel-mode="memory" id="duel-mode-memory">
                 <span class="duel-mode-icon">${renderKidsIcon('ui_memory', 'duel-mode-svg')}</span>
                 <span class="duel-mode-title">Меморија</span>
-                <span class="duel-mode-desc">Наизменично по 1 потез уз прозивку док се не отвори цела табла.</span>
+                <span class="duel-mode-desc">Ко погоди пар — игра поново! Побеђује ко пронађе више парова.</span>
               </button>
 
               <button type="button" class="duel-mode-card ${selectedMode === 'mazes' ? 'active' : ''}" data-duel-mode="mazes" id="duel-mode-mazes">
@@ -457,7 +463,7 @@ export function mountDuelGame(container, { onBackHome } = {}) {
   }
 
   // =========================================================================
-  // 2. ДУЕЛ: МЕМОРИЈА (наизменично по 1 потез + прозивка + бочни семафор)
+  // 2. ДУЕЛ: МЕМОРИЈА (погодак даје бонус потез + велика картица + ред изнад резултата)
   // =========================================================================
   function startMemoryDuel() {
     clearRuntime();
@@ -471,7 +477,8 @@ export function mountDuelGame(container, { onBackHome } = {}) {
       ])
     );
 
-    let activePlayer = 0; // 0 или 1 — мења се ПОСЛЕ СВАКОГ ПОТЕЗА!
+    let activePlayer = 0; // 0 или 1 — ко погоди пар, игра поново!
+    let bonusTurn = false;
     let pairScores = [0, 0];
     let turnCounts = [0, 0];
     let flippedIndices = [];
@@ -486,7 +493,7 @@ export function mountDuelGame(container, { onBackHome } = {}) {
               <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #B5D9FF;" aria-hidden="true">${renderKidsIcon('ui_memory', 'title-svg-icon')}</div>
               <div>
                 <h1>Дуел: Меморија (${cfg.desc})</h1>
-                <p class="game-subtitle">Свако игра по 1 потез наизменично док се не отвори цела табла!</p>
+                <p class="game-subtitle">Ко погоди пар — игра поново! Побеђује ко пронађе више парова.</p>
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;">
@@ -497,7 +504,7 @@ export function mountDuelGame(container, { onBackHome } = {}) {
         </div>
 
         <div class="duel-callout-banner duel-turn-p0" id="duel-callout-banner" role="status" aria-live="polite">
-          <span class="duel-callout-icon">📢</span>
+          <span class="duel-callout-icon" id="duel-callout-icon">📢</span>
           <span class="duel-callout-text" id="duel-callout-text">На потезу је: <strong>${escapeHtml(p1)}</strong>!</span>
         </div>
 
@@ -527,6 +534,12 @@ export function mountDuelGame(container, { onBackHome } = {}) {
           </div>
 
           <aside class="duel-sidebar-score" aria-label="Резултат дуела">
+            <div class="duel-sb-next-turn duel-turn-p0" id="duel-sb-next-turn" role="status" aria-live="polite">
+              <span class="duel-sb-next-label" id="duel-sb-next-label">🎯 СЛЕДЕЋИ ИГРА</span>
+              <strong class="duel-sb-next-name" id="duel-sb-next-name">🔵 ${escapeHtml(p1)}</strong>
+              <span class="duel-sb-bonus-pill hidden" id="duel-sb-bonus-pill">🔥 ПОГОДАК — ИГРА ПОНОВО!</span>
+            </div>
+
             <h2 class="duel-sidebar-title">🏆 РЕЗУЛТАТ</h2>
             <div class="duel-score-card duel-score-p0 active-turn" id="duel-sb-p0">
               <div class="duel-sb-head">
@@ -563,14 +576,43 @@ export function mountDuelGame(container, { onBackHome } = {}) {
 
     function syncMemoryScoreboard(announce = false) {
       const names = [p1, p2];
+      const activeName = names[activePlayer];
+      const activeDot = activePlayer === 0 ? '🔵' : '🔴';
+
       const banner = container.querySelector('#duel-callout-banner');
+      const calloutIcon = container.querySelector('#duel-callout-icon');
       const calloutText = container.querySelector('#duel-callout-text');
       if (banner) {
         banner.classList.toggle('duel-turn-p0', activePlayer === 0);
         banner.classList.toggle('duel-turn-p1', activePlayer === 1);
+        banner.classList.toggle('duel-bonus-turn', bonusTurn);
+      }
+      if (calloutIcon) {
+        calloutIcon.textContent = bonusTurn ? '🔥' : '📢';
       }
       if (calloutText) {
-        calloutText.innerHTML = `На потезу је: <strong>${escapeHtml(names[activePlayer])}</strong>!`;
+        calloutText.innerHTML = bonusTurn
+          ? `Браво! <strong>${escapeHtml(activeName)}</strong> је погодио/ла пар и <strong>ИГРА ПОНОВО</strong>!`
+          : `На потезу је: <strong>${escapeHtml(activeName)}</strong>!`;
+      }
+
+      const sbNext = container.querySelector('#duel-sb-next-turn');
+      const sbNextLabel = container.querySelector('#duel-sb-next-label');
+      const sbNextName = container.querySelector('#duel-sb-next-name');
+      const sbBonusPill = container.querySelector('#duel-sb-bonus-pill');
+      if (sbNext) {
+        sbNext.classList.toggle('duel-turn-p0', activePlayer === 0);
+        sbNext.classList.toggle('duel-turn-p1', activePlayer === 1);
+        sbNext.classList.toggle('duel-bonus-turn', bonusTurn);
+      }
+      if (sbNextLabel) {
+        sbNextLabel.textContent = bonusTurn ? '🔥 ИГРА ПОНОВО' : '🎯 СЛЕДЕЋИ ИГРА';
+      }
+      if (sbNextName) {
+        sbNextName.textContent = `${activeDot} ${activeName}`;
+      }
+      if (sbBonusPill) {
+        sbBonusPill.classList.toggle('hidden', !bonusTurn);
       }
 
       [0, 1].forEach((idx) => {
@@ -578,8 +620,15 @@ export function mountDuelGame(container, { onBackHome } = {}) {
         const tag = container.querySelector(`#duel-sb-tag-${idx}`);
         const val = container.querySelector(`#duel-sb-val-${idx}`);
         const sub = container.querySelector(`#duel-sb-sub-${idx}`);
-        if (card) card.classList.toggle('active-turn', idx === activePlayer);
-        if (tag) tag.textContent = idx === activePlayer ? 'НА ПОТЕЗУ' : 'ЧЕКА';
+        if (card) {
+          card.classList.toggle('active-turn', idx === activePlayer);
+          card.classList.toggle('bonus-turn-card', idx === activePlayer && bonusTurn);
+        }
+        if (tag) {
+          tag.textContent = idx === activePlayer
+            ? (bonusTurn ? '🔥 ИГРА ПОНОВО' : 'НА ПОТЕЗУ')
+            : 'ЧЕКА';
+        }
         if (val) val.textContent = String(pairScores[idx]);
         if (sub) sub.textContent = `парова • ${turnCounts[idx]} потеза`;
       });
@@ -588,7 +637,7 @@ export function mountDuelGame(container, { onBackHome } = {}) {
       if (prog) prog.innerHTML = `Отворено парова: <strong>${matchedCount} / ${cfg.pairs}</strong>`;
 
       if (announce) {
-        announceTurn(`На потезу је ${names[activePlayer]}`);
+        announceTurn(`На потезу је ${activeName}`);
       }
     }
 
@@ -596,25 +645,23 @@ export function mountDuelGame(container, { onBackHome } = {}) {
       return container.querySelector(`.memory-card-btn[data-duel-card="${idx}"]`);
     }
 
-    function finishTurnAndSwitch() {
-      if (matchedCount >= cfg.pairs) {
-        scheduleTimer(() => {
-          const winnerIdx = pairScores[0] > pairScores[1] ? 0 : pairScores[1] > pairScores[0] ? 1 : -1;
-          renderWinnerScreen({
-            modeTitle: `Дуел: Меморија (${cfg.desc})`,
-            winnerIdx,
-            p1Label: p1,
-            p2Label: p2,
-            p1ScoreText: `${pairScores[0]} парова`,
-            p2ScoreText: `${pairScores[1]} парова`,
-            summaryText: winnerIdx === -1
-              ? `Оба такмичара су пронашла исти број парова (${pairScores[0]} : ${pairScores[1]})!`
-              : `${winnerIdx === 0 ? p1 : p2} односи победу са ${Math.max(pairScores[0], pairScores[1])} према ${Math.min(pairScores[0], pairScores[1])} парова!`
-          });
-        }, 650);
-        return;
-      }
+    function showMemoryDuelWinner() {
+      const winnerIdx = pairScores[0] > pairScores[1] ? 0 : pairScores[1] > pairScores[0] ? 1 : -1;
+      renderWinnerScreen({
+        modeTitle: `Дуел: Меморија (${cfg.desc})`,
+        winnerIdx,
+        p1Label: p1,
+        p2Label: p2,
+        p1ScoreText: `${pairScores[0]} парова`,
+        p2ScoreText: `${pairScores[1]} парова`,
+        summaryText: winnerIdx === -1
+          ? `Оба такмичара су пронашла исти број парова (${pairScores[0]} : ${pairScores[1]})!`
+          : `${winnerIdx === 0 ? p1 : p2} односи победу са ${Math.max(pairScores[0], pairScores[1])} према ${Math.min(pairScores[0], pairScores[1])} парова!`
+      });
+    }
 
+    function switchPlayerOnMiss() {
+      bonusTurn = false;
       activePlayer = activePlayer === 0 ? 1 : 0;
       boardLocked = false;
       syncMemoryScoreboard(true);
@@ -645,6 +692,7 @@ export function mountDuelGame(container, { onBackHome } = {}) {
         flippedIndices = [];
 
         if (cardA.key === cardB.key) {
+          const activeName = activePlayer === 0 ? p1 : p2;
           cardA.matched = true;
           cardB.matched = true;
           cardA.owner = activePlayer;
@@ -652,15 +700,42 @@ export function mountDuelGame(container, { onBackHome } = {}) {
           pairScores[activePlayer] += 1;
           matchedCount += 1;
 
-          soundEngine.correct();
-          spawnFloatingScore(`+1 пар (${activePlayer === 0 ? p1 : p2})`, btn, 'bonus');
+          const isLastPair = matchedCount >= cfg.pairs;
+          bonusTurn = !isLastPair;
+
+          soundEngine.bonus();
+          spawnFloatingScore(`+1 пар (${activeName})`, btn, 'bonus');
           const ownerCls = activePlayer === 0 ? 'duel-owned-p0' : 'duel-owned-p1';
           if (elA) { elA.classList.add('is-matched', ownerCls); elA.disabled = true; }
           if (elB) { elB.classList.add('is-matched', ownerCls); elB.disabled = true; }
 
           syncMemoryScoreboard(false);
-          scheduleTimer(finishTurnAndSwitch, 620);
+
+          if (!isLastPair) {
+            showToast(`🔥 Браво! ${activeName} је погодио/ла пар и игра ПОНОВО!`, {
+              type: 'success',
+              icon: '🔥',
+              duration: 2400
+            });
+          }
+
+          showMatchedCardPopup(cardA, {
+            badgeText: isLastPair ? '🏆 Последњи пар!' : `🔥 ${activeName} игра поново!`,
+            badgeStyle: isLastPair ? 'bonus' : (activePlayer === 0 ? 'p0' : 'p1'),
+            spokenText: isLastPair ? cardA.label : `${cardA.label}! ${activeName} игра поново!`,
+            duration: 1750,
+            onClose: () => {
+              if (destroyed) return;
+              if (isLastPair) {
+                showMemoryDuelWinner();
+              } else {
+                // Исти такмичар остаје на потезу!
+                boardLocked = false;
+              }
+            }
+          });
         } else {
+          bonusTurn = false;
           syncMemoryScoreboard(false);
           scheduleTimer(() => {
             soundEngine.wrong();
@@ -673,7 +748,7 @@ export function mountDuelGame(container, { onBackHome } = {}) {
             cardB.flipped = false;
             if (elA) { elA.classList.remove('is-flipped', 'is-mismatch'); elA.setAttribute('aria-pressed', 'false'); }
             if (elB) { elB.classList.remove('is-flipped', 'is-mismatch'); elB.setAttribute('aria-pressed', 'false'); }
-            finishTurnAndSwitch();
+            switchPlayerOnMiss();
           }, 860);
         }
       });

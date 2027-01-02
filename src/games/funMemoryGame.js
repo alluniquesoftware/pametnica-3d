@@ -7,18 +7,18 @@
  * Глатка 3Д окретања без треперења (циљано ажурирање DOM-а), насумичан избор картица сваку партију.
  */
 
-import { appState } from '../core/state.js?v=25';
-import { renderKidsIcon } from '../data/iconPack.js?v=25';
-import { soundEngine } from '../audio/soundEngine.js?v=25';
-import { speechEngine } from '../audio/speechEngine.js?v=25';
-import { confetti3d } from '../effects/confetti3d.js?v=25';
+import { appState } from '../core/state.js?v=26';
+import { renderKidsIcon } from '../data/iconPack.js?v=26';
+import { soundEngine } from '../audio/soundEngine.js?v=26';
+import { speechEngine } from '../audio/speechEngine.js?v=26';
+import { confetti3d } from '../effects/confetti3d.js?v=26';
 import {
   escapeHtml,
   showToast,
   showLevelUpOfferModal,
   spawnFloatingScore,
   shuffleArray
-} from '../core/ui.js?v=25';
+} from '../core/ui.js?v=26';
 
 export const MEMORY_LEVELS = [
   { level: 1, title: 'Ниво 1', desc: '4×4', cols: 4, rows: 4, pairs: 8, rewardPts: 30, rewardStars: 1 },
@@ -58,6 +58,77 @@ export const MEMORY_CARD_POOL = [
   { key: 'cake', icon: '🎂', label: 'ТОРТА', tint: '#FFF4EC' }
 ];
 
+let activeMatchPopupCleanup = null;
+
+export function dismissMatchedCardPopup() {
+  if (typeof activeMatchPopupCleanup === 'function') {
+    const fn = activeMatchPopupCleanup;
+    activeMatchPopupCleanup = null;
+    fn(false);
+  }
+}
+
+/**
+ * Приказује велику искачућу картицу када се споји пар у меморији и чита назив наглас.
+ */
+export function showMatchedCardPopup(
+  card,
+  {
+    badgeText = '✨ Пронађен пар!',
+    badgeStyle = 'default', // 'default' | 'bonus' | 'p0' | 'p1'
+    spokenText = null,
+    duration = 1600,
+    onClose = null
+  } = {}
+) {
+  dismissMatchedCardPopup();
+  if (!card) {
+    if (onClose) onClose();
+    return;
+  }
+
+  const backdrop = document.createElement('div');
+  backdrop.className = 'memory-match-popup-backdrop';
+  backdrop.setAttribute('role', 'status');
+  backdrop.setAttribute('aria-live', 'polite');
+  backdrop.innerHTML = `
+    <div class="memory-match-popup-card" style="background:${card.tint || '#FFFDF7'};">
+      <div class="memory-match-popup-sparkles" aria-hidden="true">✨</div>
+      <div class="memory-match-popup-icon">${renderKidsIcon(card.key, 'memory-popup-svg')}</div>
+      <div class="memory-match-popup-label">${escapeHtml(card.label)}</div>
+      ${badgeText ? `<div class="memory-match-popup-badge badge-${badgeStyle}">${escapeHtml(badgeText)}</div>` : ''}
+    </div>
+  `;
+
+  document.body.appendChild(backdrop);
+
+  const textToSpeak = spokenText !== null ? spokenText : card.label;
+  if (textToSpeak) {
+    speechEngine.speakText(textToSpeak, { rate: 0.92 });
+  }
+
+  let closed = false;
+  let timerId = null;
+
+  const close = (invokeCallback = true) => {
+    if (closed) return;
+    closed = true;
+    if (timerId) clearTimeout(timerId);
+    if (activeMatchPopupCleanup === close) activeMatchPopupCleanup = null;
+    backdrop.classList.add('is-closing');
+    setTimeout(() => {
+      backdrop.remove();
+    }, 180);
+    if (invokeCallback && typeof onClose === 'function') {
+      onClose();
+    }
+  };
+
+  activeMatchPopupCleanup = close;
+  backdrop.addEventListener('click', () => close(true));
+  timerId = setTimeout(() => close(true), duration);
+}
+
 export function mountMemoryGame(container, { onBackHome, embeddedInFunHub = false } = {}) {
   const solvedStart = appState.data.progress.memorySolvedLevels || [];
   const firstUnsolved = MEMORY_LEVELS.find((l) => !solvedStart.includes(l.level)) || MEMORY_LEVELS[0];
@@ -85,6 +156,7 @@ export function mountMemoryGame(container, { onBackHome, embeddedInFunHub = fals
   }
 
   function clearAllTimers() {
+    dismissMatchedCardPopup();
     speechEngine.stop();
     activeTimers.forEach((id) => clearTimeout(id));
     activeTimers.clear();
@@ -269,6 +341,7 @@ export function mountMemoryGame(container, { onBackHome, embeddedInFunHub = fals
       matchedCount += 1;
       streak += 1;
       flippedIndices = [];
+      boardLocked = true;
 
       const pts = streak >= 2 ? 15 : 10;
       appState.addScore(pts);
@@ -292,9 +365,21 @@ export function mountMemoryGame(container, { onBackHome, embeddedInFunHub = fals
       updateHudDom();
 
       const cfg = getLevelConfig(currentLevel);
-      if (matchedCount >= cfg.pairs) {
-        handleWin(btnEl);
-      }
+      const isLastPair = matchedCount >= cfg.pairs;
+
+      showMatchedCardPopup(firstCard, {
+        badgeText: streak >= 2 ? `🔥 Серија ×${streak}!` : '✨ Пронађен пар!',
+        badgeStyle: streak >= 2 ? 'bonus' : 'default',
+        spokenText: firstCard.label,
+        duration: 1550,
+        onClose: () => {
+          if (destroyed) return;
+          boardLocked = false;
+          if (isLastPair) {
+            handleWin(btnEl);
+          }
+        }
+      });
     } else {
       // Промашај — кратко прикажи обе картице да дете запамти, па их врати
       streak = 0;

@@ -5,8 +5,8 @@
  * - 3. разред: До 1000 (+ и −), Множење/дељење/редослед, Мере и сат, Логички низови
  */
 
-import { appState } from '../core/state.js?v=25';
-import { renderKidsIcon } from '../data/iconPack.js?v=25';
+import { appState } from '../core/state.js?v=26';
+import { renderKidsIcon } from '../data/iconPack.js?v=26';
 import {
   renderAdditionVisual,
   renderSubtractionVisual,
@@ -17,11 +17,11 @@ import {
   renderPlaceValueVisual,
   renderMultiplicationGroupsVisual,
   renderClockVisual
-} from '../data/mathVisuals.js?v=25';
-import { soundEngine } from '../audio/soundEngine.js?v=25';
-import { speechEngine } from '../audio/speechEngine.js?v=25';
-import { confetti3d } from '../effects/confetti3d.js?v=25';
-import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js?v=25';
+} from '../data/mathVisuals.js?v=26';
+import { soundEngine } from '../audio/soundEngine.js?v=26';
+import { speechEngine } from '../audio/speechEngine.js?v=26';
+import { confetti3d } from '../effects/confetti3d.js?v=26';
+import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js?v=26';
 
 export const MATH_GRADES = [
   {

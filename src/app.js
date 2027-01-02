@@ -2,24 +2,24 @@
  * ПАМЕТНИЦА 3Д — Главни модул, рутер и почетни 3Д екран
  */
 
-import { appState } from './core/state.js?v=25';
-import { soundEngine } from './audio/soundEngine.js?v=25';
-import { speechEngine } from './audio/speechEngine.js?v=25';
-import { confetti3d } from './effects/confetti3d.js?v=25';
-import { attach3DTilt } from './core/ui.js?v=25';
-import { mountWordGame } from './games/wordGame.js?v=25';
-import { mountSentenceGame } from './games/sentenceGame.js?v=25';
-import { mountMathGame } from './games/mathGame.js?v=25';
-import { mountMislisaGame } from './games/mislisaGame.js?v=25';
-import { mountFunHub } from './games/funHub.js?v=25';
-import { mountDuelGame } from './games/duelGame.js?v=25';
-import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=25';
-import { MAZE_STORIES } from './data/mazesData.js?v=25';
-import { FUN_QUIZ_QUESTIONS } from './data/funQuizData.js?v=25';
-import { renderKidsIcon } from './data/iconPack.js?v=25';
-import { openAdminFlow } from './admin/adminPanel.js?v=25';
-import { openAuthModal } from './auth/authModal.js?v=25';
-import { showToast, showConfirmModal } from './core/ui.js?v=25';
+import { appState } from './core/state.js?v=26';
+import { soundEngine } from './audio/soundEngine.js?v=26';
+import { speechEngine } from './audio/speechEngine.js?v=26';
+import { confetti3d } from './effects/confetti3d.js?v=26';
+import { attach3DTilt } from './core/ui.js?v=26';
+import { mountWordGame } from './games/wordGame.js?v=26';
+import { mountSentenceGame } from './games/sentenceGame.js?v=26';
+import { mountMathGame } from './games/mathGame.js?v=26';
+import { mountMislisaGame } from './games/mislisaGame.js?v=26';
+import { mountFunHub } from './games/funHub.js?v=26';
+import { mountDuelGame } from './games/duelGame.js?v=26';
+import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=26';
+import { MAZE_STORIES } from './data/mazesData.js?v=26';
+import { FUN_QUIZ_QUESTIONS } from './data/funQuizData.js?v=26';
+import { renderKidsIcon } from './data/iconPack.js?v=26';
+import { openAdminFlow } from './admin/adminPanel.js?v=26';
+import { openAuthModal } from './auth/authModal.js?v=26';
+import { showToast, showConfirmModal } from './core/ui.js?v=26';
 
 let currentRoute = 'home';
 let activeController = null;

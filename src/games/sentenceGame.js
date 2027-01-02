@@ -3,12 +3,12 @@
  * Глатка DOM ажурирања без треперења, помоћ након пар промашаја и понуда за тежи ниво.
  */
 
-import { renderEnhancedMediaHtml, renderKidsIcon } from '../data/iconPack.js?v=25';
-import { renderSentenceSceneHtml } from '../data/sentenceScenes.js?v=25';
-import { appState, UNLOCK_THRESHOLDS } from '../core/state.js?v=25';
-import { soundEngine } from '../audio/soundEngine.js?v=25';
-import { speechEngine } from '../audio/speechEngine.js?v=25';
-import { confetti3d } from '../effects/confetti3d.js?v=25';
+import { renderEnhancedMediaHtml, renderKidsIcon } from '../data/iconPack.js?v=26';
+import { renderSentenceSceneHtml } from '../data/sentenceScenes.js?v=26';
+import { appState, UNLOCK_THRESHOLDS } from '../core/state.js?v=26';
+import { soundEngine } from '../audio/soundEngine.js?v=26';
+import { speechEngine } from '../audio/speechEngine.js?v=26';
+import { confetti3d } from '../effects/confetti3d.js?v=26';
 import {
   escapeHtml,
   showToast,
@@ -16,7 +16,7 @@ import {
   spawnFloatingScore,
   animateTileFly,
   shuffleArray
-} from '../core/ui.js?v=25';
+} from '../core/ui.js?v=26';
 
 const SENTENCE_LEVELS = [
   { level: 1, title: 'Ниво 1', desc: '3 речи' },

@@ -3472,3 +3472,202 @@
 
 
 
+
+/* =========================================================
+   Велика искачућа картица при спајању пара у Меморији
+   ========================================================= */
+.memory-match-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.34);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  animation: memBackdropIn 0.2s ease;
+}
+
+.memory-match-popup-backdrop.is-closing {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+
+.memory-match-popup-card {
+  position: relative;
+  width: min(320px, 88vw);
+  padding: 28px 24px 26px;
+  border-radius: 34px;
+  border: 6px solid #FFFFFF;
+  box-shadow: 0 16px 0 rgba(16, 185, 129, 0.36), 0 28px 60px rgba(15, 23, 42, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  animation: memCardPopIn 0.36s cubic-bezier(0.22, 1.32, 0.36, 1);
+}
+
+.memory-match-popup-backdrop.is-closing .memory-match-popup-card {
+  transform: scale(0.86);
+  transition: transform 0.18s ease;
+}
+
+.memory-match-popup-sparkles {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.memory-match-popup-icon {
+  width: 146px;
+  height: 146px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.memory-popup-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.14));
+}
+
+.memory-match-popup-label {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(28px, 6vw, 38px);
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+  line-height: 1.1;
+}
+
+.memory-match-popup-badge {
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.memory-match-popup-badge.badge-default {
+  background: #DCFCE7;
+  color: #166534;
+  border: 2px solid #86EFAC;
+}
+
+.memory-match-popup-badge.badge-bonus {
+  background: linear-gradient(135deg, #FEF08A 0%, #FDE047 100%);
+  color: #854D0E;
+  border: 2px solid #FACC15;
+  box-shadow: 0 3px 0 #EAB308;
+}
+
+.memory-match-popup-badge.badge-p0 {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  color: #FFFFFF;
+  border: 2px solid #93C5FD;
+  box-shadow: 0 3px 0 #1D4ED8;
+}
+
+.memory-match-popup-badge.badge-p1 {
+  background: linear-gradient(135deg, #FF6B57 0%, #EF4444 100%);
+  color: #FFFFFF;
+  border: 2px solid #FCA5A5;
+  box-shadow: 0 3px 0 #B91C1C;
+}
+
+@keyframes memBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes memCardPopIn {
+  0% { opacity: 0; transform: scale(0.45) translateY(24px); }
+  70% { opacity: 1; transform: scale(1.05) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* =========================================================
+   Дуел Меморије — Ко игра следећи изнад резултата + бонус потез
+   ========================================================= */
+.duel-sb-next-turn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  border: 3px solid #FFFFFF;
+  transition: background 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.duel-sb-next-turn.duel-turn-p0 {
+  background: linear-gradient(155deg, #4BA8FF 0%, var(--sky) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 5px 0 var(--sky-dark), 0 8px 18px rgba(59, 158, 255, 0.24);
+}
+
+.duel-sb-next-turn.duel-turn-p1 {
+  background: linear-gradient(155deg, #FF8A75 0%, var(--coral) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 5px 0 var(--coral-dark), 0 8px 18px rgba(255, 107, 87, 0.24);
+}
+
+.duel-sb-next-turn.duel-bonus-turn,
+.duel-callout-banner.duel-bonus-turn {
+  box-shadow: 0 5px 0 #D97706, 0 0 0 3px #FDE047, 0 12px 26px rgba(245, 158, 11, 0.35);
+  animation: duelBonusPulse 0.65s ease;
+}
+
+.duel-sb-next-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.94;
+}
+
+.duel-sb-next-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 19px;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.duel-sb-bonus-pill {
+  margin-top: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FEF08A;
+  color: #854D0E;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 0 #CA8A04;
+}
+
+.duel-score-card.bonus-turn-card .duel-sb-turn-tag {
+  background: #FEF08A;
+  color: #854D0E;
+}
+
+@keyframes duelBonusPulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
