@@ -5,8 +5,8 @@
  */
 
 import { SERBIAN_CYRILLIC_ALPHABET, CYRILLIC_LETTER_HINTS } from '../data/defaultData.js';
-import { renderEnhancedMediaHtml, renderKidsIcon } from '../data/iconPack.js?v=14';
-import { appState } from '../core/state.js?v=11';
+import { renderEnhancedMediaHtml, renderKidsIcon } from '../data/iconPack.js?v=18';
+import { appState, UNLOCK_THRESHOLDS } from '../core/state.js?v=18';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';
@@ -266,7 +266,7 @@ export function mountWordGame(container, { onBackHome } = {}) {
           });
         }
       } else if (currentLevel < 4) {
-        const rem = Math.max(0, Math.min(3, words.length) - solvedInLevel);
+        const rem = Math.max(0, Math.min(UNLOCK_THRESHOLDS.words, words.length) - solvedInLevel);
         rightEl.innerHTML = `<span class="streak-badge">🔓 Још ${rem} за Ниво ${currentLevel + 1}</span>`;
       } else {
         rightEl.innerHTML = `<span class="streak-badge">✨ Реч ${deck.length ? currentIndex + 1 : 0} од ${deck.length}</span>`;

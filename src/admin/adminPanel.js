@@ -16,7 +16,7 @@ import {
   isSerbianCyrillicWord,
   latinToSerbianCyrillic
 } from '../core/storage.js?v=11';
-import { appState } from '../core/state.js?v=11';
+import { appState } from '../core/state.js?v=18';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { escapeHtml, showToast, showConfirmModal } from '../core/ui.js';
@@ -1505,7 +1505,7 @@ function mountAdminPanel({ onContentUpdated, closeModal }) {
       const prevUri = appState.data.settings.speechVoiceUri;
       appState.data.settings.speechMode = settingsDraft.speechMode;
       appState.data.settings.speechVoiceUri = settingsDraft.speechVoiceUri;
-      speechEngine.speakText('Здраво! Паметница 3Д ради одлично!');
+      speechEngine.speakText('Здраво! Свезналица играоница ради одлично!');
       appState.data.settings.speechMode = prevMode;
       appState.data.settings.speechVoiceUri = prevUri;
     });

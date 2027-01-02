@@ -5,8 +5,8 @@
  * Ниво 3: Множење, дељење и бројевни низови
  */
 
-import { appState } from '../core/state.js?v=11';
-import { renderKidsIcon } from '../data/iconPack.js?v=14';
+import { appState, UNLOCK_THRESHOLDS } from '../core/state.js?v=18';
+import { renderKidsIcon } from '../data/iconPack.js?v=18';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';
@@ -382,7 +382,8 @@ export function mountMathGame(container, { onBackHome } = {}) {
     ensureShell();
     const unlocked = appState.data.progress.mathUnlockedLevel;
     const solvedCount = appState.data.progress.mathSolvedCountByLevel[currentLevel] || 0;
-    const pct = Math.min(100, Math.round((solvedCount / 5) * 100));
+    const req = UNLOCK_THRESHOLDS.math;
+    const pct = Math.min(100, Math.round((solvedCount / req) * 100));
 
     container.querySelectorAll('.level-pill[data-level]').forEach((pill) => {
       const lvl = Number(pill.dataset.level);
@@ -399,7 +400,9 @@ export function mountMathGame(container, { onBackHome } = {}) {
     const lbl = container.querySelector('#math-progress-label');
     const fill = container.querySelector('#math-progress-fill');
     const streakEl = container.querySelector('#math-streak-badge');
-    if (lbl) lbl.textContent = `Ниво ${currentLevel}: тачних одговора ${solvedCount}`;
+    if (lbl) lbl.textContent = currentLevel < 3 && unlocked <= currentLevel
+      ? `Ниво ${currentLevel}: тачних ${solvedCount} / ${req} за Ниво ${currentLevel + 1}`
+      : `Ниво ${currentLevel}: тачних одговора ${solvedCount}`;
     if (fill) fill.style.width = `${pct}%`;
     if (streakEl) streakEl.textContent = `🔥 Серија: ${streak}`;
 

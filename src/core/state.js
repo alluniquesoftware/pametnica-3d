@@ -16,6 +16,12 @@ import {
 } from './storage.js?v=11';
 import { soundEngine } from '../audio/soundEngine.js';
 
+export const UNLOCK_THRESHOLDS = {
+  words: 8,
+  sentences: 8,
+  math: 10
+};
+
 class AppState {
   constructor() {
     this.currentUser = loadActiveUser();
@@ -162,7 +168,7 @@ class AppState {
 
     const levelWords = this.data.words.filter((w) => w.level === level);
     const solvedInLevel = levelWords.filter((w) => solved.includes(w.id)).length;
-    const requiredToUnlock = Math.min(3, Math.max(1, levelWords.length));
+    const requiredToUnlock = Math.min(UNLOCK_THRESHOLDS.words, Math.max(1, levelWords.length));
 
     let unlockedNew = null;
     if (level < 4 && solvedInLevel >= requiredToUnlock && this.data.progress.wordUnlockedLevel < level + 1) {
@@ -182,7 +188,7 @@ class AppState {
 
     const levelItems = this.data.sentences.filter((s) => s.level === level);
     const solvedInLevel = levelItems.filter((s) => solved.includes(s.id)).length;
-    const requiredToUnlock = Math.min(2, Math.max(1, levelItems.length));
+    const requiredToUnlock = Math.min(UNLOCK_THRESHOLDS.sentences, Math.max(1, levelItems.length));
 
     let unlockedNew = null;
     if (level < 3 && solvedInLevel >= requiredToUnlock && this.data.progress.sentenceUnlockedLevel < level + 1) {
@@ -198,12 +204,12 @@ class AppState {
     const map = this.data.progress.mathSolvedCountByLevel;
     map[level] = (map[level] || 0) + 1;
     let unlockedNew = null;
-    if (level < 3 && map[level] >= 5 && this.data.progress.mathUnlockedLevel < level + 1) {
+    if (level < 3 && map[level] >= UNLOCK_THRESHOLDS.math && this.data.progress.mathUnlockedLevel < level + 1) {
       this.data.progress.mathUnlockedLevel = level + 1;
       unlockedNew = level + 1;
     }
     this.persist();
-    return { count: map[level], unlockedNew };
+    return { count: map[level], requiredToUnlock: UNLOCK_THRESHOLDS.math, unlockedNew };
   }
 
   markMislisaSolved(taskId) {

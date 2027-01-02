@@ -35,7 +35,7 @@ export const FUN_QUIZ_QUESTIONS = [
     question: 'Која животиња у зимским причама вуче санке Деда Мраза?',
     options: [
       { icon: '🦌', label: 'Ирвас' },
-      { icon: '🐴', label: 'Коњ' }
+      { icon: 'horse', label: 'Коњ' }
     ],
     correctIndex: 0,
     fact: 'Ирваси живе у хладним северним крајевима, имају широка копита за лак ход по снегу и у бајкама вуку санке Деда Мраза!'
@@ -111,8 +111,8 @@ export const FUN_QUIZ_QUESTIONS = [
     category: 'winter',
     question: 'На којој температури се вода мрзне и претвара у лед?',
     options: [
-      { icon: '🌡️', label: 'На 0 степени' },
-      { icon: '☀️', label: 'На 20 степени' }
+      { icon: 'temp_zero', label: 'На 0 степени' },
+      { icon: 'temp_warm', label: 'На 20 степени' }
     ],
     correctIndex: 0,
     fact: 'Када температура падне на 0 степени Целзијуса или ниже, течна вода се мрзне и претвара у чврст лед!'
@@ -122,8 +122,8 @@ export const FUN_QUIZ_QUESTIONS = [
     category: 'winter',
     question: 'Која птица пред зиму одлети у топлије јужне крајеве?',
     options: [
-      { icon: '🐦', label: 'Ласта' },
-      { icon: '🐤', label: 'Врабац' }
+      { icon: 'swallow', label: 'Ласта' },
+      { icon: 'sparrow', label: 'Врабац' }
     ],
     correctIndex: 0,
     fact: 'Ласта је птица селица јер се храни инсектима којих зими нема, док врабац остаје код нас целе године!'
@@ -133,8 +133,8 @@ export const FUN_QUIZ_QUESTIONS = [
     category: 'winter',
     question: 'Који топли напитак се прави од какаа и топлог млека?',
     options: [
-      { icon: '☕', label: 'Топла чоколада' },
-      { icon: '🍋', label: 'Лимунада' }
+      { icon: 'hot_chocolate', label: 'Топла чоколада' },
+      { icon: 'lemonade', label: 'Лимунада' }
     ],
     correctIndex: 0,
     fact: 'Топла чоколада се прави од млека и какаа и дивно греје после санкања, док је лимунада освежавајући напитак од лимуна!'
@@ -144,7 +144,7 @@ export const FUN_QUIZ_QUESTIONS = [
     category: 'winter',
     question: 'Која животиња зими добија бело крзно да се сакрије у снегу?',
     options: [
-      { icon: '🦊', label: 'Поларна лисица' },
+      { icon: 'arctic_fox', label: 'Поларна лисица' },
       { icon: '🦁', label: 'Лав' }
     ],
     correctIndex: 0,
@@ -204,7 +204,7 @@ export const FUN_QUIZ_QUESTIONS = [
     question: 'Која копнена животиња је најбржи тркач на свету?',
     options: [
       { icon: '🐆', label: 'Гепард' },
-      { icon: '🐎', label: 'Коњ' }
+      { icon: 'horse', label: 'Коњ' }
     ],
     correctIndex: 0,
     fact: 'Гепард може да достигне брзину већу од 100 километара на сат у кратком спринту, што га чини најбржим на копну!'
@@ -247,7 +247,7 @@ export const FUN_QUIZ_QUESTIONS = [
     category: 'nature',
     question: 'Која птица једина може да лети и уназад?',
     options: [
-      { icon: '🐦', label: 'Колибри' },
+      { icon: 'hummingbird', label: 'Колибри' },
       { icon: '🦅', label: 'Орао' }
     ],
     correctIndex: 0,
@@ -394,8 +394,8 @@ export const FUN_QUIZ_QUESTIONS = [
     category: 'world',
     question: 'Који напитак је најздравији да утоли жеђ сваког дана?',
     options: [
-      { icon: '💧', label: 'Чиста вода' },
-      { icon: '🥤', label: 'Газирани сок' }
+      { icon: 'water_glass', label: 'Чиста вода' },
+      { icon: 'soda_cup', label: 'Газирани сок' }
     ],
     correctIndex: 0,
     fact: 'Чиста вода освежава цело тело, помаже мозгу да боље учи и нема шећера, па је увек најбољи избор!'
@@ -427,8 +427,8 @@ export const FUN_QUIZ_QUESTIONS = [
     category: 'world',
     question: 'Које две боје помешамо да бисмо добили ЗЕЛЕНУ боју?',
     options: [
-      { icon: '🔵', label: 'Плава и жута' },
-      { icon: '🔴', label: 'Црвена и жута' }
+      { icon: 'mix_blue_yellow', label: 'Плава и жута' },
+      { icon: 'mix_red_yellow', label: 'Црвена и жута' }
     ],
     correctIndex: 0,
     fact: 'Мешањем плаве и жуте боје добијамо зелену, а када помешамо црвену и жуту настаје наранџаста боја!'
@@ -461,7 +461,7 @@ export const FUN_QUIZ_QUESTIONS = [
     question: 'Колико боја традиционално бројимо у дуги после кише?',
     options: [
       { icon: '🌈', label: 'Седам боја' },
-      { icon: '🎨', label: 'Три боје' }
+      { icon: 'three_colors', label: 'Три боје' }
     ],
     correctIndex: 0,
     fact: 'У дуги бројимо 7 боја: црвену, наранџасту, жуту, зелену, светлоплаву, тамноплаву и љубичасту!'

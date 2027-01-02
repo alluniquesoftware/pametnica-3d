@@ -5,7 +5,7 @@
  *   важе искључиво за његовог корисника.
  */
 
-import { appState } from '../core/state.js?v=11';
+import { appState } from '../core/state.js?v=18';
 import { soundEngine } from '../audio/soundEngine.js';
 import { escapeHtml, showToast } from '../core/ui.js';
 

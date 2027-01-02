@@ -15,8 +15,8 @@ import {
   buildMazeGrid,
   findShortestPath
 } from '../data/mazesData.js?v=6';
-import { renderKidsIcon, getKidsIconCanvasImage } from '../data/iconPack.js?v=14';
-import { appState } from '../core/state.js?v=11';
+import { renderKidsIcon, getKidsIconCanvasImage } from '../data/iconPack.js?v=18';
+import { appState } from '../core/state.js?v=18';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';

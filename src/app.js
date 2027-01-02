@@ -2,22 +2,22 @@
  * ПАМЕТНИЦА 3Д — Главни модул, рутер и почетни 3Д екран
  */
 
-import { appState } from './core/state.js?v=11';
+import { appState } from './core/state.js?v=18';
 import { soundEngine } from './audio/soundEngine.js';
 import { speechEngine } from './audio/speechEngine.js';
 import { confetti3d } from './effects/confetti3d.js';
 import { attach3DTilt } from './core/ui.js';
-import { mountWordGame } from './games/wordGame.js?v=16';
-import { mountSentenceGame } from './games/sentenceGame.js?v=16';
-import { mountMathGame } from './games/mathGame.js?v=15';
+import { mountWordGame } from './games/wordGame.js?v=18';
+import { mountSentenceGame } from './games/sentenceGame.js?v=18';
+import { mountMathGame } from './games/mathGame.js?v=18';
 import { mountMislisaGame } from './games/mislisaGame.js?v=16';
-import { mountFunHub } from './games/funHub.js?v=16';
-import { mountDuelGame } from './games/duelGame.js?v=14';
+import { mountFunHub } from './games/funHub.js?v=18';
+import { mountDuelGame } from './games/duelGame.js?v=18';
 import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=15';
 import { MAZE_STORIES } from './data/mazesData.js?v=6';
-import { FUN_QUIZ_QUESTIONS } from './data/funQuizData.js?v=9';
-import { renderKidsIcon } from './data/iconPack.js?v=14';
-import { openAdminFlow } from './admin/adminPanel.js?v=11';
+import { FUN_QUIZ_QUESTIONS } from './data/funQuizData.js?v=18';
+import { renderKidsIcon } from './data/iconPack.js?v=18';
+import { openAdminFlow } from './admin/adminPanel.js?v=18';
 import { openAuthModal } from './auth/authModal.js?v=11';
 import { showToast, showConfirmModal } from './core/ui.js';
 

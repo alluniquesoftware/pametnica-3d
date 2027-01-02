@@ -3,9 +3,9 @@
  * Глатка DOM ажурирања без треперења, помоћ након пар промашаја и понуда за тежи ниво.
  */
 
-import { renderEnhancedMediaHtml, renderKidsIcon } from '../data/iconPack.js?v=14';
+import { renderEnhancedMediaHtml, renderKidsIcon } from '../data/iconPack.js?v=18';
 import { renderSentenceSceneHtml } from '../data/sentenceScenes.js?v=15';
-import { appState } from '../core/state.js?v=11';
+import { appState, UNLOCK_THRESHOLDS } from '../core/state.js?v=18';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';
@@ -251,7 +251,7 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
           });
         }
       } else if (currentLevel < 3) {
-        const rem = Math.max(0, Math.min(2, items.length) - solvedInLevel);
+        const rem = Math.max(0, Math.min(UNLOCK_THRESHOLDS.sentences, items.length) - solvedInLevel);
         rightEl.innerHTML = `<span class="streak-badge">🔓 Још ${rem} за Ниво ${currentLevel + 1}</span>`;
       } else {
         rightEl.innerHTML = `<span class="streak-badge">📖 Реченица ${deck.length ? currentIndex + 1 : 0} од ${deck.length}</span>`;

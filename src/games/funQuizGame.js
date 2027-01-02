@@ -7,9 +7,9 @@
  * - Исписује се јасно објашњење зашто је тај одговор тачан (+ гласовно читање)
  */
 
-import { FUN_QUIZ_CATEGORIES, FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=9';
-import { renderKidsIcon } from '../data/iconPack.js?v=14';
-import { appState } from '../core/state.js?v=11';
+import { FUN_QUIZ_CATEGORIES, FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=18';
+import { renderKidsIcon } from '../data/iconPack.js?v=18';
+import { appState } from '../core/state.js?v=18';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
 import { confetti3d } from '../effects/confetti3d.js';
@@ -226,8 +226,11 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
       `;
 
       const readFactBtn = factSlot.querySelector('#btn-fq-read-fact');
+      const spokenPrefix = chosen.isCorrect
+        ? `Браво! ${correctOpt.label}!`
+        : `Тачан одговор је ${correctOpt.label}.`;
       const speakFactNow = () => {
-        speechEngine.speakText(`Тачан одговор је ${correctOpt.label}. ${q.fact}`, {
+        speechEngine.speakText(`${spokenPrefix} ${q.fact}`, {
           onStateChange: (active) => {
             if (readFactBtn) {
               readFactBtn.classList.toggle('is-speaking', active);
@@ -247,15 +250,15 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
         });
       }
 
-      // Када се одговори НЕТАЧНО, одмах аутоматски прочитај тачан одговор и објашњење!
-      if (!chosen.isCorrect && appState.data.settings.soundEnabled) {
+      // Аутоматски прочитај објашњење одмах након одговора (и за тачан и за нетачан одговор!)
+      if (appState.data.settings.soundEnabled) {
         const currentQId = q.id;
         autoSpeakTimer = setTimeout(() => {
           autoSpeakTimer = null;
           if (!destroyed && answered && lastQuestionId === currentQId) {
             speakFactNow();
           }
-        }, 320);
+        }, chosen.isCorrect ? 380 : 320);
       }
 
       const inlineNextBtn = factSlot.querySelector('#btn-fq-next-inline');

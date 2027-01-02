@@ -155,27 +155,49 @@ export const KIDS_ICON_SVGS = {
   // ЖИВОТИЊЕ (МЕМОРИЈА, ЛАВИРИНТИ, ЗАБАВНИ КВИЗ)
   // =========================================================
   fox: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <polygon points="22,20 46,44 20,56" fill="#F97316" stroke="#C2410C" stroke-width="4" stroke-linejoin="round"/>
-    <polygon points="98,20 74,44 100,56" fill="#F97316" stroke="#C2410C" stroke-width="4" stroke-linejoin="round"/>
-    <polygon points="26,28 40,42 26,48" fill="#FFF7ED"/>
-    <polygon points="94,28 80,42 94,48" fill="#FFF7ED"/>
-    <path d="M20 56 C20 34 100 34 100 56 C100 84 74 102 60 104 C46 102 20 84 20 56 Z" fill="#FB923C" stroke="#C2410C" stroke-width="4"/>
-    <path d="M24 68 Q42 64 60 98 Q78 64 96 68 C92 86 72 100 60 102 C48 100 28 86 24 68 Z" fill="#FFFFFF"/>
+    <polygon points="20,16 48,42 18,58" fill="#EA580C" stroke="#9A3412" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="100,16 72,42 102,58" fill="#EA580C" stroke="#9A3412" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="25,25 41,40 24,50" fill="#1E293B"/>
+    <polygon points="95,25 79,40 96,50" fill="#1E293B"/>
+    <path d="M16 60 C16 38 42 32 60 32 C78 32 104 38 104 60 L92 78 L60 104 L28 78 Z" fill="#F97316" stroke="#9A3412" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M18 66 Q40 66 60 102 Q80 66 102 66 L90 79 L60 103 L30 79 Z" fill="#FFFFFF"/>
     <circle cx="44" cy="64" r="5" fill="#182238"/>
     <circle cx="76" cy="64" r="5" fill="#182238"/>
-    <circle cx="60" cy="86" r="6" fill="#182238"/>
+    <circle cx="46" cy="62" r="1.8" fill="#FFFFFF"/>
+    <circle cx="78" cy="62" r="1.8" fill="#FFFFFF"/>
+    <polygon points="52,88 68,88 60,97" fill="#182238"/>
+  </svg>`,
+
+  arctic_fox: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="20,16 48,42 18,58" fill="#F8FAFC" stroke="#64748B" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="100,16 72,42 102,58" fill="#F8FAFC" stroke="#64748B" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="26,26 41,41 25,50" fill="#BAE6FD"/>
+    <polygon points="94,26 79,41 95,50" fill="#BAE6FD"/>
+    <path d="M16 60 C16 38 42 32 60 32 C78 32 104 38 104 60 L92 78 L60 104 L28 78 Z" fill="#FFFFFF" stroke="#64748B" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M22 68 Q42 68 60 100 Q78 68 98 68 L90 78 L60 102 L30 78 Z" fill="#E0F2FE"/>
+    <circle cx="44" cy="64" r="5" fill="#0F172A"/>
+    <circle cx="76" cy="64" r="5" fill="#0F172A"/>
+    <circle cx="46" cy="62" r="1.8" fill="#FFFFFF"/>
+    <circle cx="78" cy="62" r="1.8" fill="#FFFFFF"/>
+    <polygon points="52,88 68,88 60,97" fill="#0F172A"/>
   </svg>`,
 
   lion: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="60" cy="60" r="46" fill="#D97706" stroke="#92400E" stroke-width="4" stroke-dasharray="14 6"/>
-    <circle cx="60" cy="60" r="40" fill="#F59E0B"/>
-    <circle cx="34" cy="34" r="10" fill="#FBBF24" stroke="#B45309" stroke-width="3.5"/>
-    <circle cx="86" cy="34" r="10" fill="#FBBF24" stroke="#B45309" stroke-width="3.5"/>
-    <circle cx="60" cy="62" r="30" fill="#FDE68A" stroke="#D97706" stroke-width="3.5"/>
-    <circle cx="49" cy="56" r="4.5" fill="#182238"/>
-    <circle cx="71" cy="56" r="4.5" fill="#182238"/>
-    <polygon points="60,62 53,70 67,70" fill="#B45309"/>
-    <path d="M52 76 Q60 82 68 76" fill="none" stroke="#182238" stroke-width="3.5" stroke-linecap="round"/>
+    <g fill="#D97706" stroke="#92400E" stroke-width="3.5">
+      <circle cx="60" cy="20" r="15"/><circle cx="88" cy="30" r="15"/>
+      <circle cx="100" cy="58" r="15"/><circle cx="90" cy="86" r="15"/>
+      <circle cx="60" cy="98" r="15"/><circle cx="30" cy="86" r="15"/>
+      <circle cx="20" cy="58" r="15"/><circle cx="32" cy="30" r="15"/>
+    </g>
+    <circle cx="60" cy="60" r="36" fill="#D97706"/>
+    <circle cx="36" cy="34" r="9" fill="#FBBF24" stroke="#92400E" stroke-width="3"/>
+    <circle cx="84" cy="34" r="9" fill="#FBBF24" stroke="#92400E" stroke-width="3"/>
+    <circle cx="60" cy="62" r="30" fill="#FDE047" stroke="#B45309" stroke-width="3.5"/>
+    <ellipse cx="60" cy="76" rx="16" ry="11" fill="#FEF9C3"/>
+    <circle cx="48" cy="56" r="4.5" fill="#182238"/>
+    <circle cx="72" cy="56" r="4.5" fill="#182238"/>
+    <polygon points="60,64 52,72 68,72" fill="#92400E"/>
+    <path d="M51 79 Q60 85 69 79" fill="none" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/>
   </svg>`,
 
   panda: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -205,12 +227,25 @@ export const KIDS_ICON_SVGS = {
   </svg>`,
 
   bee: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="46" cy="34" rx="18" ry="14" transform="rotate(-18 46 34)" fill="#E0F2FE" stroke="#60A5FA" stroke-width="3.5"/>
-    <ellipse cx="74" cy="34" rx="18" ry="14" transform="rotate(18 74 34)" fill="#E0F2FE" stroke="#60A5FA" stroke-width="3.5"/>
-    <ellipse cx="60" cy="68" rx="38" ry="28" fill="#FFD147" stroke="#1E293B" stroke-width="4.5"/>
-    <path d="M46 42 V94 M62 40 V96 M78 44 V92" stroke="#1E293B" stroke-width="8"/>
-    <circle cx="34" cy="62" r="4.5" fill="#1E293B"/>
-    <path d="M28 74 Q35 80 42 74" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Прозирна крилца горе -->
+    <ellipse cx="52" cy="34" rx="16" ry="22" transform="rotate(-24 52 34)" fill="#E0F2FE" stroke="#38BDF8" stroke-width="4"/>
+    <ellipse cx="76" cy="34" rx="16" ry="22" transform="rotate(24 76 34)" fill="#E0F2FE" stroke="#38BDF8" stroke-width="4"/>
+    <!-- Жалац позади -->
+    <polygon points="98,66 112,72 98,78" fill="#1E293B"/>
+    <!-- Пругасто тело пчеле -->
+    <ellipse cx="68" cy="72" rx="32" ry="24" fill="#FDE047" stroke="#1E293B" stroke-width="4.5"/>
+    <path d="M56 50 Q62 72 56 94" fill="none" stroke="#1E293B" stroke-width="8"/>
+    <path d="M72 48 Q78 72 72 96" fill="none" stroke="#1E293B" stroke-width="8"/>
+    <path d="M86 54 Q90 72 86 90" fill="none" stroke="#1E293B" stroke-width="7"/>
+    <ellipse cx="68" cy="72" rx="32" ry="24" fill="none" stroke="#1E293B" stroke-width="4.5"/>
+    <!-- Глава и пипци -->
+    <path d="M26 52 Q18 34 14 34 M36 50 Q34 32 28 28" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="13" cy="34" r="4" fill="#1E293B"/><circle cx="28" cy="27" r="4" fill="#1E293B"/>
+    <circle cx="34" cy="68" r="19" fill="#FACC15" stroke="#1E293B" stroke-width="4.5"/>
+    <circle cx="27" cy="64" r="4" fill="#1E293B"/><circle cx="28" cy="63" r="1.4" fill="#FFFFFF"/>
+    <circle cx="40" cy="64" r="4" fill="#1E293B"/><circle cx="41" cy="63" r="1.4" fill="#FFFFFF"/>
+    <path d="M26 75 Q33 81 40 75" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="22" cy="72" r="3.5" fill="#FB7185" opacity="0.65"/>
   </svg>`,
 
   turtle: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -295,11 +330,20 @@ export const KIDS_ICON_SVGS = {
   </svg>`,
 
   squirrel: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <path d="M38 92 C12 86 10 38 38 34 C50 32 54 48 44 58" fill="#D97706" stroke="#92400E" stroke-width="4.5"/>
-    <ellipse cx="68" cy="76" rx="24" ry="24" fill="#EA580C" stroke="#9A3412" stroke-width="4"/>
-    <circle cx="74" cy="46" r="20" fill="#F97316" stroke="#9A3412" stroke-width="4"/>
-    <circle cx="80" cy="44" r="4" fill="#182238"/>
-    <circle cx="94" cy="49" r="4" fill="#182238"/>
+    <!-- Велики чупави увијени реп веверице -->
+    <path d="M48 94 C14 96 6 52 24 28 C38 12 62 22 54 44 C48 58 38 62 46 74 Z" fill="#EA580C" stroke="#9A3412" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M26 74 C16 58 22 36 38 28" fill="none" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+    <!-- Тело и глава са шиљатим ушима -->
+    <ellipse cx="70" cy="78" rx="22" ry="24" fill="#F97316" stroke="#9A3412" stroke-width="4"/>
+    <ellipse cx="74" cy="82" rx="11" ry="15" fill="#FFEDD5"/>
+    <polygon points="60,20 72,34 56,38" fill="#EA580C" stroke="#9A3412" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="84,20 74,34 90,38" fill="#EA580C" stroke="#9A3412" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="74" cy="46" r="19" fill="#F97316" stroke="#9A3412" stroke-width="4"/>
+    <circle cx="80" cy="43" r="4" fill="#182238"/><circle cx="81" cy="42" r="1.4" fill="#FFFFFF"/>
+    <circle cx="94" cy="48" r="4" fill="#182238"/>
+    <!-- Жир у шапицама -->
+    <ellipse cx="96" cy="78" rx="9" ry="10" fill="#B45309" stroke="#78350F" stroke-width="3"/>
+    <path d="M86 73 C86 66 106 66 106 73 Z" fill="#78350F"/>
   </svg>`,
 
   dragon: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -315,31 +359,70 @@ export const KIDS_ICON_SVGS = {
   </svg>`,
 
   wolf: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <polygon points="24,18 46,40 22,52" fill="#64748B" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
-    <polygon points="96,18 74,40 98,52" fill="#64748B" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
-    <circle cx="60" cy="66" r="36" fill="#94A3B8" stroke="#334155" stroke-width="4.5"/>
-    <ellipse cx="60" cy="80" rx="20" ry="15" fill="#F1F5F9"/>
-    <circle cx="46" cy="58" r="4.5" fill="#182238"/>
-    <circle cx="74" cy="58" r="4.5" fill="#182238"/>
-    <ellipse cx="60" cy="74" rx="7" ry="5" fill="#182238"/>
+    <!-- Високе шиљате вучје уши -->
+    <polygon points="22,12 46,38 22,52" fill="#475569" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="98,12 74,38 98,52" fill="#475569" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="27,22 41,38 27,45" fill="#E2E8F0"/>
+    <polygon points="93,22 79,38 93,45" fill="#E2E8F0"/>
+    <!-- Чупави вучји образи и силуета главе -->
+    <path d="M22 50 C24 34 44 28 60 28 C76 28 96 34 98 50 L106 66 L94 74 L98 84 L60 106 L22 84 L26 74 L14 66 Z" fill="#64748B" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Бела вучја маска око очију и њушке -->
+    <path d="M26 68 Q40 50 54 62 L60 72 L66 62 Q80 50 94 68 L84 86 L60 104 L36 86 Z" fill="#F1F5F9"/>
+    <!-- Тамна пруга низ чело ка њушци -->
+    <path d="M50 32 L60 66 L70 32 Z" fill="#475569"/>
+    <!-- Оштре ћилибарно-жуте вучје очи -->
+    <ellipse cx="44" cy="58" rx="7" ry="5" transform="rotate(14 44 58)" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+    <ellipse cx="76" cy="58" rx="7" ry="5" transform="rotate(-14 76 58)" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+    <circle cx="45" cy="58" r="2.8" fill="#0F172A"/>
+    <circle cx="75" cy="58" r="2.8" fill="#0F172A"/>
+    <!-- Вучја њушка, нос и мали очњаци -->
+    <polygon points="50,76 70,76 60,87" fill="#0F172A"/>
+    <path d="M46 90 Q60 97 74 90" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+    <polygon points="50,91 54,91 52,97" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <polygon points="66,91 70,91 68,97" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+  </svg>`,
+
+  horse: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <!-- Грива -->
+    <path d="M44 20 C24 28 18 54 24 88 L42 86 C38 62 42 42 54 28 Z" fill="#451A03" stroke="#290F02" stroke-width="3.5"/>
+    <!-- Уши -->
+    <polygon points="48,18 60,30 44,34" fill="#B45309" stroke="#78350F" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="66,18 76,32 60,32" fill="#B45309" stroke="#78350F" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Врат и издужена коњска глава -->
+    <path d="M36 98 L44 36 C56 26 78 30 88 46 L104 68 C108 76 100 88 88 86 L72 78 L66 98 Z" fill="#B45309" stroke="#78350F" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Бела лиса и њушка -->
+    <path d="M84 56 L102 68 C104 76 98 84 88 84 L78 76 Z" fill="#FDE68A"/>
+    <circle cx="72" cy="48" r="4.5" fill="#182238"/><circle cx="73" cy="47" r="1.5" fill="#FFFFFF"/>
+    <circle cx="94" cy="70" r="3" fill="#451A03"/>
   </svg>`,
 
   whale: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <path d="M56 26 Q56 12 46 14 M56 26 Q56 12 66 14" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
-    <path d="M16 68 C16 40 44 32 72 36 C92 40 100 54 100 72 C100 88 86 96 60 96 C32 96 16 86 16 68 Z" fill="#2563EB" stroke="#1D4ED8" stroke-width="4.5"/>
-    <path d="M22 76 Q54 72 96 78 C92 90 78 95 56 95 C36 95 24 88 22 76 Z" fill="#DBEAFE"/>
-    <circle cx="38" cy="60" r="4.5" fill="#FFFFFF"/>
-    <circle cx="38" cy="60" r="2" fill="#0F172A"/>
+    <path d="M52 28 Q52 12 40 16 M52 28 Q52 12 64 16" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M90 66 L110 46 L104 68 L112 82 L88 78 Z" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M12 68 C12 40 42 32 70 36 C88 40 96 54 96 72 C96 88 82 96 56 96 C28 96 12 86 12 68 Z" fill="#2563EB" stroke="#1E3A8A" stroke-width="4.5"/>
+    <path d="M18 76 Q50 72 92 78 C88 90 74 95 52 95 C32 95 20 88 18 76 Z" fill="#DBEAFE"/>
+    <circle cx="34" cy="60" r="4.5" fill="#FFFFFF"/>
+    <circle cx="34" cy="60" r="2.2" fill="#0F172A"/>
   </svg>`,
 
   octopus: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="60" cy="48" r="32" fill="#A855F7" stroke="#7E22CE" stroke-width="4.5"/>
-    <path d="M32 72 Q22 96 34 102 M48 76 Q44 100 54 104 M72 76 Q76 100 66 104 M88 72 Q98 96 86 102" fill="none" stroke="#A855F7" stroke-width="9" stroke-linecap="round"/>
-    <circle cx="48" cy="48" r="5" fill="#FFFFFF"/>
-    <circle cx="72" cy="48" r="5" fill="#FFFFFF"/>
-    <circle cx="48" cy="48" r="2.5" fill="#182238"/>
-    <circle cx="72" cy="48" r="2.5" fill="#182238"/>
-    <path d="M52 62 Q60 68 68 62" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Тачно 8 пипака хоботнице! -->
+    <g fill="none" stroke="#9333EA" stroke-width="7" stroke-linecap="round">
+      <path d="M30 62 Q12 72 16 86"/>
+      <path d="M34 70 Q18 92 28 102"/>
+      <path d="M44 74 Q36 98 44 106"/>
+      <path d="M54 76 Q52 100 58 108"/>
+      <path d="M66 76 Q68 100 62 108"/>
+      <path d="M76 74 Q84 98 76 106"/>
+      <path d="M86 70 Q102 92 92 102"/>
+      <path d="M90 62 Q108 72 104 86"/>
+    </g>
+    <circle cx="60" cy="48" r="32" fill="#A855F7" stroke="#6B21A8" stroke-width="4.5"/>
+    <circle cx="48" cy="46" r="6" fill="#FFFFFF"/>
+    <circle cx="72" cy="46" r="6" fill="#FFFFFF"/>
+    <circle cx="48" cy="46" r="3" fill="#182238"/>
+    <circle cx="72" cy="46" r="3" fill="#182238"/>
+    <path d="M51 60 Q60 67 69 60" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
   </svg>`,
 
   // =========================================================
@@ -426,12 +509,15 @@ export const KIDS_ICON_SVGS = {
   </svg>`,
 
   rainbow: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <path d="M16 84 A44 44 0 0 1 104 84" fill="none" stroke="#EF4444" stroke-width="10" stroke-linecap="round"/>
-    <path d="M26 84 A34 34 0 0 1 94 84" fill="none" stroke="#FACC15" stroke-width="10" stroke-linecap="round"/>
-    <path d="M36 84 A24 24 0 0 1 84 84" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round"/>
-    <path d="M46 84 A14 14 0 0 1 74 84" fill="none" stroke="#3B82F6" stroke-width="10" stroke-linecap="round"/>
-    <circle cx="24" cy="86" r="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
-    <circle cx="96" cy="86" r="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+    <path d="M10 86 A50 50 0 0 1 110 86" fill="none" stroke="#EF4444" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M16 86 A44 44 0 0 1 104 86" fill="none" stroke="#F97316" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M22 86 A38 38 0 0 1 98 86" fill="none" stroke="#FACC15" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M28 86 A32 32 0 0 1 92 86" fill="none" stroke="#22C55E" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M34 86 A26 26 0 0 1 86 86" fill="none" stroke="#38BDF8" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M40 86 A20 20 0 0 1 80 86" fill="none" stroke="#3B82F6" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M46 86 A14 14 0 0 1 74 86" fill="none" stroke="#9333EA" stroke-width="6.5" stroke-linecap="round"/>
+    <circle cx="24" cy="88" r="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+    <circle cx="96" cy="88" r="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
   </svg>`,
 
   train: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -617,8 +703,18 @@ export const KIDS_ICON_SVGS = {
   </svg>`,
 
   tennis: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="60" cy="60" r="44" fill="#BEF264" stroke="#65A30D" stroke-width="5"/>
-    <path d="M26 32 Q50 60 26 88 M94 32 Q70 60 94 88" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <g transform="rotate(-38 56 56)">
+      <ellipse cx="56" cy="40" rx="24" ry="30" fill="#E0F2FE" stroke="#2563EB" stroke-width="6"/>
+      <line x1="42" y1="16" x2="42" y2="64" stroke="#93C5FD" stroke-width="2.5"/>
+      <line x1="56" y1="12" x2="56" y2="68" stroke="#93C5FD" stroke-width="2.5"/>
+      <line x1="70" y1="16" x2="70" y2="64" stroke="#93C5FD" stroke-width="2.5"/>
+      <line x1="34" y1="28" x2="78" y2="28" stroke="#93C5FD" stroke-width="2.5"/>
+      <line x1="34" y1="42" x2="78" y2="42" stroke="#93C5FD" stroke-width="2.5"/>
+      <line x1="38" y1="56" x2="74" y2="56" stroke="#93C5FD" stroke-width="2.5"/>
+      <rect x="51" y="70" width="10" height="36" rx="4" fill="#1E293B"/>
+    </g>
+    <circle cx="88" cy="76" r="18" fill="#BEF264" stroke="#65A30D" stroke-width="4"/>
+    <path d="M76 64 Q86 76 76 88 M100 64 Q90 76 100 88" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
   </svg>`,
 
   fireworks: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -647,9 +743,12 @@ export const KIDS_ICON_SVGS = {
   </svg>`,
 
   helmet: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <path d="M18 72 C18 36 42 22 64 22 C88 22 104 42 104 72 Z" fill="#3B9EFF" stroke="#1974D2" stroke-width="5" stroke-linejoin="round"/>
-    <rect x="46" y="34" width="28" height="10" rx="5" fill="#E0F2FE"/>
-    <path d="M36 72 L48 96 L74 72" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 68 C16 34 40 20 68 20 C94 20 106 38 106 60 L110 68 L22 72 Z" fill="#3B82F6" stroke="#1D4ED8" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M36 38 Q56 30 74 34" fill="none" stroke="#E0F2FE" stroke-width="7" stroke-linecap="round"/>
+    <path d="M30 52 Q52 46 72 48" fill="none" stroke="#93C5FD" stroke-width="6" stroke-linecap="round"/>
+    <rect x="18" y="64" width="90" height="10" rx="5" fill="#1E293B"/>
+    <path d="M36 74 L52 102 L72 74" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="46" y="96" width="14" height="10" rx="4" fill="#EF4444"/>
   </svg>`,
 
   spring_flower: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -756,61 +855,150 @@ export const KIDS_ICON_SVGS = {
   </svg>`,
 
   cheetah: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="34" cy="34" r="13" fill="#F59E0B" stroke="#B45309" stroke-width="4"/>
-    <circle cx="86" cy="34" r="13" fill="#F59E0B" stroke="#B45309" stroke-width="4"/>
-    <circle cx="60" cy="64" r="36" fill="#FBBF24" stroke="#B45309" stroke-width="4.5"/>
-    <circle cx="44" cy="44" r="3.5" fill="#78350F"/><circle cx="76" cy="44" r="3.5" fill="#78350F"/><circle cx="60" cy="38" r="3.5" fill="#78350F"/>
-    <circle cx="46" cy="60" r="5" fill="#1E293B"/><circle cx="74" cy="60" r="5" fill="#1E293B"/>
-    <path d="M46 66 L44 82 M74 66 L76 82" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
-    <polygon points="54,70 66,70 60,78" fill="#1E293B"/>
+    <circle cx="30" cy="30" r="12" fill="#F59E0B" stroke="#92400E" stroke-width="4"/>
+    <circle cx="90" cy="30" r="12" fill="#F59E0B" stroke="#92400E" stroke-width="4"/>
+    <circle cx="30" cy="30" r="5" fill="#1E293B"/><circle cx="90" cy="30" r="5" fill="#1E293B"/>
+    <path d="M22 60 C22 34 42 26 60 26 C78 26 98 34 98 60 C98 86 78 102 60 102 C42 102 22 86 22 60 Z" fill="#FBBF24" stroke="#92400E" stroke-width="4.5"/>
+    <ellipse cx="60" cy="82" rx="18" ry="13" fill="#FEF3C7"/>
+    <!-- Гепардове пеге -->
+    <circle cx="42" cy="40" r="3.5" fill="#1E293B"/><circle cx="60" cy="35" r="3.5" fill="#1E293B"/><circle cx="78" cy="40" r="3.5" fill="#1E293B"/>
+    <circle cx="32" cy="56" r="3.5" fill="#1E293B"/><circle cx="88" cy="56" r="3.5" fill="#1E293B"/>
+    <circle cx="34" cy="74" r="3.5" fill="#1E293B"/><circle cx="86" cy="74" r="3.5" fill="#1E293B"/>
+    <!-- Препознатљиве црне "сузне" пруге гепарда -->
+    <path d="M46 62 Q43 74 47 86 M74 62 Q77 74 73 86" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="46" cy="58" r="5" fill="#1E293B"/><circle cx="74" cy="58" r="5" fill="#1E293B"/>
+    <circle cx="47" cy="56" r="1.6" fill="#FFFFFF"/><circle cx="75" cy="56" r="1.6" fill="#FFFFFF"/>
+    <polygon points="52,74 68,74 60,83" fill="#1E293B"/>
   </svg>`,
 
   spider: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <path d="M44 52 L16 34 M42 62 L14 62 M44 72 L18 90 M76 52 L104 34 M78 62 L106 62 M76 72 L102 90" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="60" cy="70" r="24" fill="#475569" stroke="#1E293B" stroke-width="4.5"/>
-    <circle cx="60" cy="44" r="16" fill="#334155" stroke="#1E293B" stroke-width="4.5"/>
-    <circle cx="54" cy="42" r="4" fill="#FFFFFF"/><circle cx="66" cy="42" r="4" fill="#FFFFFF"/>
-    <circle cx="54" cy="42" r="2" fill="#1E293B"/><circle cx="66" cy="42" r="2" fill="#1E293B"/>
+    <!-- Тачно 8 ногу паука (4 лево + 4 десно)! -->
+    <g fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M46 46 L26 24 L14 34"/>
+      <path d="M44 54 L20 44 L10 58"/>
+      <path d="M44 64 L20 68 L12 84"/>
+      <path d="M48 74 L28 88 L22 104"/>
+      <path d="M74 46 L94 24 L106 34"/>
+      <path d="M76 54 L100 44 L110 58"/>
+      <path d="M76 64 L100 68 L108 84"/>
+      <path d="M72 74 L92 88 L98 104"/>
+    </g>
+    <circle cx="60" cy="72" r="23" fill="#334155" stroke="#0F172A" stroke-width="4"/>
+    <circle cx="60" cy="44" r="15" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+    <circle cx="54" cy="42" r="4.5" fill="#FFFFFF"/><circle cx="66" cy="42" r="4.5" fill="#FFFFFF"/>
+    <circle cx="54" cy="42" r="2.2" fill="#0F172A"/><circle cx="66" cy="42" r="2.2" fill="#0F172A"/>
   </svg>`,
 
   ant: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <path d="M44 64 L26 88 M60 66 L60 92 M76 64 L94 88" stroke="#7F1D1D" stroke-width="4.5" stroke-linecap="round"/>
-    <ellipse cx="32" cy="60" rx="16" ry="13" fill="#DC2626" stroke="#7F1D1D" stroke-width="4"/>
-    <ellipse cx="60" cy="62" rx="14" ry="12" fill="#EF4444" stroke="#7F1D1D" stroke-width="4"/>
-    <circle cx="84" cy="54" r="15" fill="#DC2626" stroke="#7F1D1D" stroke-width="4"/>
-    <path d="M88 40 L98 24 M80 40 L74 26" stroke="#7F1D1D" stroke-width="3.5" stroke-linecap="round"/>
-    <circle cx="89" cy="52" r="3.5" fill="#FFFFFF"/><circle cx="90" cy="52" r="1.8" fill="#1E293B"/>
+    <!-- Тачно 6 ногу мрава (3 пара)! -->
+    <g fill="none" stroke="#7F1D1D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M44 66 L32 82 L22 96"/>
+      <path d="M58 68 L54 86 L46 98"/>
+      <path d="M68 68 L74 86 L82 98"/>
+      <path d="M48 54 L36 42 L26 36"/>
+      <path d="M60 52 L56 38 L50 32"/>
+      <path d="M72 54 L80 42 L90 36"/>
+    </g>
+    <ellipse cx="28" cy="64" rx="17" ry="13" fill="#B91C1C" stroke="#7F1D1D" stroke-width="4"/>
+    <ellipse cx="58" cy="62" rx="14" ry="11" fill="#DC2626" stroke="#7F1D1D" stroke-width="4"/>
+    <circle cx="84" cy="56" r="15" fill="#EF4444" stroke="#7F1D1D" stroke-width="4"/>
+    <path d="M90 42 L102 24 L110 26 M82 42 L86 24 L94 20" fill="none" stroke="#7F1D1D" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="90" cy="54" r="4" fill="#FFFFFF"/><circle cx="91" cy="54" r="2" fill="#1E293B"/>
   </svg>`,
 
   eagle: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <path d="M14 54 C30 34 48 44 60 56 C72 44 90 34 106 54 C92 74 74 74 60 66 C46 74 28 74 14 54 Z" fill="#92400E" stroke="#451A03" stroke-width="4.5" stroke-linejoin="round"/>
-    <circle cx="60" cy="48" r="20" fill="#FFFFFF" stroke="#451A03" stroke-width="4.5"/>
-    <circle cx="52" cy="44" r="4" fill="#1E293B"/><circle cx="68" cy="44" r="4" fill="#1E293B"/>
-    <path d="M54 54 L66 54 L60 66 Z" fill="#FACC15" stroke="#B45309" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Раширена смеђа крила орла -->
+    <path d="M10 48 C24 22 48 34 60 50 C72 34 96 22 110 48 C96 74 76 74 60 64 C44 74 24 74 10 48 Z" fill="#78350F" stroke="#451A03" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M48 64 L40 94 L60 88 L80 94 L72 64 Z" fill="#92400E" stroke="#451A03" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Бела глава белоглавог орла и кукасти жути кљун -->
+    <circle cx="60" cy="46" r="20" fill="#FFFFFF" stroke="#451A03" stroke-width="4"/>
+    <path d="M48 39 L56 42 M72 39 L64 42" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="52" cy="44" r="3.5" fill="#1E293B"/><circle cx="68" cy="44" r="3.5" fill="#1E293B"/>
+    <path d="M52 52 L68 52 L64 66 Q60 72 56 66 Z" fill="#FACC15" stroke="#B45309" stroke-width="3" stroke-linejoin="round"/>
+  </svg>`,
+
+  hummingbird: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <!-- Лепршава смарагдна крила колибрија -->
+    <path d="M48 56 C24 22 40 12 62 42 Z" fill="#10B981" stroke="#047857" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M56 58 C46 18 68 14 70 46 Z" fill="#34D399" stroke="#047857" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Реп, смарагдно тело и црвено грло -->
+    <polygon points="34,76 12,96 42,88" fill="#059669" stroke="#047857" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="56" cy="68" rx="22" ry="15" transform="rotate(-18 56 68)" fill="#10B981" stroke="#047857" stroke-width="4"/>
+    <path d="M62 56 C72 54 78 64 70 72 C62 72 58 64 62 56 Z" fill="#F43F5E"/>
+    <circle cx="72" cy="52" r="14" fill="#10B981" stroke="#047857" stroke-width="4"/>
+    <circle cx="76" cy="49" r="3.2" fill="#1E293B"/><circle cx="77" cy="48" r="1.1" fill="#FFFFFF"/>
+    <!-- Дуг танак игличаст кљун колибрија -->
+    <line x1="84" y1="53" x2="112" y2="57" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+  </svg>`,
+
+  swallow: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <!-- Препознатљиви рачвасти реп ласте! -->
+    <polygon points="44,72 10,64 32,80 14,98 48,84" fill="#1E3A8A" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Широка тамноплава крила у лету -->
+    <path d="M52 60 C24 28 36 16 68 48 Z" fill="#1D4ED8" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="64" cy="68" rx="24" ry="15" fill="#1E3A8A" stroke="#0F172A" stroke-width="4"/>
+    <!-- Бели стомачић и црвенкасто грло ласте -->
+    <path d="M48 70 Q64 84 82 72 Q68 78 48 70 Z" fill="#FFFFFF"/>
+    <circle cx="84" cy="58" r="13" fill="#1E3A8A" stroke="#0F172A" stroke-width="4"/>
+    <circle cx="88" cy="55" r="3" fill="#FFFFFF"/><circle cx="89" cy="55" r="1.5" fill="#0F172A"/>
+    <polygon points="96,56 108,60 96,64" fill="#F97316"/>
+  </svg>`,
+
+  sparrow: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <!-- Грана -->
+    <line x1="16" y1="98" x2="104" y2="98" stroke="#78350F" stroke-width="6" stroke-linecap="round"/>
+    <!-- Ножице -->
+    <path d="M54 84 L52 98 M68 84 L70 98" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>
+    <!-- Округли смеђи врабац -->
+    <polygon points="34,70 16,62 24,78" fill="#78350F" stroke="#451A03" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="58" cy="68" rx="28" ry="22" fill="#B45309" stroke="#78350F" stroke-width="4"/>
+    <ellipse cx="56" cy="76" rx="18" ry="12" fill="#FEF3C7"/>
+    <ellipse cx="52" cy="66" rx="15" ry="9" fill="#92400E"/>
+    <circle cx="78" cy="48" r="16" fill="#A16207" stroke="#713F12" stroke-width="4"/>
+    <path d="M68 42 C72 32 88 32 92 42 Z" fill="#64748B"/>
+    <circle cx="84" cy="46" r="3.5" fill="#1E293B"/><circle cx="85" cy="45" r="1.2" fill="#FFFFFF"/>
+    <polygon points="93,46 105,50 93,54" fill="#D97706" stroke="#78350F" stroke-width="2.5"/>
   </svg>`,
 
   camel: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <path d="M32 98 L32 72 M48 98 L48 72 M72 98 L72 72 M84 98 L84 72" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>
-    <path d="M24 72 C24 52 36 38 46 38 C56 38 56 54 62 54 C68 54 68 38 78 38 C88 38 92 56 92 72 Z" fill="#F59E0B" stroke="#B45309" stroke-width="4.5"/>
-    <path d="M84 62 C92 48 98 34 106 34 C112 34 114 44 106 48 L92 66" fill="#F59E0B" stroke="#B45309" stroke-width="4.5" stroke-linejoin="round"/>
-    <circle cx="104" cy="39" r="3" fill="#1E293B"/>
+    <path d="M30 100 L30 74 M44 100 L44 74 M68 100 L68 74 M80 100 L80 74" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>
+    <path d="M22 74 C22 50 32 34 44 34 C54 34 54 52 60 52 C66 52 66 34 76 34 C86 34 90 54 88 74 Z" fill="#F59E0B" stroke="#92400E" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M80 68 C88 54 90 36 100 32 C108 30 112 40 104 46 L94 48 L88 72" fill="#F59E0B" stroke="#92400E" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="101" cy="38" r="3" fill="#1E293B"/>
   </svg>`,
 
   kangaroo: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="44" cy="28" rx="8" ry="18" transform="rotate(-12 44 28)" fill="#D97706" stroke="#78350F" stroke-width="4"/>
-    <ellipse cx="76" cy="28" rx="8" ry="18" transform="rotate(12 76 28)" fill="#D97706" stroke="#78350F" stroke-width="4"/>
-    <circle cx="60" cy="54" r="26" fill="#F59E0B" stroke="#78350F" stroke-width="4.5"/>
-    <ellipse cx="60" cy="88" rx="22" ry="18" fill="#FEF3C7" stroke="#78350F" stroke-width="4"/>
-    <circle cx="50" cy="50" r="4.5" fill="#1E293B"/><circle cx="70" cy="50" r="4.5" fill="#1E293B"/>
-    <ellipse cx="60" cy="60" rx="6" ry="4" fill="#78350F"/>
+    <!-- Дуги снажни реп кенгура -->
+    <path d="M46 84 C24 94 14 88 12 76" fill="none" stroke="#D97706" stroke-width="11" stroke-linecap="round"/>
+    <path d="M46 84 C24 94 14 88 12 76" fill="none" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Велике ноге за скакање -->
+    <path d="M58 90 L52 104 L76 104" fill="none" stroke="#B45309" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Тело и глава кенгура -->
+    <ellipse cx="62" cy="74" rx="22" ry="26" fill="#F59E0B" stroke="#78350F" stroke-width="4"/>
+    <ellipse cx="58" cy="24" rx="6" ry="14" transform="rotate(-12 58 24)" fill="#D97706" stroke="#78350F" stroke-width="3.5"/>
+    <ellipse cx="74" cy="24" rx="6" ry="14" transform="rotate(14 74 24)" fill="#D97706" stroke="#78350F" stroke-width="3.5"/>
+    <ellipse cx="72" cy="40" rx="18" ry="14" fill="#F59E0B" stroke="#78350F" stroke-width="4"/>
+    <circle cx="78" cy="38" r="3.2" fill="#1E293B"/>
+    <circle cx="90" cy="42" r="3.5" fill="#451A03"/>
+    <!-- Торба на стомаку са бебом кенгуром која вири! -->
+    <circle cx="76" cy="64" r="9" fill="#FBBF24" stroke="#78350F" stroke-width="3"/>
+    <circle cx="79" cy="63" r="2.2" fill="#1E293B"/>
+    <path d="M54 68 C56 88 86 88 88 68 Z" fill="#FEF3C7" stroke="#78350F" stroke-width="3.5"/>
   </svg>`,
 
   lizard: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <path d="M22 86 C36 92 52 84 62 70 C74 54 88 46 98 34" fill="none" stroke="#22C55E" stroke-width="16" stroke-linecap="round"/>
-    <path d="M22 86 C36 92 52 84 62 70 C74 54 88 46 98 34" fill="none" stroke="#15803D" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 8"/>
-    <circle cx="96" cy="34" r="14" fill="#4ADE80" stroke="#15803D" stroke-width="4"/>
-    <circle cx="100" cy="30" r="3.5" fill="#1E293B"/>
-    <path d="M48 74 L38 96 M70 62 L86 78" stroke="#15803D" stroke-width="5" stroke-linecap="round"/>
+    <!-- Препознатљив увијени спирални реп камелеона -->
+    <path d="M36 78 C16 80 12 60 24 54 C34 50 38 64 28 68" fill="none" stroke="#16A34A" stroke-width="9" stroke-linecap="round"/>
+    <!-- Шарено тело камелеона (мења боје!) -->
+    <path d="M34 76 C36 46 68 38 86 52 L98 44 L106 60 L90 74 C72 80 48 80 34 76 Z" fill="#22C55E" stroke="#14532D" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Шарене пруге на леђима -->
+    <path d="M52 48 L48 74" stroke="#FACC15" stroke-width="6" stroke-linecap="round"/>
+    <path d="M66 46 L64 74" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+    <path d="M80 50 L78 72" stroke="#F472B6" stroke-width="6" stroke-linecap="round"/>
+    <!-- Велика округла ока камелеона и ноге -->
+    <circle cx="90" cy="56" r="7" fill="#FFFFFF" stroke="#14532D" stroke-width="3"/>
+    <circle cx="91" cy="56" r="3" fill="#1E293B"/>
+    <path d="M50 78 L46 96 M78 74 L84 94" stroke="#15803D" stroke-width="6" stroke-linecap="round"/>
   </svg>`,
 
   rooster: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -822,14 +1010,20 @@ export const KIDS_ICON_SVGS = {
   </svg>`,
 
   beaver: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="34" cy="36" r="12" fill="#92400E" stroke="#451A03" stroke-width="4"/>
-    <circle cx="86" cy="36" r="12" fill="#92400E" stroke="#451A03" stroke-width="4"/>
-    <circle cx="60" cy="62" r="34" fill="#B45309" stroke="#451A03" stroke-width="4.5"/>
-    <ellipse cx="60" cy="72" rx="18" ry="12" fill="#FDE68A"/>
-    <rect x="52" y="76" width="7" height="14" rx="2" fill="#FFFFFF" stroke="#451A03" stroke-width="2.5"/>
-    <rect x="61" y="76" width="7" height="14" rx="2" fill="#FFFFFF" stroke="#451A03" stroke-width="2.5"/>
-    <circle cx="46" cy="54" r="4.5" fill="#1E293B"/><circle cx="74" cy="54" r="4.5" fill="#1E293B"/>
-    <ellipse cx="60" cy="65" rx="7" ry="5" fill="#451A03"/>
+    <!-- Равни мрежасти реп дабра! -->
+    <ellipse cx="26" cy="86" rx="20" ry="11" transform="rotate(-18 26 86)" fill="#475569" stroke="#1E293B" stroke-width="4"/>
+    <line x1="16" y1="84" x2="36" y2="88" stroke="#94A3B8" stroke-width="2.5"/>
+    <!-- Тело и глава дабра -->
+    <ellipse cx="64" cy="78" rx="28" ry="24" fill="#92400E" stroke="#451A03" stroke-width="4"/>
+    <circle cx="46" cy="30" r="8" fill="#78350F" stroke="#451A03" stroke-width="3.5"/>
+    <circle cx="82" cy="30" r="8" fill="#78350F" stroke="#451A03" stroke-width="3.5"/>
+    <circle cx="64" cy="48" r="24" fill="#B45309" stroke="#451A03" stroke-width="4"/>
+    <ellipse cx="64" cy="58" rx="14" ry="9" fill="#FDE68A"/>
+    <!-- Два велика бела предња зуба -->
+    <rect x="57" y="62" width="6.5" height="12" rx="2" fill="#FFFFFF" stroke="#451A03" stroke-width="2.5"/>
+    <rect x="64.5" y="62" width="6.5" height="12" rx="2" fill="#FFFFFF" stroke="#451A03" stroke-width="2.5"/>
+    <circle cx="54" cy="44" r="3.8" fill="#1E293B"/><circle cx="74" cy="44" r="3.8" fill="#1E293B"/>
+    <ellipse cx="64" cy="52" rx="6" ry="4" fill="#451A03"/>
   </svg>`,
 
   caterpillar: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -850,11 +1044,15 @@ export const KIDS_ICON_SVGS = {
   </svg>`,
 
   rhino: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="38" cy="34" rx="10" ry="14" fill="#94A3B8" stroke="#475569" stroke-width="4"/>
-    <ellipse cx="82" cy="34" rx="10" ry="14" fill="#94A3B8" stroke="#475569" stroke-width="4"/>
-    <circle cx="60" cy="66" r="34" fill="#CBD5E1" stroke="#475569" stroke-width="4.5"/>
-    <circle cx="46" cy="58" r="4.5" fill="#1E293B"/><circle cx="74" cy="58" r="4.5" fill="#1E293B"/>
-    <polygon points="50,76 70,76 60,48" fill="#F8FAFC" stroke="#475569" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Снажно тело носорога из профила -->
+    <rect x="24" y="76" width="16" height="24" rx="5" fill="#64748B" stroke="#334155" stroke-width="4"/>
+    <rect x="58" y="76" width="16" height="24" rx="5" fill="#64748B" stroke="#334155" stroke-width="4"/>
+    <ellipse cx="50" cy="64" rx="36" ry="26" fill="#94A3B8" stroke="#334155" stroke-width="4.5"/>
+    <!-- Глава носорога и два карактеристична рога -->
+    <path d="M70 50 C82 44 98 50 104 68 C104 78 92 84 78 80 Z" fill="#94A3B8" stroke="#334155" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="94,58 112,34 104,66" fill="#F8FAFC" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="84,52 94,40 92,56" fill="#E2E8F0" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="84" cy="62" r="3.8" fill="#1E293B"/>
   </svg>`,
 
   firefighter: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -900,9 +1098,88 @@ export const KIDS_ICON_SVGS = {
   </svg>`,
 
   doctor: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <rect x="20" y="24" width="80" height="72" rx="18" fill="#FFFFFF" stroke="#0284C7" stroke-width="5"/>
-    <rect x="50" y="38" width="20" height="44" rx="5" fill="#EF4444"/>
-    <rect x="38" y="50" width="44" height="20" rx="5" fill="#EF4444"/>
+    <!-- Бели мантил и стетоскоп лекара -->
+    <path d="M24 106 C26 82 40 74 60 74 C80 74 94 82 96 106 Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="4.5"/>
+    <path d="M44 76 C44 94 76 94 76 76" fill="none" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="60" cy="94" r="6" fill="#38BDF8" stroke="#334155" stroke-width="3"/>
+    <!-- Насмејано лице и лекарска капа са црвеним крстом -->
+    <circle cx="60" cy="50" r="24" fill="#FDE68A" stroke="#D97706" stroke-width="4"/>
+    <rect x="40" y="14" width="40" height="20" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.5"/>
+    <path d="M60 18 V30 M54 24 H66" stroke="#EF4444" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="51" cy="50" r="3.5" fill="#1E293B"/><circle cx="69" cy="50" r="3.5" fill="#1E293B"/>
+    <path d="M53 60 Q60 66 67 60" fill="none" stroke="#92400E" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>`,
+
+  // === Специјалне јасне иконице за Забавни квиз ===
+  temp_zero: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <rect x="26" y="14" width="24" height="68" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="5"/>
+    <circle cx="38" cy="88" r="18" fill="#38BDF8" stroke="#0284C7" stroke-width="5"/>
+    <rect x="33" y="62" width="10" height="22" rx="5" fill="#38BDF8"/>
+    <text x="84" y="54" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="800" font-size="30" fill="#0284C7">0°</text>
+    <g stroke="#38BDF8" stroke-width="4" stroke-linecap="round">
+      <line x1="84" y1="68" x2="84" y2="98"/><line x1="69" y1="83" x2="99" y2="83"/>
+      <line x1="73" y1="72" x2="95" y2="94"/><line x1="95" y1="72" x2="73" y2="94"/>
+    </g>
+  </svg>`,
+
+  temp_warm: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <rect x="24" y="14" width="24" height="68" rx="12" fill="#FEF3C7" stroke="#EA580C" stroke-width="5"/>
+    <circle cx="36" cy="88" r="18" fill="#EF4444" stroke="#B91C1C" stroke-width="5"/>
+    <rect x="31" y="28" width="10" height="54" rx="5" fill="#EF4444"/>
+    <text x="84" y="54" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="800" font-size="28" fill="#EA580C">20°</text>
+    <circle cx="84" cy="84" r="14" fill="#FDE047" stroke="#F59E0B" stroke-width="4"/>
+  </svg>`,
+
+  hot_chocolate: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M84 54 C102 54 102 82 84 82" fill="none" stroke="#B91C1C" stroke-width="7" stroke-linecap="round"/>
+    <rect x="22" y="44" width="62" height="54" rx="14" fill="#EF4444" stroke="#991B1B" stroke-width="4.5"/>
+    <ellipse cx="53" cy="46" rx="28" ry="10" fill="#78350F" stroke="#451A03" stroke-width="3.5"/>
+    <circle cx="44" cy="44" r="6" fill="#FFFFFF"/><circle cx="58" cy="46" r="6" fill="#FFFFFF"/><circle cx="66" cy="42" r="5" fill="#FFFFFF"/>
+    <path d="M38 30 Q42 20 38 14 M54 28 Q58 18 54 12 M70 30 Q74 20 70 14" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+  </svg>`,
+
+  lemonade: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M68 12 L78 12 L64 46" fill="none" stroke="#22C55E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="84" cy="44" r="16" fill="#FACC15" stroke="#CA8A04" stroke-width="4"/>
+    <polygon points="32,38 82,38 74,104 40,104" fill="#FEF08A" stroke="#CA8A04" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="36,52 78,52 72,100 42,100" fill="#FDE047"/>
+    <circle cx="52" cy="76" r="4" fill="#FFFFFF" opacity="0.8"/><circle cx="64" cy="66" r="3.5" fill="#FFFFFF" opacity="0.8"/>
+  </svg>`,
+
+  water_glass: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="30,26 90,26 80,104 40,104" fill="#E0F2FE" stroke="#0284C7" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="34,48 86,48 78,100 42,100" fill="#38BDF8"/>
+    <ellipse cx="60" cy="48" rx="26" ry="7" fill="#7DD3FC" stroke="#0284C7" stroke-width="3"/>
+    <circle cx="48" cy="72" r="4" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="68" cy="84" r="5" fill="#FFFFFF" opacity="0.85"/>
+  </svg>`,
+
+  soda_cup: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M62 12 L76 12 L64 42" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="32,42 88,42 78,104 42,104" fill="#EF4444" stroke="#991B1B" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="46" y="44" width="10" height="58" fill="#FFFFFF"/>
+    <rect x="64" y="44" width="10" height="58" fill="#FFFFFF"/>
+    <rect x="26" y="34" width="68" height="12" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="4"/>
+  </svg>`,
+
+  mix_blue_yellow: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="38" cy="60" r="28" fill="#3B82F6" stroke="#1D4ED8" stroke-width="5"/>
+    <circle cx="82" cy="60" r="28" fill="#FDE047" stroke="#CA8A04" stroke-width="5"/>
+    <circle cx="60" cy="60" r="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+    <path d="M60 52 V68 M52 60 H68" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+  </svg>`,
+
+  mix_red_yellow: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="38" cy="60" r="28" fill="#EF4444" stroke="#B91C1C" stroke-width="5"/>
+    <circle cx="82" cy="60" r="28" fill="#FDE047" stroke="#CA8A04" stroke-width="5"/>
+    <circle cx="60" cy="60" r="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+    <path d="M60 52 V68 M52 60 H68" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+  </svg>`,
+
+  three_colors: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="60" cy="36" r="22" fill="#EF4444" stroke="#B91C1C" stroke-width="4.5"/>
+    <circle cx="36" cy="78" r="22" fill="#FACC15" stroke="#CA8A04" stroke-width="4.5"/>
+    <circle cx="84" cy="78" r="22" fill="#3B82F6" stroke="#1D4ED8" stroke-width="4.5"/>
   </svg>`,
 
   pilot: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
