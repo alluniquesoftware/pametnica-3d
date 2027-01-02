@@ -57,14 +57,46 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
     return MAZE_STORIES.filter((m) => m.level === lvl);
   }
 
+  function generateFreshMazeLayout(targetMaze, prevKey = null) {
+    let bestWalls = null;
+    let bestSeed = currentSeed;
+    let bestPathLen = -1;
+
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const candidateSeed =
+        ((Math.floor(Math.random() * 2147483000) + 1) ^ ((Date.now() + attempt * 9973) & 0x7fffffff)) >>> 0 ||
+        (attempt + 77);
+      if (candidateSeed === currentSeed) continue;
+      const candidateWalls = buildMazeGrid(targetMaze.cols, targetMaze.rows, candidateSeed, targetMaze.extraOpenings);
+      const path = findShortestPath(candidateWalls, 0, 0, targetMaze.cols - 1, targetMaze.rows - 1);
+      if (!path || path.length < 4) continue;
+      if (prevKey && JSON.stringify(candidateWalls) === prevKey) continue;
+      if (path.length > bestPathLen) {
+        bestPathLen = path.length;
+        bestWalls = candidateWalls;
+        bestSeed = candidateSeed;
+      }
+      if (path.length >= targetMaze.cols + targetMaze.rows) break;
+    }
+
+    if (bestWalls) {
+      return { seed: bestSeed, walls: bestWalls };
+    }
+    return {
+      seed: targetMaze.seed,
+      walls: buildMazeGrid(targetMaze.cols, targetMaze.rows, targetMaze.seed, targetMaze.extraOpenings)
+    };
+  }
+
   function loadMaze(lvl, idx = 0) {
     speechEngine.stop();
     currentLevel = Math.min(4, Math.max(1, lvl));
     const list = getMazesForLevel(currentLevel);
     indexInLevel = ((idx % list.length) + list.length) % list.length;
     maze = list[indexInLevel];
-    currentSeed = maze.seed;
-    walls = buildMazeGrid(maze.cols, maze.rows, currentSeed, maze.extraOpenings);
+    const fresh = generateFreshMazeLayout(maze);
+    currentSeed = fresh.seed;
+    walls = fresh.walls;
     player = { x: 0, y: 0 };
     trail = [{ x: 0, y: 0 }];
     hintPath = [];
@@ -86,29 +118,9 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
 
   function shuffleCurrentMazeLayout() {
     const prevKey = JSON.stringify(walls);
-    let bestWalls = null;
-    let bestSeed = currentSeed;
-    let bestPathLen = -1;
-
-    for (let attempt = 0; attempt < 8; attempt++) {
-      const candidateSeed = ((Math.floor(Math.random() * 2147483000) + 1) ^ ((Date.now() + attempt * 9973) & 0x7fffffff)) >>> 0 || (attempt + 77);
-      if (candidateSeed === currentSeed) continue;
-      const candidateWalls = buildMazeGrid(maze.cols, maze.rows, candidateSeed, maze.extraOpenings);
-      const path = findShortestPath(candidateWalls, 0, 0, maze.cols - 1, maze.rows - 1);
-      if (!path || path.length < 4) continue;
-      if (JSON.stringify(candidateWalls) === prevKey) continue;
-      if (path.length > bestPathLen) {
-        bestPathLen = path.length;
-        bestWalls = candidateWalls;
-        bestSeed = candidateSeed;
-      }
-      if (path.length >= maze.cols + maze.rows) break;
-    }
-
-    if (bestWalls) {
-      currentSeed = bestSeed;
-      walls = bestWalls;
-    }
+    const fresh = generateFreshMazeLayout(maze, prevKey);
+    currentSeed = fresh.seed;
+    walls = fresh.walls;
     resetPlayerToStart();
     showToast('Нови облик лавиринта је спреман! Иста прича, потпуно нов пут.', {
       type: 'info',
