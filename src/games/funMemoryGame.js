@@ -7,18 +7,18 @@
  * Глатка 3Д окретања без треперења (циљано ажурирање DOM-а), насумичан избор картица сваку партију.
  */
 
-import { appState } from '../core/state.js?v=18';
-import { renderKidsIcon } from '../data/iconPack.js?v=18';
-import { soundEngine } from '../audio/soundEngine.js';
-import { speechEngine } from '../audio/speechEngine.js';
-import { confetti3d } from '../effects/confetti3d.js';
+import { appState } from '../core/state.js?v=25';
+import { renderKidsIcon } from '../data/iconPack.js?v=25';
+import { soundEngine } from '../audio/soundEngine.js?v=25';
+import { speechEngine } from '../audio/speechEngine.js?v=25';
+import { confetti3d } from '../effects/confetti3d.js?v=25';
 import {
   escapeHtml,
   showToast,
   showLevelUpOfferModal,
   spawnFloatingScore,
   shuffleArray
-} from '../core/ui.js';
+} from '../core/ui.js?v=25';
 
 export const MEMORY_LEVELS = [
   { level: 1, title: 'Ниво 1', desc: '4×4', cols: 4, rows: 4, pairs: 8, rewardPts: 30, rewardStars: 1 },

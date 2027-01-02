@@ -7,7 +7,7 @@
  * - Десетице и јединице, бројевна права, једнаке групе (множење), корпе (дељење) и сат
  */
 
-import { renderKidsIcon } from './iconPack.js?v=18';
+import { renderKidsIcon } from './iconPack.js?v=25';
 
 export const COUNTER_THEMES = [
   { id: 'dots', labelA: 'кружића', labelB: 'кружића', kind: 'dot' },

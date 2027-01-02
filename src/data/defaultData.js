@@ -3,8 +3,8 @@
  * Свака реч има тачно онолико ћириличних слова колико захтева њен ниво.
  */
 
-import { EXTRA_WORDS, EXTRA_SENTENCES } from './extraTasks.js';
-import { MISLISA_1_TASKS } from './mislisaData.js?v=24';
+import { EXTRA_WORDS, EXTRA_SENTENCES } from './extraTasks.js?v=25';
+import { MISLISA_1_TASKS } from './mislisaData.js?v=25';
 
 export const SERBIAN_CYRILLIC_ALPHABET = [
   'А', 'Б', 'В', 'Г', 'Д', 'Ђ', 'Е', 'Ж', 'З', 'И',

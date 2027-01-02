@@ -5,16 +5,16 @@
  *   све док се корисник не врати на главни мени (🏠 МЕНИ).
  */
 
-import { appState } from '../core/state.js?v=18';
-import { soundEngine } from '../audio/soundEngine.js';
-import { speechEngine } from '../audio/speechEngine.js';
-import { attach3DTilt } from '../core/ui.js';
-import { MAZE_STORIES } from '../data/mazesData.js?v=6';
-import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=18';
-import { renderKidsIcon } from '../data/iconPack.js?v=18';
-import { mountFunMazeGame } from './funMazeGame.js?v=19';
-import { mountMemoryGame, MEMORY_LEVELS } from './funMemoryGame.js?v=19';
-import { mountFunQuizGame } from './funQuizGame.js?v=19';
+import { appState } from '../core/state.js?v=25';
+import { soundEngine } from '../audio/soundEngine.js?v=25';
+import { speechEngine } from '../audio/speechEngine.js?v=25';
+import { attach3DTilt } from '../core/ui.js?v=25';
+import { MAZE_STORIES } from '../data/mazesData.js?v=25';
+import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=25';
+import { renderKidsIcon } from '../data/iconPack.js?v=25';
+import { mountFunMazeGame } from './funMazeGame.js?v=25';
+import { mountMemoryGame, MEMORY_LEVELS } from './funMemoryGame.js?v=25';
+import { mountFunQuizGame } from './funQuizGame.js?v=25';
 
 export function mountFunHub(container, { onBackHome } = {}) {
   let activeGame = null; // null = Забава мени са картицама; 'mazes' | 'memory' | 'quiz'

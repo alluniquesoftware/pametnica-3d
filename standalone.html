@@ -18248,6 +18248,7 @@ function mountMathGame(container, { onBackHome } = {}) {
 
 
 
+
 const MISLISA_FILTERS = [
   { id: 'all', label: 'Сви задаци', icon: '✨' },
   { id: '3', label: '3 бода', icon: '⭐' },
@@ -18331,12 +18332,22 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     render();
   }
 
+  function resolveTaskMedia(task) {
+    if (!task) return task;
+    if (task.imageData || task.imageUrl) return task;
+    const seed = MISLISA_1_TASKS.find((s) => s.id === task.id);
+    if (seed && seed.imageUrl) return { ...task, imageUrl: seed.imageUrl };
+    return task;
+  }
+
   function hasVisual(task) {
-    return Boolean(task && (task.imageData || task.imageUrl || task.svgKey));
+    const t = resolveTaskMedia(task);
+    return Boolean(t && (t.imageData || t.imageUrl || t.svgKey));
   }
 
   function hasPhotoVisual(task) {
-    return Boolean(task && (task.imageData || task.imageUrl));
+    const t = resolveTaskMedia(task);
+    return Boolean(t && (t.imageData || t.imageUrl));
   }
 
   function openImageLightbox(src) {
@@ -18377,13 +18388,15 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
   }
 
   function buildVisualBoxHtml(task) {
-    const caption = hasPhotoVisual(task)
+    const resolved = resolveTaskMedia(task);
+    const isPhoto = hasPhotoVisual(resolved);
+    const caption = isPhoto
       ? '💡 Слика за размишљање • Кликни на слику да је увећаш'
       : '💡 Слика за размишљање (помаже ти да замислиш задатак)';
     return `
-      <div class="mislisa-image-box mislisa-image-reveal ${hasPhotoVisual(task) ? 'mislisa-image-photo' : ''}">
+      <div class="mislisa-image-box mislisa-image-reveal ${isPhoto ? 'mislisa-image-photo' : ''}">
         <div class="mislisa-image-caption">${caption}</div>
-        <div class="mislisa-image-canvas">${renderMediaHtml(task)}</div>
+        <div class="mislisa-image-canvas">${renderMediaHtml(resolved)}</div>
       </div>
     `;
   }

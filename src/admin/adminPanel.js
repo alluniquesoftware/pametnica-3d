@@ -6,8 +6,8 @@
  * - Експлицитно чување преко дугмета „💾 Сачувај“
  */
 
-import { MISLISA_GRADES, MISLISA_LETTERS, SERBIAN_CYRILLIC_ALPHABET } from '../data/defaultData.js?v=24';
-import { ICON_GALLERY, renderMediaHtml } from '../data/illustrations.js?v=24';
+import { MISLISA_GRADES, MISLISA_LETTERS, SERBIAN_CYRILLIC_ALPHABET } from '../data/defaultData.js?v=25';
+import { ICON_GALLERY, renderMediaHtml } from '../data/illustrations.js?v=25';
 import {
   compressImageFile,
   downloadJsonFile,
@@ -15,11 +15,11 @@ import {
   getStorageUsage,
   isSerbianCyrillicWord,
   latinToSerbianCyrillic
-} from '../core/storage.js?v=24';
-import { appState } from '../core/state.js?v=18';
-import { soundEngine } from '../audio/soundEngine.js';
-import { speechEngine } from '../audio/speechEngine.js';
-import { escapeHtml, showToast, showConfirmModal } from '../core/ui.js';
+} from '../core/storage.js?v=25';
+import { appState } from '../core/state.js?v=25';
+import { soundEngine } from '../audio/soundEngine.js?v=25';
+import { speechEngine } from '../audio/speechEngine.js?v=25';
+import { escapeHtml, showToast, showConfirmModal } from '../core/ui.js?v=25';
 
 const EXPECTED_WORD_LENGTH = { 1: 3, 2: 4, 3: 5, 4: 6 };
 

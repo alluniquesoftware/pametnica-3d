@@ -6,14 +6,15 @@
  * - Филтери по броју бодова (Сви / 3 бода / 4 бода / 5 бодова) и објашњење решења.
  */
 
-import { MISLISA_LETTERS } from '../data/defaultData.js?v=24';
-import { renderMediaHtml } from '../data/illustrations.js?v=24';
-import { renderKidsIcon } from '../data/iconPack.js?v=18';
-import { appState } from '../core/state.js?v=18';
-import { soundEngine } from '../audio/soundEngine.js';
-import { speechEngine } from '../audio/speechEngine.js';
-import { confetti3d } from '../effects/confetti3d.js';
-import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js';
+import { MISLISA_LETTERS } from '../data/defaultData.js?v=25';
+import { MISLISA_1_TASKS } from '../data/mislisaData.js?v=25';
+import { renderMediaHtml } from '../data/illustrations.js?v=25';
+import { renderKidsIcon } from '../data/iconPack.js?v=25';
+import { appState } from '../core/state.js?v=25';
+import { soundEngine } from '../audio/soundEngine.js?v=25';
+import { speechEngine } from '../audio/speechEngine.js?v=25';
+import { confetti3d } from '../effects/confetti3d.js?v=25';
+import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js?v=25';
 
 const MISLISA_FILTERS = [
   { id: 'all', label: 'Сви задаци', icon: '✨' },
@@ -98,12 +99,22 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     render();
   }
 
+  function resolveTaskMedia(task) {
+    if (!task) return task;
+    if (task.imageData || task.imageUrl) return task;
+    const seed = MISLISA_1_TASKS.find((s) => s.id === task.id);
+    if (seed && seed.imageUrl) return { ...task, imageUrl: seed.imageUrl };
+    return task;
+  }
+
   function hasVisual(task) {
-    return Boolean(task && (task.imageData || task.imageUrl || task.svgKey));
+    const t = resolveTaskMedia(task);
+    return Boolean(t && (t.imageData || t.imageUrl || t.svgKey));
   }
 
   function hasPhotoVisual(task) {
-    return Boolean(task && (task.imageData || task.imageUrl));
+    const t = resolveTaskMedia(task);
+    return Boolean(t && (t.imageData || t.imageUrl));
   }
 
   function openImageLightbox(src) {
@@ -144,13 +155,15 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
   }
 
   function buildVisualBoxHtml(task) {
-    const caption = hasPhotoVisual(task)
+    const resolved = resolveTaskMedia(task);
+    const isPhoto = hasPhotoVisual(resolved);
+    const caption = isPhoto
       ? '💡 Слика за размишљање • Кликни на слику да је увећаш'
       : '💡 Слика за размишљање (помаже ти да замислиш задатак)';
     return `
-      <div class="mislisa-image-box mislisa-image-reveal ${hasPhotoVisual(task) ? 'mislisa-image-photo' : ''}">
+      <div class="mislisa-image-box mislisa-image-reveal ${isPhoto ? 'mislisa-image-photo' : ''}">
         <div class="mislisa-image-caption">${caption}</div>
-        <div class="mislisa-image-canvas">${renderMediaHtml(task)}</div>
+        <div class="mislisa-image-canvas">${renderMediaHtml(resolved)}</div>
       </div>
     `;
   }

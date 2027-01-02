@@ -7,14 +7,14 @@
  *      мање покушаја побеђује!
  */
 
-import { appState } from '../core/state.js?v=18';
-import { latinToSerbianCyrillic } from '../core/storage.js?v=24';
-import { soundEngine } from '../audio/soundEngine.js';
-import { speechEngine } from '../audio/speechEngine.js';
-import { confetti3d } from '../effects/confetti3d.js';
-import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js';
-import { MISLISA_LETTERS } from '../data/defaultData.js?v=24';
-import { renderMediaHtml } from '../data/illustrations.js?v=24';
+import { appState } from '../core/state.js?v=25';
+import { latinToSerbianCyrillic } from '../core/storage.js?v=25';
+import { soundEngine } from '../audio/soundEngine.js?v=25';
+import { speechEngine } from '../audio/speechEngine.js?v=25';
+import { confetti3d } from '../effects/confetti3d.js?v=25';
+import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js?v=25';
+import { MISLISA_LETTERS } from '../data/defaultData.js?v=25';
+import { renderMediaHtml } from '../data/illustrations.js?v=25';
 import {
   MAZE_LEVELS,
   MAZE_STORIES,
@@ -23,10 +23,10 @@ import {
   WALL_BOTTOM,
   WALL_LEFT,
   buildMazeGrid
-} from '../data/mazesData.js?v=6';
-import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=18';
-import { renderKidsIcon, getKidsIconCanvasImage } from '../data/iconPack.js?v=18';
-import { MEMORY_LEVELS, MEMORY_CARD_POOL } from './funMemoryGame.js?v=15';
+} from '../data/mazesData.js?v=25';
+import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=25';
+import { renderKidsIcon, getKidsIconCanvasImage } from '../data/iconPack.js?v=25';
+import { MEMORY_LEVELS, MEMORY_CARD_POOL } from './funMemoryGame.js?v=25';
 
 let rememberedNames = ['', ''];
 

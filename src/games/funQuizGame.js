@@ -7,13 +7,13 @@
  * - Исписује се јасно објашњење зашто је тај одговор тачан (+ гласовно читање)
  */
 
-import { FUN_QUIZ_CATEGORIES, FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=18';
-import { renderKidsIcon } from '../data/iconPack.js?v=18';
-import { appState } from '../core/state.js?v=18';
-import { soundEngine } from '../audio/soundEngine.js';
-import { speechEngine } from '../audio/speechEngine.js';
-import { confetti3d } from '../effects/confetti3d.js';
-import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js';
+import { FUN_QUIZ_CATEGORIES, FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=25';
+import { renderKidsIcon } from '../data/iconPack.js?v=25';
+import { appState } from '../core/state.js?v=25';
+import { soundEngine } from '../audio/soundEngine.js?v=25';
+import { speechEngine } from '../audio/speechEngine.js?v=25';
+import { confetti3d } from '../effects/confetti3d.js?v=25';
+import { escapeHtml, showToast, spawnFloatingScore, shuffleArray } from '../core/ui.js?v=25';
 
 export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = {}) {
   let activeCategory = 'all';

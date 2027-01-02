@@ -5,9 +5,9 @@
  *   важе искључиво за његовог корисника.
  */
 
-import { appState } from '../core/state.js?v=18';
-import { soundEngine } from '../audio/soundEngine.js';
-import { escapeHtml, showToast } from '../core/ui.js';
+import { appState } from '../core/state.js?v=25';
+import { soundEngine } from '../audio/soundEngine.js?v=25';
+import { escapeHtml, showToast } from '../core/ui.js?v=25';
 
 export function openAuthModal({
   initialMode = null, // 'login' | 'register' | 'profile'
