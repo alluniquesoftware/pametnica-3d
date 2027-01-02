@@ -11,7 +11,7 @@ import { speechEngine } from '../audio/speechEngine.js';
 import { attach3DTilt } from '../core/ui.js';
 import { MAZE_STORIES } from '../data/mazesData.js?v=6';
 import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=9';
-import { mountFunMazeGame } from './funMazeGame.js?v=11';
+import { mountFunMazeGame } from './funMazeGame.js?v=12';
 import { mountMemoryGame, MEMORY_LEVELS } from './funMemoryGame.js?v=11';
 import { mountFunQuizGame } from './funQuizGame.js?v=11';
 

@@ -783,7 +783,8 @@ export function mountDuelGame(container, { onBackHome } = {}) {
       clearRuntime();
       const playerName = playerIdx === 0 ? p1 : p2;
       const maze = chosenPair[playerIdx];
-      const walls = buildMazeGrid(maze.cols, maze.rows, maze.seed, maze.extraOpenings);
+      const randomSeed = ((Math.floor(Math.random() * 2147483000) + 1) ^ (Date.now() & 0x7fffffff)) >>> 0 || maze.seed;
+      const walls = buildMazeGrid(maze.cols, maze.rows, randomSeed, maze.extraOpenings);
       let player = { x: 0, y: 0 };
       let trail = [{ x: 0, y: 0 }];
       let solvedNow = false;

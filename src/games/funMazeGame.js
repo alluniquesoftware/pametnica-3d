@@ -51,6 +51,8 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
   let keyHandler = null;
   let resizeHandler = null;
 
+  let currentSeed = firstUnsolved.seed;
+
   function getMazesForLevel(lvl) {
     return MAZE_STORIES.filter((m) => m.level === lvl);
   }
@@ -61,13 +63,58 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
     const list = getMazesForLevel(currentLevel);
     indexInLevel = ((idx % list.length) + list.length) % list.length;
     maze = list[indexInLevel];
-    walls = buildMazeGrid(maze.cols, maze.rows, maze.seed, maze.extraOpenings);
+    currentSeed = maze.seed;
+    walls = buildMazeGrid(maze.cols, maze.rows, currentSeed, maze.extraOpenings);
     player = { x: 0, y: 0 };
     trail = [{ x: 0, y: 0 }];
     hintPath = [];
     solvedNow = false;
     dragging = false;
     renderView();
+  }
+
+  function resetPlayerToStart() {
+    player = { x: 0, y: 0 };
+    trail = [{ x: 0, y: 0 }];
+    hintPath = [];
+    solvedNow = false;
+    dragging = false;
+    const winSlot = container.querySelector('#maze-win-slot');
+    if (winSlot) winSlot.innerHTML = '';
+    drawCanvas();
+  }
+
+  function shuffleCurrentMazeLayout() {
+    const prevKey = JSON.stringify(walls);
+    let bestWalls = null;
+    let bestSeed = currentSeed;
+    let bestPathLen = -1;
+
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const candidateSeed = ((Math.floor(Math.random() * 2147483000) + 1) ^ ((Date.now() + attempt * 9973) & 0x7fffffff)) >>> 0 || (attempt + 77);
+      if (candidateSeed === currentSeed) continue;
+      const candidateWalls = buildMazeGrid(maze.cols, maze.rows, candidateSeed, maze.extraOpenings);
+      const path = findShortestPath(candidateWalls, 0, 0, maze.cols - 1, maze.rows - 1);
+      if (!path || path.length < 4) continue;
+      if (JSON.stringify(candidateWalls) === prevKey) continue;
+      if (path.length > bestPathLen) {
+        bestPathLen = path.length;
+        bestWalls = candidateWalls;
+        bestSeed = candidateSeed;
+      }
+      if (path.length >= maze.cols + maze.rows) break;
+    }
+
+    if (bestWalls) {
+      currentSeed = bestSeed;
+      walls = bestWalls;
+    }
+    resetPlayerToStart();
+    showToast('Нови облик лавиринта је спреман! Иста прича, потпуно нов пут.', {
+      type: 'info',
+      icon: '🔀',
+      duration: 2200
+    });
   }
 
   function goToNextMaze() {
@@ -582,6 +629,7 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
           <div class="game-actions-row">
             <button type="button" class="btn-3d btn-3d-neutral" id="btn-maze-prev">← Претходни</button>
             <button type="button" class="btn-3d btn-3d-sun" id="btn-maze-reset">↻ Од почетка</button>
+            <button type="button" class="btn-3d" id="btn-maze-shuffle" title="Иста прича, потпуно нов распоред путања!">🔀 Нови облик</button>
             <button type="button" class="btn-3d btn-3d-mint" id="btn-maze-next">Следећи лавиринт →</button>
           </div>
         </div>
@@ -624,7 +672,7 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
 
     container.querySelector('#btn-maze-dpad-reset')?.addEventListener('click', () => {
       soundEngine.click();
-      loadMaze(currentLevel, indexInLevel);
+      resetPlayerToStart();
     });
 
     container.querySelectorAll('.level-pill[data-maze-level]').forEach((btn) => {
@@ -684,7 +732,11 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
     });
     container.querySelector('#btn-maze-reset')?.addEventListener('click', () => {
       soundEngine.click();
-      loadMaze(currentLevel, indexInLevel);
+      resetPlayerToStart();
+    });
+    container.querySelector('#btn-maze-shuffle')?.addEventListener('click', () => {
+      soundEngine.click();
+      shuffleCurrentMazeLayout();
     });
     container.querySelector('#btn-maze-next')?.addEventListener('click', () => {
       soundEngine.click();
