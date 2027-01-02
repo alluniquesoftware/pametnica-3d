@@ -268,18 +268,14 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
     }
   }
 
-  function renderView() {
-    const pool = getFilteredQuestions(activeCategory);
-    const solvedIds = appState.data.progress.funQuizSolvedIds || [];
-    const solvedInCat = pool.filter((q) => solvedIds.includes(q.id)).length;
-    const pct = pool.length ? Math.round((solvedInCat / pool.length) * 100) : 0;
-    const q = deck[currentIndex];
-    const qCatMeta = q ? getCategoryMeta(q.category) : getCategoryMeta(activeCategory);
-    const enterCls = firstRender ? 'game-view-enter' : '';
-    firstRender = false;
+  let shellMounted = false;
+
+  function ensureShell() {
+    if (shellMounted) return;
+    shellMounted = true;
 
     container.innerHTML = `
-      <section class="game-view ${enterCls}">
+      <section class="game-view game-view-enter">
         <div class="game-header-bar">
           <div class="game-title-group">
             ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
@@ -312,57 +308,14 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
         </div>
 
         <div class="progress-strip">
-          <span class="progress-label" id="fq-progress-label">Тачно решено: ${solvedInCat} / ${pool.length}</span>
+          <span class="progress-label" id="fq-progress-label"></span>
           <div class="progress-track">
-            <div class="progress-fill" id="fq-progress-fill" style="width:${pct}%"></div>
+            <div class="progress-fill" id="fq-progress-fill" style="width:0%"></div>
           </div>
-          <span class="streak-badge" id="fq-streak-chip">
-            ${streak >= 2 ? `🔥 Серија ×${streak}` : `❓ Питање ${currentIndex + 1} од ${deck.length}`}
-          </span>
+          <span class="streak-badge" id="fq-streak-chip"></span>
         </div>
 
-        <div class="game-stage fq-stage">
-          ${!q ? `
-            <div class="empty-state-box">
-              <div class="empty-emoji">❓</div>
-              <h3>Нема питања у овој категорији</h3>
-            </div>
-          ` : `
-            <div class="fq-question-banner">
-              <div class="fq-question-meta">
-                <span class="fq-cat-chip">${qCatMeta.icon} ${escapeHtml(qCatMeta.label)}</span>
-                <button type="button" class="btn-audio-3d" id="btn-fq-read-question">🔊 Прочитај питање</button>
-              </div>
-              <h2 class="fq-question-text">${escapeHtml(q.question)}</h2>
-            </div>
-
-            <div class="fq-versus-arena" role="group" aria-label="Два понуђена одговора">
-              ${presentedOptions.map((opt, idx) => `
-                <div class="fq-choice-wrap">
-                  <button
-                    type="button"
-                    class="fq-choice-card fq-choice-side-${idx}"
-                    data-slot-idx="${idx}"
-                    aria-label="Одговор ${idx + 1}: ${escapeHtml(opt.label)}"
-                  >
-                    <span class="fq-result-badge" aria-live="polite"></span>
-                    <span class="fq-choice-emoji-circle" aria-hidden="true">
-                      ${renderKidsIcon(opt.icon, 'fq-choice-svg')}
-                    </span>
-                    <span class="fq-choice-label">${escapeHtml(opt.label)}</span>
-                  </button>
-                </div>
-              `).join('<div class="fq-or-badge" aria-hidden="true">ИЛИ</div>')}
-            </div>
-
-            <div id="fq-fact-slot" class="fq-fact-slot"></div>
-
-            <div class="game-actions-row">
-              <button type="button" class="btn-3d btn-3d-neutral" id="btn-fq-prev">← Претходно</button>
-              <button type="button" class="btn-3d btn-3d-mint" id="btn-fq-next">Следеће питање →</button>
-            </div>
-          `}
-        </div>
+        <div class="game-stage fq-stage" id="fq-game-stage"></div>
       </section>
     `;
 
@@ -377,14 +330,81 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
         startCategory(nextCat);
       });
     });
+  }
 
-    container.querySelectorAll('.fq-choice-card[data-slot-idx]').forEach((btn) => {
+  function renderView() {
+    ensureShell();
+    const pool = getFilteredQuestions(activeCategory);
+    const solvedIds = appState.data.progress.funQuizSolvedIds || [];
+    const solvedInCat = pool.filter((q) => solvedIds.includes(q.id)).length;
+    const pct = pool.length ? Math.round((solvedInCat / pool.length) * 100) : 0;
+    const q = deck[currentIndex];
+    const qCatMeta = q ? getCategoryMeta(q.category) : getCategoryMeta(activeCategory);
+
+    container.querySelectorAll('.level-pill[data-fq-cat]').forEach((btn) => {
+      const isActive = btn.dataset.fqCat === activeCategory;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+    });
+
+    const lbl = container.querySelector('#fq-progress-label');
+    const fill = container.querySelector('#fq-progress-fill');
+    const chip = container.querySelector('#fq-streak-chip');
+    if (lbl) lbl.textContent = `Тачно решено: ${solvedInCat} / ${pool.length}`;
+    if (fill) fill.style.width = `${pct}%`;
+    if (chip) chip.textContent = streak >= 2 ? `🔥 Серија ×${streak}` : `❓ Питање ${currentIndex + 1} од ${deck.length}`;
+
+    const stageEl = container.querySelector('#fq-game-stage');
+    if (!stageEl) return;
+
+    stageEl.innerHTML = !q ? `
+      <div class="empty-state-box">
+        <div class="empty-emoji">❓</div>
+        <h3>Нема питања у овој категорији</h3>
+      </div>
+    ` : `
+      <div class="fq-question-banner">
+        <div class="fq-question-meta">
+          <span class="fq-cat-chip">${qCatMeta.icon} ${escapeHtml(qCatMeta.label)}</span>
+          <button type="button" class="btn-audio-3d" id="btn-fq-read-question">🔊 Прочитај питање</button>
+        </div>
+        <h2 class="fq-question-text">${escapeHtml(q.question)}</h2>
+      </div>
+
+      <div class="fq-versus-arena" role="group" aria-label="Два понуђена одговора">
+        ${presentedOptions.map((opt, idx) => `
+          <div class="fq-choice-wrap">
+            <button
+              type="button"
+              class="fq-choice-card fq-choice-side-${idx}"
+              data-slot-idx="${idx}"
+              aria-label="Одговор ${idx + 1}: ${escapeHtml(opt.label)}"
+            >
+              <span class="fq-result-badge" aria-live="polite"></span>
+              <span class="fq-choice-emoji-circle" aria-hidden="true">
+                ${renderKidsIcon(opt.icon, 'fq-choice-svg')}
+              </span>
+              <span class="fq-choice-label">${escapeHtml(opt.label)}</span>
+            </button>
+          </div>
+        `).join('<div class="fq-or-badge" aria-hidden="true">ИЛИ</div>')}
+      </div>
+
+      <div id="fq-fact-slot" class="fq-fact-slot"></div>
+
+      <div class="game-actions-row">
+        <button type="button" class="btn-3d btn-3d-neutral" id="btn-fq-prev">← Претходно</button>
+        <button type="button" class="btn-3d btn-3d-mint" id="btn-fq-next">Следеће питање →</button>
+      </div>
+    `;
+
+    stageEl.querySelectorAll('.fq-choice-card[data-slot-idx]').forEach((btn) => {
       btn.addEventListener('click', () => {
         handleChoice(Number(btn.dataset.slotIdx), btn);
       });
     });
 
-    const readQBtn = container.querySelector('#btn-fq-read-question');
+    const readQBtn = stageEl.querySelector('#btn-fq-read-question');
     if (readQBtn && q) {
       readQBtn.addEventListener('click', () => {
         if (readQBtn.classList.contains('is-speaking')) {
@@ -402,8 +422,8 @@ export function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = fal
       });
     }
 
-    const prevBtn = container.querySelector('#btn-fq-prev');
-    const nextBtn = container.querySelector('#btn-fq-next');
+    const prevBtn = stageEl.querySelector('#btn-fq-prev');
+    const nextBtn = stageEl.querySelector('#btn-fq-next');
     if (prevBtn) prevBtn.addEventListener('click', () => { soundEngine.click(); loadQuestion(currentIndex - 1); });
     if (nextBtn) nextBtn.addEventListener('click', () => { soundEngine.click(); loadQuestion(currentIndex + 1); });
   }

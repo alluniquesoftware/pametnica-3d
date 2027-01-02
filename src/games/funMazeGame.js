@@ -561,17 +561,15 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
     }
   }
 
-  function renderView() {
+  let shellMounted = false;
+
+  function ensureShell() {
+    if (shellMounted) return;
+    shellMounted = true;
     const solvedIds = appState.data.progress.mazeSolvedIds || [];
-    const levelList = getMazesForLevel(currentLevel);
-    const solvedInLevel = levelList.filter((m) => solvedIds.includes(m.id)).length;
-    const totalSolved = MAZE_STORIES.filter((m) => solvedIds.includes(m.id)).length;
-    const pct = Math.round((solvedInLevel / levelList.length) * 100);
-    const enterCls = firstRender ? 'game-view-enter' : '';
-    firstRender = false;
 
     container.innerHTML = `
-      <section class="game-view ${enterCls}">
+      <section class="game-view game-view-enter">
         <div class="game-header-bar">
           <div class="game-title-group">
             ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
@@ -594,7 +592,7 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
                   data-maze-level="${m.level}"
                   aria-selected="${isActive}"
                 >
-                  <span>${done === items.length ? '🏆' : '🧭'}</span>
+                  <span class="maze-lvl-icon">${done === items.length ? '🏆' : '🧭'}</span>
                   <span>${m.title} (${m.desc})</span>
                   <span class="maze-lvl-cnt" style="opacity:0.85;font-size:12px;">${done}/${items.length}</span>
                 </button>
@@ -604,45 +602,19 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
         </div>
 
         <div class="progress-strip">
-          <span class="progress-label" id="maze-progress-label">Ниво ${currentLevel}: решено ${solvedInLevel} / ${levelList.length}</span>
+          <span class="progress-label" id="maze-progress-label"></span>
           <div class="progress-track">
-            <div class="progress-fill" id="maze-progress-fill" style="width:${pct}%"></div>
+            <div class="progress-fill" id="maze-progress-fill" style="width:0%"></div>
           </div>
-          <span class="streak-badge" id="maze-total-chip">🧭 Укупно: ${totalSolved} / ${MAZE_STORIES.length}</span>
+          <span class="streak-badge" id="maze-total-chip"></span>
         </div>
 
-        <!-- 5 лавирината у изабраном нивоу -->
-        <div class="maze-selector-row" role="tablist" aria-label="Лавиринти у нивоу">
-          ${levelList.map((m, idx) => {
-            const isSolved = solvedIds.includes(m.id);
-            const isActive = idx === indexInLevel;
-            return `
-              <button
-                type="button"
-                class="maze-num-pill ${isActive ? 'active' : ''} ${isSolved ? 'solved' : ''}"
-                data-maze-idx="${idx}"
-                title="${escapeHtml(m.title)}"
-              >
-                ${m.number}${isSolved ? ' ✓' : ''}
-              </button>
-            `;
-          }).join('')}
-        </div>
+        <div class="maze-selector-row" id="maze-selector-row" role="tablist" aria-label="Лавиринти у нивоу"></div>
 
         <div class="game-stage">
-          <div class="maze-story-card">
-            <div class="maze-story-icons" aria-hidden="true">
-              <div class="maze-endpoint-badge maze-start-badge">
-                ${renderKidsIcon(maze.startIcon, 'maze-ep-svg')}
-                <span class="maze-ep-label">УЛАЗ: ${escapeHtml(maze.startLabel)}</span>
-              </div>
-              <span class="maze-story-arrow">➜</span>
-              <div class="maze-endpoint-badge maze-end-badge">
-                ${renderKidsIcon(maze.endIcon, 'maze-ep-svg')}
-                <span class="maze-ep-label">ИЗЛАЗ: ${escapeHtml(maze.endLabel)}</span>
-              </div>
-            </div>
-            <p class="maze-story-text">${escapeHtml(maze.story)}</p>
+          <div class="maze-story-card" id="maze-story-card">
+            <div class="maze-story-icons" id="maze-story-icons" aria-hidden="true"></div>
+            <p class="maze-story-text" id="maze-story-text"></p>
             <div class="audio-controls-bar">
               <button type="button" class="btn-audio-3d" id="btn-maze-read-story">🔊 Прочитај причу</button>
               <button type="button" class="btn-audio-3d btn-audio-spell" id="btn-maze-hint">💡 Путоказ (3 корака)</button>
@@ -653,7 +625,7 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
 
           <div class="maze-play-layout">
             <div class="maze-board-wrap">
-              <canvas id="maze-canvas" class="maze-canvas" aria-label="Лавиринт ${escapeHtml(maze.title)}"></canvas>
+              <canvas id="maze-canvas" class="maze-canvas" aria-label="Лавиринт"></canvas>
             </div>
 
             <div class="maze-dpad-panel" aria-label="Стрелице за кретање">
@@ -686,7 +658,6 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
     `;
 
     canvasEl = container.querySelector('#maze-canvas');
-    layoutCanvas();
 
     canvasEl.addEventListener('pointerdown', (e) => {
       e.preventDefault();
@@ -736,15 +707,6 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
       });
     });
 
-    container.querySelectorAll('.maze-num-pill[data-maze-idx]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.mazeIdx);
-        if (idx === indexInLevel) return;
-        soundEngine.click();
-        loadMaze(currentLevel, idx);
-      });
-    });
-
     const readStoryBtn = container.querySelector('#btn-maze-read-story');
     if (readStoryBtn) {
       readStoryBtn.addEventListener('click', () => {
@@ -791,6 +753,90 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
       soundEngine.click();
       goToNextMaze();
     });
+  }
+
+  function renderView() {
+    ensureShell();
+    const solvedIds = appState.data.progress.mazeSolvedIds || [];
+    const levelList = getMazesForLevel(currentLevel);
+    const solvedInLevel = levelList.filter((m) => solvedIds.includes(m.id)).length;
+    const totalSolved = MAZE_STORIES.filter((m) => solvedIds.includes(m.id)).length;
+    const pct = Math.round((solvedInLevel / levelList.length) * 100);
+
+    // Ажурирај активни ниво и напредак на истој страници без освежавања
+    container.querySelectorAll('.level-pill[data-maze-level]').forEach((btn) => {
+      const lvl = Number(btn.dataset.mazeLevel);
+      const items = getMazesForLevel(lvl);
+      const done = items.filter((x) => solvedIds.includes(x.id)).length;
+      const isActive = lvl === currentLevel;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+      const ic = btn.querySelector('.maze-lvl-icon');
+      const cnt = btn.querySelector('.maze-lvl-cnt');
+      if (ic) ic.textContent = done === items.length ? '🏆' : '🧭';
+      if (cnt) cnt.textContent = `${done}/${items.length}`;
+    });
+
+    const lbl = container.querySelector('#maze-progress-label');
+    const fill = container.querySelector('#maze-progress-fill');
+    const tot = container.querySelector('#maze-total-chip');
+    if (lbl) lbl.textContent = `Ниво ${currentLevel}: решено ${solvedInLevel} / ${levelList.length}`;
+    if (fill) fill.style.width = `${pct}%`;
+    if (tot) tot.textContent = `🧭 Укупно: ${totalSolved} / ${MAZE_STORIES.length}`;
+
+    const selectorRow = container.querySelector('#maze-selector-row');
+    if (selectorRow) {
+      selectorRow.innerHTML = levelList.map((m, idx) => {
+        const isSolved = solvedIds.includes(m.id);
+        const isActive = idx === indexInLevel;
+        return `
+          <button
+            type="button"
+            class="maze-num-pill ${isActive ? 'active' : ''} ${isSolved ? 'solved' : ''}"
+            data-maze-idx="${idx}"
+            title="${escapeHtml(m.title)}"
+          >
+            ${m.number}${isSolved ? ' ✓' : ''}
+          </button>
+        `;
+      }).join('');
+      selectorRow.querySelectorAll('.maze-num-pill[data-maze-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.mazeIdx);
+          if (idx === indexInLevel) return;
+          soundEngine.click();
+          loadMaze(currentLevel, idx);
+        });
+      });
+    }
+
+    const iconsEl = container.querySelector('#maze-story-icons');
+    const textEl = container.querySelector('#maze-story-text');
+    const winSlot = container.querySelector('#maze-win-slot');
+    const readStoryBtn = container.querySelector('#btn-maze-read-story');
+    if (iconsEl) {
+      iconsEl.innerHTML = `
+        <div class="maze-endpoint-badge maze-start-badge">
+          ${renderKidsIcon(maze.startIcon, 'maze-ep-svg')}
+          <span class="maze-ep-label">УЛАЗ: ${escapeHtml(maze.startLabel)}</span>
+        </div>
+        <span class="maze-story-arrow">➜</span>
+        <div class="maze-endpoint-badge maze-end-badge">
+          ${renderKidsIcon(maze.endIcon, 'maze-ep-svg')}
+          <span class="maze-ep-label">ИЗЛАЗ: ${escapeHtml(maze.endLabel)}</span>
+        </div>
+      `;
+    }
+    if (textEl) textEl.textContent = maze.story;
+    if (winSlot) winSlot.innerHTML = '';
+    if (readStoryBtn) {
+      readStoryBtn.classList.remove('is-speaking');
+      readStoryBtn.textContent = '🔊 Прочитај причу';
+    }
+    if (canvasEl) {
+      canvasEl.setAttribute('aria-label', `Лавиринт ${maze.title}`);
+      layoutCanvas();
+    }
   }
 
   keyHandler = (e) => {

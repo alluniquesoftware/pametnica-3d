@@ -369,16 +369,15 @@ export function mountMemoryGame(container, { onBackHome, embeddedInFunHub = fals
     }, 1300);
   }
 
-  function renderView() {
-    const cfg = getLevelConfig(currentLevel);
+  let shellMounted = false;
+
+  function ensureShell() {
+    if (shellMounted) return;
+    shellMounted = true;
     const solvedLevels = appState.data.progress.memorySolvedLevels || [];
-    const bestMoves = appState.data.progress.memoryBestMoves?.[currentLevel] || 0;
-    const pct = Math.round((matchedCount / cfg.pairs) * 100);
-    const enterCls = firstRender ? 'game-view-enter' : '';
-    firstRender = false;
 
     container.innerHTML = `
-      <section class="game-view ${enterCls}">
+      <section class="game-view game-view-enter">
         <div class="game-header-bar">
           <div class="game-title-group">
             ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
@@ -409,60 +408,14 @@ export function mountMemoryGame(container, { onBackHome, embeddedInFunHub = fals
         </div>
 
         <div class="progress-strip">
-          <span class="progress-label" id="mem-progress-label">Пронађени парови: ${matchedCount} / ${cfg.pairs}</span>
+          <span class="progress-label" id="mem-progress-label"></span>
           <div class="progress-track">
-            <div class="progress-fill" id="mem-progress-fill" style="width:${pct}%"></div>
+            <div class="progress-fill" id="mem-progress-fill" style="width:0%"></div>
           </div>
-          <span class="streak-badge" id="mem-moves-chip">👆 Потези: ${moves}</span>
+          <span class="streak-badge" id="mem-moves-chip"></span>
         </div>
 
-        <div class="game-stage">
-          <div class="memory-toolbar">
-            <span class="memory-stat-chip" id="mem-streak-chip">🃏 ${cfg.cols * cfg.rows} картица</span>
-            <span class="memory-stat-chip memory-stat-best" id="mem-best-chip">
-              ${bestMoves > 0 ? `🏅 Рекорд: ${bestMoves} потеза` : `🎯 Ниво ${currentLevel}`}
-            </span>
-            <button type="button" class="btn-audio-3d" id="btn-mem-read-help">🔊 Прочитај упутство</button>
-            <button type="button" class="btn-audio-3d btn-audio-spell" id="btn-mem-hint">💡 Откриј пар</button>
-          </div>
-
-          <div id="mem-win-slot" style="width:100%;display:flex;justify-content:center;"></div>
-
-          <div
-            class="memory-grid memory-grid-lvl-${currentLevel}"
-            data-level="${currentLevel}"
-            role="grid"
-            aria-label="Табла меморије ${cfg.desc}"
-          >
-            ${cards.map((card, idx) => `
-              <button
-                type="button"
-                class="memory-card-btn memory-theme-${currentLevel}"
-                data-card-idx="${idx}"
-                aria-label="Картица ${idx + 1}"
-                aria-pressed="false"
-              >
-                <span class="memory-card-inner">
-                  <span class="memory-card-back" aria-hidden="true">
-                    <span class="memory-back-star">★</span>
-                  </span>
-                  <span class="memory-card-front" style="background:${card.tint};">
-                    ${renderKidsIcon(card.key, 'memory-svg-icon')}
-                    <span class="memory-front-label">${escapeHtml(card.label)}</span>
-                  </span>
-                </span>
-              </button>
-            `).join('')}
-          </div>
-
-          <div class="game-actions-row">
-            <button type="button" class="btn-3d btn-3d-sun" id="btn-mem-restart">↻ Нова игра (промешај)</button>
-            ${currentLevel < 4
-              ? `<button type="button" class="btn-3d btn-3d-mint" id="btn-mem-next-lvl">Тежи ниво (${getLevelConfig(currentLevel + 1).desc}) →</button>`
-              : `<button type="button" class="btn-3d btn-3d-neutral" id="btn-mem-first-lvl">← Врати на Ниво 1 (4×4)</button>`
-            }
-          </div>
-        </div>
+        <div class="game-stage" id="mem-game-stage"></div>
       </section>
     `;
 
@@ -477,14 +430,90 @@ export function mountMemoryGame(container, { onBackHome, embeddedInFunHub = fals
         startLevel(lvl);
       });
     });
+  }
 
-    container.querySelectorAll('.memory-card-btn[data-card-idx]').forEach((btn) => {
+  function renderView() {
+    ensureShell();
+    const cfg = getLevelConfig(currentLevel);
+    const solvedLevels = appState.data.progress.memorySolvedLevels || [];
+    const bestMoves = appState.data.progress.memoryBestMoves?.[currentLevel] || 0;
+    const pct = Math.round((matchedCount / cfg.pairs) * 100);
+
+    container.querySelectorAll('.level-pill[data-mem-level]').forEach((btn) => {
+      const lvl = Number(btn.dataset.memLevel);
+      const isDone = solvedLevels.includes(lvl);
+      const isActive = lvl === currentLevel;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+      const ic = btn.querySelector('.mem-lvl-icon');
+      if (ic) ic.textContent = isDone ? '🏆' : '🃏';
+    });
+
+    const lbl = container.querySelector('#mem-progress-label');
+    const fill = container.querySelector('#mem-progress-fill');
+    const movesEl = container.querySelector('#mem-moves-chip');
+    if (lbl) lbl.textContent = `Пронађени парови: ${matchedCount} / ${cfg.pairs}`;
+    if (fill) fill.style.width = `${pct}%`;
+    if (movesEl) movesEl.textContent = `👆 Потези: ${moves}`;
+
+    const stageEl = container.querySelector('#mem-game-stage');
+    if (!stageEl) return;
+
+    stageEl.innerHTML = `
+      <div class="memory-toolbar">
+        <span class="memory-stat-chip" id="mem-streak-chip">🃏 ${cfg.cols * cfg.rows} картица</span>
+        <span class="memory-stat-chip memory-stat-best" id="mem-best-chip">
+          ${bestMoves > 0 ? `🏅 Рекорд: ${bestMoves} потеза` : `🎯 Ниво ${currentLevel}`}
+        </span>
+        <button type="button" class="btn-audio-3d" id="btn-mem-read-help">🔊 Прочитај упутство</button>
+        <button type="button" class="btn-audio-3d btn-audio-spell" id="btn-mem-hint">💡 Откриј пар</button>
+      </div>
+
+      <div id="mem-win-slot" style="width:100%;display:flex;justify-content:center;"></div>
+
+      <div
+        class="memory-grid memory-grid-lvl-${currentLevel}"
+        data-level="${currentLevel}"
+        role="grid"
+        aria-label="Табла меморије ${cfg.desc}"
+      >
+        ${cards.map((card, idx) => `
+          <button
+            type="button"
+            class="memory-card-btn memory-theme-${currentLevel}"
+            data-card-idx="${idx}"
+            aria-label="Картица ${idx + 1}"
+            aria-pressed="false"
+          >
+            <span class="memory-card-inner">
+              <span class="memory-card-back" aria-hidden="true">
+                <span class="memory-back-star">★</span>
+              </span>
+              <span class="memory-card-front" style="background:${card.tint};">
+                ${renderKidsIcon(card.key, 'memory-svg-icon')}
+                <span class="memory-front-label">${escapeHtml(card.label)}</span>
+              </span>
+            </span>
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="game-actions-row">
+        <button type="button" class="btn-3d btn-3d-sun" id="btn-mem-restart">↻ Нова игра (промешај)</button>
+        ${currentLevel < 4
+          ? `<button type="button" class="btn-3d btn-3d-mint" id="btn-mem-next-lvl">Тежи ниво (${getLevelConfig(currentLevel + 1).desc}) →</button>`
+          : `<button type="button" class="btn-3d btn-3d-neutral" id="btn-mem-first-lvl">← Врати на Ниво 1 (4×4)</button>`
+        }
+      </div>
+    `;
+
+    stageEl.querySelectorAll('.memory-card-btn[data-card-idx]').forEach((btn) => {
       btn.addEventListener('click', () => {
         handleCardClick(Number(btn.dataset.cardIdx), btn);
       });
     });
 
-    const readBtn = container.querySelector('#btn-mem-read-help');
+    const readBtn = stageEl.querySelector('#btn-mem-read-help');
     if (readBtn) {
       readBtn.addEventListener('click', () => {
         if (readBtn.classList.contains('is-speaking')) {
@@ -503,10 +532,10 @@ export function mountMemoryGame(container, { onBackHome, embeddedInFunHub = fals
       });
     }
 
-    const hintBtn = container.querySelector('#btn-mem-hint');
+    const hintBtn = stageEl.querySelector('#btn-mem-hint');
     if (hintBtn) hintBtn.addEventListener('click', showPairHint);
 
-    const restartBtn = container.querySelector('#btn-mem-restart');
+    const restartBtn = stageEl.querySelector('#btn-mem-restart');
     if (restartBtn) {
       restartBtn.addEventListener('click', () => {
         soundEngine.click();
@@ -514,7 +543,7 @@ export function mountMemoryGame(container, { onBackHome, embeddedInFunHub = fals
       });
     }
 
-    const nextLvlBtn = container.querySelector('#btn-mem-next-lvl');
+    const nextLvlBtn = stageEl.querySelector('#btn-mem-next-lvl');
     if (nextLvlBtn) {
       nextLvlBtn.addEventListener('click', () => {
         soundEngine.click();
@@ -522,7 +551,7 @@ export function mountMemoryGame(container, { onBackHome, embeddedInFunHub = fals
       });
     }
 
-    const firstLvlBtn = container.querySelector('#btn-mem-first-lvl');
+    const firstLvlBtn = stageEl.querySelector('#btn-mem-first-lvl');
     if (firstLvlBtn) {
       firstLvlBtn.addEventListener('click', () => {
         soundEngine.click();

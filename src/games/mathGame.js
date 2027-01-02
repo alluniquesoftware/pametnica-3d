@@ -312,13 +312,15 @@ export function mountMathGame(container, { onBackHome } = {}) {
     `;
   }
 
-  function render() {
+  let shellMounted = false;
+
+  function ensureShell() {
+    if (shellMounted) return;
+    shellMounted = true;
     const unlocked = appState.data.progress.mathUnlockedLevel;
-    const solvedCount = appState.data.progress.mathSolvedCountByLevel[currentLevel] || 0;
-    const pct = Math.min(100, Math.round((solvedCount / 5) * 100));
 
     container.innerHTML = `
-      <section class="game-view">
+      <section class="game-view game-view-enter">
         <div class="game-header-bar">
           <div class="game-title-group">
             <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
@@ -339,8 +341,9 @@ export function mountMathGame(container, { onBackHome } = {}) {
                   class="level-pill ${isActive ? 'active' : ''} ${isLocked ? 'locked' : ''}"
                   data-level="${m.level}"
                   ${isLocked ? 'disabled' : ''}
+                  aria-selected="${isActive}"
                 >
-                  <span>${isLocked ? '🔒' : '⭐'}</span>
+                  <span class="lvl-icon">${isLocked ? '🔒' : '⭐'}</span>
                   <span>${m.title} (${m.desc})</span>
                 </button>
               `;
@@ -349,45 +352,19 @@ export function mountMathGame(container, { onBackHome } = {}) {
         </div>
 
         <div class="progress-strip">
-          <span class="progress-label">Ниво ${currentLevel}: тачних одговора ${solvedCount}</span>
+          <span class="progress-label" id="math-progress-label"></span>
           <div class="progress-track">
-            <div class="progress-fill" style="width:${pct}%"></div>
+            <div class="progress-fill" id="math-progress-fill" style="width:0%"></div>
           </div>
-          <span class="streak-badge" id="math-streak-badge">🔥 Серија: ${streak}</span>
+          <span class="streak-badge" id="math-streak-badge">🔥 Серија: 0</span>
         </div>
 
-        <div class="game-stage">
-          <div class="math-card-3d">
-            <div class="math-kind-tag">${escapeHtml(question.tag)}</div>
-            <div class="math-expression">${escapeHtml(question.expression)}</div>
-            ${renderVisualAid(question.visual)}
-            <div class="audio-controls-bar" style="margin-top:14px;">
-              <button type="button" class="btn-audio-3d" id="btn-math-read-task">🔊 Прочитај задатак</button>
-            </div>
-          </div>
-
-          <div class="math-answers-grid" aria-label="Понуђени одговори">
-            ${question.choices.map((choice, idx) => {
-              const isWrong = wrongChoices.has(choice);
-              return `
-                <button
-                  type="button"
-                  class="math-answer-btn cube-color-${idx % 4} ${isWrong ? 'wrong-flash' : ''}"
-                  data-choice="${choice}"
-                  ${isWrong || answered ? 'disabled' : ''}
-                >
-                  ${choice}
-                </button>
-              `;
-            }).join('')}
-          </div>
-
-          <div class="game-actions-row">
-            <button type="button" class="btn-3d btn-3d-neutral" id="btn-math-skip">Нови задатак ↻</button>
-          </div>
-        </div>
+        <div class="game-stage" id="math-game-stage"></div>
       </section>
     `;
+
+    const backBtn = container.querySelector('#btn-game-back-menu');
+    if (backBtn && onBackHome) backBtn.addEventListener('click', onBackHome);
 
     container.querySelectorAll('.level-pill[data-level]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -399,14 +376,74 @@ export function mountMathGame(container, { onBackHome } = {}) {
         nextQuestion();
       });
     });
+  }
 
-    container.querySelectorAll('.math-answer-btn[data-choice]').forEach((btn) => {
+  function render() {
+    ensureShell();
+    const unlocked = appState.data.progress.mathUnlockedLevel;
+    const solvedCount = appState.data.progress.mathSolvedCountByLevel[currentLevel] || 0;
+    const pct = Math.min(100, Math.round((solvedCount / 5) * 100));
+
+    container.querySelectorAll('.level-pill[data-level]').forEach((pill) => {
+      const lvl = Number(pill.dataset.level);
+      const isLocked = lvl > unlocked;
+      const isActive = lvl === currentLevel;
+      pill.disabled = isLocked;
+      pill.classList.toggle('locked', isLocked);
+      pill.classList.toggle('active', isActive);
+      pill.setAttribute('aria-selected', String(isActive));
+      const iconSpan = pill.querySelector('.lvl-icon');
+      if (iconSpan) iconSpan.textContent = isLocked ? '🔒' : '⭐';
+    });
+
+    const lbl = container.querySelector('#math-progress-label');
+    const fill = container.querySelector('#math-progress-fill');
+    const streakEl = container.querySelector('#math-streak-badge');
+    if (lbl) lbl.textContent = `Ниво ${currentLevel}: тачних одговора ${solvedCount}`;
+    if (fill) fill.style.width = `${pct}%`;
+    if (streakEl) streakEl.textContent = `🔥 Серија: ${streak}`;
+
+    const stageEl = container.querySelector('#math-game-stage');
+    if (!stageEl) return;
+
+    stageEl.innerHTML = `
+      <div class="math-card-3d">
+        <div class="math-kind-tag">${escapeHtml(question.tag)}</div>
+        <div class="math-expression">${escapeHtml(question.expression)}</div>
+        ${renderVisualAid(question.visual)}
+        <div class="audio-controls-bar" style="margin-top:14px;">
+          <button type="button" class="btn-audio-3d" id="btn-math-read-task">🔊 Прочитај задатак</button>
+        </div>
+      </div>
+
+      <div class="math-answers-grid" aria-label="Понуђени одговори">
+        ${question.choices.map((choice, idx) => {
+          const isWrong = wrongChoices.has(choice);
+          return `
+            <button
+              type="button"
+              class="math-answer-btn cube-color-${idx % 4} ${isWrong ? 'wrong-flash' : ''}"
+              data-choice="${choice}"
+              ${isWrong || answered ? 'disabled' : ''}
+            >
+              ${choice}
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="game-actions-row">
+        <button type="button" class="btn-3d btn-3d-neutral" id="btn-math-skip">Нови задатак ↻</button>
+      </div>
+    `;
+
+    stageEl.querySelectorAll('.math-answer-btn[data-choice]').forEach((btn) => {
       btn.addEventListener('click', () => {
         handleAnswer(Number(btn.dataset.choice), btn);
       });
     });
 
-    const readBtn = container.querySelector('#btn-math-read-task');
+    const readBtn = stageEl.querySelector('#btn-math-read-task');
     if (readBtn) {
       readBtn.addEventListener('click', () => {
         if (readBtn.classList.contains('is-speaking')) {
@@ -422,10 +459,7 @@ export function mountMathGame(container, { onBackHome } = {}) {
       });
     }
 
-    const backBtn = container.querySelector('#btn-game-back-menu');
-    if (backBtn && onBackHome) backBtn.addEventListener('click', onBackHome);
-
-    const skipBtn = container.querySelector('#btn-math-skip');
+    const skipBtn = stageEl.querySelector('#btn-math-skip');
     if (skipBtn) {
       skipBtn.addEventListener('click', () => {
         soundEngine.click();

@@ -422,19 +422,15 @@ export function mountWordGame(container, { onBackHome } = {}) {
     }
   }
 
-  function renderFull() {
-    const words = getWordsForLevel(currentLevel);
+  let shellMounted = false;
+
+  function ensureShell() {
+    if (shellMounted) return;
+    shellMounted = true;
     const unlocked = appState.data.progress.wordUnlockedLevel;
-    const solvedIds = appState.data.progress.wordSolvedIds;
-    const solvedInLevel = words.filter((w) => solvedIds.includes(w.id)).length;
-    const pct = words.length > 0 ? Math.round((solvedInLevel / words.length) * 100) : 0;
-    const wordObj = deck[currentIndex];
-    const nextEmptyIdx = reservedSlots.findIndex((s) => s === null);
-    const enterCls = firstRender ? 'game-view-enter' : '';
-    firstRender = false;
 
     container.innerHTML = `
-      <section class="game-view ${enterCls}">
+      <section class="game-view game-view-enter">
         <div class="game-header-bar">
           <div class="game-title-group">
             <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
@@ -465,71 +461,19 @@ export function mountWordGame(container, { onBackHome } = {}) {
         </div>
 
         <div class="progress-strip">
-          <span class="progress-label" id="word-progress-label">Ниво ${currentLevel}: решено ${solvedInLevel} / ${words.length}</span>
+          <span class="progress-label" id="word-progress-label"></span>
           <div class="progress-track">
-            <div class="progress-fill" id="word-progress-fill" style="width: ${pct}%"></div>
+            <div class="progress-fill" id="word-progress-fill" style="width: 0%"></div>
           </div>
           <div id="word-progress-right"></div>
         </div>
 
-        <div class="game-stage">
-          ${!wordObj ? `
-            <div class="empty-state-box">
-              <div class="empty-emoji">📦</div>
-              <h3>Нема речи за овај ниво</h3>
-              <p>Додај нове речи кроз Админ панел (⚙️).</p>
-            </div>
-          ` : `
-            <div class="picture-card-wrap">
-              <div class="picture-card-3d ${completed ? 'celebrate' : ''}">
-                ${renderEnhancedMediaHtml(wordObj)}
-              </div>
-            </div>
-
-            <div class="audio-controls-bar">
-              <button type="button" class="btn-audio-3d" id="btn-word-read-task">🔊 Прочитај задатак</button>
-              <button type="button" class="btn-audio-3d btn-audio-spell" id="btn-word-read-letters">🗣️ Слово по слово</button>
-            </div>
-
-            <div class="slots-tray" aria-label="Слотови за слова">
-              ${slots.map((ch, idx) => {
-                const isNext = !completed && idx === nextEmptyIdx;
-                const filledCls = ch ? `filled ${goldFlags[idx] ? 'gold-hit' : ''}` : '';
-                return `
-                  <div class="letter-slot ${filledCls} ${isNext ? 'next-target' : ''}" data-slot-idx="${idx}">
-                    ${ch ? escapeHtml(ch) : ''}
-                  </div>
-                `;
-              }).join('')}
-            </div>
-
-            <div id="word-hint-slot" style="width:100%;display:flex;justify-content:center;"></div>
-
-            <div class="cubes-rack" aria-label="Понуђене 3Д коцкице са словима">
-              ${cubes.map((cube) => `
-                <button
-                  type="button"
-                  class="cube-3d cube-color-${cube.colorIdx} ${cube.used ? 'used' : ''}"
-                  data-cube-id="${cube.id}"
-                  ${cube.used || completed ? 'disabled' : ''}
-                  aria-label="Слово ${escapeHtml(cube.letter)}"
-                >
-                  ${escapeHtml(cube.letter)}
-                </button>
-              `).join('')}
-            </div>
-
-            <div class="game-actions-row">
-              <button type="button" class="btn-3d btn-3d-neutral" id="btn-word-prev">← Претходна</button>
-              <button type="button" class="btn-3d btn-3d-sun" id="btn-word-reset">↻ Поново</button>
-              <button type="button" class="btn-3d btn-3d-mint" id="btn-word-next">Следећа реч →</button>
-            </div>
-          `}
-        </div>
+        <div class="game-stage" id="word-game-stage"></div>
       </section>
     `;
 
-    updateProgressDom();
+    const backBtn = container.querySelector('#btn-game-back-menu');
+    if (backBtn && onBackHome) backBtn.addEventListener('click', onBackHome);
 
     container.querySelectorAll('.level-pill[data-level]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -539,15 +483,85 @@ export function mountWordGame(container, { onBackHome } = {}) {
         startLevel(lvl);
       });
     });
+  }
 
-    container.querySelectorAll('.cube-3d[data-cube-id]').forEach((btn) => {
+  function renderFull() {
+    ensureShell();
+    const wordObj = deck[currentIndex];
+    const nextEmptyIdx = reservedSlots.findIndex((s) => s === null);
+    const stageEl = container.querySelector('#word-game-stage');
+    if (!stageEl) return;
+
+    // Ажурирај активни ниво и траку напретка на истој страници без освежавања
+    container.querySelectorAll('.level-pill[data-level]').forEach((pill) => {
+      const lvl = Number(pill.dataset.level);
+      const isActive = lvl === currentLevel;
+      pill.classList.toggle('active', isActive);
+      pill.setAttribute('aria-selected', String(isActive));
+    });
+    updateProgressDom();
+
+    stageEl.innerHTML = !wordObj ? `
+      <div class="empty-state-box">
+        <div class="empty-emoji">📦</div>
+        <h3>Нема речи за овај ниво</h3>
+        <p>Додај нове речи кроз Админ панел (⚙️).</p>
+      </div>
+    ` : `
+      <div class="picture-card-wrap">
+        <div class="picture-card-3d ${completed ? 'celebrate' : ''}">
+          ${renderEnhancedMediaHtml(wordObj)}
+        </div>
+      </div>
+
+      <div class="audio-controls-bar">
+        <button type="button" class="btn-audio-3d" id="btn-word-read-task">🔊 Прочитај задатак</button>
+        <button type="button" class="btn-audio-3d btn-audio-spell" id="btn-word-read-letters">🗣️ Слово по слово</button>
+      </div>
+
+      <div class="slots-tray" aria-label="Слотови за слова">
+        ${slots.map((ch, idx) => {
+          const isNext = !completed && idx === nextEmptyIdx;
+          const filledCls = ch ? `filled ${goldFlags[idx] ? 'gold-hit' : ''}` : '';
+          return `
+            <div class="letter-slot ${filledCls} ${isNext ? 'next-target' : ''}" data-slot-idx="${idx}">
+              ${ch ? escapeHtml(ch) : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div id="word-hint-slot" style="width:100%;display:flex;justify-content:center;"></div>
+
+      <div class="cubes-rack" aria-label="Понуђене 3Д коцкице са словима">
+        ${cubes.map((cube) => `
+          <button
+            type="button"
+            class="cube-3d cube-color-${cube.colorIdx} ${cube.used ? 'used' : ''}"
+            data-cube-id="${cube.id}"
+            ${cube.used || completed ? 'disabled' : ''}
+            aria-label="Слово ${escapeHtml(cube.letter)}"
+          >
+            ${escapeHtml(cube.letter)}
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="game-actions-row">
+        <button type="button" class="btn-3d btn-3d-neutral" id="btn-word-prev">← Претходна</button>
+        <button type="button" class="btn-3d btn-3d-sun" id="btn-word-reset">↻ Поново</button>
+        <button type="button" class="btn-3d btn-3d-mint" id="btn-word-next">Следећа реч →</button>
+      </div>
+    `;
+
+    stageEl.querySelectorAll('.cube-3d[data-cube-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
         handleCubeClick(btn.dataset.cubeId, btn);
       });
     });
 
-    const readTaskBtn = container.querySelector('#btn-word-read-task');
-    const readLettersBtn = container.querySelector('#btn-word-read-letters');
+    const readTaskBtn = stageEl.querySelector('#btn-word-read-task');
+    const readLettersBtn = stageEl.querySelector('#btn-word-read-letters');
 
     if (readTaskBtn && wordObj) {
       readTaskBtn.addEventListener('click', () => {
@@ -571,12 +585,11 @@ export function mountWordGame(container, { onBackHome } = {}) {
           speechEngine.stop();
           return;
         }
-        // Чита реч слово по слово БЕЗ попуњавања слотова — дете и даље погађа!
         speechEngine.speakLetterByLetter(wordObj.word, {
           onStateChange: (active, idx) => {
             readLettersBtn.classList.toggle('is-speaking', active);
             readLettersBtn.textContent = active ? '⏹️ Заустави' : '🗣️ Слово по слово';
-            container.querySelectorAll('.letter-slot').forEach((el) => {
+            stageEl.querySelectorAll('.letter-slot').forEach((el) => {
               const sIdx = Number(el.dataset.slotIdx);
               el.classList.toggle('speaking-cue', active && sIdx === idx && slots[sIdx] === null);
             });
@@ -585,12 +598,9 @@ export function mountWordGame(container, { onBackHome } = {}) {
       });
     }
 
-    const backBtn = container.querySelector('#btn-game-back-menu');
-    if (backBtn && onBackHome) backBtn.addEventListener('click', onBackHome);
-
-    const prevBtn = container.querySelector('#btn-word-prev');
-    const resetBtn = container.querySelector('#btn-word-reset');
-    const nextBtn = container.querySelector('#btn-word-next');
+    const prevBtn = stageEl.querySelector('#btn-word-prev');
+    const resetBtn = stageEl.querySelector('#btn-word-reset');
+    const nextBtn = stageEl.querySelector('#btn-word-next');
 
     if (prevBtn) prevBtn.addEventListener('click', () => { soundEngine.click(); startWord(currentIndex - 1); });
     if (resetBtn) resetBtn.addEventListener('click', () => { soundEngine.click(); startWord(currentIndex); });

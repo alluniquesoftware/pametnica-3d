@@ -26,7 +26,7 @@ import {
 } from '../data/mazesData.js?v=6';
 import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=9';
 import { renderKidsIcon, getKidsIconCanvasImage } from '../data/iconPack.js?v=14';
-import { MEMORY_LEVELS, MEMORY_CARD_POOL } from './funMemoryGame.js?v=14';
+import { MEMORY_LEVELS, MEMORY_CARD_POOL } from './funMemoryGame.js?v=15';
 
 let rememberedNames = ['', ''];
 

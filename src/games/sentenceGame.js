@@ -4,6 +4,7 @@
  */
 
 import { renderEnhancedMediaHtml, renderKidsIcon } from '../data/iconPack.js?v=14';
+import { renderSentenceSceneHtml } from '../data/sentenceScenes.js?v=15';
 import { appState } from '../core/state.js?v=11';
 import { soundEngine } from '../audio/soundEngine.js';
 import { speechEngine } from '../audio/speechEngine.js';
@@ -403,26 +404,22 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
     }
   }
 
-  function renderFull() {
-    const items = getItemsForLevel(currentLevel);
+  let shellMounted = false;
+
+  function ensureShell() {
+    if (shellMounted) return;
+    shellMounted = true;
     const unlocked = appState.data.progress.sentenceUnlockedLevel;
-    const solvedIds = appState.data.progress.sentenceSolvedIds;
-    const solvedInLevel = items.filter((s) => solvedIds.includes(s.id)).length;
-    const pct = items.length ? Math.round((solvedInLevel / items.length) * 100) : 0;
-    const item = deck[currentIndex];
-    const nextEmptyIdx = reservedSlots.findIndex((s) => s === null);
-    const enterCls = firstRender ? 'game-view-enter' : '';
-    firstRender = false;
 
     container.innerHTML = `
-      <section class="game-view ${enterCls}">
+      <section class="game-view game-view-enter">
         <div class="game-header-bar">
           <div class="game-title-group">
             <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
             <div class="game-title-icon" style="background:var(--mint-soft);box-shadow:0 4px 0 #97E5C8;" aria-hidden="true">${renderKidsIcon('ui_sentences', 'title-svg-icon')}</div>
             <div>
               <h1>Слагање реченица</h1>
-              <p class="game-subtitle">Сложи речи правим редоследом и избегни уљезе!</p>
+              <p class="game-subtitle">Погледај анимирану сцену, сложи речи правим редоследом и избегни уљезе!</p>
             </div>
           </div>
 
@@ -436,6 +433,7 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
                   class="level-pill ${isActive ? 'active' : ''} ${isLocked ? 'locked' : ''}"
                   data-level="${m.level}"
                   ${isLocked ? 'disabled' : ''}
+                  aria-selected="${isActive}"
                 >
                   <span class="lvl-icon">${isLocked ? '🔒' : '⭐'}</span>
                   <span>${m.title} (${m.desc})</span>
@@ -446,70 +444,19 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
         </div>
 
         <div class="progress-strip">
-          <span class="progress-label" id="sent-progress-label">Ниво ${currentLevel}: решено ${solvedInLevel} / ${items.length}</span>
+          <span class="progress-label" id="sent-progress-label"></span>
           <div class="progress-track">
-            <div class="progress-fill" id="sent-progress-fill" style="width:${pct}%"></div>
+            <div class="progress-fill" id="sent-progress-fill" style="width:0%"></div>
           </div>
           <div id="sent-progress-right"></div>
         </div>
 
-        <div class="game-stage">
-          ${!item ? `
-            <div class="empty-state-box">
-              <div class="empty-emoji">📝</div>
-              <h3>Нема реченица за овај ниво</h3>
-              <p>Додај нове реченице кроз Админ панел (⚙️).</p>
-            </div>
-          ` : `
-            <div class="picture-card-wrap">
-              <div class="picture-card-3d picture-card-wide ${completed ? 'celebrate' : ''}">
-                ${renderEnhancedMediaHtml(item)}
-              </div>
-            </div>
-
-            <div class="audio-controls-bar">
-              <button type="button" class="btn-audio-3d" id="btn-sent-read-task">🔊 Прочитај задатак</button>
-              <button type="button" class="btn-audio-3d btn-audio-spell" id="btn-sent-read-words">🗣️ Реч по реч</button>
-            </div>
-
-            <div class="sentence-slots-tray" aria-label="Места за речи у реченици">
-              ${slots.map((word, idx) => {
-                const isNext = !completed && idx === nextEmptyIdx;
-                const filledCls = word ? `filled ${goldFlags[idx] ? 'gold-hit' : ''}` : '';
-                return `
-                  <div class="sentence-slot ${filledCls} ${isNext ? 'next-target' : ''}" data-slot-idx="${idx}">
-                    ${word ? escapeHtml(word) : `${idx + 1}.`}
-                  </div>
-                `;
-              }).join('')}
-            </div>
-
-            <div id="sent-hint-slot" style="width:100%;display:flex;justify-content:center;"></div>
-
-            <div class="sentence-tiles-rack" aria-label="Понуђене речи">
-              ${tiles.map((tile) => `
-                <button
-                  type="button"
-                  class="word-tile-3d cube-color-${tile.colorIdx} ${tile.used ? 'used' : ''}"
-                  data-tile-id="${tile.id}"
-                  ${tile.used || completed ? 'disabled' : ''}
-                >
-                  ${escapeHtml(tile.text)}
-                </button>
-              `).join('')}
-            </div>
-
-            <div class="game-actions-row">
-              <button type="button" class="btn-3d btn-3d-neutral" id="btn-sent-prev">← Претходна</button>
-              <button type="button" class="btn-3d btn-3d-sun" id="btn-sent-reset">↻ Поново</button>
-              <button type="button" class="btn-3d btn-3d-mint" id="btn-sent-next">Следећа →</button>
-            </div>
-          `}
-        </div>
+        <div class="game-stage" id="sent-game-stage"></div>
       </section>
     `;
 
-    updateProgressDom();
+    const backBtn = container.querySelector('#btn-game-back-menu');
+    if (backBtn && onBackHome) backBtn.addEventListener('click', onBackHome);
 
     container.querySelectorAll('.level-pill[data-level]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -519,15 +466,84 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
         startLevel(lvl);
       });
     });
+  }
 
-    container.querySelectorAll('.word-tile-3d[data-tile-id]').forEach((btn) => {
+  function renderFull() {
+    ensureShell();
+    const item = deck[currentIndex];
+    const nextEmptyIdx = reservedSlots.findIndex((s) => s === null);
+    const stageEl = container.querySelector('#sent-game-stage');
+    if (!stageEl) return;
+
+    // Ажурирај активни ниво и напредак на истој страници без освежавања
+    container.querySelectorAll('.level-pill[data-level]').forEach((pill) => {
+      const lvl = Number(pill.dataset.level);
+      const isActive = lvl === currentLevel;
+      pill.classList.toggle('active', isActive);
+      pill.setAttribute('aria-selected', String(isActive));
+    });
+    updateProgressDom();
+
+    stageEl.innerHTML = !item ? `
+      <div class="empty-state-box">
+        <div class="empty-emoji">📝</div>
+        <h3>Нема реченица за овај ниво</h3>
+        <p>Додај нове реченице кроз Админ панел (⚙️).</p>
+      </div>
+    ` : `
+      <div class="picture-card-wrap">
+        <div class="picture-card-3d picture-card-wide picture-card-scene ${completed ? 'celebrate' : ''}">
+          ${renderSentenceSceneHtml(item, renderEnhancedMediaHtml)}
+        </div>
+      </div>
+
+      <div class="audio-controls-bar">
+        <button type="button" class="btn-audio-3d" id="btn-sent-read-task">🔊 Прочитај задатак</button>
+        <button type="button" class="btn-audio-3d btn-audio-spell" id="btn-sent-read-words">🗣️ Реч по реч</button>
+      </div>
+
+      <div class="sentence-slots-tray" aria-label="Места за речи у реченици">
+        ${slots.map((word, idx) => {
+          const isNext = !completed && idx === nextEmptyIdx;
+          const filledCls = word ? `filled ${goldFlags[idx] ? 'gold-hit' : ''}` : '';
+          return `
+            <div class="sentence-slot ${filledCls} ${isNext ? 'next-target' : ''}" data-slot-idx="${idx}">
+              ${word ? escapeHtml(word) : `${idx + 1}.`}
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div id="sent-hint-slot" style="width:100%;display:flex;justify-content:center;"></div>
+
+      <div class="sentence-tiles-rack" aria-label="Понуђене речи">
+        ${tiles.map((tile) => `
+          <button
+            type="button"
+            class="word-tile-3d cube-color-${tile.colorIdx} ${tile.used ? 'used' : ''}"
+            data-tile-id="${tile.id}"
+            ${tile.used || completed ? 'disabled' : ''}
+          >
+            ${escapeHtml(tile.text)}
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="game-actions-row">
+        <button type="button" class="btn-3d btn-3d-neutral" id="btn-sent-prev">← Претходна</button>
+        <button type="button" class="btn-3d btn-3d-sun" id="btn-sent-reset">↻ Поново</button>
+        <button type="button" class="btn-3d btn-3d-mint" id="btn-sent-next">Следећа →</button>
+      </div>
+    `;
+
+    stageEl.querySelectorAll('.word-tile-3d[data-tile-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
         handleTileClick(btn.dataset.tileId, btn);
       });
     });
 
-    const readTaskBtn = container.querySelector('#btn-sent-read-task');
-    const readWordsBtn = container.querySelector('#btn-sent-read-words');
+    const readTaskBtn = stageEl.querySelector('#btn-sent-read-task');
+    const readWordsBtn = stageEl.querySelector('#btn-sent-read-words');
 
     if (readTaskBtn && item) {
       readTaskBtn.addEventListener('click', () => {
@@ -550,12 +566,11 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
           speechEngine.stop();
           return;
         }
-        // Чита реченицу реч по реч БЕЗ попуњавања слотова — дете и даље погађа!
         speechEngine.speakWordByWord(targetTokens, {
           onStateChange: (active, idx) => {
             readWordsBtn.classList.toggle('is-speaking', active);
             readWordsBtn.textContent = active ? '⏹️ Заустави' : '🗣️ Реч по реч';
-            container.querySelectorAll('.sentence-slot').forEach((el) => {
+            stageEl.querySelectorAll('.sentence-slot').forEach((el) => {
               const sIdx = Number(el.dataset.slotIdx);
               el.classList.toggle('speaking-cue', active && sIdx === idx && slots[sIdx] === null);
             });
@@ -564,12 +579,9 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
       });
     }
 
-    const backBtn = container.querySelector('#btn-game-back-menu');
-    if (backBtn && onBackHome) backBtn.addEventListener('click', onBackHome);
-
-    const prevBtn = container.querySelector('#btn-sent-prev');
-    const resetBtn = container.querySelector('#btn-sent-reset');
-    const nextBtn = container.querySelector('#btn-sent-next');
+    const prevBtn = stageEl.querySelector('#btn-sent-prev');
+    const resetBtn = stageEl.querySelector('#btn-sent-reset');
+    const nextBtn = stageEl.querySelector('#btn-sent-next');
     if (prevBtn) prevBtn.addEventListener('click', () => { soundEngine.click(); startSentence(currentIndex - 1); });
     if (resetBtn) resetBtn.addEventListener('click', () => { soundEngine.click(); startSentence(currentIndex); });
     if (nextBtn) nextBtn.addEventListener('click', () => { soundEngine.click(); startSentence(currentIndex + 1); });
