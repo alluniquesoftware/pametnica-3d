@@ -5081,13 +5081,13 @@ button {
           </div>
         </div>
 
+        <button id="btn-reset-score-pin" class="icon-btn-3d icon-btn-reset" type="button" aria-label="Ресетуј поене на 0" title="Ресетуј поене на 0">
+          <span aria-hidden="true">↺</span>
+        </button>
+
         <button id="btn-auth-profile" class="user-profile-pill" type="button" aria-label="Кориснички налог" title="Пријава или промена корисника">
           <span class="user-pill-icon" aria-hidden="true">👤</span>
           <span class="user-pill-name" id="header-user-name">Пријава</span>
-        </button>
-
-        <button id="btn-reset-score-pin" class="icon-btn-3d icon-btn-reset" type="button" aria-label="Ресетуј поене (ПИН)" title="Ресетуј поене на 0 (ПИН)">
-          <span aria-hidden="true">↺</span>
         </button>
 
         <button id="btn-sound" class="icon-btn-3d" type="button" aria-label="Укључи или искључи звук" title="Звук">
@@ -19935,19 +19935,19 @@ function openAdmin() {
   });
 }
 
-function openScoreResetPin() {
+async function openScoreResetConfirm() {
   speechEngine.stop();
-  openPinPromptModal({
-    icon: '↺',
+  const ok = await showConfirmModal({
     title: 'Ресетовање поена',
-    subtitle: 'Унесите ПИН (подразумевано 1234) да вратите поене и звездице на нулу.',
-    onSuccess: () => {
-      appState.resetProgress();
-      soundEngine.correct();
-      showToast('Сви поени и звездице су враћени на 0!', { type: 'success', icon: '↺' });
-      refreshCurrentView();
-    }
+    message: 'Да ли желиш да вратиш све поене и звездице на 0?',
+    confirmLabel: 'Да, ресетуј',
+    danger: true
   });
+  if (!ok) return;
+  appState.resetProgress();
+  soundEngine.correct();
+  showToast('Сви поени и звездице су враћени на 0!', { type: 'success', icon: '↺' });
+  refreshCurrentView();
 }
 
 // Иницијализација
@@ -19972,7 +19972,7 @@ function bootstrap() {
   if (resetScoreBtn) {
     resetScoreBtn.addEventListener('click', () => {
       soundEngine.click();
-      openScoreResetPin();
+      openScoreResetConfirm();
     });
   }
 

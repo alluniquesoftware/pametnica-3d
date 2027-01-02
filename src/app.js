@@ -17,9 +17,9 @@ import { MEMORY_LEVELS } from './games/funMemoryGame.js?v=15';
 import { MAZE_STORIES } from './data/mazesData.js?v=6';
 import { FUN_QUIZ_QUESTIONS } from './data/funQuizData.js?v=9';
 import { renderKidsIcon } from './data/iconPack.js?v=14';
-import { openAdminFlow, openPinPromptModal } from './admin/adminPanel.js?v=11';
+import { openAdminFlow } from './admin/adminPanel.js?v=11';
 import { openAuthModal } from './auth/authModal.js?v=11';
-import { showToast } from './core/ui.js';
+import { showToast, showConfirmModal } from './core/ui.js';
 
 let currentRoute = 'home';
 let activeController = null;
@@ -247,19 +247,19 @@ function openAdmin() {
   });
 }
 
-function openScoreResetPin() {
+async function openScoreResetConfirm() {
   speechEngine.stop();
-  openPinPromptModal({
-    icon: '↺',
+  const ok = await showConfirmModal({
     title: 'Ресетовање поена',
-    subtitle: 'Унесите ПИН (подразумевано 1234) да вратите поене и звездице на нулу.',
-    onSuccess: () => {
-      appState.resetProgress();
-      soundEngine.correct();
-      showToast('Сви поени и звездице су враћени на 0!', { type: 'success', icon: '↺' });
-      refreshCurrentView();
-    }
+    message: 'Да ли желиш да вратиш све поене и звездице на 0?',
+    confirmLabel: 'Да, ресетуј',
+    danger: true
   });
+  if (!ok) return;
+  appState.resetProgress();
+  soundEngine.correct();
+  showToast('Сви поени и звездице су враћени на 0!', { type: 'success', icon: '↺' });
+  refreshCurrentView();
 }
 
 // Иницијализација
@@ -284,7 +284,7 @@ function bootstrap() {
   if (resetScoreBtn) {
     resetScoreBtn.addEventListener('click', () => {
       soundEngine.click();
-      openScoreResetPin();
+      openScoreResetConfirm();
     });
   }
 
