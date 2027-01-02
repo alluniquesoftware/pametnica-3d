@@ -414,13 +414,15 @@ export function mountSentenceGame(container, { onBackHome } = {}) {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--mint-soft);box-shadow:0 4px 0 #97E5C8;" aria-hidden="true">${renderKidsIcon('ui_sentences', 'title-svg-icon')}</div>
-            <div>
-              <h1>Слагање реченица</h1>
-              <p class="game-subtitle">Погледај анимирану сцену, сложи речи правим редоследом и избегни уљезе!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--mint-soft);box-shadow:0 4px 0 #97E5C8;" aria-hidden="true">${renderKidsIcon('ui_sentences', 'title-svg-icon')}</div>
+              <div>
+                <h1>Слагање реченица</h1>
+                <p class="game-subtitle">Погледај анимирану сцену, сложи речи правим редоследом и избегни уљезе!</p>
+              </div>
             </div>
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>
           </div>
 
           <div class="level-pills" role="tablist" aria-label="Нивои реченица">

@@ -432,13 +432,15 @@ export function mountWordGame(container, { onBackHome } = {}) {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" aria-hidden="true">${renderKidsIcon('ui_words', 'title-svg-icon')}</div>
-            <div>
-              <h1>Слагање речи</h1>
-              <p class="game-subtitle">Изабери 3Д коцкице са словима • Тачан редослед доноси +15 ★</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" aria-hidden="true">${renderKidsIcon('ui_words', 'title-svg-icon')}</div>
+              <div>
+                <h1>Слагање речи</h1>
+                <p class="game-subtitle">Изабери 3Д коцкице са словима • Тачан редослед доноси +15 ★</p>
+              </div>
             </div>
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>
           </div>
           <div class="level-pills" role="tablist" aria-label="Нивои тежине">
             ${LEVEL_META.map((m) => {

@@ -123,7 +123,7 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
     currentSeed = fresh.seed;
     walls = fresh.walls;
     resetPlayerToStart();
-    showToast('Нови облик лавиринта је спреман! Иста прича, потпуно нов пут.', {
+    showToast('Нова путања лавиринта је спремна! Иста прича, потпуно нов пут.', {
       type: 'info',
       icon: '🔀',
       duration: 2200
@@ -571,13 +571,15 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
-            <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">${renderKidsIcon('ui_maze', 'title-svg-icon')}</div>
-            <div>
-              <h1>Лавиринти</h1>
-              <p class="game-subtitle">4 нивоа по 5 лавирината • Свако учитавање даје потпуно нов облик лавиринта!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">${renderKidsIcon('ui_maze', 'title-svg-icon')}</div>
+              <div>
+                <h1>Лавиринти</h1>
+                <p class="game-subtitle">4 нивоа по 5 лавирината • Свако учитавање даје потпуно нову путању!</p>
+              </div>
             </div>
+            ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>`}
           </div>
 
           <div class="level-pills" role="tablist" aria-label="Нивои лавирината">
@@ -613,11 +615,9 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
 
         <div class="game-stage">
           <div class="maze-story-card" id="maze-story-card">
-            <div class="maze-story-icons" id="maze-story-icons" aria-hidden="true"></div>
             <p class="maze-story-text" id="maze-story-text"></p>
             <div class="audio-controls-bar">
               <button type="button" class="btn-audio-3d" id="btn-maze-read-story">🔊 Прочитај причу</button>
-              <button type="button" class="btn-audio-3d btn-audio-spell" id="btn-maze-hint">💡 Путоказ (3 корака)</button>
             </div>
           </div>
 
@@ -631,14 +631,14 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
             <div class="maze-dpad-panel" aria-label="Стрелице за кретање">
               <div class="maze-dpad-title">КРЕТАЊЕ</div>
               <p class="maze-controls-guide">
-                Крећи се кликом на <strong>стрелице испод</strong>, помоћу <strong>стрелица на тастатури</strong> (или W A S D), или <strong>кликом / превлачењем</strong> по лавиринту (до 2 корака по клику).
+                Крећи се кликом на <strong>стрелице испод</strong>, помоћу <strong>стрелица на тастатури</strong>, или <strong>кликом / превлачењем</strong> по лавиринту (до 2 корака по клику).
               </p>
               <div class="maze-dpad-grid">
                 <div></div>
                 <button type="button" class="dpad-btn" data-dir="up" aria-label="Горе">${renderKidsIcon('arrow_up', 'dpad-arrow-svg')}</button>
                 <div></div>
                 <button type="button" class="dpad-btn" data-dir="left" aria-label="Лево">${renderKidsIcon('arrow_left', 'dpad-arrow-svg')}</button>
-                <button type="button" class="dpad-btn dpad-center" id="btn-maze-dpad-reset" aria-label="Почетак" title="Врати на улаз">${renderKidsIcon('ui_reset', 'dpad-arrow-svg')}</button>
+                <button type="button" class="dpad-btn dpad-center" id="btn-maze-dpad-reset" aria-label="Почетак" title="Почни поново">${renderKidsIcon('ui_reset', 'dpad-arrow-svg')}</button>
                 <button type="button" class="dpad-btn" data-dir="right" aria-label="Десно">${renderKidsIcon('arrow_right', 'dpad-arrow-svg')}</button>
                 <div></div>
                 <button type="button" class="dpad-btn" data-dir="down" aria-label="Доле">${renderKidsIcon('arrow_down', 'dpad-arrow-svg')}</button>
@@ -648,8 +648,9 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
           </div>
 
           <div class="game-tools-row">
-            <button type="button" class="btn-3d btn-3d-sun" id="btn-maze-reset">↻ Од почетка</button>
-            <button type="button" class="btn-3d" id="btn-maze-shuffle" title="Иста прича, потпуно нов распоред путања!">🔀 Нови облик</button>
+            <button type="button" class="btn-3d btn-3d-neutral" id="btn-maze-hint">💡 Путоказ (3 корака)</button>
+            <button type="button" class="btn-3d btn-3d-sun" id="btn-maze-reset">↻ Почни поново</button>
+            <button type="button" class="btn-3d" id="btn-maze-shuffle" title="Иста прича, потпуно нова путања!">🔀 Нова путања</button>
           </div>
 
           <nav class="game-nav-dock" aria-label="Претходни и следећи лавиринт">
@@ -822,23 +823,9 @@ export function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = fal
       });
     }
 
-    const iconsEl = container.querySelector('#maze-story-icons');
     const textEl = container.querySelector('#maze-story-text');
     const winSlot = container.querySelector('#maze-win-slot');
     const readStoryBtn = container.querySelector('#btn-maze-read-story');
-    if (iconsEl) {
-      iconsEl.innerHTML = `
-        <div class="maze-endpoint-badge maze-start-badge">
-          ${renderKidsIcon(maze.startIcon, 'maze-ep-svg')}
-          <span class="maze-ep-label">УЛАЗ: ${escapeHtml(maze.startLabel)}</span>
-        </div>
-        <span class="maze-story-arrow">➜</span>
-        <div class="maze-endpoint-badge maze-end-badge">
-          ${renderKidsIcon(maze.endIcon, 'maze-ep-svg')}
-          <span class="maze-ep-label">ИЗЛАЗ: ${escapeHtml(maze.endLabel)}</span>
-        </div>
-      `;
-    }
     if (textEl) textEl.textContent = maze.story;
     if (winSlot) winSlot.innerHTML = '';
     if (readStoryBtn) {

@@ -25,6 +25,15 @@
   box-shadow: 0 6px 0 #DCE5F2, var(--shadow-soft);
 }
 
+.game-header-top {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .game-title-group {
   display: flex;
   align-items: center;

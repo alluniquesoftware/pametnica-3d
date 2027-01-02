@@ -184,13 +184,15 @@ export function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">${renderKidsIcon('ui_mislisa', 'title-svg-icon')}</div>
-            <div>
-              <h1>Мислиша — Такмичарски задаци</h1>
-              <p class="game-subtitle">Пажљиво прочитај задатак и изабери један од 5 одговора (А–Д)</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">${renderKidsIcon('ui_mislisa', 'title-svg-icon')}</div>
+              <div>
+                <h1>Мислиша — Такмичарски задаци</h1>
+                <p class="game-subtitle">Пажљиво прочитај задатак и изабери један од 5 одговора (А–Д)</p>
+              </div>
             </div>
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>
           </div>
 
           <div class="level-pills" role="tablist" aria-label="Разреди">

@@ -245,13 +245,15 @@ export function mountDuelGame(container, { onBackHome } = {}) {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:#F3E8FF;box-shadow:0 4px 0 #D8B4FE;" aria-hidden="true">${renderKidsIcon('ui_duel', 'title-svg-icon')}</div>
-            <div>
-              <h1>Дуел мод (2 играча)</h1>
-              <p class="game-subtitle">Упишите два имена, изаберите игру и нека бољи победи!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:#F3E8FF;box-shadow:0 4px 0 #D8B4FE;" aria-hidden="true">${renderKidsIcon('ui_duel', 'title-svg-icon')}</div>
+              <div>
+                <h1>Дуел мод (2 играча)</h1>
+                <p class="game-subtitle">Упишите два имена, изаберите игру и нека бољи победи!</p>
+              </div>
             </div>
+            <button type="button" class="btn-game-menu" id="btn-duel-back-menu">← Врати се на мени</button>
           </div>
         </div>
 
@@ -479,15 +481,19 @@ export function mountDuelGame(container, { onBackHome } = {}) {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #B5D9FF;" aria-hidden="true">${renderKidsIcon('ui_memory', 'title-svg-icon')}</div>
-            <div>
-              <h1>Дуел: Меморија (${cfg.desc})</h1>
-              <p class="game-subtitle">Свако игра по 1 потез наизменично док се не отвори цела табла!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #B5D9FF;" aria-hidden="true">${renderKidsIcon('ui_memory', 'title-svg-icon')}</div>
+              <div>
+                <h1>Дуел: Меморија (${cfg.desc})</h1>
+                <p class="game-subtitle">Свако игра по 1 потез наизменично док се не отвори цела табла!</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;">
+              <button type="button" class="btn-3d btn-3d-neutral" id="btn-duel-change-setup" style="padding:9px 14px;font-size:14px;">⚔️ Подешавања</button>
+              <button type="button" class="btn-game-menu" id="btn-duel-back-menu" style="margin-left:0;">← Врати се на мени</button>
             </div>
           </div>
-          <button type="button" class="btn-3d btn-3d-neutral" id="btn-duel-change-setup" style="padding:9px 14px;font-size:14px;">⚔️ Подешавања</button>
         </div>
 
         <div class="duel-callout-banner duel-turn-p0" id="duel-callout-banner" role="status" aria-live="polite">
@@ -698,15 +704,19 @@ export function mountDuelGame(container, { onBackHome } = {}) {
       container.innerHTML = `
         <section class="game-view game-view-enter">
           <div class="game-header-bar">
-            <div class="game-title-group">
-              <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-              <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">🧭</div>
-              <div>
-                <h1>Дуел: Лавиринти — ${lvlMeta.title} (${lvlMeta.desc})</h1>
-                <p class="game-subtitle">Сваки такмичар добија различит лавиринт — краће време побеђује!</p>
+            <div class="game-header-top">
+              <div class="game-title-group">
+                <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">${renderKidsIcon('ui_maze', 'title-svg-icon')}</div>
+                <div>
+                  <h1>Дуел: Лавиринти — ${lvlMeta.title} (${lvlMeta.desc})</h1>
+                  <p class="game-subtitle">Сваки такмичар добија различит лавиринт — краће време побеђује!</p>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;">
+                <button type="button" class="btn-3d btn-3d-neutral" id="btn-duel-change-setup" style="padding:9px 14px;font-size:14px;">⚔️ Подешавања</button>
+                <button type="button" class="btn-game-menu" id="btn-duel-back-menu" style="margin-left:0;">← Врати се на мени</button>
               </div>
             </div>
-            <button type="button" class="btn-3d btn-3d-neutral" id="btn-duel-change-setup" style="padding:9px 14px;font-size:14px;">⚔️ Подешавања</button>
           </div>
 
           <div class="duel-play-layout">
@@ -798,15 +808,19 @@ export function mountDuelGame(container, { onBackHome } = {}) {
       container.innerHTML = `
         <section class="game-view">
           <div class="game-header-bar">
-            <div class="game-title-group">
-              <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-              <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">${renderKidsIcon('ui_maze', 'title-svg-icon')}</div>
-              <div>
-                <h1>Дуел: Лавиринт — ${escapeHtml(playerName)}</h1>
-                <p class="game-subtitle">${escapeHtml(maze.startLabel)} ➜ ${escapeHtml(maze.endLabel)} • ${escapeHtml(maze.story)}</p>
+            <div class="game-header-top">
+              <div class="game-title-group">
+                <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">${renderKidsIcon('ui_maze', 'title-svg-icon')}</div>
+                <div>
+                  <h1>Дуел: Лавиринт — ${escapeHtml(playerName)}</h1>
+                  <p class="game-subtitle">${escapeHtml(maze.story)}</p>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;">
+                <div class="duel-live-clock" id="duel-live-clock">⏱️ 0.0 сек</div>
+                <button type="button" class="btn-game-menu" id="btn-duel-back-menu" style="margin-left:0;">← Врати се на мени</button>
               </div>
             </div>
-            <div class="duel-live-clock" id="duel-live-clock">⏱️ 0.0 сек</div>
           </div>
 
           <div class="duel-play-layout">
@@ -820,7 +834,7 @@ export function mountDuelGame(container, { onBackHome } = {}) {
                 <div class="maze-dpad-panel" aria-label="Стрелице за кретање">
                   <div class="maze-dpad-title">КРЕТАЊЕ</div>
                   <p class="maze-controls-guide">
-                    Крећи се кликом на <strong>стрелице испод</strong>, помоћу <strong>стрелица на тастатури</strong> (или W A S D), или <strong>кликом / превлачењем</strong> по лавиринту (до 2 корака по клику).
+                    Крећи се кликом на <strong>стрелице испод</strong>, помоћу <strong>стрелица на тастатури</strong>, или <strong>кликом / превлачењем</strong> по лавиринту (до 2 корака по клику).
                   </p>
                   <div class="maze-dpad-grid">
                     <div></div>
@@ -1208,15 +1222,19 @@ export function mountDuelGame(container, { onBackHome } = {}) {
       container.innerHTML = `
         <section class="game-view">
           <div class="game-header-bar">
-            <div class="game-title-group">
-              <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-              <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">❓</div>
-              <div>
-                <h1>Дуел: Питања (по 5 свакоме)</h1>
-                <p class="game-subtitle">Сваки покушај се сабира — побеђује такмичар са мање укупних покушаја!</p>
+            <div class="game-header-top">
+              <div class="game-title-group">
+                <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">❓</div>
+                <div>
+                  <h1>Дуел: Питања (по 5 свакоме)</h1>
+                  <p class="game-subtitle">Сваки покушај се сабира — побеђује такмичар са мање укупних покушаја!</p>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;">
+                <button type="button" class="btn-3d btn-3d-neutral" id="btn-duel-change-setup" style="padding:9px 14px;font-size:14px;">⚔️ Подешавања</button>
+                <button type="button" class="btn-game-menu" id="btn-duel-back-menu" style="margin-left:0;">← Врати се на мени</button>
               </div>
             </div>
-            <button type="button" class="btn-3d btn-3d-neutral" id="btn-duel-change-setup" style="padding:9px 14px;font-size:14px;">⚔️ Подешавања</button>
           </div>
 
           <div class="duel-callout-banner ${activePlayer === 0 ? 'duel-turn-p0' : 'duel-turn-p1'}" role="status" aria-live="polite">
@@ -1437,13 +1455,15 @@ export function mountDuelGame(container, { onBackHome } = {}) {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">🏆</div>
-            <div>
-              <h1>${escapeHtml(modeTitle)}</h1>
-              <p class="game-subtitle">Крај дуела — честитамо оба такмичара!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">🏆</div>
+              <div>
+                <h1>${escapeHtml(modeTitle)}</h1>
+                <p class="game-subtitle">Крај дуела — честитамо оба такмичара!</p>
+              </div>
             </div>
+            <button type="button" class="btn-game-menu" id="btn-duel-back-menu">← Врати се на мени</button>
           </div>
         </div>
 

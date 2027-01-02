@@ -379,13 +379,15 @@ export function mountMemoryGame(container, { onBackHome, embeddedInFunHub = fals
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
-            <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #B5D9FF;" aria-hidden="true">${renderKidsIcon('ui_memory', 'title-svg-icon')}</div>
-            <div>
-              <h1>Игра меморије</h1>
-              <p class="game-subtitle">Окрећи по две 3Д картице и пронађи све исте парове • 4 нивоа тежине!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #B5D9FF;" aria-hidden="true">${renderKidsIcon('ui_memory', 'title-svg-icon')}</div>
+              <div>
+                <h1>Игра меморије</h1>
+                <p class="game-subtitle">Окрећи по две 3Д картице и пронађи све исте парове • 4 нивоа тежине!</p>
+              </div>
             </div>
+            ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>`}
           </div>
 
           <div class="level-pills" role="tablist" aria-label="Нивои игре меморије">

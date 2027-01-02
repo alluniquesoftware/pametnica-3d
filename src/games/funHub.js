@@ -12,9 +12,9 @@ import { attach3DTilt } from '../core/ui.js';
 import { MAZE_STORIES } from '../data/mazesData.js?v=6';
 import { FUN_QUIZ_QUESTIONS } from '../data/funQuizData.js?v=18';
 import { renderKidsIcon } from '../data/iconPack.js?v=18';
-import { mountFunMazeGame } from './funMazeGame.js?v=16';
-import { mountMemoryGame, MEMORY_LEVELS } from './funMemoryGame.js?v=15';
-import { mountFunQuizGame } from './funQuizGame.js?v=18';
+import { mountFunMazeGame } from './funMazeGame.js?v=19';
+import { mountMemoryGame, MEMORY_LEVELS } from './funMemoryGame.js?v=19';
+import { mountFunQuizGame } from './funQuizGame.js?v=19';
 
 export function mountFunHub(container, { onBackHome } = {}) {
   let activeGame = null; // null = Забава мени са картицама; 'mazes' | 'memory' | 'quiz'
@@ -41,11 +41,11 @@ export function mountFunHub(container, { onBackHome } = {}) {
     container.innerHTML = `
       <section class="home-view fun-menu-view">
         <div class="fun-menu-header">
-          <button type="button" class="btn-game-menu" id="btn-fun-back-menu">🏠 МЕНИ</button>
           <div>
             <h1>Забава — Изабери игру!</h1>
             <p>Кликни на једну од 3Д картица и започни забавну авантуру!</p>
           </div>
+          <button type="button" class="btn-game-menu" id="btn-fun-back-menu">← Врати се на мени</button>
         </div>
 
         <div class="fun-cards-grid">

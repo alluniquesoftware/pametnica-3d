@@ -322,13 +322,15 @@ export function mountMathGame(container, { onBackHome } = {}) {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #9ED0FA;" aria-hidden="true">${renderKidsIcon('ui_math', 'title-svg-icon')}</div>
-            <div>
-              <h1>Математички квиз</h1>
-              <p class="game-subtitle">Изабери тачан одговор • Серија тачних одговора доноси бонус поене!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #9ED0FA;" aria-hidden="true">${renderKidsIcon('ui_math', 'title-svg-icon')}</div>
+              <div>
+                <h1>Математички квиз</h1>
+                <p class="game-subtitle">Изабери тачан одговор • Серија тачних одговора доноси бонус поене!</p>
+              </div>
             </div>
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>
           </div>
 
           <div class="level-pills" role="tablist" aria-label="Нивои математике">

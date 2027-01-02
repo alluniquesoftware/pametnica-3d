@@ -511,33 +511,36 @@ button {
   box-shadow: 0 1px 0 #E5AE6A;
 }
 
-/* Prominent Menu button placed right before each game's title */
+/* Clean right-aligned Return to Menu button in game headers */
 .btn-game-menu {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 10px 16px;
-  border-radius: 15px;
-  background: linear-gradient(180deg, #FF8A75 0%, var(--coral) 100%);
-  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--coral-dark);
+  border: 2px solid #FFD0C7;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 14px;
-  letter-spacing: 0.03em;
-  box-shadow: 0 4px 0 var(--coral-dark), 0 8px 14px rgba(217, 70, 50, 0.2);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 0 #F4B9AE, 0 6px 14px rgba(217, 70, 50, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
   flex-shrink: 0;
+  margin-left: auto;
+  white-space: nowrap;
 }
 
 .btn-game-menu:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 0 var(--coral-dark), 0 10px 18px rgba(217, 70, 50, 0.26);
-  filter: brightness(1.03);
+  background: #FFF3F0;
+  box-shadow: 0 6px 0 #EDA79A, 0 10px 18px rgba(217, 70, 50, 0.18);
 }
 
 .btn-game-menu:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--coral-dark);
+  box-shadow: 0 1px 0 #EDA79A;
 }
 
 /* =========================================================
@@ -683,6 +686,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
   margin-bottom: 24px;
   padding: 16px 22px;
@@ -1202,6 +1206,15 @@ button {
   border-radius: 22px;
   padding: 14px 18px;
   box-shadow: 0 6px 0 #DCE5F2, var(--shadow-soft);
+}
+
+.game-header-top {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .game-title-group {
@@ -5117,13 +5130,11 @@ button {
 
   <script>
 (function(){
-"use strict";
 // === src/data/illustrations.js ===
 /**
  * Библиотека уграђених, потпуно јасних и недвосмислених SVG илустрација
  * за свих 32 речи, 12 сцена реченица и Мислиша такмичарске задатке.
  */
-
 const SVG_ILLUSTRATIONS = {
   // =========================================================
   // НИВО 1 (3 СЛОВА): ПАС, САТ, ЛУК, ОКО, НОС, МЕД, МИШ, ЗЕЦ
@@ -5845,7 +5856,6 @@ const SVG_ILLUSTRATIONS = {
     <text x="180" y="34" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="#24304A">ВАГА ЈЕ У РАВНОТЕЖИ (=)</text>
   </svg>`
 };
-
 const ICON_GALLERY = [
   '🐶', '🐱', '🐰', '🐻', '🦁', '🐘', '🦒', '🐟', '🐦', '🦋', '🐴', '🐭',
   '🍎', '🍐', '🍌', '🍓', '🥕', '🧅', '🍯', '🧀', '🎂', '💧',
@@ -5879,8 +5889,6 @@ function renderMediaHtml(item) {
  * - Уједначен, весео дечји илустровани стил са јасним облицима и топлим бојама
  * - Аутоматски спаја већ постојеће SVG_ILLUSTRATIONS и мапира емоџије у чисте SVG цртеже
  */
-
-
 const KIDS_ICON_SVGS = {
   // =========================================================
   // УИ, МЕНИ, ЗАГЛАВЉЕ И 3Д СТРЕЛИЦЕ
@@ -7446,7 +7454,6 @@ const EMOJI_TO_ICON_KEY = {
 };
 
 const svgImageCache = new Map();
-
 function getKidsIconSvg(keyOrEmoji) {
   if (!keyOrEmoji) return null;
   const raw = String(keyOrEmoji).trim();
@@ -7580,7 +7587,6 @@ const FALLING_SNOW = `
 function wrapScene(inner) {
   return `<svg class="sentence-scene-svg" viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">${inner}</svg>`;
 }
-
 const SENTENCE_ANIMATED_SCENES = {
   // =========================================================================
   // НИВО 1 (21 реченица од 3 речи)
@@ -8806,7 +8812,6 @@ const SENTENCE_ANIMATED_SCENES = {
     </g>
   `)
 };
-
 function renderSentenceSceneHtml(item, fallbackRenderer) {
   if (!item) return '';
   if (item.imageData) {
@@ -8826,7 +8831,6 @@ function renderSentenceSceneHtml(item, fallbackRenderer) {
  * и +50 Мислиша такмичарских задатака (Предшколско, 1–3. разред).
  * Искључиво српска штампана ћирилица.
  */
-
 const EXTRA_WORDS = [
   // === Ниво 1: +13 речи од тачно 3 слова (укупно 21) ===
   { id: 'w1-9', level: 1, word: 'СИР', svgKey: null, icon: '🧀', imageData: null },
@@ -8886,7 +8890,6 @@ const EXTRA_WORDS = [
   { id: 'w4-19', level: 4, word: 'ДЕЛФИН', svgKey: null, icon: '🐬', imageData: null },
   { id: 'w4-20', level: 4, word: 'ШКОЛКА', svgKey: null, icon: '🐚', imageData: null }
 ];
-
 const EXTRA_SENTENCES = [
   // === Ниво 1: +17 реченица од тачно 3 речи (укупно 21) ===
   { id: 's1-5', level: 1, sentence: 'ДЕТЕ ЧИТА КЊИГУ.', distractors: ['ЛОПТА', 'СНЕГ'], svgKey: 'book', icon: '📚', imageData: null },
@@ -8944,7 +8947,6 @@ const EXTRA_SENTENCES = [
   { id: 's3-19', level: 3, sentence: 'ДЕЦА РАДО ЧИТАЈУ ЗАНИМЉИВЕ СЛИКОВНИЦЕ У ШКОЛИ.', distractors: ['СЛОН', 'ЛЕД', 'БОР'], svgKey: 'scene_kids_school', icon: '📚', imageData: null },
   { id: 's3-20', level: 3, sentence: 'ТОПЛО СУНЦЕ БУДИ ШАРЕНО ПРОЛЕЋНО ЦВЕЋЕ.', distractors: ['КАМИОН', 'СИР', 'КИТ'], svgKey: 'sun', icon: '☀️', imageData: null }
 ];
-
 const EXTRA_MISLISA = [
   // =========================================================
   // ПРЕДШКОЛСКО (+13 задатака)
@@ -9319,8 +9321,6 @@ const EXTRA_MISLISA = [
  * Подразумевани подаци апликације (искључиво српска штампана ћирилица)
  * Свака реч има тачно онолико ћириличних слова колико захтева њен ниво.
  */
-
-
 const SERBIAN_CYRILLIC_ALPHABET = [
   'А', 'Б', 'В', 'Г', 'Д', 'Ђ', 'Е', 'Ж', 'З', 'И',
   'Ј', 'К', 'Л', 'Љ', 'М', 'Н', 'Њ', 'О', 'П', 'Р',
@@ -9336,16 +9336,13 @@ const CYRILLIC_LETTER_HINTS = {
   'С': 'СУНЦЕ', 'Т': 'ТОРТА', 'Ћ': 'ЋУП', 'У': 'УВО', 'Ф': 'ФЛАША',
   'Х': 'ХЛЕБ', 'Ц': 'ЦВЕТ', 'Ч': 'ЧАМАЦ', 'Џ': 'ЏЕМ', 'Ш': 'ШУМА'
 };
-
 const MISLISA_GRADES = [
   { id: 'predskolsko', label: 'Предшколско' },
   { id: 'razred1', label: '1. разред' },
   { id: 'razred2', label: '2. разред' },
   { id: 'razred3', label: '3. разред' }
 ];
-
 const MISLISA_LETTERS = ['А', 'Б', 'В', 'Г', 'Д'];
-
 function createDefaultData() {
   return {
     version: 1,
@@ -9596,12 +9593,10 @@ function createDefaultData() {
  * - Ниво 4 (Мајстор): 5 лавирината (11×9 – 12×10)
  * Искључиво српска штампана ћирилица. Сваки лавиринт је 100% решив (проверено BFS-ом).
  */
-
 const WALL_TOP = 1;
 const WALL_RIGHT = 2;
 const WALL_BOTTOM = 4;
 const WALL_LEFT = 8;
-
 const MAZE_LEVELS = [
   { level: 1, title: 'Ниво 1', desc: 'Лако' },
   { level: 2, title: 'Ниво 2', desc: 'Средње' },
@@ -9619,7 +9614,6 @@ function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
 function buildMazeGrid(cols, rows, seed, extraOpenings = 0) {
   const rand = mulberry32(seed);
   const walls = Array.from({ length: rows }, () =>
@@ -9674,7 +9668,6 @@ function buildMazeGrid(cols, rows, seed, extraOpenings = 0) {
 
   return walls;
 }
-
 function findShortestPath(walls, sx, sy, gx, gy) {
   const rows = walls.length;
   const cols = walls[0].length;
@@ -9716,7 +9709,6 @@ function findShortestPath(walls, sx, sy, gx, gy) {
   }
   return [];
 }
-
 const MAZE_STORIES = [
   // =========================================================
   // НИВО 1 — ЛАКО (5 лавирината: 6×6 – 7×6)
@@ -9905,14 +9897,12 @@ const MAZE_STORIES = [
  * - 🌍 Свет око нас
  * Искључиво српска штампана ћирилица. Свако питање има 2 опције и објашњење зашто је одговор тачан.
  */
-
 const FUN_QUIZ_CATEGORIES = [
   { id: 'all', label: 'Све теме', icon: '🎲' },
   { id: 'winter', label: 'Зимски квиз', icon: '❄️' },
   { id: 'nature', label: 'Животиње и природа', icon: '🐾' },
   { id: 'world', label: 'Свет око нас', icon: '🌍' }
 ];
-
 const FUN_QUIZ_QUESTIONS = [
   // =========================================================
   // ❄️ ЗИМСКИ КВИЗ (15 питања)
@@ -10524,7 +10514,6 @@ class SoundEngine {
     });
   }
 }
-
 const soundEngine = new SoundEngine();
 
 
@@ -10690,7 +10679,6 @@ class Confetti3D {
     }
   }
 }
-
 const confetti3d = new Confetti3D();
 
 
@@ -10699,17 +10687,13 @@ const confetti3d = new Confetti3D();
  * Складиштење у localStorage, компресија слика на Canvas-у (макс. 400x400px)
  * и JSON експорт/импорт базе података и шаблона.
  */
-
-
 const STORAGE_KEY = 'pametnica_3d_data_v1';
 const USERS_REGISTRY_KEY = 'pametnica_3d_users_v1';
 const ACTIVE_USER_KEY = 'pametnica_3d_active_user_v1';
 const GUEST_DATA_KEY = 'pametnica_3d_guest_v1';
-
 function normalizeUsername(raw) {
   return String(raw || '').trim().toLowerCase().replace(/\s+/g, ' ');
 }
-
 function getUserDataKey(username) {
   const norm = normalizeUsername(username);
   return norm ? `pametnica_3d_user_data_${encodeURIComponent(norm)}` : GUEST_DATA_KEY;
@@ -10741,7 +10725,6 @@ async function hashPassword(password, salt = 'pametnica3d') {
   }
   return `fb_${(h1 >>> 0).toString(16).padStart(8, '0')}${(h2 >>> 0).toString(16).padStart(8, '0')}`;
 }
-
 function loadUsersRegistry() {
   try {
     const raw = localStorage.getItem(USERS_REGISTRY_KEY);
@@ -10752,7 +10735,6 @@ function loadUsersRegistry() {
     return {};
   }
 }
-
 function saveUsersRegistry(registry) {
   try {
     localStorage.setItem(USERS_REGISTRY_KEY, JSON.stringify(registry));
@@ -10762,7 +10744,6 @@ function saveUsersRegistry(registry) {
     return { ok: false, error: 'Меморија прегледача је пуна.' };
   }
 }
-
 function loadActiveUser() {
   try {
     const norm = normalizeUsername(localStorage.getItem(ACTIVE_USER_KEY) || '');
@@ -10775,7 +10756,6 @@ function loadActiveUser() {
     return null;
   }
 }
-
 function saveActiveUser(username) {
   try {
     const norm = normalizeUsername(username);
@@ -10832,7 +10812,6 @@ function loadStoredData(username = null) {
     return defaults;
   }
 }
-
 function normalizeDatabase(parsed, fallback = createDefaultData()) {
   if (!parsed || typeof parsed !== 'object') return fallback;
 
@@ -11108,10 +11087,6 @@ function generateId(prefix = 'item') {
 /**
  * Централно реактивно стање апликације (поени, звезде, нивои, садржај)
  */
-
-
-
-
 const UNLOCK_THRESHOLDS = {
   words: 8,
   sentences: 8,
@@ -11513,7 +11488,6 @@ class AppState {
     return this.persist({ scoreChanged: true, starsChanged: true, contentChanged: true });
   }
 }
-
 const appState = new AppState();
 
 
@@ -11522,7 +11496,6 @@ const appState = new AppState();
  * UI помоћне функције: Toast поруке, кастом потврдни модали (без alert/confirm),
  * лебдећи беџеви поена, 3Д нагињање картица и анимација лета коцкице у слот.
  */
-
 function escapeHtml(str) {
   return String(str ?? '')
     .replaceAll('&', '&amp;')
@@ -11753,7 +11726,6 @@ function shuffleArray(arr) {
  */
 
 
-
 const CYR_TO_LAT = {
   'А': 'A', 'Б': 'B', 'В': 'V', 'Г': 'G', 'Д': 'D', 'Ђ': 'Đ', 'Е': 'E', 'Ж': 'Ž', 'З': 'Z', 'И': 'I',
   'Ј': 'J', 'К': 'K', 'Л': 'L', 'Љ': 'Lj', 'М': 'M', 'Н': 'N', 'Њ': 'Nj', 'О': 'O', 'П': 'P', 'Р': 'R',
@@ -11792,11 +11764,9 @@ const FALLBACK_PHONEME = {
   'П': 'p', 'Р': 'rr', 'С': 'ss', 'Т': 't', 'Ћ': 'ch', 'У': 'u',
   'Ф': 'ff', 'Х': 'hh', 'Ц': 'ts', 'Ч': 'ch', 'Џ': 'dj', 'Ш': 'sh'
 };
-
 function cyrillicToSerbianLatin(text) {
   return [...String(text || '')].map((ch) => CYR_TO_LAT[ch] ?? ch).join('');
 }
-
 function cyrillicToEnglishPhonetic(text) {
   const lat = cyrillicToSerbianLatin(text).toLowerCase();
   return lat
@@ -12310,7 +12280,6 @@ class SpeechEngine {
     }
   }
 }
-
 const speechEngine = new SpeechEngine();
 
 
@@ -12327,14 +12296,12 @@ const speechEngine = new SpeechEngine();
 
 
 
-
 const LEVEL_META = [
   { level: 1, title: 'Ниво 1', desc: '3 слова' },
   { level: 2, title: 'Ниво 2', desc: '4 слова' },
   { level: 3, title: 'Ниво 3', desc: '5 слова' },
   { level: 4, title: 'Ниво 4', desc: '6 слова' }
 ];
-
 function mountWordGame(container, { onBackHome } = {}) {
   let currentLevel = Math.min(appState.data.progress.wordUnlockedLevel, 4);
   let deck = [];
@@ -12741,13 +12708,15 @@ function mountWordGame(container, { onBackHome } = {}) {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" aria-hidden="true">${renderKidsIcon('ui_words', 'title-svg-icon')}</div>
-            <div>
-              <h1>Слагање речи</h1>
-              <p class="game-subtitle">Изабери 3Д коцкице са словима • Тачан редослед доноси +15 ★</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" aria-hidden="true">${renderKidsIcon('ui_words', 'title-svg-icon')}</div>
+              <div>
+                <h1>Слагање речи</h1>
+                <p class="game-subtitle">Изабери 3Д коцкице са словима • Тачан редослед доноси +15 ★</p>
+              </div>
             </div>
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>
           </div>
           <div class="level-pills" role="tablist" aria-label="Нивои тежине">
             ${LEVEL_META.map((m) => {
@@ -12952,13 +12921,11 @@ function mountWordGame(container, { onBackHome } = {}) {
 
 
 
-
 const SENTENCE_LEVELS = [
   { level: 1, title: 'Ниво 1', desc: '3 речи' },
   { level: 2, title: 'Ниво 2', desc: '4 речи' },
   { level: 3, title: 'Ниво 3', desc: '5+ речи' }
 ];
-
 function mountSentenceGame(container, { onBackHome } = {}) {
   let currentLevel = Math.min(appState.data.progress.sentenceUnlockedLevel, 3);
   let deck = [];
@@ -13349,13 +13316,15 @@ function mountSentenceGame(container, { onBackHome } = {}) {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--mint-soft);box-shadow:0 4px 0 #97E5C8;" aria-hidden="true">${renderKidsIcon('ui_sentences', 'title-svg-icon')}</div>
-            <div>
-              <h1>Слагање реченица</h1>
-              <p class="game-subtitle">Погледај анимирану сцену, сложи речи правим редоследом и избегни уљезе!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--mint-soft);box-shadow:0 4px 0 #97E5C8;" aria-hidden="true">${renderKidsIcon('ui_sentences', 'title-svg-icon')}</div>
+              <div>
+                <h1>Слагање реченица</h1>
+                <p class="game-subtitle">Погледај анимирану сцену, сложи речи правим редоследом и избегни уљезе!</p>
+              </div>
             </div>
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>
           </div>
 
           <div class="level-pills" role="tablist" aria-label="Нивои реченица">
@@ -13559,7 +13528,6 @@ function mountSentenceGame(container, { onBackHome } = {}) {
 
 
 
-
 const MATH_LEVELS = [
   { level: 1, title: 'Ниво 1', desc: 'До 10' },
   { level: 2, title: 'Ниво 2', desc: 'До 20' },
@@ -13714,7 +13682,6 @@ function buildSpokenMathText(q) {
     .trim();
   return `Колико је ${spoken}?`;
 }
-
 function mountMathGame(container, { onBackHome } = {}) {
   let currentLevel = Math.min(appState.data.progress.mathUnlockedLevel, 3);
   const seenByLevel = { 1: new Set(), 2: new Set(), 3: new Set() };
@@ -13870,13 +13837,15 @@ function mountMathGame(container, { onBackHome } = {}) {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #9ED0FA;" aria-hidden="true">${renderKidsIcon('ui_math', 'title-svg-icon')}</div>
-            <div>
-              <h1>Математички квиз</h1>
-              <p class="game-subtitle">Изабери тачан одговор • Серија тачних одговора доноси бонус поене!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #9ED0FA;" aria-hidden="true">${renderKidsIcon('ui_math', 'title-svg-icon')}</div>
+              <div>
+                <h1>Математички квиз</h1>
+                <p class="game-subtitle">Изабери тачан одговор • Серија тачних одговора доноси бонус поене!</p>
+              </div>
             </div>
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>
           </div>
 
           <div class="level-pills" role="tablist" aria-label="Нивои математике">
@@ -14039,15 +14008,6 @@ function mountMathGame(container, { onBackHome } = {}) {
  * Категорије: Предшколско, 1. разред, 2. разред, 3. разред
  * 5 понуђених одговора (А, Б, В, Г, Д) + опциона слика/цртеж + објашњење решења.
  */
-
-
-
-
-
-
-
-
-
 function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
   let activeGrade = 'all';
   let deck = [];
@@ -14219,13 +14179,15 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">${renderKidsIcon('ui_mislisa', 'title-svg-icon')}</div>
-            <div>
-              <h1>Мислиша — Такмичарски задаци</h1>
-              <p class="game-subtitle">Пажљиво прочитај задатак и изабери један од 5 одговора (А–Д)</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">${renderKidsIcon('ui_mislisa', 'title-svg-icon')}</div>
+              <div>
+                <h1>Мислиша — Такмичарски задаци</h1>
+                <p class="game-subtitle">Пажљиво прочитај задатак и изабери један од 5 одговора (А–Д)</p>
+              </div>
             </div>
+            <button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>
           </div>
 
           <div class="level-pills" role="tablist" aria-label="Разреди">
@@ -14436,14 +14398,6 @@ function mountMislisaGame(container, { onOpenAdmin, onBackHome } = {}) {
  * - Прича изнад табле + иконица на улазу и излазу + гласовно читање приче
  * - Управљање прстом, мишем, 3Д стрелицама и тастатуром без треперења
  */
-
-
-
-
-
-
-
-
 function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = {}) {
   const solvedStart = appState.data.progress.mazeSolvedIds || [];
   const firstUnsolved = MAZE_STORIES.find((m) => !solvedStart.includes(m.id)) || MAZE_STORIES[0];
@@ -14545,7 +14499,7 @@ function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = 
     currentSeed = fresh.seed;
     walls = fresh.walls;
     resetPlayerToStart();
-    showToast('Нови облик лавиринта је спреман! Иста прича, потпуно нов пут.', {
+    showToast('Нова путања лавиринта је спремна! Иста прича, потпуно нов пут.', {
       type: 'info',
       icon: '🔀',
       duration: 2200
@@ -14993,13 +14947,15 @@ function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = 
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
-            <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">${renderKidsIcon('ui_maze', 'title-svg-icon')}</div>
-            <div>
-              <h1>Лавиринти</h1>
-              <p class="game-subtitle">4 нивоа по 5 лавирината • Свако учитавање даје потпуно нов облик лавиринта!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">${renderKidsIcon('ui_maze', 'title-svg-icon')}</div>
+              <div>
+                <h1>Лавиринти</h1>
+                <p class="game-subtitle">4 нивоа по 5 лавирината • Свако учитавање даје потпуно нову путању!</p>
+              </div>
             </div>
+            ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>`}
           </div>
 
           <div class="level-pills" role="tablist" aria-label="Нивои лавирината">
@@ -15035,11 +14991,9 @@ function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = 
 
         <div class="game-stage">
           <div class="maze-story-card" id="maze-story-card">
-            <div class="maze-story-icons" id="maze-story-icons" aria-hidden="true"></div>
             <p class="maze-story-text" id="maze-story-text"></p>
             <div class="audio-controls-bar">
               <button type="button" class="btn-audio-3d" id="btn-maze-read-story">🔊 Прочитај причу</button>
-              <button type="button" class="btn-audio-3d btn-audio-spell" id="btn-maze-hint">💡 Путоказ (3 корака)</button>
             </div>
           </div>
 
@@ -15053,14 +15007,14 @@ function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = 
             <div class="maze-dpad-panel" aria-label="Стрелице за кретање">
               <div class="maze-dpad-title">КРЕТАЊЕ</div>
               <p class="maze-controls-guide">
-                Крећи се кликом на <strong>стрелице испод</strong>, помоћу <strong>стрелица на тастатури</strong> (или W A S D), или <strong>кликом / превлачењем</strong> по лавиринту (до 2 корака по клику).
+                Крећи се кликом на <strong>стрелице испод</strong>, помоћу <strong>стрелица на тастатури</strong>, или <strong>кликом / превлачењем</strong> по лавиринту (до 2 корака по клику).
               </p>
               <div class="maze-dpad-grid">
                 <div></div>
                 <button type="button" class="dpad-btn" data-dir="up" aria-label="Горе">${renderKidsIcon('arrow_up', 'dpad-arrow-svg')}</button>
                 <div></div>
                 <button type="button" class="dpad-btn" data-dir="left" aria-label="Лево">${renderKidsIcon('arrow_left', 'dpad-arrow-svg')}</button>
-                <button type="button" class="dpad-btn dpad-center" id="btn-maze-dpad-reset" aria-label="Почетак" title="Врати на улаз">${renderKidsIcon('ui_reset', 'dpad-arrow-svg')}</button>
+                <button type="button" class="dpad-btn dpad-center" id="btn-maze-dpad-reset" aria-label="Почетак" title="Почни поново">${renderKidsIcon('ui_reset', 'dpad-arrow-svg')}</button>
                 <button type="button" class="dpad-btn" data-dir="right" aria-label="Десно">${renderKidsIcon('arrow_right', 'dpad-arrow-svg')}</button>
                 <div></div>
                 <button type="button" class="dpad-btn" data-dir="down" aria-label="Доле">${renderKidsIcon('arrow_down', 'dpad-arrow-svg')}</button>
@@ -15070,8 +15024,9 @@ function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = 
           </div>
 
           <div class="game-tools-row">
-            <button type="button" class="btn-3d btn-3d-sun" id="btn-maze-reset">↻ Од почетка</button>
-            <button type="button" class="btn-3d" id="btn-maze-shuffle" title="Иста прича, потпуно нов распоред путања!">🔀 Нови облик</button>
+            <button type="button" class="btn-3d btn-3d-neutral" id="btn-maze-hint">💡 Путоказ (3 корака)</button>
+            <button type="button" class="btn-3d btn-3d-sun" id="btn-maze-reset">↻ Почни поново</button>
+            <button type="button" class="btn-3d" id="btn-maze-shuffle" title="Иста прича, потпуно нова путања!">🔀 Нова путања</button>
           </div>
 
           <nav class="game-nav-dock" aria-label="Претходни и следећи лавиринт">
@@ -15244,23 +15199,9 @@ function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = 
       });
     }
 
-    const iconsEl = container.querySelector('#maze-story-icons');
     const textEl = container.querySelector('#maze-story-text');
     const winSlot = container.querySelector('#maze-win-slot');
     const readStoryBtn = container.querySelector('#btn-maze-read-story');
-    if (iconsEl) {
-      iconsEl.innerHTML = `
-        <div class="maze-endpoint-badge maze-start-badge">
-          ${renderKidsIcon(maze.startIcon, 'maze-ep-svg')}
-          <span class="maze-ep-label">УЛАЗ: ${escapeHtml(maze.startLabel)}</span>
-        </div>
-        <span class="maze-story-arrow">➜</span>
-        <div class="maze-endpoint-badge maze-end-badge">
-          ${renderKidsIcon(maze.endIcon, 'maze-ep-svg')}
-          <span class="maze-ep-label">ИЗЛАЗ: ${escapeHtml(maze.endLabel)}</span>
-        </div>
-      `;
-    }
     if (textEl) textEl.textContent = maze.story;
     if (winSlot) winSlot.innerHTML = '';
     if (readStoryBtn) {
@@ -15324,20 +15265,12 @@ function mountFunMazeGame(container, { onBackHome, embeddedInFunHub = false } = 
  * - Ниво 4 (Мајстор): 6×5 (30 картица — 15 парова)
  * Глатка 3Д окретања без треперења (циљано ажурирање DOM-а), насумичан избор картица сваку партију.
  */
-
-
-
-
-
-
-
 const MEMORY_LEVELS = [
   { level: 1, title: 'Ниво 1', desc: '4×4', cols: 4, rows: 4, pairs: 8, rewardPts: 30, rewardStars: 1 },
   { level: 2, title: 'Ниво 2', desc: '5×4', cols: 5, rows: 4, pairs: 10, rewardPts: 45, rewardStars: 2 },
   { level: 3, title: 'Ниво 3', desc: '6×4', cols: 6, rows: 4, pairs: 12, rewardPts: 60, rewardStars: 2 },
   { level: 4, title: 'Ниво 4', desc: '6×5', cols: 6, rows: 5, pairs: 15, rewardPts: 80, rewardStars: 3 }
 ];
-
 const MEMORY_CARD_POOL = [
   { key: 'dog', icon: '🐶', label: 'КУЦА', tint: '#FFF2E6' },
   { key: 'cat', icon: '🐱', label: 'МАЦА', tint: '#FFF5EB' },
@@ -15368,7 +15301,6 @@ const MEMORY_CARD_POOL = [
   { key: 'icecream', icon: '🍦', label: 'СЛАДОЛЕД', tint: '#FFF3F8' },
   { key: 'cake', icon: '🎂', label: 'ТОРТА', tint: '#FFF4EC' }
 ];
-
 function mountMemoryGame(container, { onBackHome, embeddedInFunHub = false } = {}) {
   const solvedStart = appState.data.progress.memorySolvedLevels || [];
   const firstUnsolved = MEMORY_LEVELS.find((l) => !solvedStart.includes(l.level)) || MEMORY_LEVELS[0];
@@ -15690,13 +15622,15 @@ function mountMemoryGame(container, { onBackHome, embeddedInFunHub = false } = {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
-            <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #B5D9FF;" aria-hidden="true">${renderKidsIcon('ui_memory', 'title-svg-icon')}</div>
-            <div>
-              <h1>Игра меморије</h1>
-              <p class="game-subtitle">Окрећи по две 3Д картице и пронађи све исте парове • 4 нивоа тежине!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #B5D9FF;" aria-hidden="true">${renderKidsIcon('ui_memory', 'title-svg-icon')}</div>
+              <div>
+                <h1>Игра меморије</h1>
+                <p class="game-subtitle">Окрећи по две 3Д картице и пронађи све исте парове • 4 нивоа тежине!</p>
+              </div>
             </div>
+            ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>`}
           </div>
 
           <div class="level-pills" role="tablist" aria-label="Нивои игре меморије">
@@ -15894,14 +15828,6 @@ function mountMemoryGame(container, { onBackHome, embeddedInFunHub = false } = {
  *   а нетачна неонско ЦРВЕНО позадинско светло
  * - Исписује се јасно објашњење зашто је тај одговор тачан (+ гласовно читање)
  */
-
-
-
-
-
-
-
-
 function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = {}) {
   let activeCategory = 'all';
   let deck = [];
@@ -16167,13 +16093,15 @@ function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = 
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">🏠 МЕНИ</button>`}
-            <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">${renderKidsIcon('ui_quiz', 'title-svg-icon')}</div>
-            <div>
-              <h1>Забавни квиз (ИЛИ — ИЛИ)</h1>
-              <p class="game-subtitle">Изабери једну од две картице, сазнај занимљиву чињеницу и освоји поене!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">${renderKidsIcon('ui_quiz', 'title-svg-icon')}</div>
+              <div>
+                <h1>Забавни квиз (ИЛИ — ИЛИ)</h1>
+                <p class="game-subtitle">Изабери једну од две картице, сазнај занимљиву чињеницу и освоји поене!</p>
+              </div>
             </div>
+            ${embeddedInFunHub ? '' : `<button type="button" class="btn-game-menu" id="btn-game-back-menu">← Врати се на мени</button>`}
           </div>
 
           <div class="level-pills" role="tablist" aria-label="Теме квиза">
@@ -16366,17 +16294,6 @@ function mountFunQuizGame(container, { onBackHome, embeddedInFunHub = false } = 
  * - Када се уђе у изабрану игру, игра се приказује самостално без пребацивача на друге игре
  *   све док се корисник не врати на главни мени (🏠 МЕНИ).
  */
-
-
-
-
-
-
-
-
-
-
-
 function mountFunHub(container, { onBackHome } = {}) {
   let activeGame = null; // null = Забава мени са картицама; 'mazes' | 'memory' | 'quiz'
   let subController = null;
@@ -16402,11 +16319,11 @@ function mountFunHub(container, { onBackHome } = {}) {
     container.innerHTML = `
       <section class="home-view fun-menu-view">
         <div class="fun-menu-header">
-          <button type="button" class="btn-game-menu" id="btn-fun-back-menu">🏠 МЕНИ</button>
           <div>
             <h1>Забава — Изабери игру!</h1>
             <p>Кликни на једну од 3Д картица и започни забавну авантуру!</p>
           </div>
+          <button type="button" class="btn-game-menu" id="btn-fun-back-menu">← Врати се на мени</button>
         </div>
 
         <div class="fun-cards-grid">
@@ -16502,7 +16419,6 @@ function mountFunHub(container, { onBackHome } = {}) {
  *    - ❓ Питања: наизменично по 5 питања (укупно 10 без понављања), броји се и сабира број покушаја —
  *      мање покушаја побеђује!
  */
-
 
 
 
@@ -16657,7 +16573,6 @@ function buildDuelQuestionDeck(topic) {
   }
   return combined.slice(0, totalNeeded);
 }
-
 function mountDuelGame(container, { onBackHome } = {}) {
   let destroyed = false;
   let players = [rememberedNames[0] || '', rememberedNames[1] || ''];
@@ -16732,13 +16647,15 @@ function mountDuelGame(container, { onBackHome } = {}) {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:#F3E8FF;box-shadow:0 4px 0 #D8B4FE;" aria-hidden="true">${renderKidsIcon('ui_duel', 'title-svg-icon')}</div>
-            <div>
-              <h1>Дуел мод (2 играча)</h1>
-              <p class="game-subtitle">Упишите два имена, изаберите игру и нека бољи победи!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:#F3E8FF;box-shadow:0 4px 0 #D8B4FE;" aria-hidden="true">${renderKidsIcon('ui_duel', 'title-svg-icon')}</div>
+              <div>
+                <h1>Дуел мод (2 играча)</h1>
+                <p class="game-subtitle">Упишите два имена, изаберите игру и нека бољи победи!</p>
+              </div>
             </div>
+            <button type="button" class="btn-game-menu" id="btn-duel-back-menu">← Врати се на мени</button>
           </div>
         </div>
 
@@ -16966,15 +16883,19 @@ function mountDuelGame(container, { onBackHome } = {}) {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #B5D9FF;" aria-hidden="true">${renderKidsIcon('ui_memory', 'title-svg-icon')}</div>
-            <div>
-              <h1>Дуел: Меморија (${cfg.desc})</h1>
-              <p class="game-subtitle">Свако игра по 1 потез наизменично док се не отвори цела табла!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--sky-soft);box-shadow:0 4px 0 #B5D9FF;" aria-hidden="true">${renderKidsIcon('ui_memory', 'title-svg-icon')}</div>
+              <div>
+                <h1>Дуел: Меморија (${cfg.desc})</h1>
+                <p class="game-subtitle">Свако игра по 1 потез наизменично док се не отвори цела табла!</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;">
+              <button type="button" class="btn-3d btn-3d-neutral" id="btn-duel-change-setup" style="padding:9px 14px;font-size:14px;">⚔️ Подешавања</button>
+              <button type="button" class="btn-game-menu" id="btn-duel-back-menu" style="margin-left:0;">← Врати се на мени</button>
             </div>
           </div>
-          <button type="button" class="btn-3d btn-3d-neutral" id="btn-duel-change-setup" style="padding:9px 14px;font-size:14px;">⚔️ Подешавања</button>
         </div>
 
         <div class="duel-callout-banner duel-turn-p0" id="duel-callout-banner" role="status" aria-live="polite">
@@ -17185,15 +17106,19 @@ function mountDuelGame(container, { onBackHome } = {}) {
       container.innerHTML = `
         <section class="game-view game-view-enter">
           <div class="game-header-bar">
-            <div class="game-title-group">
-              <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-              <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">🧭</div>
-              <div>
-                <h1>Дуел: Лавиринти — ${lvlMeta.title} (${lvlMeta.desc})</h1>
-                <p class="game-subtitle">Сваки такмичар добија различит лавиринт — краће време побеђује!</p>
+            <div class="game-header-top">
+              <div class="game-title-group">
+                <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">${renderKidsIcon('ui_maze', 'title-svg-icon')}</div>
+                <div>
+                  <h1>Дуел: Лавиринти — ${lvlMeta.title} (${lvlMeta.desc})</h1>
+                  <p class="game-subtitle">Сваки такмичар добија различит лавиринт — краће време побеђује!</p>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;">
+                <button type="button" class="btn-3d btn-3d-neutral" id="btn-duel-change-setup" style="padding:9px 14px;font-size:14px;">⚔️ Подешавања</button>
+                <button type="button" class="btn-game-menu" id="btn-duel-back-menu" style="margin-left:0;">← Врати се на мени</button>
               </div>
             </div>
-            <button type="button" class="btn-3d btn-3d-neutral" id="btn-duel-change-setup" style="padding:9px 14px;font-size:14px;">⚔️ Подешавања</button>
           </div>
 
           <div class="duel-play-layout">
@@ -17285,15 +17210,19 @@ function mountDuelGame(container, { onBackHome } = {}) {
       container.innerHTML = `
         <section class="game-view">
           <div class="game-header-bar">
-            <div class="game-title-group">
-              <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-              <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">${renderKidsIcon('ui_maze', 'title-svg-icon')}</div>
-              <div>
-                <h1>Дуел: Лавиринт — ${escapeHtml(playerName)}</h1>
-                <p class="game-subtitle">${escapeHtml(maze.startLabel)} ➜ ${escapeHtml(maze.endLabel)} • ${escapeHtml(maze.story)}</p>
+            <div class="game-header-top">
+              <div class="game-title-group">
+                <div class="game-title-icon" style="background:var(--berry-soft);box-shadow:0 4px 0 #F2B5D3;" aria-hidden="true">${renderKidsIcon('ui_maze', 'title-svg-icon')}</div>
+                <div>
+                  <h1>Дуел: Лавиринт — ${escapeHtml(playerName)}</h1>
+                  <p class="game-subtitle">${escapeHtml(maze.story)}</p>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;">
+                <div class="duel-live-clock" id="duel-live-clock">⏱️ 0.0 сек</div>
+                <button type="button" class="btn-game-menu" id="btn-duel-back-menu" style="margin-left:0;">← Врати се на мени</button>
               </div>
             </div>
-            <div class="duel-live-clock" id="duel-live-clock">⏱️ 0.0 сек</div>
           </div>
 
           <div class="duel-play-layout">
@@ -17307,7 +17236,7 @@ function mountDuelGame(container, { onBackHome } = {}) {
                 <div class="maze-dpad-panel" aria-label="Стрелице за кретање">
                   <div class="maze-dpad-title">КРЕТАЊЕ</div>
                   <p class="maze-controls-guide">
-                    Крећи се кликом на <strong>стрелице испод</strong>, помоћу <strong>стрелица на тастатури</strong> (или W A S D), или <strong>кликом / превлачењем</strong> по лавиринту (до 2 корака по клику).
+                    Крећи се кликом на <strong>стрелице испод</strong>, помоћу <strong>стрелица на тастатури</strong>, или <strong>кликом / превлачењем</strong> по лавиринту (до 2 корака по клику).
                   </p>
                   <div class="maze-dpad-grid">
                     <div></div>
@@ -17695,15 +17624,19 @@ function mountDuelGame(container, { onBackHome } = {}) {
       container.innerHTML = `
         <section class="game-view">
           <div class="game-header-bar">
-            <div class="game-title-group">
-              <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-              <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">❓</div>
-              <div>
-                <h1>Дуел: Питања (по 5 свакоме)</h1>
-                <p class="game-subtitle">Сваки покушај се сабира — побеђује такмичар са мање укупних покушаја!</p>
+            <div class="game-header-top">
+              <div class="game-title-group">
+                <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">❓</div>
+                <div>
+                  <h1>Дуел: Питања (по 5 свакоме)</h1>
+                  <p class="game-subtitle">Сваки покушај се сабира — побеђује такмичар са мање укупних покушаја!</p>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;">
+                <button type="button" class="btn-3d btn-3d-neutral" id="btn-duel-change-setup" style="padding:9px 14px;font-size:14px;">⚔️ Подешавања</button>
+                <button type="button" class="btn-game-menu" id="btn-duel-back-menu" style="margin-left:0;">← Врати се на мени</button>
               </div>
             </div>
-            <button type="button" class="btn-3d btn-3d-neutral" id="btn-duel-change-setup" style="padding:9px 14px;font-size:14px;">⚔️ Подешавања</button>
           </div>
 
           <div class="duel-callout-banner ${activePlayer === 0 ? 'duel-turn-p0' : 'duel-turn-p1'}" role="status" aria-live="polite">
@@ -17924,13 +17857,15 @@ function mountDuelGame(container, { onBackHome } = {}) {
     container.innerHTML = `
       <section class="game-view game-view-enter">
         <div class="game-header-bar">
-          <div class="game-title-group">
-            <button type="button" class="btn-game-menu" id="btn-duel-back-menu">🏠 МЕНИ</button>
-            <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">🏆</div>
-            <div>
-              <h1>${escapeHtml(modeTitle)}</h1>
-              <p class="game-subtitle">Крај дуела — честитамо оба такмичара!</p>
+          <div class="game-header-top">
+            <div class="game-title-group">
+              <div class="game-title-icon" style="background:var(--sun-soft);box-shadow:0 4px 0 #F2CA74;" aria-hidden="true">🏆</div>
+              <div>
+                <h1>${escapeHtml(modeTitle)}</h1>
+                <p class="game-subtitle">Крај дуела — честитамо оба такмичара!</p>
+              </div>
             </div>
+            <button type="button" class="btn-game-menu" id="btn-duel-back-menu">← Врати се на мени</button>
           </div>
         </div>
 
@@ -18010,10 +17945,6 @@ function mountDuelGame(container, { onBackHome } = {}) {
  * - Пријављени корисник има своју потпуно изоловану базу питања и измене у Админ панелу
  *   важе искључиво за његовог корисника.
  */
-
-
-
-
 function openAuthModal({
   initialMode = null, // 'login' | 'register' | 'profile'
   reasonText = '',
@@ -18276,7 +18207,6 @@ function openAuthModal({
  * - Аутоматска подршка за латиницу -> штампану ћирилицу са прегледом уживо
  * - Експлицитно чување преко дугмета „💾 Сачувај“
  */
-
 
 
 
@@ -19997,7 +19927,6 @@ function mountAdminPanel({ onContentUpdated, closeModal }) {
 
 
 
-
 let currentRoute = 'home';
 let activeController = null;
 
@@ -20285,6 +20214,7 @@ function bootstrap() {
 bootstrap();
 
 })();
+
 </script>
 </body>
 </html>
